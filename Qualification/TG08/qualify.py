@@ -54,13 +54,13 @@ def qualify(directory):
     geometry={}; total=labels=0; contrasts=[]; hashes={}
     for e in entries:
         name=e["id"]
-        profile,mode,th,fy,fm,kind,index,naming,locale,first=EXPECTED[name]
+        profile,mode,th,fiscal_start_year,fiscal_start_month,kind,index,naming,locale,first=EXPECTED[name]
         n={"year":12,"quarter":3,"halfYear":6}[kind]
-        y,m=month_coords(fy,fm,12)[(index-1)*n]
-        end=fy+int(fm!=1); label=fy if naming=="startYear" else end
+        y,m=month_coords(fiscal_start_year,fiscal_start_month,12)[(index-1)*n]
+        end=fiscal_start_year+int(fiscal_start_month!=1); label=fiscal_start_year if naming=="startYear" else end
         title=f"FY {label}"+({"quarter":f" / Q{index}","halfYear":f" / H{index}","year":""}[kind])
         need((e["fiscalStartYear"],e["fiscalStartMonth"],e["fiscalKind"],e["fiscalIndex"],e["fiscalNaming"],e["fiscalLabelYear"])==
-             (fy,fm,kind,index,naming,label),name+" fiscal manifest")
+             (fiscal_start_year,fiscal_start_month,kind,index,naming,label),name+" fiscal manifest")
         theme=TOKENS["themes"][th]
         need((e["profile"],e["mode"],e["theme"],e["startYear"],e["startMonth"],e["monthCount"],e["locale"],e["firstWeekday"])==
              ("calendar."+profile.removeprefix("fiscal-"),mode,th,y,m,n,locale,first),name+" manifest")
@@ -112,10 +112,11 @@ def qualify(directory):
         root=ET.parse(p).getroot()
         need(root.tag==NS+"svg" and nums(root.attrib["viewBox"])==[0,0,w,h] and
              float(root.attrib["width"])==w and float(root.attrib["height"])==h,name+" SVG root")
-        expected_meta={"data-fiscal-start-month":str(fm),"data-fiscal-start-year":str(fy),
+        expected_meta={"data-fiscal-start-month":str(fiscal_start_month),"data-fiscal-start-year":str(fiscal_start_year),
             "data-fiscal-end-year":str(end),"data-fiscal-year-naming":naming,
             "data-fiscal-label-year":str(label),"data-fiscal-period":kind,"data-fiscal-period-index":str(index)}
-        need({k:v for k,v in root.attrib.items() if k.startswith("data-fiscal-")}==expected_meta,name+" fiscal SVG identity")
+        actual_meta={k:v for k,v in root.attrib.items() if k.startswith("data-fiscal-")}
+        need(actual_meta==expected_meta,f"{name} fiscal SVG identity: expected={expected_meta!r}, actual={actual_meta!r}")
         need(root.find(NS+"title").text==title,name+" fiscal title")
         roles=Counter(); numbers={}; actual_months=[]; actual_ranges=[]; actual_singles=[]; marks={}
         all_rects=[]; marker_boxes={}; number_boxes={}
