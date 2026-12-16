@@ -20,23 +20,36 @@ struct MonthComponents {
         else { throw GraphicsError.invalidText }
         let style = TextStyle(fontFamily:display ? theme.fontDisplay : theme.fontText,size:size,color:color)
         let metrics = try measurer.measure(value,style:style)
-        guard [metrics.width,metrics.ascent,metrics.descent].allSatisfy({$0.isFinite && $0 >= 0}),
-              metrics.width <= box.width, metrics.ascent + metrics.descent <= box.height,
+        guard [metrics.width,metrics.ascent,metrics.descent,metrics.leadingOverhang].allSatisfy({$0.isFinite && $0 >= 0}),
+              metrics.leadingOverhang <= metrics.width, metrics.width <= box.width, metrics.ascent + metrics.descent <= box.height,
               size >= f.type.minimum else { throw GraphicsError.textDoesNotFit }
-        let x = box.x + (centered ? (box.width-metrics.width)/2 : 0)
+        let x = box.x + metrics.leadingOverhang + (centered ? (box.width-metrics.width)/2 : 0)
         return SceneElement(role:role,anchor:anchor,primitive:.text(value,x:x,baseline:box.y+metrics.ascent,style:style))
     }
-    func annotation(_ mark: AnnotationMark,at box: Rect,ordinal: Int,anchor: CivilDate) throws -> SceneElement {
-        let radius = f.space.xs/2
-        let x = box.x + f.layout.contentInset + radius + Double(ordinal)*(2*radius+f.space.xs)
-        let y = box.y + box.height - f.layout.contentInset - radius
-        guard x+radius <= box.x+box.width-f.layout.contentInset else { throw GraphicsError.annotationOverflow }
-        let color: String
+    /// One supplied marker maps to one distinct geometry, not only a color.
+    func annotation(_ mark: AnnotationMark,at box: Rect,ordinal: Int,count: Int,anchor: CivilDate) throws -> SceneElement {
+        let r = f.space.xs
+        let span = Double(count)*2*r + Double(count-1)*f.space.xs
+        let x = box.x + (box.width-span)/2 + r + Double(ordinal)*(2*r+f.space.xs)
+        let y = box.y + box.height - f.space.sm - r
+        guard count > 0, span <= box.width-2*f.layout.contentInset else { throw GraphicsError.annotationOverflow }
+        let primitive: Primitive
+        let role: ComponentRole
+        func point(_ dx: Double,_ dy: Double) -> Point { Point(x:x+dx,y:y+dy) }
         switch mark {
-        case .accent: color = theme.accent
-        case .warm: color = theme.warm
-        case .secondary: color = theme.secondary
+        case .accent:
+            role = .annotationDot
+            primitive = .circle(x:x,y:y,radius:r,fill:theme.accent)
+        case .warm:
+            role = .annotationGlyph
+            primitive = .polygon([point(0,-r),point(r,0),point(0,r),point(-r,0)],fill:theme.warm)
+        case .secondary:
+            role = .annotationGlyph
+            let t = f.stroke.normal
+            primitive = .polygon([point(-t,-r),point(t,-r),point(t,-t),point(r,-t),
+                point(r,t),point(t,t),point(t,r),point(-t,r),point(-t,t),point(-r,t),
+                point(-r,-t),point(-t,-t)],fill:theme.secondary)
         }
-        return SceneElement(role:.annotationDot,anchor:anchor,primitive:.circle(x:x,y:y,radius:radius,fill:color))
+        return SceneElement(role:role,anchor:anchor,primitive:primitive,accessibilityLabel:mark.rawValue)
     }
 }

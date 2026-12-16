@@ -20,7 +20,9 @@ public struct PeriodGrid: Sendable {
         let height = size.height - y - f.layout.footer
         let cw = width / 7, ch = height / Double(rows)
         let inset = f.layout.contentInset
-        let minHeight = f.type.day + f.space.xs + 2*inset + f.space.sm + (profile == .folio ? f.layout.minimumContentBody : f.space.sm)
+        let minHeight = profile == .folio
+            ? f.type.subtitle*1.5 + 2*inset + f.space.xs + f.layout.minimumContentBody
+            : f.type.day*1.5 + 2*f.space.sm + 2*f.space.xs + f.space.xs
         guard cw >= 2*inset + f.type.day*2, ch >= minHeight else { throw GraphicsError.invalidViewport }
         self.size = size; self.rows = rows; self.columns = 7
         header = Rect(x:margin,y:margin,width:width,height:f.layout.header-f.space.xl)

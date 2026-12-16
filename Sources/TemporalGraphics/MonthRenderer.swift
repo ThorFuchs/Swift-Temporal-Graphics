@@ -45,6 +45,9 @@ public struct MonthRenderer: Sendable {
             let box = Rect(x:cell.x,y:grid.weekdayBand.y,width:cell.width,height:grid.weekdayBand.height)
             elements.append(try builder.label(label,in:box,role:.weekdayLabel,size:f.type.weekday,color:theme.muted,centered:true))
         }
+        let ruleY = grid.weekdayBand.y+grid.weekdayBand.height-f.stroke.hairline
+        elements.append(builder.surface(Rect(x:grid.header.x,y:ruleY,width:grid.header.width,height:f.stroke.hairline),
+                                        role:.cellDivider,fill:theme.rule))
         // Each contiguous range segment is drawn once, with a split at every
         // week boundary. Cell identity remains visible in the day labels.
         for row in 0..<grid.rows {
@@ -60,8 +63,9 @@ public struct MonthRenderer: Sendable {
                     col += 1
                 }
                 let cell = grid.cells[index]
-                let box = Rect(x:cell.x,y:cell.y,width:cell.width*Double(col-start),height:cell.height)
-                elements.append(builder.surface(box,role:.highlightRange,fill:theme.accentSoft))
+                let inset = f.space.xs/2
+                let box = Rect(x:cell.x+inset,y:cell.y+inset,width:cell.width*Double(col-start)-2*inset,height:cell.height-2*inset)
+                elements.append(builder.surface(box,role:.highlightRange,fill:theme.accentSoft,stroke:theme.accent,radius:f.radius.small))
             }
         }
         for (i,cell) in projection.cells.enumerated() {
@@ -74,18 +78,35 @@ public struct MonthRenderer: Sendable {
                 let inner = Rect(x:box.x+inset,y:box.y+inset,width:box.width-2*inset,height:box.height-2*inset)
                 elements.append(builder.surface(inner,role:.highlightSingle,anchor:date,fill:theme.accentSoft,stroke:theme.accent,radius:f.radius.small))
             }
-            elements.append(builder.surface(box,role:.cellDivider,anchor:date,stroke:theme.rule))
+            if profile == .folio {
+                let gap = f.space.xs/4
+                let face = Rect(x:box.x+gap,y:box.y+gap,width:box.width-2*gap,height:box.height-2*gap)
+                elements.append(builder.surface(face,role:.cellDivider,anchor:date,stroke:theme.rule,radius:f.radius.small))
+            }
             let inset = f.layout.contentInset
-            let numberBox = Rect(x:box.x+inset,y:box.y+inset,width:box.width-2*inset,height:f.type.day+f.space.xs)
-            elements.append(try builder.label(String(number),in:numberBox,role:.dayNumber,anchor:date,size:f.type.day,color:theme.ink))
-            for (j,mark) in (annotations[date] ?? []).enumerated() {
-                elements.append(try builder.annotation(mark,at:box,ordinal:j,anchor:date))
+            let numberSize = profile == .folio ? f.type.subtitle : f.type.day
+            let numberTop = profile == .folio ? inset : f.space.sm
+            let numberBox = Rect(x:box.x+inset,y:box.y+numberTop,width:box.width-2*inset,height:numberSize*1.5)
+            let numberColor = projection.mutedDates.contains(date) ? theme.muted : theme.ink
+            elements.append(try builder.label(String(number),in:numberBox,role:.dayNumber,anchor:date,
+                                              size:numberSize,color:numberColor,centered:profile == .grid))
+            let marks = annotations[date] ?? []
+            for (j,mark) in marks.enumerated() {
+                elements.append(try builder.annotation(mark,at:box,ordinal:j,count:marks.count,anchor:date))
             }
             if let body = bodies[date], !body.isEmpty {
-                let top = numberBox.y+numberBox.height+f.space.sm
-                let bodyBox = Rect(x:box.x+inset,y:top,width:box.width-2*inset,height:box.y+box.height-inset-top)
-                guard bodyBox.height >= f.layout.minimumContentBody else { throw GraphicsError.invalidViewport }
-                elements.append(try builder.label(body,in:bodyBox,role:.contentBody,anchor:date,size:f.type.body,color:theme.ink))
+                // Supplied line breaks only; no automatic wrapping or shrinking.
+                let lines = body.split(separator:"\n",omittingEmptySubsequences:false)
+                guard lines.count <= 2, lines.allSatisfy({ !$0.isEmpty }) else { throw GraphicsError.invalidText }
+                let top = numberBox.y+numberBox.height+f.space.xs
+                let lineHeight = f.type.caption*1.5
+                let available = box.y+box.height-inset-top
+                guard available >= f.layout.minimumContentBody, Double(lines.count)*lineHeight <= available
+                else { throw GraphicsError.invalidViewport }
+                for (lineIndex,line) in lines.enumerated() {
+                    let bodyBox = Rect(x:box.x+inset,y:top+Double(lineIndex)*lineHeight,width:box.width-2*inset,height:lineHeight)
+                    elements.append(try builder.label(String(line),in:bodyBox,role:.contentBody,anchor:date,size:f.type.caption,color:theme.accent))
+                }
             }
         }
         return TemporalScene(size:size,title:projection.title,elements:elements)

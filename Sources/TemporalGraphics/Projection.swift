@@ -21,9 +21,10 @@ public struct MonthProjection: Sendable {
     public let cells: [MonthCell]
     public let weekdayLabels: [String]
     public let title: String
+    public let mutedDates: Set<CivilDate>
     public var rows: Int { cells.count / 7 }
 
-    public init(month: CivilDate, bridge: CalendarBridge) throws {
+    public init(month: CivilDate, bridge: CalendarBridge, mutedWeekdays: Set<Weekday> = []) throws {
         let days = try bridge.days(in:month)
         guard let first = days.first else { throw GraphicsError.invalidAnchor }
         let offset = (try bridge.weekday(of:first).rawValue - bridge.displayFirstWeekday.rawValue + 7) % 7
@@ -34,6 +35,7 @@ public struct MonthProjection: Sendable {
         guard labels.count == 7 else { throw GraphicsError.invalidAnchor }
         self.month = month; self.cells = cells; self.weekdayLabels = labels
         self.title = try bridge.monthTitle(month)
+        self.mutedDates = Set(try days.filter { mutedWeekdays.contains(try bridge.weekday(of:$0)) })
     }
 }
 

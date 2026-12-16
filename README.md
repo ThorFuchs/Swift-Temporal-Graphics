@@ -33,3 +33,8 @@ Native Swift temporal visualization for documents, publications and presentation
 - First bounded native vertical slice: month-grid and month-folio, with the original A0 tokens.
 - Run `swift test` and `swift test -c release` with Swift 6 or later. No qualified render goldens or released API are claimed.
 
+
+## Native visual candidate (TG05)
+
+- [Font lock, visual matrix and qualification contract](Design/TG05-Native-Visual-Qualification.md)
+- Run `swift run -c release temporal-specimens /path/to/empty/output` on macOS to generate actual locked-font outlined SVG specimens. The CI retains native render and raster/PDF review artifacts; no accepted visual goldens are implied.

@@ -4,6 +4,10 @@ public struct Size: Equatable, Sendable {
     public let width, height: Double
     public init(width: Double,height: Double) { self.width = width; self.height = height }
 }
+public struct Point: Equatable, Sendable {
+    public let x,y: Double
+    public init(x: Double,y: Double) { self.x = x; self.y = y }
+}
 public struct Rect: Equatable, Sendable {
     public let x,y,width,height: Double
     public init(x: Double,y: Double,width: Double,height: Double) {
@@ -19,9 +23,9 @@ public struct TextStyle: Equatable, Sendable {
     }
 }
 public struct TextMetrics: Equatable, Sendable {
-    public let width,ascent,descent: Double
-    public init(width: Double,ascent: Double,descent: Double) {
-        self.width = width; self.ascent = ascent; self.descent = descent
+    public let width,ascent,descent,leadingOverhang: Double
+    public init(width: Double,ascent: Double,descent: Double,leadingOverhang: Double = 0) {
+        self.width = width; self.ascent = ascent; self.descent = descent; self.leadingOverhang = leadingOverhang
     }
 }
 /// Metrics are an explicit renderer/provider dependency, never estimated
@@ -33,21 +37,23 @@ public enum ComponentRole: String, Sendable {
     case surface, periodTitle = "period-title", weekdayLabel = "weekday-label"
     case cellSurface = "cell-surface", cellDivider = "cell-divider", dayNumber = "day-number"
     case highlightSingle = "highlight-single", highlightRange = "highlight-range"
-    case annotationDot = "annotation-dot", contentBody = "content-body"
+    case annotationDot = "annotation-dot", annotationGlyph = "annotation-glyph", contentBody = "content-body"
     case emptyPadding = "empty-padding"
 }
 public enum Primitive: Sendable {
     case rect(Rect,fill: String?,stroke: String?,strokeWidth: Double,radius: Double)
     case text(String,x: Double,baseline: Double,style: TextStyle)
     case circle(x: Double,y: Double,radius: Double,fill: String)
+    case polygon([Point],fill: String)
 }
 public struct SceneElement: Sendable {
     public let role: ComponentRole
     public let anchor: CivilDate?
     public let primitive: Primitive
+    public let accessibilityLabel: String?
     // Scene commands are emitted by admitted component builders.
-    init(role: ComponentRole,anchor: CivilDate? = nil,primitive: Primitive) {
-        self.role = role; self.anchor = anchor; self.primitive = primitive
+    init(role: ComponentRole,anchor: CivilDate? = nil,primitive: Primitive,accessibilityLabel: String? = nil) {
+        self.role = role; self.anchor = anchor; self.primitive = primitive; self.accessibilityLabel = accessibilityLabel
     }
 }
 public struct TemporalScene: Sendable {

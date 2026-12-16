@@ -51,7 +51,7 @@ final class MonthTests: XCTestCase {
             XCTAssertEqual(highlighted.elements.filter{$0.role == .highlightRange}.count,2)
             let annotated = try renderer.scene(projection:p,profile:.folio,mode:.annotation([day:[.accent,.warm,.secondary]]),theme:theme,size:size)
             XCTAssertEqual(labels(annotated),labels(base))
-            XCTAssertEqual(annotated.elements.filter{$0.role == .annotationDot}.count,3)
+            XCTAssertEqual(annotated.elements.filter{$0.role == .annotationDot || $0.role == .annotationGlyph}.count,3)
             let content = try renderer.scene(projection:p,profile:.folio,mode:.content([day:"A&B <C>"]),theme:theme,size:size)
             XCTAssertEqual(labels(content),labels(base))
             let svg = SVGExporter.render(content)

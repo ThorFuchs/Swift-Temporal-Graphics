@@ -1,7 +1,7 @@
 name: Temporal Foundation
 on:
   push:
-    branches: [main, "work/tg04-*"]
+    branches: [main, "work/tg04-*", "work/tg05-*"]
   pull_request:
 permissions:
   contents: read
@@ -20,3 +20,34 @@ jobs:
       - run: swift test
       - run: swift test -c release
       - run: node Atlas/A0/generate.mjs --check
+      - run: python3 Qualification/TG05/qualify.py --fonts
+      - name: Native CoreText specimens and independent geometry qualification
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          swift run -c release temporal-specimens "$RUNNER_TEMP/tg05-native"
+          swift run -c release temporal-specimens "$RUNNER_TEMP/tg05-replay"
+          diff -r "$RUNNER_TEMP/tg05-native" "$RUNNER_TEMP/tg05-replay"
+          python3 Qualification/TG05/qualify.py "$RUNNER_TEMP/tg05-native"
+      - name: Independent librsvg PNG and PDF witness
+        if: runner.os == 'macOS'
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          set -euo pipefail
+          command -v rsvg-convert >/dev/null || brew install librsvg
+          rsvg-convert --version | tee "$RUNNER_TEMP/tg05-native/raster-backend.txt"
+          cd "$RUNNER_TEMP/tg05-native"
+          mkdir PNG
+          for svg in SVG/*.svg; do
+            rsvg-convert "$svg" -o "PNG/$(basename "$svg" .svg).png"
+          done
+          rsvg-convert --format=pdf --dpi-x=96 --dpi-y=96 SVG/edge-german-print.svg -o edge-german-print.pdf
+          python3 "$GITHUB_WORKSPACE/Qualification/TG05/qualify.py" --raster "$PWD"
+      - name: Upload native evidence (review candidate, not goldens)
+        if: runner.os == 'macOS' && success()
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: TG05-Native-Visual-Candidate
+          path: ${{ runner.temp }}/tg05-native/
+          if-no-files-found: error
