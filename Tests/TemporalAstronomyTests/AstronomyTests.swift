@@ -25,9 +25,12 @@ private struct LinuxTestSHA256: SnapshotSHA256 {
 final class AstronomyTests: XCTestCase {
     private var hasher: any SnapshotSHA256 {
         #if canImport(CryptoKit)
-        AppleSnapshotSHA256()
+        if #available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *) {
+            return AppleSnapshotSHA256()
+        }
+        fatalError("Qualification requires CryptoKit availability or a test digest provider")
         #elseif os(Linux)
-        LinuxTestSHA256()
+        return LinuxTestSHA256()
         #else
         fatalError("Qualification requires an actual SHA-256 provider")
         #endif

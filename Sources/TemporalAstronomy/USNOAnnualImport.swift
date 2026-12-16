@@ -45,6 +45,7 @@ public protocol SnapshotSHA256: Sendable {
     func digest(of bytes: Data) throws -> String
 }
 #if canImport(CryptoKit)
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 public struct AppleSnapshotSHA256: SnapshotSHA256 {
     public init() {}
     public func digest(of bytes: Data) -> String {

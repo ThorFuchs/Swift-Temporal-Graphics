@@ -39,7 +39,9 @@ annual 1700–2100. Input bytes supplied by caller, maximum 128 KiB, immutable
 manifest with exact query URL derived from kind/year, retrieval civil date,
 representation, API version and SHA256. A digest verifies bytes against a
 separately trusted manifest, not authenticity. A caller supplies SHA256
-implementation; Apple CryptoKit adapter when available. Linux CI uses
+implementation; Apple CryptoKit adapter requires its platform availability
+(macOS 10.15 / iOS 13 / tvOS 13 / watchOS 6 or later), without raising the
+package deployment target. Linux CI uses
 /usr/bin/sha256sum only in tests. No network, external dependency, shell or
 filesystem inside importer. Source reports are checked before admission:
 year, API version, errors, count, actual civil dates, HH:MM ASCII grammar,
