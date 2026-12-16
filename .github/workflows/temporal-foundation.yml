@@ -23,6 +23,8 @@ jobs:
       - run: python3 Qualification/TG05/qualify.py --fonts
       - name: Independent Astro R0 reference fixture and registry qualification
         run: python3 Qualification/AstroR0/verify.py
+      - name: Astro Unicode locked font coverage audit
+        run: python3 Qualification/AstroUnicode/audit_fonts.py
       - name: Native CoreText specimens and independent geometry qualification
         id: native
         if: runner.os == 'macOS'
