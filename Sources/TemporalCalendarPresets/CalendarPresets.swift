@@ -2,16 +2,22 @@ import Foundation
 import TemporalCore
 
 public enum CalendarPresetError: Error, Equatable, Sendable {
-    case invalidSnapshot, unknownPreset, outsideCoverage, expectedCivilDay
+    case invalidSnapshot, unknownPreset, outsideCoverage, expectedCivilDay, ruleProjectionNotAdmitted
 }
 
 /// Categories are distinct. A national day, bank holiday and public holiday
-/// are not interchangeable. R0 data admits only public and bank holidays.
+/// are not interchangeable. R1 additionally admits the bounded regular federal schedule.
 public enum CalendarObservanceKind: String, Decodable, Hashable, Sendable {
-    case publicHoliday, bankHoliday, nationalCommemoration, schoolHoliday, nameDay
+    case publicHoliday, bankHoliday, federalHoliday, nationalCommemoration, schoolHoliday, nameDay
 }
 public enum CalendarPresetCoverage: String, Decodable, Hashable, Sendable {
-    case nationalOnly, statewideOnly, bankHolidayDivision
+    case nationalOnly, statewideOnly, bankHolidayDivision, federalRegularSchedule
+}
+public enum CalendarPresetBasis: String, Decodable, Hashable, Sendable {
+    case legacyPilot, publishedSchedule, ruleProjection
+}
+public enum CalendarPresetAdmission: Sendable {
+    case publishedOnly, includeRuleProjections
 }
 public enum CalendarObservanceOccurrence: String, Decodable, Hashable, Sendable {
     case onDate, substitute
@@ -33,6 +39,7 @@ public struct CalendarPreset: Sendable {
     public let kind: CalendarObservanceKind
     public let source: CalendarPresetSource
     public let year: Int
+    public let basis: CalendarPresetBasis
     public let events: [CalendarObservance]
 
     /// Coverage is fail-closed. An unknown year never looks like a year
@@ -65,6 +72,7 @@ public struct CalendarPresetCatalog: Sendable {
             let coverage: CalendarPresetCoverage
             let kind: CalendarObservanceKind
             let source: CalendarPresetSource
+            let basis: CalendarPresetBasis?
             let events: [Event]
         }
         struct Event: Decodable {
@@ -92,7 +100,7 @@ public struct CalendarPresetCatalog: Sendable {
     }
     static func decode(_ data: Data) throws -> Self {
         let wire = try JSONDecoder().decode(Wire.self, from: data)
-        guard wire.schemaVersion == 1, (1600...9999).contains(wire.year),
+        guard (1...2).contains(wire.schemaVersion), (1600...9999).contains(wire.year),
               !wire.revision.isEmpty, !wire.presets.isEmpty,
               Set(wire.presets.map(\.id)).count == wire.presets.count
         else { throw CalendarPresetError.invalidSnapshot }
@@ -102,9 +110,11 @@ public struct CalendarPresetCatalog: Sendable {
                   pack.country.utf8.count == 2, pack.country.utf8.allSatisfy({ (65...90).contains($0) }),
                   Set(pack.subdivisions).count == pack.subdivisions.count,
                   pack.subdivisions.allSatisfy({ $0.hasPrefix(pack.country + "-") }),
-                  (pack.coverage == .nationalOnly) == pack.subdivisions.isEmpty,
+                  (pack.coverage == .nationalOnly || pack.coverage == .federalRegularSchedule) == pack.subdivisions.isEmpty,
                   (pack.coverage == .bankHolidayDivision) == (pack.kind == .bankHoliday),
-                  pack.kind == .publicHoliday || pack.kind == .bankHoliday,
+                  (pack.coverage == .federalRegularSchedule) == (pack.kind == .federalHoliday),
+                  pack.kind == .publicHoliday || pack.kind == .bankHoliday || pack.kind == .federalHoliday,
+                  wire.schemaVersion == 1 ? pack.basis == nil : (pack.basis != nil && pack.basis != .legacyPilot),
                   !pack.source.attribution.isEmpty, !pack.source.license.isEmpty,
                   pack.source.url.hasPrefix("https://"), pack.source.rightsURL.hasPrefix("https://"),
                   !pack.events.isEmpty, Set(pack.events.map(\.id)).count == pack.events.count
@@ -129,7 +139,7 @@ public struct CalendarPresetCatalog: Sendable {
             }
             return CalendarPreset(id: pack.id, country: pack.country, label: pack.label,
                 language: pack.language, subdivisions: pack.subdivisions, coverage: pack.coverage,
-                kind: pack.kind, source: pack.source, year: wire.year, events: events)
+                kind: pack.kind, source: pack.source, year: wire.year, basis: pack.basis ?? .legacyPilot, events: events)
         }
         return Self(revision: wire.revision, asOf: wire.asOf, year: wire.year, presets: packs)
     }
