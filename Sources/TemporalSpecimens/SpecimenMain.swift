@@ -84,7 +84,7 @@ struct SpecimenMain {
         try emit("edge-six-rows",profile:.grid,mode:.structure,modeName:"structure",theme:.editorial,year:2020,month:8,size:Size(width:800,height:560))
         try emit("edge-leap-year",profile:.grid,mode:.structure,modeName:"structure",theme:.modernist,year:2024,month:2,size:Size(width:800,height:480))
         try emit("edge-sunday-first",profile:.grid,mode:.structure,modeName:"structure",theme:.botanical,first:.sunday,size:Size(width:800,height:480))
-        try emit("edge-german-print",profile:.folio,mode:.content,modeName:"content",theme:.editorial,
+        try emit("edge-german-print",profile:.folio,mode:contents,modeName:"content",theme:.editorial,
                  locale:"de_DE",size:Size(width:1122.51968503937,height:793.700787401575))
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted,.sortedKeys,.withoutEscapingSlashes]
