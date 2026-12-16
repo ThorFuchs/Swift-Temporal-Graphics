@@ -1,0 +1,97 @@
+{
+  "artifact_id": 16987319456,
+  "artifact_sha256": "11e4c4e08f5c683fd252900085c3eeed9e9f1a4b6aa6e53018ef08a0ec0b57af",
+  "manifest_sha256": "ba21fe530cf92a6feafa0b801b7b0d3c6462c7cf894854a1afa3ddde56eb61b2",
+  "raster_backend": "rsvg-convert version 2.63.4\n\nlibraries used:\n  cairo 1.18.6\n  pango 1.59.0\n  harfbuzz 15.2.0\n  fontconfig 2.18.4",
+  "reference_commit": "9db39d906346cedae4a297d43d7bc4d98079daae",
+  "reference_job": 153355568045,
+  "reference_run": 49778585610,
+  "reference_tree": "3780ba36acc7088b055b92a60d9672e92dac943a",
+  "revision": "Astro-R2-reviewed-reference-v1",
+  "specimens": {
+    "agenda-de-tropical": {
+      "height": 580,
+      "rgba_sha256": "5a48131d08f7aeb1989d2569b6cec4496ad9c56b7ad33d331a10f83c5ea4835f",
+      "svg_sha256": "695cd276d4bfab47184ca03f86d0989f46175ac9efe790b7568c00af032c4899",
+      "width": 720
+    },
+    "agenda-fr-lahiri": {
+      "height": 580,
+      "rgba_sha256": "c7e010bccdf83f05ce75f544d4ccc4a09135dd1d23200efe80e123852cc9b0f3",
+      "svg_sha256": "12b8c7d63d006b4527ce3318906a147c684b892d79c9001a4127d99ca273b138",
+      "width": 720
+    },
+    "agenda-iau-botanical": {
+      "height": 580,
+      "rgba_sha256": "4eb2bb2f49dce5fab3184de90e8a54667bae8906eb21a5d808cf531531dada6b",
+      "svg_sha256": "9d451b9c60c577ff7ac9b0bd7a489033b42069a077a79ba04dafa3c64fcabe5c",
+      "width": 720
+    },
+    "agenda-iau-editorial": {
+      "height": 580,
+      "rgba_sha256": "cc86a1c0ff18c205ec884b71e4f311b8ecf255de57e9ea7a8ee279a0deaeb647",
+      "svg_sha256": "5cf66c2ebad1a89ab99ce8ada2f6524c9576a86f989ba523e9388ac37bf91cfd",
+      "width": 720
+    },
+    "agenda-iau-midnight": {
+      "height": 580,
+      "rgba_sha256": "fe3cf754ef8ce2bc416354ee825eb3a2776391c7eed7a80f00ce158ce3c244d7",
+      "svg_sha256": "3c9d6db0d92cae3cb5fadc70b7c61103239e7228e36b1a63e06d5d694d388ff3",
+      "width": 720
+    },
+    "agenda-iau-modernist": {
+      "height": 580,
+      "rgba_sha256": "80dc28e471e1b708fdd56ed1f39356d29d792dea4c2545eb216c6a657ddd041c",
+      "svg_sha256": "70ec8ab4160ec6a82d1805051c76fdf62542737b13db0226a86782e652da22bb",
+      "width": 720
+    },
+    "agenda-iau-monochrome": {
+      "height": 580,
+      "rgba_sha256": "d604b92da307a3d7f8a7ff83c3cf79631c448fbae7734e797491fca601229b1a",
+      "svg_sha256": "d73029a01c417383c9803eef2ab9960d9e5e5c896d4047f12ff7c76f47d2d917",
+      "width": 720
+    },
+    "agenda-us-fagan": {
+      "height": 580,
+      "rgba_sha256": "6a6411be00ac8c052ab4c53b9230867a90cab8e8e603f4df686e15a0d1fdae92",
+      "svg_sha256": "c7fb9ee144df0a82b57d2bbcd8e085bc119b6b40d0023bdbb35c363562e2b94a",
+      "width": 720
+    },
+    "annual-botanical": {
+      "height": 876,
+      "rgba_sha256": "254b5f7e94c2e7f7a684af4e9320dac90202c49b91ff1be63f9e07cc5418726e",
+      "svg_sha256": "a0d1daf52606c328dc532eaa68751624634ddc6e248f338844eabbd96ff9a264",
+      "width": 1344
+    },
+    "annual-de-midnight": {
+      "height": 876,
+      "rgba_sha256": "045ab3ef0edb78cdd2c3ccaa656929ae599761e6ec370b666afdbf36067e1db6",
+      "svg_sha256": "ded71248afd68733949e5f9057f032fd09138963a44d1a8df4aec6700509ab97",
+      "width": 1344
+    },
+    "annual-editorial": {
+      "height": 876,
+      "rgba_sha256": "48c9a171b69fafbcb1201359c67807137527d13f967bf41d661b8b4cf1c4ec1f",
+      "svg_sha256": "2add595866cd13f9297306f12ba1511c3010ca2f19fa304f2995ac5a0ca79c22",
+      "width": 1344
+    },
+    "annual-midnight": {
+      "height": 876,
+      "rgba_sha256": "38cc75d99c6d22f3557a32cfbf85814bf7bddc90275556eb0046e608e384e70f",
+      "svg_sha256": "4f68e133345cce4b322f883daa8653e43d153def0cb3a8b7b50f0448dffcae70",
+      "width": 1344
+    },
+    "annual-modernist": {
+      "height": 876,
+      "rgba_sha256": "1125cb00afe88fed09a0efca4c6a46493b0bbb1b036f45936555ba618ad106b2",
+      "svg_sha256": "7f88d352ab460f7e8d793b3b3f82e43fb35ad7d7046053c12974fe501e050eb5",
+      "width": 1344
+    },
+    "annual-monochrome": {
+      "height": 876,
+      "rgba_sha256": "57cf92bb1bed6e6794303597e997d234075ae2868cbce6fc822c93d117b96ee4",
+      "svg_sha256": "4edfbdcb66fc5efc3d429da8eb11bf2b9e5e212708637fce7decbbe8859b642f",
+      "width": 1344
+    }
+  }
+}

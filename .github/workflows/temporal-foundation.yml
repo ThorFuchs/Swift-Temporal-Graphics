@@ -172,19 +172,14 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/astro-r2"
+          rsvg-convert --version > raster-backend.txt
           mkdir PNG
           for svg in SVG/*.svg; do
             rsvg-convert --format=png "$svg" -o "PNG/$(basename "$svg" .svg).png"
           done
-          python3 - <<'PY'
-          import base64, hashlib, pathlib
-          for name in ("annual-editorial","agenda-iau-midnight","annual-de-midnight"):
-              data=pathlib.Path("PNG",name+".png").read_bytes()
-              encoded=base64.b64encode(data).decode()
-              print("ASTRO_VISUAL_HASH",name,hashlib.sha256(data).hexdigest())
-              for i in range(0,len(encoded),5000):
-                  print("ASTRO_VISUAL_CHUNK",name,i,encoded[i:i+5000])
-          PY
+      - name: Reviewed Astro R2 SVG and decoded-pixel regression
+        if: runner.os == 'macOS'
+        run: python3 Qualification/AstroR2/verify_visual_reference.py "$RUNNER_TEMP/astro-r2"
       - name: Upload Astro R2 review candidate
         if: runner.os == 'macOS' && always() && steps.astro.outcome == 'success'
         uses: actions/upload-artifact@v6.0.0

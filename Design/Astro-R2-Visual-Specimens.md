@@ -52,6 +52,8 @@ Lahiri agenda, US Fagan/Bradley agenda. All are native CoreText outlined
 paths, independently replayed and compared; existing TG05 goldens
 remain unchanged. Separate independent qualification verifies admitted
 glyph maps, event conservation, role counts and ink bounds, then rasterizes
-all SVGs using librsvg. The native artifacts are review candidates, not
-promoted visual goldens. Final aesthetic review and public R1C redistribution
-gate remain pending.
+all SVGs using librsvg. All 14 original native renderings were reviewed
+against this two-family scope. The reviewed SVG/RGBA reference and CI
+regression gate are described in [Astro R2 visual qualification](Astro-R2-Visual-Qualification.md).
+This is a fixed visual regression baseline, not a public release approval;
+the R1C redistribution gate remains pending.
