@@ -14,6 +14,9 @@ Native Swift temporal visualization for documents, publications and presentation
 - [R1 bindings and recipes](Catalogue/R1/bindings.yaml)
 - [R0 to R1 crosswalk](Catalogue/R1/migration.yaml)
 - [R1 audit](Catalogue/R1/audit.md)
-- [Planned visual qualification specimens](Catalogue/R1/specimens.yaml)
+- [Catalogue R2](Catalogue/R2/profiles.yaml) — 31 profiles, final design review candidate
+- [R2 bindings](Catalogue/R2/bindings.yaml) · [compatibility](Catalogue/R2/compatibility.yaml) · [migration](Catalogue/R2/migration.yaml)
+- [R2 research audit](Catalogue/R2/audit.md)
+- [Planned qualification specimens](Catalogue/R2/specimens.yaml)
 
 Design and catalogue work only. No Swift implementation, rendering qualification or released API is claimed.

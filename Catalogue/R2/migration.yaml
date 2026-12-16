@@ -1,0 +1,18 @@
+schema_version: 1
+from: R1
+to: R2
+retained_profiles: ["calendar.day-card","calendar.day-folio","calendar.week-strip","calendar.week-grid","calendar.month-grid","calendar.month-folio","calendar.month-list","calendar.multi-month","calendar.quarter","calendar.half-year","calendar.year","calendar.year-day-matrix","calendar.year-week-grid","calendar.multi-year","calendar.period-strip","calendar.period-grid","calendar.period-panels","calendar.radial-year","calendar.radial-week","calendar.day-hour-grid","calendar.day-agenda","calendar.week-timetable","calendar.multi-day-agenda","calendar.agenda-list","clock.day-cycle","clock.analog","clock.digital","clock.world"]
+added_profiles: ["calendar.continuous-week-grid","calendar.week-hour-matrix","calendar.layered-year-wheel"]
+retained_bindings_and_recipes: ["binding.coverage","binding.activity-heatmap","binding.metric","binding.category","recipe.small-multiples","recipe.comparison"]
+amended_bindings: ["binding.activity-heatmap"]
+added_recipes: ["recipe.dual-calendar-labels","recipe.margin-summaries"]
+deferred:
+  - id: calendar.spiral
+    reason: "Interesting periodic encoding; requires its own perceptual, continuity, leap-day and annotation legibility qualification. Do not equate concentric rings with a continuous spiral."
+excluded:
+  - interactive-calendar-components
+  - gantt-and-project-planning
+  - resource-and-capacity-planning
+  - time-tracking-and-timesheets
+  - live-clock-and-implicit-now
+  - hidden-astronomical-or-holiday-computation

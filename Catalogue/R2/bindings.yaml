@@ -1,0 +1,41 @@
+schema_version: 1
+revision: R2
+status: candidate
+rules:
+  - "Bindings are independent of geometry; the host must admit the required capability."
+  - "Numeric encoding requires explicit scale, reduction and missing-value policy."
+  - "Small multiples require content mode, explicit size and approved static scene content."
+  - "Composition cannot introduce interaction or an implicit clock."
+bindings:
+  - id: binding.coverage
+    title: "Coverage"
+    kind: highlight
+    contract: "Ranges or selected units; unique civil-day coverage, named any/all/count/fraction."
+  - id: binding.activity-heatmap
+    title: "Activity Heatmap"
+    kind: analytic
+    contract: "Values anchored to admitted date or date-and-hour cells; explicit color scale; missing distinct from zero."
+  - id: binding.metric
+    title: "Metric Encoding"
+    kind: analytic
+    contract: "Declared measure, aggregation, scale, unit and optional numeric label."
+  - id: binding.category
+    title: "Category Encoding"
+    kind: analytic
+    contract: "Explicit category mapping, legend and conflict policy."
+  - id: recipe.small-multiples
+    title: "Calendar Small Multiples"
+    kind: composition
+    contract: "Approved static chart or graphic in each explicitly content-capable cell."
+  - id: recipe.comparison
+    title: "Calendar Comparison"
+    kind: composition
+    contract: "Comparable period panels with aligned semantic scope, scale and labels."
+  - id: recipe.dual-calendar-labels
+    title: "Dual Calendar Labels"
+    kind: composition
+    contract: "Primary cell geometry remains governed by its calendar. Display an explicitly resolved secondary calendar label per civil-day cell. No hidden conversion; no observational holiday or astronomy service."
+  - id: recipe.margin-summaries
+    title: "Calendar Margin Summaries"
+    kind: composition
+    contract: "Aligned marginal summaries per row/column/week using supplied aggregates or explicit reduction; label units and missing values; preserve cell geometry."

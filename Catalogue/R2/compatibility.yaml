@@ -1,0 +1,29 @@
+schema_version: 1
+revision: R2
+status: proposed-not-qualified
+policy: "Closed allowlist for initial design qualification; unlisted combinations held, not permanently excluded. Mode combinations and multiple simultaneous bindings require separate admission."
+bindings:
+  - id: binding.coverage
+    required_mode: highlight
+    hosts: ["calendar.day-card","calendar.day-folio","calendar.week-strip","calendar.week-grid","calendar.month-grid","calendar.month-folio","calendar.month-list","calendar.multi-month","calendar.quarter","calendar.half-year","calendar.year","calendar.year-day-matrix","calendar.year-week-grid","calendar.multi-year","calendar.period-strip","calendar.period-grid","calendar.period-panels","calendar.radial-year","calendar.radial-week","calendar.continuous-week-grid","calendar.layered-year-wheel"]
+  - id: binding.activity-heatmap
+    required_mode: structure
+    hosts: ["calendar.month-grid","calendar.year-day-matrix","calendar.year-week-grid","calendar.continuous-week-grid","calendar.week-hour-matrix"]
+  - id: binding.metric
+    required_mode: content
+    hosts: ["calendar.day-folio","calendar.week-grid","calendar.month-folio","calendar.period-panels","calendar.day-hour-grid","calendar.week-hour-matrix"]
+  - id: binding.category
+    required_mode: structure
+    hosts: ["calendar.month-grid","calendar.year-day-matrix","calendar.year-week-grid","calendar.continuous-week-grid","calendar.week-hour-matrix"]
+  - id: recipe.small-multiples
+    required_mode: content
+    hosts: ["calendar.day-folio","calendar.week-grid","calendar.month-folio","calendar.period-panels","calendar.day-hour-grid"]
+  - id: recipe.comparison
+    required_mode: structure
+    hosts: ["calendar.multi-month","calendar.multi-year","calendar.year","calendar.year-week-grid","calendar.week-hour-matrix","calendar.layered-year-wheel"]
+  - id: recipe.dual-calendar-labels
+    required_mode: annotation
+    hosts: ["calendar.day-card","calendar.day-folio","calendar.month-grid","calendar.month-folio","calendar.week-grid","calendar.week-strip","calendar.continuous-week-grid"]
+  - id: recipe.margin-summaries
+    required_mode: structure
+    hosts: ["calendar.year-day-matrix","calendar.year-week-grid","calendar.week-hour-matrix","calendar.continuous-week-grid"]
