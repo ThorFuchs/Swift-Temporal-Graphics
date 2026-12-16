@@ -26,4 +26,10 @@ Native Swift temporal visualization for documents, publications and presentation
 - [Element catalogue](Design/Elements/elements.yaml) — 31 reusable elements
 - [Design quality contract](Design/Atlas-Quality.md)
 
-Design and catalogue work only. No Swift implementation, rendering qualification or released API is claimed.
+## Native implementation candidate (TG04)
+
+- [Native foundation, boundaries and qualification](Design/TG04-Native-Foundation.md)
+- SwiftPM targets: TemporalCore, TemporalFoundation, TemporalDesign, TemporalGraphics, TemporalSVG.
+- First bounded native vertical slice: month-grid and month-folio, with the original A0 tokens.
+- Run `swift test` and `swift test -c release` with Swift 6 or later. No qualified render goldens or released API are claimed.
+
