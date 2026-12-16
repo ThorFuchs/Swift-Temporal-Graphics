@@ -1,7 +1,7 @@
 name: Temporal Foundation
 on:
   push:
-    branches: [main, "work/tg04-*", "work/tg05-*", "work/tg06-*", "work/tg07-*"]
+    branches: [main, "work/tg04-*", "work/tg05-*", "work/tg06-*", "work/tg07-*", "work/tg08-*"]
   pull_request:
 permissions:
   contents: read
@@ -119,3 +119,32 @@ jobs:
           name: TG07-Day-Week-Candidate
           path: ${{ runner.temp }}/tg07-native/
           if-no-files-found: error
+
+      - name: Native fiscal specimens and independent geometry qualification
+        id: fiscal
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          swift run -c release temporal-fiscal-specimens "$RUNNER_TEMP/tg08-native"
+          swift run -c release temporal-fiscal-specimens "$RUNNER_TEMP/tg08-replay"
+          diff -r "$RUNNER_TEMP/tg08-native" "$RUNNER_TEMP/tg08-replay"
+          python3 Qualification/TG08/qualify.py "$RUNNER_TEMP/tg08-native"
+      - name: Independent fiscal PNG qualification
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/tg08-native"
+          rsvg-convert --version > raster-backend.txt
+          mkdir PNG
+          for svg in SVG/*.svg; do
+            rsvg-convert "$svg" -o "PNG/$(basename "$svg" .svg).png"
+          done
+          python3 "$GITHUB_WORKSPACE/Qualification/TG08/qualify.py" --raster "$PWD"
+      - name: Upload fiscal visual candidate
+        if: runner.os == 'macOS' && always() && steps.fiscal.outcome == 'success'
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: TG08-Fiscal-Candidate
+          path: ${{ runner.temp }}/tg08-native/
+          if-no-files-found: error
+

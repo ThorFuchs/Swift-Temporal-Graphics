@@ -57,6 +57,14 @@ public struct SceneElement: Sendable {
         self.role = role; self.anchor = anchor; self.primitive = primitive; self.accessibilityLabel = accessibilityLabel
     }
 }
+/// Typed metadata; canonical fiscal identity is distinct from its displayed year.
+public struct FiscalSceneIdentity: Hashable, Sendable {
+    public let period: FiscalPeriod
+    public let naming: FiscalYearNaming
+    public init(period: FiscalPeriod,naming: FiscalYearNaming) {
+        self.period = period; self.naming = naming
+    }
+}
 public struct TemporalScene: Sendable {
     public let size: Size
     public let title: String

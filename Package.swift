@@ -11,7 +11,8 @@ let package = Package(
         .library(name: "TemporalSVG", targets: ["TemporalSVG"]),
         .executable(name: "temporal-specimens", targets: ["TemporalSpecimens"]),
         .executable(name: "temporal-facet-specimens", targets: ["TemporalFacetSpecimens"]),
-        .executable(name: "temporal-day-week-specimens", targets: ["TemporalDayWeekSpecimens"])
+        .executable(name: "temporal-day-week-specimens", targets: ["TemporalDayWeekSpecimens"]),
+        .executable(name: "temporal-fiscal-specimens", targets: ["TemporalFiscalSpecimens"])
     ],
     targets: [
         .target(name: "TemporalCore"),
@@ -23,6 +24,7 @@ let package = Package(
         .executableTarget(name: "TemporalSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .executableTarget(name: "TemporalFacetSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .executableTarget(name: "TemporalDayWeekSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
+        .executableTarget(name: "TemporalFiscalSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .testTarget(name: "TemporalCoreTests", dependencies: ["TemporalCore"]),
         .testTarget(name: "TemporalFoundationTests", dependencies: ["TemporalFoundation", "TemporalCore"]),
         .testTarget(name: "TemporalGraphicsTests", dependencies: ["TemporalGraphics", "TemporalDesign", "TemporalSVG", "TemporalCore", "TemporalFoundation"])

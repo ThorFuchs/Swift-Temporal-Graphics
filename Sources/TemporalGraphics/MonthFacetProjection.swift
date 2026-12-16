@@ -6,6 +6,9 @@ public enum MonthFacetProfile: String, CaseIterable, Sendable {
     case quarter = "calendar.quarter"
     case halfYear = "calendar.half-year"
     case year = "calendar.year"
+    case fiscalQuarter = "calendar.fiscal-quarter"
+    case fiscalHalfYear = "calendar.fiscal-half-year"
+    case fiscalYear = "calendar.fiscal-year"
 }
 
 /// Half-year is a declared Gregorian grouping, not a new CivilDate granule.
@@ -16,6 +19,7 @@ public enum MonthFacetPeriod: Sendable {
     case quarter(CivilDate)
     case halfYear(year: CivilDate, half: GregorianHalf)
     case year(CivilDate)
+    case fiscal(FiscalPeriod, naming: FiscalYearNaming)
 }
 
 /// Pure month facet projection. The only enumerated anchors are civil days.
@@ -25,6 +29,7 @@ public struct MonthFacetProjection: Sendable {
     public let title: String
     public let months: [MonthProjection]
     public let monthLabels: [String]
+    public let fiscalIdentity: FiscalSceneIdentity?
     public var days: [CivilDate] {
         months.flatMap { $0.cells.compactMap { cell in
             if case let .day(day) = cell { return day }; return nil
@@ -38,6 +43,7 @@ public struct MonthFacetProjection: Sendable {
             guard case let .month(y,m) = month.granule else { throw GraphicsError.invalidAnchor }
             return y*12+m-1
         }
+        var fiscal: FiscalSceneIdentity? = nil
         switch period {
         case let .months(range):
             let a = try ordinal(range.first), b = try ordinal(range.last)
@@ -55,6 +61,18 @@ public struct MonthFacetProjection: Sendable {
         case let .year(value):
             guard case let .year(y) = value.granule else { throw GraphicsError.invalidAnchor }
             firstOrdinal = y*12; count = 12; profile = .year; title = String(y)
+        case let .fiscal(value,naming):
+            let months = try value.months()
+            guard let first = months.first else { throw GraphicsError.invalidAnchor }
+            firstOrdinal = try ordinal(first); count = months.count
+            let identity = FiscalSceneIdentity(period:value,naming:naming)
+            fiscal = identity
+            let fy = "FY \(value.fiscalYear.labelYear(naming))"
+            switch value.kind {
+            case .year: profile = .fiscalYear; title = fy
+            case .quarter: profile = .fiscalQuarter; title = fy + " / Q\(value.index)"
+            case .halfYear: profile = .fiscalHalfYear; title = fy + " / H\(value.index)"
+            }
         }
         var projected: [MonthProjection] = [], labels: [String] = []
         let crossYear = firstOrdinal/12 != (firstOrdinal+count-1)/12
@@ -62,9 +80,9 @@ public struct MonthFacetProjection: Sendable {
             let month = try CivilDate(calendarSystem:.gregorianISO,
                                       granule:.month(year:ordinal/12,month:ordinal%12+1))
             projected.append(try MonthProjection(month:month,bridge:bridge,mutedWeekdays:mutedWeekdays))
-            labels.append(crossYear ? try bridge.monthTitle(month) : try bridge.monthName(month))
+            labels.append(crossYear || fiscal != nil ? try bridge.monthTitle(month) : try bridge.monthName(month))
         }
-        self.profile = profile; self.title = title; self.months = projected; self.monthLabels = labels
+        self.profile = profile; self.title = title; self.months = projected; self.monthLabels = labels; self.fiscalIdentity = fiscal
     }
 }
 
