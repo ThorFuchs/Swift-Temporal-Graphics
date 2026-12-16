@@ -19,5 +19,9 @@ jobs:
         with:
           python-version: "3.11"
       - run: |
-          python -m pip install --only-binary=:all: astropy==7.2.0 pyerfa==2.0.1.5 numpy==2.2.6 pyswisseph==2.10.3.2
+          python -m pip install --only-binary=:all: astropy==7.2.0 pyerfa==2.0.1.5 numpy==2.2.6 pyswisseph==2.10.3.2 astropy-iers-data==0.2026.12.14.0.39.43
       - run: python Qualification/AstroSolar/generate.py --out "$RUNNER_TEMP/solar" --emit
+      - run: |
+          if test -f Sources/TemporalAstronomy/Resources/SolarCatalog/solar.json; then
+            cmp "$RUNNER_TEMP/solar/solar.json" Sources/TemporalAstronomy/Resources/SolarCatalog/solar.json
+          fi
