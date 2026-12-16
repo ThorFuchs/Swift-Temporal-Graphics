@@ -130,8 +130,8 @@ public struct CalendarBridge: Sendable {
     public func weekdayLabels() -> [String] {
         let f = DateFormatter()
         f.locale = Locale(identifier:localeIdentifier); f.calendar = structural; f.timeZone = structural.timeZone
-        let symbols = f.shortStandaloneWeekdaySymbols ?? []
-        guard symbols.count == 7 else { return [] }
+        let symbols: [String]? = f.shortStandaloneWeekdaySymbols
+        guard let symbols, symbols.count == 7 else { return [] }
         let start = displayFirstWeekday.rawValue - 1
         return (0..<7).map { symbols[(start + $0) % 7] }
     }

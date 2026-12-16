@@ -7,7 +7,7 @@ public enum DesignTokenError: Error, Equatable, Sendable {
 public enum ThemeName: String, CaseIterable, Sendable {
     case editorial, modernist, botanical, midnight, monochrome
 }
-public struct DesignTokens: Sendable, Decodable {
+public struct DesignTokens: Sendable {
     public struct FoundationTokens: Sendable, Decodable {
         public struct Space: Sendable, Decodable {
             public let xs, sm, md, lg, xl, xxl: Double
@@ -37,6 +37,14 @@ public struct DesignTokens: Sendable, Decodable {
         public let fontDisplay, fontText: String
         public let season: [String]
     }
+    // The root is constructed only from the validated bundled artifact;
+    // a caller cannot bypass validation through public Decodable conformance.
+    private struct Resource: Decodable {
+        let schemaVersion: Int
+        let revision: String
+        let foundation: FoundationTokens
+        let themes: [String: Theme]
+    }
     public let schemaVersion: Int
     public let revision: String
     public let foundation: FoundationTokens
@@ -46,7 +54,8 @@ public struct DesignTokens: Sendable, Decodable {
     public static func atlas() throws -> Self {
         guard let url = Bundle.module.url(forResource:"atlas-tokens",withExtension:"json")
         else { throw DesignTokenError.invalidToken }
-        let result = try JSONDecoder().decode(Self.self,from:Data(contentsOf:url))
+        let source = try JSONDecoder().decode(Resource.self,from:Data(contentsOf:url))
+        let result = Self(schemaVersion:source.schemaVersion,revision:source.revision,foundation:source.foundation,themes:source.themes)
         try result.validate()
         return result
     }
