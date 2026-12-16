@@ -156,3 +156,39 @@ jobs:
           path: ${{ runner.temp }}/tg08-native/
           if-no-files-found: error
 
+      - name: Astro R2 independent symbol-font qualification
+        run: python3 Qualification/AstroR2/verify.py
+      - name: Astro R2 native outlined specimens and geometry qualification
+        if: runner.os == 'macOS'
+        id: astro
+        run: |
+          set -euo pipefail
+          swift run -c release temporal-astro-specimens "$RUNNER_TEMP/astro-r2"
+          swift run -c release temporal-astro-specimens "$RUNNER_TEMP/astro-replay"
+          diff -r "$RUNNER_TEMP/astro-r2" "$RUNNER_TEMP/astro-replay"
+          python3 Qualification/AstroR2/verify.py "$RUNNER_TEMP/astro-r2"
+      - name: Astro R2 independent SVG raster candidates
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/astro-r2"
+          mkdir PNG
+          for svg in SVG/*.svg; do
+            rsvg-convert --format=png "$svg" -o "PNG/$(basename "$svg" .svg).png"
+          done
+          python3 - <<'PY'
+          import base64, hashlib, pathlib
+          for name in ("annual-editorial","agenda-iau-midnight","annual-de-midnight"):
+              data=pathlib.Path("PNG",name+".png").read_bytes()
+              encoded=base64.b64encode(data).decode()
+              print("ASTRO_VISUAL_HASH",name,hashlib.sha256(data).hexdigest())
+              for i in range(0,len(encoded),5000):
+                  print("ASTRO_VISUAL_CHUNK",name,i,encoded[i:i+5000])
+          PY
+      - name: Upload Astro R2 review candidate
+        if: runner.os == 'macOS' && always() && steps.astro.outcome == 'success'
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: Astro-R2-Native-Visual-Candidate
+          path: ${{ runner.temp }}/astro-r2/
+          if-no-files-found: error

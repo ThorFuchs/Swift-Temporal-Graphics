@@ -40,6 +40,10 @@ public enum ComponentRole: String, Sendable {
     case annotationDot = "annotation-dot", annotationGlyph = "annotation-glyph", contentBody = "content-body"
     case emptyPadding = "empty-padding", facetTitle = "facet-title"
     case dateMonthLabel = "date-month-label", weekIdentity = "week-identity"
+    case astroTrackHeading = "astro-track-heading", astroMonthLabel = "astro-month-label"
+    case astroEventGlyph = "astro-event-glyph", astroEventLabel = "astro-event-label"
+    case astroEventDate = "astro-event-date", astroSourceTime = "astro-source-time"
+    case astroLegend = "astro-legend", astroTrackRule = "astro-track-rule"
 }
 public enum Primitive: Sendable {
     case rect(Rect,fill: String?,stroke: String?,strokeWidth: Double,radius: Double)
