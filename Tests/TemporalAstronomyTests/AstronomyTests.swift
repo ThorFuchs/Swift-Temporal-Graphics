@@ -5,7 +5,7 @@ import TemporalAstronomy
 
 #if os(Linux)
 /// Test-only platform SHA-256 witness; the production module owns no process/IO.
-private struct LinuxTestSHA256: SnapshotSHA256 {
+struct LinuxTestSHA256: SnapshotSHA256 {
     func digest(of bytes: Data) throws -> String {
         let p=Process(),input=Pipe(),output=Pipe()
         p.executableURL=URL(fileURLWithPath:"/usr/bin/sha256sum")

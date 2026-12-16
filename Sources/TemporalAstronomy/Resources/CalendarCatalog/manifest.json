@@ -1,0 +1,51 @@
+{
+  "apsisCount": 100,
+  "bytes": 56551,
+  "catalogVersion": "espenak-calendar-2001-2050-r1",
+  "edgeWitness": {
+    "firstReportedEvent": "2051-01-03 05:32",
+    "followingYear": 2051,
+    "lastReportedEvent": "2000-12-25 17:22",
+    "previousYear": 2000,
+    "sources": [
+      "https://astropixels.com/ephemeris/phasescat/phases1901.html",
+      "https://astropixels.com/ephemeris/perap/perap1901.html",
+      "https://aa.usno.navy.mil/api/seasons?year=2000",
+      "https://astropixels.com/ephemeris/phasescat/phases2001.html",
+      "https://astropixels.com/ephemeris/soleq2001.html",
+      "https://astropixels.com/ephemeris/perap/perap2001.html"
+    ]
+  },
+  "eventCount": 2774,
+  "firstYear": 2001,
+  "lastYear": 2050,
+  "lunarCount": 2474,
+  "representation": "transcribedPublishedTables",
+  "retrievedOn": "2026-12-16",
+  "schemaVersion": 1,
+  "seasonCount": 200,
+  "sha256": "ec948e2aa7e60ea1710bab8318700a277cb672f6aa4d38a1df105713802072ad",
+  "sources": [
+    {
+      "credit": "Moon Phases Table courtesy of Fred Espenak, www.Astropixels.com",
+      "id": "lunarPhases",
+      "reportedTimeLabel": "Universal Time (UT)",
+      "url": "https://astropixels.com/ephemeris/phasescat/phases2001.html",
+      "witnessSHA256": "5ffc859a908b78f3657f10ba08fb49e734731a3ebfbddf2008bb3cdeeb32d23b"
+    },
+    {
+      "credit": "Solstice and Equinox Table Courtesy of Fred Espenak, www.Astropixels.com",
+      "id": "seasons",
+      "reportedTimeLabel": "Greenwich Mean Time (GMT)",
+      "url": "https://astropixels.com/ephemeris/soleq2001.html",
+      "witnessSHA256": "1bca3dc8dc183b8ee2f75e7e9bc3cba1ac2603fbd4af7c7d32c9b8d94dcabad5"
+    },
+    {
+      "credit": "Earth perihelion and aphelion Table Courtesy of Fred Espenak, www.Astropixels.com",
+      "id": "apsides",
+      "reportedTimeLabel": "Greenwich Mean Time (GMT)",
+      "url": "https://astropixels.com/ephemeris/perap/perap2001.html",
+      "witnessSHA256": "124cf2682fa2fc9bad2db48c5a324092ed2d1fca0c7883972c019a8570f5736a"
+    }
+  ]
+}

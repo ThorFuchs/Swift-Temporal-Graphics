@@ -17,7 +17,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "TemporalCore"),
-        .target(name: "TemporalAstronomy", dependencies: ["TemporalCore"]),
+        .target(name: "TemporalAstronomy", dependencies: ["TemporalCore"], resources: [.copy("Resources/CalendarCatalog")]),
         .target(name: "TemporalFoundation", dependencies: ["TemporalCore"]),
         .target(name: "TemporalDesign", path: "Design/Tokens",
                 sources: ["TokenSystem.swift"], resources: [.copy("atlas-tokens.json")]),
