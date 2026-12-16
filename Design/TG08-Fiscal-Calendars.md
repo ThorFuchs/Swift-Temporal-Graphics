@@ -25,8 +25,9 @@ Status: implementation and qualification candidate, stacked on TG07.
 
 ## Visual contract
 
-Three logical profiles: fiscal quarter, fiscal half-year, fiscal year. All
-reuse MonthFacetProjection, MonthFacetLayout, MonthFacetRenderer and the
+Three fiscal context variants: quarter, half-year, year. Per Catalogue/R2/audit.md,
+fiscal periodization must not duplicate profile IDs. The 31-profile catalogue
+remains unchanged. All reuse MonthFacetProjection, MonthFacetLayout, MonthFacetRenderer and the
 existing MonthComponents. No new geometry, colors, fonts, or styling tokens.
 Existing structure/highlight/annotation modes and clipping rules apply.
 All fiscal month labels include the actual Gregorian year, even within a
@@ -40,16 +41,16 @@ Scene carries an optional typed FiscalSceneIdentity. SVG root gains seven
 fiscal metadata attributes (start month, canonical start/end years, naming,
 label year, kind and relative index), while every date/month anchor remains
 Gregorian. Nonfiscal output adds no metadata and must preserve TG05 exact
-decoded-pixel references and TG06/TG07 qualification. The new enum cases are
-additive to the pre-release API; exhaustive consumers may need to handle them.
+decoded-pixel references and TG06/TG07 qualification. The new MonthFacetPeriod case is additive to the pre-release API;
+exhaustive consumers may need to handle it. MonthFacetProfile remains unchanged.
 
 ## Qualification
 
 Tests cover all twelve starting months, validated boundaries, January labeling,
 cross-year and leap-day membership, 1900/2000 century leap rules, quarter and
 half partitions, naming-invariant periods, independent locale coverage,
-unchanged Gregorian metadata, all three fiscal profiles and stable day
-geometry. 50 native cases: 45 profile × mode × theme combinations plus five
+unchanged Gregorian metadata, all three fiscal context variants and stable day
+geometry. 50 native cases: 45 context × mode × theme combinations plus five
 edge fixtures (October/start label, January/end label, December/French leap
 crossing, July/Sunday override, paired fiscal naming). Renderer emits exact
 date anchors; independent Python Gregorian fixture checker validates the

@@ -63,7 +63,7 @@ def qualify(directory):
              (fy,fm,kind,index,naming,label),name+" fiscal manifest")
         theme=TOKENS["themes"][th]
         need((e["profile"],e["mode"],e["theme"],e["startYear"],e["startMonth"],e["monthCount"],e["locale"],e["firstWeekday"])==
-             ("calendar."+profile,mode,th,y,m,n,locale,first),name+" manifest")
+             ("calendar."+profile.removeprefix("fiscal-"),mode,th,y,m,n,locale,first),name+" manifest")
         cols=min(3,n); rows=(n+cols-1)//cols
         w,h=900,{1:410,2:680,3:940,4:1200}[rows]
         need((e["width"],e["height"])==(w,h),name+" viewport")

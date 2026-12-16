@@ -6,9 +6,6 @@ public enum MonthFacetProfile: String, CaseIterable, Sendable {
     case quarter = "calendar.quarter"
     case halfYear = "calendar.half-year"
     case year = "calendar.year"
-    case fiscalQuarter = "calendar.fiscal-quarter"
-    case fiscalHalfYear = "calendar.fiscal-half-year"
-    case fiscalYear = "calendar.fiscal-year"
 }
 
 /// Half-year is a declared Gregorian grouping, not a new CivilDate granule.
@@ -69,9 +66,9 @@ public struct MonthFacetProjection: Sendable {
             fiscal = identity
             let fy = "FY \(value.fiscalYear.labelYear(naming))"
             switch value.kind {
-            case .year: profile = .fiscalYear; title = fy
-            case .quarter: profile = .fiscalQuarter; title = fy + " / Q\(value.index)"
-            case .halfYear: profile = .fiscalHalfYear; title = fy + " / H\(value.index)"
+            case .year: profile = .year; title = fy
+            case .quarter: profile = .quarter; title = fy + " / Q\(value.index)"
+            case .halfYear: profile = .halfYear; title = fy + " / H\(value.index)"
             }
         }
         var projected: [MonthProjection] = [], labels: [String] = []

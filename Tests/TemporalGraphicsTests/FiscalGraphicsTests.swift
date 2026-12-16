@@ -16,9 +16,9 @@ final class FiscalGraphicsTests: XCTestCase {
         let year = try FiscalYear(calendar:FiscalCalendar(startMonth:4),startYear:2026)
         let bridge = try GregorianPresentation(locale:.enGB).bridge
         let config: [(FiscalPeriod,MonthFacetProfile,Int,String)] = [
-            (.year(year),.fiscalYear,1200,"FY 2027"),
-            (.quarter(try FiscalQuarter(year:year,quarter:4)),.fiscalQuarter,410,"FY 2027 / Q4"),
-            (.halfYear(try FiscalHalfYear(year:year,half:2)),.fiscalHalfYear,680,"FY 2027 / H2")]
+            (.year(year),.year,1200,"FY 2027"),
+            (.quarter(try FiscalQuarter(year:year,quarter:4)),.quarter,410,"FY 2027 / Q4"),
+            (.halfYear(try FiscalHalfYear(year:year,half:2)),.halfYear,680,"FY 2027 / H2")]
         let renderer = MonthFacetRenderer(tokens:try DesignTokens.atlas(),measurer:FiscalMetrics())
         for (period,profile,height,title) in config {
             let p = try MonthFacetProjection(period:.fiscal(period,naming:.endYear),bridge:bridge)
