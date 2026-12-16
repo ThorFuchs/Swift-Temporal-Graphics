@@ -19,4 +19,11 @@ Native Swift temporal visualization for documents, publications and presentation
 - [R2 research audit](Catalogue/R2/audit.md)
 - [Planned qualification specimens](Catalogue/R2/specimens.yaml)
 
+## Gold Standard Design Atlas
+
+- [A0 visual reference gallery](Atlas/A0/README.md) — 40 original SVG specimens covering 31 profiles
+- [Design tokens](Design/Tokens/atlas-tokens.json) — five themes
+- [Element catalogue](Design/Elements/elements.yaml) — 31 reusable elements
+- [Design quality contract](Design/Atlas-Quality.md)
+
 Design and catalogue work only. No Swift implementation, rendering qualification or released API is claimed.

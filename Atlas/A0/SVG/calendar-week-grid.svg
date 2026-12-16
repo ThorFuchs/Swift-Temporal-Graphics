@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img"><title>Week Content Grid — ISO week 51 · editorial day panels</title><desc>Original static reference design. content mode; editorial theme. Not a Swift renderer result.</desc><rect x="0" y="0" width="800" height="480" rx="0" fill="#F7F2E8" stroke="none" stroke-width="0.7"/>
+<text x="40" y="36" font-family="Noto Sans, Arial, sans-serif" font-size="11" fill="#605F55" text-anchor="start" letter-spacing="2.1">SWIFT TEMPORAL GRAPHICS</text>
+<text x="40" y="78" font-family="Noto Serif, Georgia, serif" font-size="32" fill="#2D302D" text-anchor="start">Week Content Grid</text>
+<text x="40" y="98" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="start">ISO week 51 · editorial day panels</text>
+<line x1="40" y1="108" x2="760" y2="108" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="91.429" y="141" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle">Mon</text>
+<text x="194.286" y="141" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle">Tue</text>
+<text x="297.143" y="141" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle">Wed</text>
+<text x="400" y="141" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle">Thu</text>
+<text x="502.857" y="141" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle">Fri</text>
+<text x="605.714" y="141" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle">Sat</text>
+<text x="708.571" y="141" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle">Sun</text>
+<g data-date="2026-12-14">
+<rect x="41" y="152" width="100.857" height="242" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="49" y="172" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#2D302D" text-anchor="start" font-weight="600" style="font-variant-numeric:tabular-nums">14</text>
+<text x="134.857" y="172" font-family="Noto Sans, Arial, sans-serif" font-size="11" fill="#605F55" text-anchor="end">Dec</text>
+<text x="49" y="191" font-family="Noto Sans, Arial, sans-serif" font-size="11" fill="#3C685A" text-anchor="start">Museum</text>
+</g>
+<g data-date="2026-12-15">
+<rect x="143.857" y="152" width="100.857" height="242" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="151.857" y="172" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#2D302D" text-anchor="start" font-weight="600" style="font-variant-numeric:tabular-nums">15</text>
+</g>
+<g data-date="2026-12-16">
+<rect x="246.714" y="152" width="100.857" height="242" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="254.714" y="172" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#2D302D" text-anchor="start" font-weight="600" style="font-variant-numeric:tabular-nums">16</text>
+<text x="254.714" y="191" font-family="Noto Sans, Arial, sans-serif" font-size="11" fill="#3C685A" text-anchor="start">Reading</text>
+</g>
+<g data-date="2026-12-17">
+<rect x="349.571" y="152" width="100.857" height="242" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="357.571" y="172" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#2D302D" text-anchor="start" font-weight="600" style="font-variant-numeric:tabular-nums">17</text>
+</g>
+<g data-date="2026-12-18">
+<rect x="452.429" y="152" width="100.857" height="242" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="460.429" y="172" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#2D302D" text-anchor="start" font-weight="600" style="font-variant-numeric:tabular-nums">18</text>
+<text x="460.429" y="191" font-family="Noto Sans, Arial, sans-serif" font-size="11" fill="#3C685A" text-anchor="start">Museum</text>
+</g>
+<g data-date="2026-12-19">
+<rect x="555.286" y="152" width="100.857" height="242" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="563.286" y="172" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#2D302D" text-anchor="start" font-weight="600" style="font-variant-numeric:tabular-nums">19</text>
+</g>
+<g data-date="2026-12-20">
+<rect x="658.143" y="152" width="100.857" height="242" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="666.143" y="172" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#2D302D" text-anchor="start" font-weight="600" style="font-variant-numeric:tabular-nums">20</text>
+<text x="666.143" y="191" font-family="Noto Sans, Arial, sans-serif" font-size="11" fill="#3C685A" text-anchor="start">Reading</text>
+</g>
+<line x1="40" y1="448" x2="760" y2="448" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="40" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="start" letter-spacing="0.6">ATLAS A0  /  CALENDAR-WEEK-GRID  /  CONTENT</text>
+<text x="760" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="end">STATIC REFERENCE</text></svg>

@@ -1,0 +1,396 @@
+[
+  {
+    "id": "calendar.day-card",
+    "title": "Day Card",
+    "layout": "period-grid",
+    "context": "day",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "core"
+  },
+  {
+    "id": "calendar.day-folio",
+    "title": "Day Folio",
+    "layout": "period-grid",
+    "context": "day",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation",
+      "content"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.week-strip",
+    "title": "Week Strip",
+    "layout": "period-strip",
+    "context": "week",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "core"
+  },
+  {
+    "id": "calendar.week-grid",
+    "title": "Week Content Grid",
+    "layout": "period-grid",
+    "context": "week",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation",
+      "content"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.month-grid",
+    "title": "Month Grid",
+    "layout": "period-grid",
+    "context": "month",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "core"
+  },
+  {
+    "id": "calendar.month-folio",
+    "title": "Month Content Grid",
+    "layout": "period-grid",
+    "context": "month",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation",
+      "content"
+    ],
+    "priority": "core"
+  },
+  {
+    "id": "calendar.month-list",
+    "title": "Month List",
+    "layout": "agenda-flow",
+    "context": "month",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation",
+      "content"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.multi-month",
+    "title": "Multi-Month Calendar",
+    "layout": "period-facets",
+    "context": "range-of-months",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "core"
+  },
+  {
+    "id": "calendar.quarter",
+    "title": "Quarter Calendar",
+    "layout": "period-facets",
+    "context": "quarter",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "core"
+  },
+  {
+    "id": "calendar.half-year",
+    "title": "Half-Year Calendar",
+    "layout": "period-facets",
+    "context": "half-year",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.year",
+    "title": "Year Overview",
+    "layout": "period-facets",
+    "context": "year",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "core"
+  },
+  {
+    "id": "calendar.year-day-matrix",
+    "title": "Year Day Matrix",
+    "layout": "period-grid",
+    "context": "year",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.year-week-grid",
+    "title": "Year Week Grid",
+    "layout": "period-grid",
+    "context": "year",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "core"
+  },
+  {
+    "id": "calendar.multi-year",
+    "title": "Multi-Year Calendar",
+    "layout": "period-facets",
+    "context": "range-of-years",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.period-strip",
+    "title": "Period Strip",
+    "layout": "period-strip",
+    "context": "period-range",
+    "anchor": "declared-period",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "core"
+  },
+  {
+    "id": "calendar.period-grid",
+    "title": "Coarse Period Grid",
+    "layout": "period-grid",
+    "context": "period-range",
+    "anchor": "declared-period",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.period-panels",
+    "title": "Period Content Panels",
+    "layout": "period-facets",
+    "context": "period-range",
+    "anchor": "declared-period",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation",
+      "content"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.radial-year",
+    "title": "Year Wheel",
+    "layout": "cyclic-layout",
+    "context": "year",
+    "anchor": "month-or-day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.radial-week",
+    "title": "Week Wheel",
+    "layout": "cyclic-layout",
+    "context": "week",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.day-hour-grid",
+    "title": "Day Hour Grid",
+    "layout": "period-grid",
+    "context": "day-or-nominal-day",
+    "anchor": "hour",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation",
+      "content"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.day-agenda",
+    "title": "Day Agenda",
+    "layout": "civil-time-lanes",
+    "context": "day-or-nominal-day",
+    "anchor": "timed-entry",
+    "modes": [
+      "content"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.week-timetable",
+    "title": "Week Timetable",
+    "layout": "civil-time-lanes",
+    "context": "week",
+    "anchor": "timed-entry",
+    "modes": [
+      "content"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.multi-day-agenda",
+    "title": "Multi-Day Programme",
+    "layout": "civil-time-lanes",
+    "context": "range-of-days",
+    "anchor": "timed-entry",
+    "modes": [
+      "content"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.agenda-list",
+    "title": "Agenda List",
+    "layout": "agenda-flow",
+    "context": "range-of-days",
+    "anchor": "dated-or-timed-entry",
+    "modes": [
+      "content"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "clock.day-cycle",
+    "title": "Day Cycle",
+    "layout": "cyclic-layout",
+    "context": "nominal-day",
+    "anchor": "time-or-time-range",
+    "modes": [
+      "highlight",
+      "annotation"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "clock.analog",
+    "title": "Analog Clock",
+    "layout": "cyclic-layout",
+    "context": "time",
+    "anchor": "time",
+    "modes": [
+      "structure"
+    ],
+    "priority": "core"
+  },
+  {
+    "id": "clock.digital",
+    "title": "Digital Clock",
+    "layout": "agenda-flow",
+    "context": "time",
+    "anchor": "time",
+    "modes": [
+      "structure"
+    ],
+    "priority": "core"
+  },
+  {
+    "id": "clock.world",
+    "title": "World Clock",
+    "layout": "period-facets",
+    "context": "local-time-set",
+    "anchor": "local-time",
+    "modes": [
+      "structure"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.continuous-week-grid",
+    "title": "Continuous Week Calendar",
+    "layout": "period-grid",
+    "context": "range-of-days",
+    "anchor": "day",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.week-hour-matrix",
+    "title": "Week Hour Matrix",
+    "layout": "period-grid",
+    "context": "week-or-reference-week",
+    "anchor": "day-and-nominal-hour",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation",
+      "content"
+    ],
+    "priority": "next"
+  },
+  {
+    "id": "calendar.layered-year-wheel",
+    "title": "Layered Year Wheel",
+    "layout": "cyclic-layout",
+    "context": "year",
+    "anchor": "nested-calendar-periods",
+    "modes": [
+      "structure",
+      "highlight",
+      "annotation"
+    ],
+    "priority": "next"
+  }
+]

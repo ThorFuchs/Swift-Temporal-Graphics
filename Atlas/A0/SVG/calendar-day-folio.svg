@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img"><title>Day Folio — A date with a bounded editorial body</title><desc>Original static reference design. content mode; editorial theme. Not a Swift renderer result.</desc><rect x="0" y="0" width="800" height="480" rx="0" fill="#F7F2E8" stroke="none" stroke-width="0.7"/>
+<text x="40" y="36" font-family="Noto Sans, Arial, sans-serif" font-size="11" fill="#605F55" text-anchor="start" letter-spacing="2.1">SWIFT TEMPORAL GRAPHICS</text>
+<text x="40" y="78" font-family="Noto Serif, Georgia, serif" font-size="32" fill="#2D302D" text-anchor="start">Day Folio</text>
+<text x="40" y="98" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="start">A date with a bounded editorial body</text>
+<line x1="40" y1="108" x2="760" y2="108" stroke="#C9C4B7" stroke-width="0.7"/>
+<g data-date="2026-12-16">
+<text x="70" y="254" font-family="Noto Serif, Georgia, serif" font-size="120" fill="#2D302D" text-anchor="start">16</text>
+<text x="78" y="287" font-family="Noto Sans, Arial, sans-serif" font-size="15" fill="#3C685A" text-anchor="start" letter-spacing="2">WEDNESDAY</text>
+<text x="78" y="314" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#605F55" text-anchor="start">DECEMBER 2026</text>
+<line x1="305" y1="144" x2="305" y2="411" stroke="#C9C4B7" stroke-width="1"/>
+<path d="M350 172L357 179L350 186L343 179Z" fill="#95672C" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="367" y="185" font-family="Noto Serif, Georgia, serif" font-size="25" fill="#2D302D" text-anchor="start">Winter exhibition</text>
+<text x="348" y="231" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#2D302D" text-anchor="start">Opening of the winter collection</text>
+<text x="348" y="255" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#605F55" text-anchor="start">Gallery notes and selected works.</text>
+<rect x="348" y="280" width="304" height="100" rx="0" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+<text x="365" y="316" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start">An editorial space for a</text>
+<text x="365" y="339" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start">short note or static illustration.</text>
+</g>
+<line x1="40" y1="448" x2="760" y2="448" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="40" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="start" letter-spacing="0.6">ATLAS A0  /  CALENDAR-DAY-FOLIO  /  CONTENT</text>
+<text x="760" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="end">STATIC REFERENCE</text></svg>

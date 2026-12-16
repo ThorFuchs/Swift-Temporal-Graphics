@@ -1,0 +1,128 @@
+schema_version: 1
+revision: A0
+status: design-candidate
+elements:
+  - id: surface
+    title: "Canvas surface"
+    token_roles: "paper"
+    contract: "Finite viewport; no app chrome."
+  - id: period-title
+    title: "Period title"
+    token_roles: "type.period, ink"
+    contract: "Label primary period; explicit locale."
+  - id: year-label
+    title: "Year label"
+    token_roles: "type.title, ink"
+    contract: "Period identity; not inferred from clock."
+  - id: weekday-label
+    title: "Weekday label"
+    token_roles: "type.weekday, muted"
+    contract: "Locale and first weekday explicit."
+  - id: day-number
+    title: "Day number"
+    token_roles: "type.day, ink"
+    contract: "Numeric alignment and primary day identity."
+  - id: secondary-date-label
+    title: "Secondary date"
+    token_roles: "type.caption, muted"
+    contract: "Explicit prepared alternate-calendar label."
+  - id: week-number
+    title: "Week number"
+    token_roles: "type.caption, muted"
+    contract: "Named week-year rule."
+  - id: cell-surface
+    title: "Cell background"
+    token_roles: "paper, accentSoft, radius.small"
+    contract: "Not a UI hit region."
+  - id: cell-divider
+    title: "Cell divider"
+    token_roles: "rule, stroke.hairline"
+    contract: "Grid rhythm; optional lines."
+  - id: period-boundary
+    title: "Period boundary"
+    token_roles: "accent, stroke.strong"
+    contract: "True period boundary; not decorative rule."
+  - id: highlight-single
+    title: "Single unit highlight"
+    token_roles: "accentSoft, radius.small"
+    contract: "No geometry change."
+  - id: highlight-range
+    title: "Range segment"
+    token_roles: "accentSoft"
+    contract: "Split at wrap boundaries; supplied coverage."
+  - id: annotation-dot
+    title: "Dot marker"
+    token_roles: "accent"
+    contract: "One bounded observation marker."
+  - id: annotation-glyph
+    title: "Geometric glyph or icon"
+    token_roles: "warm, secondary"
+    contract: "Explicit symbol identity; bounded region."
+  - id: annotation-badge
+    title: "Short badge"
+    token_roles: "type.caption, accentSoft"
+    contract: "Finite label; overflow diagnostic."
+  - id: annotation-stack
+    title: "Ordered marker group"
+    token_roles: "layout.annotationCapacity, space.xs"
+    contract: "Stable order and explicit overflow."
+  - id: content-body
+    title: "Content body"
+    token_roles: "layout.contentInset, type.body"
+    contract: "Measured finite text and static graphic payloads."
+  - id: content-title
+    title: "Content title"
+    token_roles: "type.body, ink"
+    contract: "Secondary to calendar identity."
+  - id: content-icon-group
+    title: "Content icon group"
+    token_roles: "space.sm"
+    contract: "Measured graphic body; no interaction."
+  - id: content-vector
+    title: "Static embedded vector"
+    token_roles: "layout.minimumContentBody"
+    contract: "Approved finite scene; explicit fit."
+  - id: clock-face
+    title: "Clock face"
+    token_roles: "paper, rule"
+    contract: "Explicit time; no live source."
+  - id: clock-tick
+    title: "Clock tick"
+    token_roles: "stroke.hairline, stroke.normal"
+    contract: "Nominal time position."
+  - id: clock-hand
+    title: "Clock hand"
+    token_roles: "ink, accent, warm"
+    contract: "Precision-dependent admission."
+  - id: clock-sector
+    title: "Clock sector"
+    token_roles: "accent"
+    contract: "Hour-only reading; never invent minutes."
+  - id: radial-period
+    title: "Period arc"
+    token_roles: "season, stroke.normal"
+    contract: "Explicit angle basis, no inferred equal durations."
+  - id: analytic-value
+    title: "Metric cell mark"
+    token_roles: "accentSoft, accent"
+    contract: "Declared scale; missing distinct from zero."
+  - id: missing-value
+    title: "Missing mark"
+    token_roles: "missing, muted"
+    contract: "Distinct slash or pattern; never conflated with zero."
+  - id: legend
+    title: "Legend"
+    token_roles: "type.caption, ink"
+    contract: "Units, scale, missing policy."
+  - id: marginal-summary
+    title: "Marginal summary"
+    token_roles: "type.caption, rule"
+    contract: "Aligned established row/column summary."
+  - id: programme-entry
+    title: "Timed entry"
+    token_roles: "accentSoft, type.body"
+    contract: "Supplied intervals; lanes visual only."
+  - id: empty-padding
+    title: "Non-date padding"
+    token_roles: "paper"
+    contract: "No temporal identity, annotation or hit region."

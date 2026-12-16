@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img"><title>Digital Clock — Supplied minute-granular time</title><desc>Original static reference design. structure mode; editorial theme. Not a Swift renderer result.</desc><rect x="0" y="0" width="800" height="480" rx="0" fill="#F7F2E8" stroke="none" stroke-width="0.7"/>
+<text x="40" y="36" font-family="Noto Sans, Arial, sans-serif" font-size="11" fill="#605F55" text-anchor="start" letter-spacing="2.1">SWIFT TEMPORAL GRAPHICS</text>
+<text x="40" y="78" font-family="Noto Serif, Georgia, serif" font-size="32" fill="#2D302D" text-anchor="start">Digital Clock</text>
+<text x="40" y="98" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="start">Supplied minute-granular time</text>
+<line x1="40" y1="108" x2="760" y2="108" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="400" y="302" font-family="Noto Serif, Georgia, serif" font-size="126" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">10:10</text>
+<text x="400" y="348" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#605F55" text-anchor="middle" letter-spacing="3">HOURS  /  MINUTES</text>
+<line x1="40" y1="448" x2="760" y2="448" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="40" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="start" letter-spacing="0.6">ATLAS A0  /  CLOCK-DIGITAL  /  STRUCTURE</text>
+<text x="760" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="end">STATIC REFERENCE</text></svg>

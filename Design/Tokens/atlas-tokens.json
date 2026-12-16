@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "revision": "A0",
+  "status": "design-candidate",
+  "units": "design units; one SVG user unit at reference size; physical export mapping not yet admitted",
+  "foundation": {
+    "space": {
+      "xs": 4,
+      "sm": 8,
+      "md": 16,
+      "lg": 24,
+      "xl": 32,
+      "xxl": 48
+    },
+    "stroke": {
+      "hairline": 0.7,
+      "normal": 1.2,
+      "strong": 2
+    },
+    "radius": {
+      "none": 0,
+      "small": 3,
+      "medium": 6
+    },
+    "type": {
+      "hero": 66,
+      "title": 32,
+      "subtitle": 14,
+      "period": 20,
+      "day": 17,
+      "smallDay": 12,
+      "weekday": 12,
+      "body": 14,
+      "caption": 11,
+      "minimum": 10
+    },
+    "layout": {
+      "margin": 40,
+      "header": 108,
+      "footer": 32,
+      "annotationCapacity": 3,
+      "contentInset": 10,
+      "minimumContentBody": 32
+    }
+  },
+  "themes": {
+    "editorial": {
+      "paper": "#F7F2E8",
+      "ink": "#2D302D",
+      "muted": "#605F55",
+      "rule": "#C9C4B7",
+      "accent": "#3C685A",
+      "accentSoft": "#DDE8DD",
+      "warm": "#95672C",
+      "warmSoft": "#EFE2C8",
+      "secondary": "#456B87",
+      "secondarySoft": "#DEE6ED",
+      "missing": "#E4DED2",
+      "fontDisplay": "Noto Serif, Georgia, serif",
+      "fontText": "Noto Sans, Arial, sans-serif",
+      "season": [
+        "#708C9E",
+        "#739279",
+        "#BD9B57",
+        "#AB7964"
+      ]
+    },
+    "modernist": {
+      "paper": "#FFFFFF",
+      "ink": "#212121",
+      "muted": "#595959",
+      "rule": "#C6C6C6",
+      "accent": "#A32826",
+      "accentSoft": "#F5DEDA",
+      "warm": "#7A571B",
+      "warmSoft": "#F4E9D1",
+      "secondary": "#3A5D80",
+      "secondarySoft": "#DFE9F1",
+      "missing": "#E5E5E5",
+      "fontDisplay": "Noto Sans, Arial, sans-serif",
+      "fontText": "Noto Sans, Arial, sans-serif",
+      "season": [
+        "#637D9B",
+        "#739383",
+        "#C5A04C",
+        "#A76C5B"
+      ]
+    },
+    "botanical": {
+      "paper": "#EDF1E8",
+      "ink": "#293D32",
+      "muted": "#4D6455",
+      "rule": "#B7C7B5",
+      "accent": "#3C7151",
+      "accentSoft": "#D0E2CB",
+      "warm": "#82592F",
+      "warmSoft": "#E9DEC6",
+      "secondary": "#45667D",
+      "secondarySoft": "#D7E2E9",
+      "missing": "#DCE4D7",
+      "fontDisplay": "Noto Serif, Georgia, serif",
+      "fontText": "Noto Sans, Arial, sans-serif",
+      "season": [
+        "#7596A8",
+        "#68936D",
+        "#C1A35E",
+        "#B77F59"
+      ]
+    },
+    "midnight": {
+      "paper": "#222D36",
+      "ink": "#F0F2EF",
+      "muted": "#B9C9CF",
+      "rule": "#54646C",
+      "accent": "#ACD2BD",
+      "accentSoft": "#3A524D",
+      "warm": "#E9C382",
+      "warmSoft": "#554A35",
+      "secondary": "#B5D2F0",
+      "secondarySoft": "#3C5064",
+      "missing": "#35424B",
+      "fontDisplay": "Noto Serif, Georgia, serif",
+      "fontText": "Noto Sans, Arial, sans-serif",
+      "season": [
+        "#819EB9",
+        "#83AB93",
+        "#C8AA6A",
+        "#BD8876"
+      ]
+    },
+    "monochrome": {
+      "paper": "#FFFFFF",
+      "ink": "#202020",
+      "muted": "#565656",
+      "rule": "#B8B8B8",
+      "accent": "#303030",
+      "accentSoft": "#DEDEDE",
+      "warm": "#515151",
+      "warmSoft": "#EAEAEA",
+      "secondary": "#424242",
+      "secondarySoft": "#D0D0D0",
+      "missing": "#EEEEEE",
+      "fontDisplay": "Noto Serif, Georgia, serif",
+      "fontText": "Noto Sans, Arial, sans-serif",
+      "season": [
+        "#B6B6B6",
+        "#8F8F8F",
+        "#696969",
+        "#454545"
+      ]
+    }
+  }
+}

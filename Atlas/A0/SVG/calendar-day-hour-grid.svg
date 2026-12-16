@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img"><title>Day Hour Grid — Nominal civil day · 24 discrete hour cells</title><desc>Original static reference design. annotation mode; editorial theme. Not a Swift renderer result.</desc><rect x="0" y="0" width="800" height="480" rx="0" fill="#F7F2E8" stroke="none" stroke-width="0.7"/>
+<text x="40" y="36" font-family="Noto Sans, Arial, sans-serif" font-size="11" fill="#605F55" text-anchor="start" letter-spacing="2.1">SWIFT TEMPORAL GRAPHICS</text>
+<text x="40" y="78" font-family="Noto Serif, Georgia, serif" font-size="32" fill="#2D302D" text-anchor="start">Day Hour Grid</text>
+<text x="40" y="98" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="start">Nominal civil day · 24 discrete hour cells</text>
+<line x1="40" y1="108" x2="760" y2="108" stroke="#C9C4B7" stroke-width="0.7"/>
+<rect x="42" y="133" width="85" height="87" rx="3" fill="#DEE6ED" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="50" y="158" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">00:00</text>
+<rect x="132" y="133" width="85" height="87" rx="3" fill="#DEE6ED" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="140" y="158" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">01:00</text>
+<rect x="222" y="133" width="85" height="87" rx="3" fill="#DEE6ED" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="230" y="158" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">02:00</text>
+<rect x="312" y="133" width="85" height="87" rx="3" fill="#DEE6ED" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="320" y="158" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">03:00</text>
+<rect x="402" y="133" width="85" height="87" rx="3" fill="#DEE6ED" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="410" y="158" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">04:00</text>
+<rect x="492" y="133" width="85" height="87" rx="3" fill="#DEE6ED" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="500" y="158" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">05:00</text>
+<rect x="582" y="133" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="590" y="158" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">06:00</text>
+<rect x="672" y="133" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="680" y="158" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">07:00</text>
+<path d="M714 180L722 188L714 196L706 188Z" fill="#95672C" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42" y="226" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="50" y="251" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">08:00</text>
+<rect x="132" y="226" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="140" y="251" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">09:00</text>
+<rect x="222" y="226" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="230" y="251" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">10:00</text>
+<rect x="312" y="226" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="320" y="251" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">11:00</text>
+<rect x="402" y="226" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="410" y="251" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">12:00</text>
+<circle cx="444" cy="281" r="8" fill="#3C685A" stroke="none" stroke-width="1"/>
+<rect x="492" y="226" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="500" y="251" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">13:00</text>
+<rect x="582" y="226" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="590" y="251" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">14:00</text>
+<rect x="672" y="226" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="680" y="251" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">15:00</text>
+<rect x="42" y="319" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="50" y="344" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">16:00</text>
+<rect x="132" y="319" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="140" y="344" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">17:00</text>
+<rect x="222" y="319" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="230" y="344" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">18:00</text>
+<circle cx="264" cy="374" r="8" fill="#3C685A" stroke="none" stroke-width="1"/>
+<rect x="312" y="319" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="320" y="344" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">19:00</text>
+<rect x="402" y="319" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="410" y="344" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">20:00</text>
+<rect x="492" y="319" width="85" height="87" rx="3" fill="#F7F2E8" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="500" y="344" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">21:00</text>
+<rect x="582" y="319" width="85" height="87" rx="3" fill="#DEE6ED" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="590" y="344" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">22:00</text>
+<rect x="672" y="319" width="85" height="87" rx="3" fill="#DEE6ED" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="680" y="344" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#2D302D" text-anchor="start" style="font-variant-numeric:tabular-nums">23:00</text>
+<line x1="40" y1="448" x2="760" y2="448" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="40" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="start" letter-spacing="0.6">ATLAS A0  /  CALENDAR-DAY-HOUR-GRID  /  ANNOTATION</text>
+<text x="760" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="end">STATIC REFERENCE</text></svg>

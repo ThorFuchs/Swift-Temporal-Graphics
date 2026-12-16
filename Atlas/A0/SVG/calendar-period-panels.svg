@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img"><title>Period Content Panels — 2026 · four quarter-granular editorial panels</title><desc>Original static reference design. content mode; editorial theme. Not a Swift renderer result.</desc><rect x="0" y="0" width="800" height="480" rx="0" fill="#F7F2E8" stroke="none" stroke-width="0.7"/>
+<text x="40" y="36" font-family="Noto Sans, Arial, sans-serif" font-size="11" fill="#605F55" text-anchor="start" letter-spacing="2.1">SWIFT TEMPORAL GRAPHICS</text>
+<text x="40" y="78" font-family="Noto Serif, Georgia, serif" font-size="32" fill="#2D302D" text-anchor="start">Period Content Panels</text>
+<text x="40" y="98" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="start">2026 · four quarter-granular editorial panels</text>
+<line x1="40" y1="108" x2="760" y2="108" stroke="#C9C4B7" stroke-width="0.7"/>
+<rect x="42" y="130" width="354" height="139" rx="4" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+<text x="57" y="170" font-family="Noto Serif, Georgia, serif" font-size="28" fill="#2D302D" text-anchor="start">Q1</text>
+<circle cx="355" cy="166" r="10" fill="#3C685A" stroke="none" stroke-width="1"/>
+<text x="57" y="202" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#2D302D" text-anchor="start">January — March</text>
+<text x="57" y="236" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#3C685A" text-anchor="start">Winter reading</text>
+<rect x="402" y="130" width="354" height="139" rx="4" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+<text x="417" y="170" font-family="Noto Serif, Georgia, serif" font-size="28" fill="#2D302D" text-anchor="start">Q2</text>
+<path d="M715 156L725 166L715 176L705 166Z" fill="#95672C" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="417" y="202" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#2D302D" text-anchor="start">April — June</text>
+<text x="417" y="236" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#3C685A" text-anchor="start">Spring exhibitions</text>
+<rect x="42" y="278" width="354" height="139" rx="4" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+<text x="57" y="318" font-family="Noto Serif, Georgia, serif" font-size="28" fill="#2D302D" text-anchor="start">Q3</text>
+<line x1="345" y1="314" x2="365" y2="314" stroke="#456B87" stroke-width="2"/>
+<line x1="355" y1="304" x2="355" y2="324" stroke="#456B87" stroke-width="2"/>
+<text x="57" y="350" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#2D302D" text-anchor="start">July — September</text>
+<text x="57" y="384" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#3C685A" text-anchor="start">Summer journeys</text>
+<rect x="402" y="278" width="354" height="139" rx="4" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+<text x="417" y="318" font-family="Noto Serif, Georgia, serif" font-size="28" fill="#2D302D" text-anchor="start">Q4</text>
+<circle cx="715" cy="314" r="10" fill="#3C685A" stroke="none" stroke-width="1"/>
+<text x="417" y="350" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#2D302D" text-anchor="start">October — December</text>
+<text x="417" y="384" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#3C685A" text-anchor="start">Year in review</text>
+<line x1="40" y1="448" x2="760" y2="448" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="40" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="start" letter-spacing="0.6">ATLAS A0  /  CALENDAR-PERIOD-PANELS  /  CONTENT</text>
+<text x="760" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="end">STATIC REFERENCE</text></svg>

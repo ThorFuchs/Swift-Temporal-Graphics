@@ -1,0 +1,1122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img"><title>Year Day Matrix — 2026 · ordinal day columns by month</title><desc>Original static reference design. highlight mode; editorial theme. Not a Swift renderer result.</desc><rect x="0" y="0" width="800" height="480" rx="0" fill="#F7F2E8" stroke="none" stroke-width="0.7"/>
+<text x="40" y="36" font-family="Noto Sans, Arial, sans-serif" font-size="11" fill="#605F55" text-anchor="start" letter-spacing="2.1">SWIFT TEMPORAL GRAPHICS</text>
+<text x="40" y="78" font-family="Noto Serif, Georgia, serif" font-size="32" fill="#2D302D" text-anchor="start">Year Day Matrix</text>
+<text x="40" y="98" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="start">2026 · ordinal day columns by month</text>
+<line x1="40" y1="108" x2="760" y2="108" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="122.2" y="139" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">1</text>
+<text x="203.8" y="139" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">5</text>
+<text x="305.8" y="139" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">10</text>
+<text x="407.8" y="139" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">15</text>
+<text x="509.8" y="139" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">20</text>
+<text x="611.8" y="139" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">25</text>
+<text x="713.8" y="139" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">30</text>
+<text x="40" y="164" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="start">Jan</text>
+<g data-date="2026-01-01">
+<rect x="112" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-02">
+<rect x="132.4" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-03">
+<rect x="152.8" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-04">
+<rect x="173.2" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-05">
+<rect x="193.6" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-06">
+<rect x="214" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-07">
+<rect x="234.4" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-08">
+<rect x="254.8" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-09">
+<rect x="275.2" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-10">
+<rect x="295.6" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-11">
+<rect x="316" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-12">
+<rect x="336.4" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-13">
+<rect x="356.8" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-14">
+<rect x="377.2" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-15">
+<rect x="397.6" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-16">
+<rect x="418" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-17">
+<rect x="438.4" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-18">
+<rect x="458.8" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-19">
+<rect x="479.2" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-20">
+<rect x="499.6" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-21">
+<rect x="520" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-22">
+<rect x="540.4" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-23">
+<rect x="560.8" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-24">
+<rect x="581.2" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-25">
+<rect x="601.6" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-26">
+<rect x="622" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-27">
+<rect x="642.4" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-28">
+<rect x="662.8" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-29">
+<rect x="683.2" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-30">
+<rect x="703.6" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-01-31">
+<rect x="724" y="150" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<text x="40" y="185" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="start">Feb</text>
+<g data-date="2026-02-01">
+<rect x="112" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-02">
+<rect x="132.4" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-03">
+<rect x="152.8" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-04">
+<rect x="173.2" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-05">
+<rect x="193.6" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-06">
+<rect x="214" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-07">
+<rect x="234.4" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-08">
+<rect x="254.8" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-09">
+<rect x="275.2" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-10">
+<rect x="295.6" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-11">
+<rect x="316" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-12">
+<rect x="336.4" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-13">
+<rect x="356.8" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-14">
+<rect x="377.2" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-15">
+<rect x="397.6" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-16">
+<rect x="418" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-17">
+<rect x="438.4" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-18">
+<rect x="458.8" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-19">
+<rect x="479.2" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-20">
+<rect x="499.6" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-21">
+<rect x="520" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-22">
+<rect x="540.4" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-23">
+<rect x="560.8" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-24">
+<rect x="581.2" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-25">
+<rect x="601.6" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-26">
+<rect x="622" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-27">
+<rect x="642.4" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-02-28">
+<rect x="662.8" y="171" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<text x="40" y="206" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="start">Mar</text>
+<g data-date="2026-03-01">
+<rect x="112" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-02">
+<rect x="132.4" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-03">
+<rect x="152.8" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-04">
+<rect x="173.2" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-05">
+<rect x="193.6" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-06">
+<rect x="214" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-07">
+<rect x="234.4" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-08">
+<rect x="254.8" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-09">
+<rect x="275.2" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-10">
+<rect x="295.6" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-11">
+<rect x="316" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-12">
+<rect x="336.4" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-13">
+<rect x="356.8" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-14">
+<rect x="377.2" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-15">
+<rect x="397.6" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-16">
+<rect x="418" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-17">
+<rect x="438.4" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-18">
+<rect x="458.8" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-19">
+<rect x="479.2" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-20">
+<rect x="499.6" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-21">
+<rect x="520" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-22">
+<rect x="540.4" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-23">
+<rect x="560.8" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-24">
+<rect x="581.2" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-25">
+<rect x="601.6" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-26">
+<rect x="622" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-27">
+<rect x="642.4" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-28">
+<rect x="662.8" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-29">
+<rect x="683.2" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-30">
+<rect x="703.6" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-03-31">
+<rect x="724" y="192" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<text x="40" y="227" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="start">Apr</text>
+<g data-date="2026-04-01">
+<rect x="112" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-02">
+<rect x="132.4" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-03">
+<rect x="152.8" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-04">
+<rect x="173.2" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-05">
+<rect x="193.6" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-06">
+<rect x="214" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-07">
+<rect x="234.4" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-08">
+<rect x="254.8" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-09">
+<rect x="275.2" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-10">
+<rect x="295.6" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-11">
+<rect x="316" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-12">
+<rect x="336.4" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-13">
+<rect x="356.8" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-14">
+<rect x="377.2" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-15">
+<rect x="397.6" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-16">
+<rect x="418" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-17">
+<rect x="438.4" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-18">
+<rect x="458.8" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-19">
+<rect x="479.2" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-20">
+<rect x="499.6" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-21">
+<rect x="520" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-22">
+<rect x="540.4" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-23">
+<rect x="560.8" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-24">
+<rect x="581.2" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-25">
+<rect x="601.6" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-26">
+<rect x="622" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-27">
+<rect x="642.4" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-28">
+<rect x="662.8" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-29">
+<rect x="683.2" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-04-30">
+<rect x="703.6" y="213" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<text x="40" y="248" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="start">May</text>
+<g data-date="2026-05-01">
+<rect x="112" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-02">
+<rect x="132.4" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-03">
+<rect x="152.8" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-04">
+<rect x="173.2" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-05">
+<rect x="193.6" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-06">
+<rect x="214" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-07">
+<rect x="234.4" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-08">
+<rect x="254.8" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-09">
+<rect x="275.2" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-10">
+<rect x="295.6" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-11">
+<rect x="316" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-12">
+<rect x="336.4" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-13">
+<rect x="356.8" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-14">
+<rect x="377.2" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-15">
+<rect x="397.6" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-16">
+<rect x="418" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-17">
+<rect x="438.4" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-18">
+<rect x="458.8" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-19">
+<rect x="479.2" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-20">
+<rect x="499.6" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-21">
+<rect x="520" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-22">
+<rect x="540.4" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-23">
+<rect x="560.8" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-24">
+<rect x="581.2" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-25">
+<rect x="601.6" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-26">
+<rect x="622" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-27">
+<rect x="642.4" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-28">
+<rect x="662.8" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-29">
+<rect x="683.2" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-30">
+<rect x="703.6" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-05-31">
+<rect x="724" y="234" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<text x="40" y="269" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="start">Jun</text>
+<g data-date="2026-06-01">
+<rect x="112" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-02">
+<rect x="132.4" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-03">
+<rect x="152.8" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-04">
+<rect x="173.2" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-05">
+<rect x="193.6" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-06">
+<rect x="214" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-07">
+<rect x="234.4" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-08">
+<rect x="254.8" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-09">
+<rect x="275.2" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-10">
+<rect x="295.6" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-11">
+<rect x="316" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-12">
+<rect x="336.4" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-13">
+<rect x="356.8" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-14">
+<rect x="377.2" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-15">
+<rect x="397.6" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-16">
+<rect x="418" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-17">
+<rect x="438.4" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-18">
+<rect x="458.8" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-19">
+<rect x="479.2" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-20">
+<rect x="499.6" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-21">
+<rect x="520" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-22">
+<rect x="540.4" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-23">
+<rect x="560.8" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-24">
+<rect x="581.2" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-25">
+<rect x="601.6" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-26">
+<rect x="622" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-27">
+<rect x="642.4" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-28">
+<rect x="662.8" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-29">
+<rect x="683.2" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-06-30">
+<rect x="703.6" y="255" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<text x="40" y="290" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="start">Jul</text>
+<g data-date="2026-07-01">
+<rect x="112" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-02">
+<rect x="132.4" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-03">
+<rect x="152.8" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-04">
+<rect x="173.2" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-05">
+<rect x="193.6" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-06">
+<rect x="214" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-07">
+<rect x="234.4" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-08">
+<rect x="254.8" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-09">
+<rect x="275.2" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-10">
+<rect x="295.6" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-11">
+<rect x="316" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-12">
+<rect x="336.4" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-13">
+<rect x="356.8" y="276" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-14">
+<rect x="377.2" y="276" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-15">
+<rect x="397.6" y="276" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-16">
+<rect x="418" y="276" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-17">
+<rect x="438.4" y="276" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-18">
+<rect x="458.8" y="276" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-19">
+<rect x="479.2" y="276" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-20">
+<rect x="499.6" y="276" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-21">
+<rect x="520" y="276" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-22">
+<rect x="540.4" y="276" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-23">
+<rect x="560.8" y="276" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-24">
+<rect x="581.2" y="276" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-25">
+<rect x="601.6" y="276" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-26">
+<rect x="622" y="276" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-27">
+<rect x="642.4" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-28">
+<rect x="662.8" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-29">
+<rect x="683.2" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-30">
+<rect x="703.6" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-07-31">
+<rect x="724" y="276" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<text x="40" y="311" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="start">Aug</text>
+<g data-date="2026-08-01">
+<rect x="112" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-02">
+<rect x="132.4" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-03">
+<rect x="152.8" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-04">
+<rect x="173.2" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-05">
+<rect x="193.6" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-06">
+<rect x="214" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-07">
+<rect x="234.4" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-08">
+<rect x="254.8" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-09">
+<rect x="275.2" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-10">
+<rect x="295.6" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-11">
+<rect x="316" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-12">
+<rect x="336.4" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-13">
+<rect x="356.8" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-14">
+<rect x="377.2" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-15">
+<rect x="397.6" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-16">
+<rect x="418" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-17">
+<rect x="438.4" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-18">
+<rect x="458.8" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-19">
+<rect x="479.2" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-20">
+<rect x="499.6" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-21">
+<rect x="520" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-22">
+<rect x="540.4" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-23">
+<rect x="560.8" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-24">
+<rect x="581.2" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-25">
+<rect x="601.6" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-26">
+<rect x="622" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-27">
+<rect x="642.4" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-28">
+<rect x="662.8" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-29">
+<rect x="683.2" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-30">
+<rect x="703.6" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-08-31">
+<rect x="724" y="297" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<text x="40" y="332" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="start">Sep</text>
+<g data-date="2026-09-01">
+<rect x="112" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-02">
+<rect x="132.4" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-03">
+<rect x="152.8" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-04">
+<rect x="173.2" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-05">
+<rect x="193.6" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-06">
+<rect x="214" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-07">
+<rect x="234.4" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-08">
+<rect x="254.8" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-09">
+<rect x="275.2" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-10">
+<rect x="295.6" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-11">
+<rect x="316" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-12">
+<rect x="336.4" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-13">
+<rect x="356.8" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-14">
+<rect x="377.2" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-15">
+<rect x="397.6" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-16">
+<rect x="418" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-17">
+<rect x="438.4" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-18">
+<rect x="458.8" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-19">
+<rect x="479.2" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-20">
+<rect x="499.6" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-21">
+<rect x="520" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-22">
+<rect x="540.4" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-23">
+<rect x="560.8" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-24">
+<rect x="581.2" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-25">
+<rect x="601.6" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-26">
+<rect x="622" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-27">
+<rect x="642.4" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-28">
+<rect x="662.8" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-29">
+<rect x="683.2" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-09-30">
+<rect x="703.6" y="318" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<text x="40" y="353" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="start">Oct</text>
+<g data-date="2026-10-01">
+<rect x="112" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-02">
+<rect x="132.4" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-03">
+<rect x="152.8" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-04">
+<rect x="173.2" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-05">
+<rect x="193.6" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-06">
+<rect x="214" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-07">
+<rect x="234.4" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-08">
+<rect x="254.8" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-09">
+<rect x="275.2" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-10">
+<rect x="295.6" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-11">
+<rect x="316" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-12">
+<rect x="336.4" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-13">
+<rect x="356.8" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-14">
+<rect x="377.2" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-15">
+<rect x="397.6" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-16">
+<rect x="418" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-17">
+<rect x="438.4" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-18">
+<rect x="458.8" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-19">
+<rect x="479.2" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-20">
+<rect x="499.6" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-21">
+<rect x="520" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-22">
+<rect x="540.4" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-23">
+<rect x="560.8" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-24">
+<rect x="581.2" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-25">
+<rect x="601.6" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-26">
+<rect x="622" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-27">
+<rect x="642.4" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-28">
+<rect x="662.8" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-29">
+<rect x="683.2" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-30">
+<rect x="703.6" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-10-31">
+<rect x="724" y="339" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<text x="40" y="374" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="start">Nov</text>
+<g data-date="2026-11-01">
+<rect x="112" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-02">
+<rect x="132.4" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-03">
+<rect x="152.8" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-04">
+<rect x="173.2" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-05">
+<rect x="193.6" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-06">
+<rect x="214" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-07">
+<rect x="234.4" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-08">
+<rect x="254.8" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-09">
+<rect x="275.2" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-10">
+<rect x="295.6" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-11">
+<rect x="316" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-12">
+<rect x="336.4" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-13">
+<rect x="356.8" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-14">
+<rect x="377.2" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-15">
+<rect x="397.6" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-16">
+<rect x="418" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-17">
+<rect x="438.4" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-18">
+<rect x="458.8" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-19">
+<rect x="479.2" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-20">
+<rect x="499.6" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-21">
+<rect x="520" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-22">
+<rect x="540.4" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-23">
+<rect x="560.8" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-24">
+<rect x="581.2" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-25">
+<rect x="601.6" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-26">
+<rect x="622" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-27">
+<rect x="642.4" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-28">
+<rect x="662.8" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-29">
+<rect x="683.2" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-11-30">
+<rect x="703.6" y="360" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<text x="40" y="395" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="start">Dec</text>
+<g data-date="2026-12-01">
+<rect x="112" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-02">
+<rect x="132.4" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-03">
+<rect x="152.8" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-04">
+<rect x="173.2" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-05">
+<rect x="193.6" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-06">
+<rect x="214" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-07">
+<rect x="234.4" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-08">
+<rect x="254.8" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-09">
+<rect x="275.2" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-10">
+<rect x="295.6" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-11">
+<rect x="316" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-12">
+<rect x="336.4" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-13">
+<rect x="356.8" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-14">
+<rect x="377.2" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-15">
+<rect x="397.6" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-16">
+<rect x="418" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-17">
+<rect x="438.4" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-18">
+<rect x="458.8" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-19">
+<rect x="479.2" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-20">
+<rect x="499.6" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-21">
+<rect x="520" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-22">
+<rect x="540.4" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-23">
+<rect x="560.8" y="381" width="18.3" height="18" rx="2" fill="#DDE8DD" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-24">
+<rect x="581.2" y="381" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-25">
+<rect x="601.6" y="381" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-26">
+<rect x="622" y="381" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-27">
+<rect x="642.4" y="381" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-28">
+<rect x="662.8" y="381" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-29">
+<rect x="683.2" y="381" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-30">
+<rect x="703.6" y="381" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<g data-date="2026-12-31">
+<rect x="724" y="381" width="18.3" height="18" rx="2" fill="#3C685A" stroke="none" stroke-width="0.7"/>
+</g>
+<line x1="40" y1="448" x2="760" y2="448" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="40" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="start" letter-spacing="0.6">ATLAS A0  /  CALENDAR-YEAR-DAY-MATRIX  /  HIGHLIGHT</text>
+<text x="760" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="end">STATIC REFERENCE</text></svg>

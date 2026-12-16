@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img"><title>Day Card — Wednesday · 16 December 2026</title><desc>Original static reference design. structure mode; editorial theme. Not a Swift renderer result.</desc><rect x="0" y="0" width="800" height="480" rx="0" fill="#F7F2E8" stroke="none" stroke-width="0.7"/>
+<text x="40" y="36" font-family="Noto Sans, Arial, sans-serif" font-size="11" fill="#605F55" text-anchor="start" letter-spacing="2.1">SWIFT TEMPORAL GRAPHICS</text>
+<text x="40" y="78" font-family="Noto Serif, Georgia, serif" font-size="32" fill="#2D302D" text-anchor="start">Day Card</text>
+<text x="40" y="98" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="start">Wednesday · 16 December 2026</text>
+<line x1="40" y1="108" x2="760" y2="108" stroke="#C9C4B7" stroke-width="0.7"/>
+<g data-date="2026-12-16">
+<text x="400" y="165" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#3C685A" text-anchor="middle" letter-spacing="4">DECEMBER</text>
+<text x="400" y="328" font-family="Noto Serif, Georgia, serif" font-size="156" fill="#2D302D" text-anchor="middle">16</text>
+<line x1="342" y1="346" x2="458" y2="346" stroke="#3C685A" stroke-width="1"/>
+<text x="400" y="377" font-family="Noto Sans, Arial, sans-serif" font-size="18" fill="#2D302D" text-anchor="middle" letter-spacing="3">WEDNESDAY</text>
+<text x="400" y="404" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle">2026  /  ISO WEEK 51</text>
+</g>
+<line x1="40" y1="448" x2="760" y2="448" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="40" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="start" letter-spacing="0.6">ATLAS A0  /  CALENDAR-DAY-CARD  /  STRUCTURE</text>
+<text x="760" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="end">STATIC REFERENCE</text></svg>

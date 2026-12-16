@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="510" viewBox="0 0 800 510" role="img"><title>Week Wheel — ISO week 51 · seven equal civil day sectors</title><desc>Original static reference design. structure mode; editorial theme. Not a Swift renderer result.</desc><rect x="0" y="0" width="800" height="510" rx="0" fill="#F7F2E8" stroke="none" stroke-width="0.7"/>
+<text x="40" y="36" font-family="Noto Sans, Arial, sans-serif" font-size="11" fill="#605F55" text-anchor="start" letter-spacing="2.1">SWIFT TEMPORAL GRAPHICS</text>
+<text x="40" y="78" font-family="Noto Serif, Georgia, serif" font-size="32" fill="#2D302D" text-anchor="start">Week Wheel</text>
+<text x="40" y="98" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="start">ISO week 51 · seven equal civil day sectors</text>
+<line x1="40" y1="108" x2="760" y2="108" stroke="#C9C4B7" stroke-width="0.7"/>
+<path d="M400.977 158.004 A112 112 0 0 1 486.952 199.408" fill="none" stroke="#708C9E" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="464.649" y="139.756" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2D302D" text-anchor="middle">Mon</text>
+<path d="M488.171 200.936 A112 112 0 0 1 509.405 293.969" fill="none" stroke="#708C9E" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="545.264" y="240.844" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2D302D" text-anchor="middle">Tue</text>
+<path d="M508.97 295.874 A112 112 0 0 1 449.474 370.481" fill="none" stroke="#739279" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="516.493" y="366.9" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2D302D" text-anchor="middle">Wed</text>
+<path d="M447.713 371.329 A112 112 0 0 1 352.287 371.329" fill="none" stroke="#739279" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="400" y="423" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2D302D" text-anchor="middle">Thu</text>
+<path d="M350.526 370.481 A112 112 0 0 1 291.03 295.874" fill="none" stroke="#BD9B57" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="283.507" y="366.9" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2D302D" text-anchor="middle">Fri</text>
+<path d="M290.595 293.969 A112 112 0 0 1 311.829 200.936" fill="none" stroke="#BD9B57" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="254.736" y="240.844" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2D302D" text-anchor="middle">Sat</text>
+<path d="M313.048 199.408 A112 112 0 0 1 399.023 158.004" fill="none" stroke="#AB7964" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="335.351" y="139.756" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2D302D" text-anchor="middle">Sun</text>
+<text x="400" y="278" font-family="Noto Serif, Georgia, serif" font-size="34" fill="#2D302D" text-anchor="middle">W51</text>
+<text x="400" y="296" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">14–20 DEC</text>
+<line x1="40" y1="478" x2="760" y2="478" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="40" y="498" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="start" letter-spacing="0.6">ATLAS A0  /  CALENDAR-RADIAL-WEEK  /  STRUCTURE</text>
+<text x="760" y="498" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="end">STATIC REFERENCE</text></svg>

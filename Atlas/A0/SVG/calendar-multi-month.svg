@@ -1,0 +1,311 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img"><title>Multi-Month Calendar — November 2026 — January 2027</title><desc>Original static reference design. structure mode; editorial theme. Not a Swift renderer result.</desc><rect x="0" y="0" width="800" height="480" rx="0" fill="#F7F2E8" stroke="none" stroke-width="0.7"/>
+<text x="40" y="36" font-family="Noto Sans, Arial, sans-serif" font-size="11" fill="#605F55" text-anchor="start" letter-spacing="2.1">SWIFT TEMPORAL GRAPHICS</text>
+<text x="40" y="78" font-family="Noto Serif, Georgia, serif" font-size="32" fill="#2D302D" text-anchor="start">Multi-Month Calendar</text>
+<text x="40" y="98" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="start">November 2026 — January 2027</text>
+<line x1="40" y1="108" x2="760" y2="108" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="40" y="162.6" font-family="Noto Serif, Georgia, serif" font-size="15" fill="#2D302D" text-anchor="start">November</text>
+<text x="56.429" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">M</text>
+<text x="89.286" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">T</text>
+<text x="122.143" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">W</text>
+<text x="155" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">T</text>
+<text x="187.857" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">F</text>
+<text x="220.714" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">S</text>
+<text x="253.571" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">S</text>
+<line x1="40" y1="182" x2="270" y2="182" stroke="#C9C4B7" stroke-width="0.7"/>
+<g data-date="2026-11-01">
+<text x="253.571" y="204.117" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">1</text>
+</g>
+<g data-date="2026-11-02">
+<text x="56.429" y="234.95" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">2</text>
+</g>
+<g data-date="2026-11-03">
+<text x="89.286" y="234.95" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">3</text>
+</g>
+<g data-date="2026-11-04">
+<text x="122.143" y="234.95" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">4</text>
+</g>
+<g data-date="2026-11-05">
+<text x="155" y="234.95" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">5</text>
+</g>
+<g data-date="2026-11-06">
+<text x="187.857" y="234.95" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">6</text>
+</g>
+<g data-date="2026-11-07">
+<text x="220.714" y="234.95" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">7</text>
+</g>
+<g data-date="2026-11-08">
+<text x="253.571" y="234.95" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">8</text>
+</g>
+<g data-date="2026-11-09">
+<text x="56.429" y="265.783" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">9</text>
+</g>
+<g data-date="2026-11-10">
+<text x="89.286" y="265.783" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">10</text>
+</g>
+<g data-date="2026-11-11">
+<text x="122.143" y="265.783" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">11</text>
+</g>
+<g data-date="2026-11-12">
+<text x="155" y="265.783" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">12</text>
+</g>
+<g data-date="2026-11-13">
+<text x="187.857" y="265.783" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">13</text>
+</g>
+<g data-date="2026-11-14">
+<text x="220.714" y="265.783" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">14</text>
+</g>
+<g data-date="2026-11-15">
+<text x="253.571" y="265.783" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">15</text>
+</g>
+<g data-date="2026-11-16">
+<text x="56.429" y="296.617" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">16</text>
+</g>
+<g data-date="2026-11-17">
+<text x="89.286" y="296.617" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">17</text>
+</g>
+<g data-date="2026-11-18">
+<text x="122.143" y="296.617" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">18</text>
+</g>
+<g data-date="2026-11-19">
+<text x="155" y="296.617" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">19</text>
+</g>
+<g data-date="2026-11-20">
+<text x="187.857" y="296.617" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">20</text>
+</g>
+<g data-date="2026-11-21">
+<text x="220.714" y="296.617" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">21</text>
+</g>
+<g data-date="2026-11-22">
+<text x="253.571" y="296.617" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">22</text>
+</g>
+<g data-date="2026-11-23">
+<text x="56.429" y="327.45" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">23</text>
+</g>
+<g data-date="2026-11-24">
+<text x="89.286" y="327.45" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">24</text>
+</g>
+<g data-date="2026-11-25">
+<text x="122.143" y="327.45" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">25</text>
+</g>
+<g data-date="2026-11-26">
+<text x="155" y="327.45" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">26</text>
+</g>
+<g data-date="2026-11-27">
+<text x="187.857" y="327.45" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">27</text>
+</g>
+<g data-date="2026-11-28">
+<text x="220.714" y="327.45" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">28</text>
+</g>
+<g data-date="2026-11-29">
+<text x="253.571" y="327.45" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">29</text>
+</g>
+<g data-date="2026-11-30">
+<text x="56.429" y="358.283" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">30</text>
+</g>
+<text x="285" y="162.6" font-family="Noto Serif, Georgia, serif" font-size="15" fill="#2D302D" text-anchor="start">December</text>
+<text x="301.429" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">M</text>
+<text x="334.286" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">T</text>
+<text x="367.143" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">W</text>
+<text x="400" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">T</text>
+<text x="432.857" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">F</text>
+<text x="465.714" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">S</text>
+<text x="498.571" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">S</text>
+<line x1="285" y1="182" x2="515" y2="182" stroke="#C9C4B7" stroke-width="0.7"/>
+<g data-date="2026-12-01">
+<text x="334.286" y="207.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">1</text>
+</g>
+<g data-date="2026-12-02">
+<text x="367.143" y="207.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">2</text>
+</g>
+<g data-date="2026-12-03">
+<text x="400" y="207.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">3</text>
+</g>
+<g data-date="2026-12-04">
+<text x="432.857" y="207.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">4</text>
+</g>
+<g data-date="2026-12-05">
+<text x="465.714" y="207.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">5</text>
+</g>
+<g data-date="2026-12-06">
+<text x="498.571" y="207.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">6</text>
+</g>
+<g data-date="2026-12-07">
+<text x="301.429" y="244.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">7</text>
+</g>
+<g data-date="2026-12-08">
+<text x="334.286" y="244.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">8</text>
+</g>
+<g data-date="2026-12-09">
+<text x="367.143" y="244.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">9</text>
+</g>
+<g data-date="2026-12-10">
+<text x="400" y="244.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">10</text>
+</g>
+<g data-date="2026-12-11">
+<text x="432.857" y="244.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">11</text>
+</g>
+<g data-date="2026-12-12">
+<text x="465.714" y="244.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">12</text>
+</g>
+<g data-date="2026-12-13">
+<text x="498.571" y="244.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">13</text>
+</g>
+<g data-date="2026-12-14">
+<text x="301.429" y="281.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">14</text>
+</g>
+<g data-date="2026-12-15">
+<text x="334.286" y="281.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">15</text>
+</g>
+<g data-date="2026-12-16">
+<text x="367.143" y="281.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">16</text>
+</g>
+<g data-date="2026-12-17">
+<text x="400" y="281.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">17</text>
+</g>
+<g data-date="2026-12-18">
+<text x="432.857" y="281.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">18</text>
+</g>
+<g data-date="2026-12-19">
+<text x="465.714" y="281.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">19</text>
+</g>
+<g data-date="2026-12-20">
+<text x="498.571" y="281.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">20</text>
+</g>
+<g data-date="2026-12-21">
+<text x="301.429" y="318.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">21</text>
+</g>
+<g data-date="2026-12-22">
+<text x="334.286" y="318.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">22</text>
+</g>
+<g data-date="2026-12-23">
+<text x="367.143" y="318.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">23</text>
+</g>
+<g data-date="2026-12-24">
+<text x="400" y="318.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">24</text>
+</g>
+<g data-date="2026-12-25">
+<text x="432.857" y="318.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">25</text>
+</g>
+<g data-date="2026-12-26">
+<text x="465.714" y="318.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">26</text>
+</g>
+<g data-date="2026-12-27">
+<text x="498.571" y="318.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">27</text>
+</g>
+<g data-date="2026-12-28">
+<text x="301.429" y="355.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">28</text>
+</g>
+<g data-date="2026-12-29">
+<text x="334.286" y="355.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">29</text>
+</g>
+<g data-date="2026-12-30">
+<text x="367.143" y="355.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">30</text>
+</g>
+<g data-date="2026-12-31">
+<text x="400" y="355.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">31</text>
+</g>
+<text x="530" y="162.6" font-family="Noto Serif, Georgia, serif" font-size="15" fill="#2D302D" text-anchor="start">January</text>
+<text x="546.429" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">M</text>
+<text x="579.286" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">T</text>
+<text x="612.143" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">W</text>
+<text x="645" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">T</text>
+<text x="677.857" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">F</text>
+<text x="710.714" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">S</text>
+<text x="743.571" y="178.54" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="middle">S</text>
+<line x1="530" y1="182" x2="760" y2="182" stroke="#C9C4B7" stroke-width="0.7"/>
+<g data-date="2027-01-01">
+<text x="677.857" y="207.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">1</text>
+</g>
+<g data-date="2027-01-02">
+<text x="710.714" y="207.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">2</text>
+</g>
+<g data-date="2027-01-03">
+<text x="743.571" y="207.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">3</text>
+</g>
+<g data-date="2027-01-04">
+<text x="546.429" y="244.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">4</text>
+</g>
+<g data-date="2027-01-05">
+<text x="579.286" y="244.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">5</text>
+</g>
+<g data-date="2027-01-06">
+<text x="612.143" y="244.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">6</text>
+</g>
+<g data-date="2027-01-07">
+<text x="645" y="244.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">7</text>
+</g>
+<g data-date="2027-01-08">
+<text x="677.857" y="244.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">8</text>
+</g>
+<g data-date="2027-01-09">
+<text x="710.714" y="244.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">9</text>
+</g>
+<g data-date="2027-01-10">
+<text x="743.571" y="244.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">10</text>
+</g>
+<g data-date="2027-01-11">
+<text x="546.429" y="281.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">11</text>
+</g>
+<g data-date="2027-01-12">
+<text x="579.286" y="281.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">12</text>
+</g>
+<g data-date="2027-01-13">
+<text x="612.143" y="281.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">13</text>
+</g>
+<g data-date="2027-01-14">
+<text x="645" y="281.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">14</text>
+</g>
+<g data-date="2027-01-15">
+<text x="677.857" y="281.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">15</text>
+</g>
+<g data-date="2027-01-16">
+<text x="710.714" y="281.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">16</text>
+</g>
+<g data-date="2027-01-17">
+<text x="743.571" y="281.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">17</text>
+</g>
+<g data-date="2027-01-18">
+<text x="546.429" y="318.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">18</text>
+</g>
+<g data-date="2027-01-19">
+<text x="579.286" y="318.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">19</text>
+</g>
+<g data-date="2027-01-20">
+<text x="612.143" y="318.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">20</text>
+</g>
+<g data-date="2027-01-21">
+<text x="645" y="318.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">21</text>
+</g>
+<g data-date="2027-01-22">
+<text x="677.857" y="318.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">22</text>
+</g>
+<g data-date="2027-01-23">
+<text x="710.714" y="318.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">23</text>
+</g>
+<g data-date="2027-01-24">
+<text x="743.571" y="318.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">24</text>
+</g>
+<g data-date="2027-01-25">
+<text x="546.429" y="355.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">25</text>
+</g>
+<g data-date="2027-01-26">
+<text x="579.286" y="355.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">26</text>
+</g>
+<g data-date="2027-01-27">
+<text x="612.143" y="355.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">27</text>
+</g>
+<g data-date="2027-01-28">
+<text x="645" y="355.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">28</text>
+</g>
+<g data-date="2027-01-29">
+<text x="677.857" y="355.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#2D302D" text-anchor="middle" style="font-variant-numeric:tabular-nums">29</text>
+</g>
+<g data-date="2027-01-30">
+<text x="710.714" y="355.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">30</text>
+</g>
+<g data-date="2027-01-31">
+<text x="743.571" y="355.94" font-family="Noto Sans, Arial, sans-serif" font-size="12" fill="#605F55" text-anchor="middle" style="font-variant-numeric:tabular-nums">31</text>
+</g>
+<line x1="40" y1="448" x2="760" y2="448" stroke="#C9C4B7" stroke-width="0.7"/>
+<text x="40" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="start" letter-spacing="0.6">ATLAS A0  /  CALENDAR-MULTI-MONTH  /  STRUCTURE</text>
+<text x="760" y="468" font-family="Noto Sans, Arial, sans-serif" font-size="10" fill="#605F55" text-anchor="end">STATIC REFERENCE</text></svg>
