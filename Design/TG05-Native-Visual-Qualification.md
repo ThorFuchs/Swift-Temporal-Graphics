@@ -58,7 +58,7 @@ paint, text contrast >=4.5:1 and marker contrast >=3:1, annotation shape and
 order, range geometry, provided content, stable date label geometry, static
 SVG, font lock and A0 semantic/viewport parity. The macOS CI renders twice and
 checks byte replay on the same runner, then uses librsvg to produce actual PNGs
-and an A4 PDF, verifies PNG dimensions and PDF MediaBox, and uploads specimens
+and an A4 PDF, verifies PNG dimensions and actual PDF MediaBox through CoreGraphics' PDF parser, and uploads specimens
 and receipts. The renderer version is recorded, not a fixed reproducibility
 claim across librsvg releases. PNG dimension checks are not a pixel match.
 Linux builds/tests and verifies bundled font hashes but cannot execute CoreText.

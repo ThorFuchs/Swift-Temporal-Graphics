@@ -190,9 +190,10 @@ def raster(directory):
         w,h=struct.unpack(">II",raw[16:24])
         need(abs(w-e["width"])<=1 and abs(h-e["height"])<=1 and len(raw)>1000,"PNG dimension or unexpectedly tiny image")
     pdf=(d/"edge-german-print.pdf").read_bytes()
-    m=re.search(rb"/MediaBox\s*\[\s*0(?:\.0+)?\s+0(?:\.0+)?\s+([0-9.]+)\s+([0-9.]+)\s*\]",pdf)
-    need(m is not None,"PDF media box")
-    w,h=map(float,m.groups())
+    need(pdf.startswith(b"%PDF-"),"PDF header")
+    media=json.loads((d/"pdf-media-box.json").read_text())
+    need(media["page_count"]==1,"PDF page count")
+    w,h=media["width_points"],media["height_points"]
     need(abs(w-841.8898)<0.2 and abs(h-595.2756)<0.2,"PDF physical size")
     report={"raster_png":len(entries),"print_pdf_page_points":[w,h],"physical_mapping":"96 design units per inch; 72 PDF points per inch","visual_review":"PENDING"}
     (d/"raster-qualification.json").write_text(json.dumps(report,indent=2)+"\n")

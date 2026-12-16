@@ -22,6 +22,7 @@ jobs:
       - run: node Atlas/A0/generate.mjs --check
       - run: python3 Qualification/TG05/qualify.py --fonts
       - name: Native CoreText specimens and independent geometry qualification
+        id: native
         if: runner.os == 'macOS'
         run: |
           set -euo pipefail
@@ -43,9 +44,19 @@ jobs:
             rsvg-convert "$svg" -o "PNG/$(basename "$svg" .svg).png"
           done
           rsvg-convert --format=pdf --dpi-x=96 --dpi-y=96 SVG/edge-german-print.svg -o edge-german-print.pdf
+          swift "$GITHUB_WORKSPACE/Qualification/TG05/verify-pdf.swift" edge-german-print.pdf | tee pdf-media-box.json
           python3 "$GITHUB_WORKSPACE/Qualification/TG05/qualify.py" --raster "$PWD"
+          python3 - <<'PY'
+          import base64, hashlib, pathlib
+          for name in ("grid-highlight-editorial","folio-content-editorial"):
+              data=pathlib.Path("PNG",name+".png").read_bytes()
+              encoded=base64.b64encode(data).decode("ascii")
+              print("VISUAL_WITNESS_HASH",name,hashlib.sha256(data).hexdigest())
+              for i in range(0,len(encoded),4000):
+                  print("VISUAL_WITNESS_CHUNK",name,i,encoded[i:i+4000])
+          PY
       - name: Upload native evidence (review candidate, not goldens)
-        if: runner.os == 'macOS' && success()
+        if: runner.os == 'macOS' && always() && steps.native.outcome == 'success'
         uses: actions/upload-artifact@v6.0.0
         with:
           name: TG05-Native-Visual-Candidate
