@@ -1,0 +1,131 @@
+schema_version: 1
+revision: R0
+status: historical-proposal
+description: Initial 25-profile inventory; not an approved API or implementation claim.
+profile_count: 25
+profiles:
+  - id: calendar.day
+    title: "Day Card"
+    layout: period-grid
+    temporal_context: day
+    status: candidate
+  - id: calendar.week
+    title: "Week Strip"
+    layout: period-strip
+    temporal_context: week
+    status: candidate
+  - id: calendar.month
+    title: "Month Grid"
+    layout: period-grid
+    temporal_context: month
+    status: candidate
+  - id: calendar.multi-month
+    title: "Multi-Month Calendar"
+    layout: period-facets
+    temporal_context: range-of-months
+    status: candidate
+  - id: calendar.quarter
+    title: "Quarter Calendar"
+    layout: period-facets
+    temporal_context: quarter
+    status: candidate
+  - id: calendar.half-year
+    title: "Half-Year Calendar"
+    layout: period-facets
+    temporal_context: half-year
+    status: candidate
+  - id: calendar.year
+    title: "Year Overview"
+    layout: period-facets
+    temporal_context: year
+    status: candidate
+  - id: calendar.multi-year
+    title: "Multi-Year Calendar"
+    layout: period-facets
+    temporal_context: range-of-years
+    status: candidate
+  - id: calendar.period-strip
+    title: "Linear Calendar"
+    layout: period-strip
+    temporal_context: period-range
+    status: candidate
+  - id: calendar.coverage
+    title: "Coverage Calendar"
+    layout: period-grid
+    temporal_context: period-range
+    status: candidate
+  - id: calendar.activity-heatmap
+    title: "Activity Heatmap"
+    layout: period-grid
+    temporal_context: year
+    status: candidate
+  - id: calendar.metric
+    title: "Metric Calendar"
+    layout: period-grid
+    temporal_context: period-range
+    status: candidate
+  - id: calendar.category
+    title: "Category Calendar"
+    layout: period-grid
+    temporal_context: period-range
+    status: candidate
+  - id: calendar.small-multiples
+    title: "Calendar Small Multiples"
+    layout: period-facets
+    temporal_context: period-range
+    status: candidate
+  - id: calendar.comparison
+    title: "Calendar Comparison"
+    layout: period-facets
+    temporal_context: period-range
+    status: candidate
+  - id: calendar.day-agenda
+    title: "Day Agenda"
+    layout: civil-time-lanes
+    temporal_context: day
+    status: candidate
+  - id: calendar.week-timetable
+    title: "Weekly Timetable"
+    layout: civil-time-lanes
+    temporal_context: week
+    status: candidate
+  - id: calendar.multi-day-agenda
+    title: "Multi-Day Programme"
+    layout: civil-time-lanes
+    temporal_context: range-of-days
+    status: candidate
+  - id: calendar.agenda-list
+    title: "Agenda List"
+    layout: agenda-flow
+    temporal_context: range-of-days
+    status: candidate
+  - id: calendar.radial-year
+    title: "Year Wheel"
+    layout: cyclic-layout
+    temporal_context: year
+    status: candidate
+  - id: calendar.radial-week
+    title: "Week Wheel"
+    layout: cyclic-layout
+    temporal_context: week
+    status: candidate
+  - id: clock.day-cycle
+    title: "Day Cycle"
+    layout: cyclic-layout
+    temporal_context: nominal-day
+    status: candidate
+  - id: clock.analog
+    title: "Analog Clock"
+    layout: cyclic-layout
+    temporal_context: time
+    status: candidate
+  - id: clock.digital
+    title: "Digital Clock"
+    layout: agenda-flow
+    temporal_context: time
+    status: candidate
+  - id: clock.world
+    title: "World Clock"
+    layout: period-facets
+    temporal_context: local-time-set
+    status: candidate
