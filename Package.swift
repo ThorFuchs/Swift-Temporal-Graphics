@@ -5,6 +5,7 @@ let package = Package(
     name: "Swift-Temporal-Graphics",
     products: [
         .library(name: "TemporalCore", targets: ["TemporalCore"]),
+        .library(name: "TemporalCalendarPresets", targets: ["TemporalCalendarPresets"]),
         .library(name: "TemporalFoundation", targets: ["TemporalFoundation"]),
         .library(name: "TemporalDesign", targets: ["TemporalDesign"]),
         .library(name: "TemporalGraphics", targets: ["TemporalGraphics"]),
@@ -13,6 +14,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "TemporalCore"),
+        .target(name: "TemporalCalendarPresets", dependencies: ["TemporalCore"], resources: [.copy("Resources")]),
         .target(name: "TemporalFoundation", dependencies: ["TemporalCore"]),
         .target(name: "TemporalDesign", path: "Design/Tokens",
                 sources: ["TokenSystem.swift"], resources: [.copy("atlas-tokens.json")]),
@@ -20,6 +22,7 @@ let package = Package(
         .target(name: "TemporalSVG", dependencies: ["TemporalGraphics", "TemporalCore"], resources: [.copy("Fonts")]),
         .executableTarget(name: "TemporalSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .testTarget(name: "TemporalCoreTests", dependencies: ["TemporalCore"]),
+        .testTarget(name: "TemporalCalendarPresetsTests", dependencies: ["TemporalCalendarPresets", "TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .testTarget(name: "TemporalFoundationTests", dependencies: ["TemporalFoundation", "TemporalCore"]),
         .testTarget(name: "TemporalGraphicsTests", dependencies: ["TemporalGraphics", "TemporalDesign", "TemporalSVG", "TemporalCore", "TemporalFoundation"])
     ]

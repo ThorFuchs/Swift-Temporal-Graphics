@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "revision": "observance-r0-2027-v1",
+  "asOf": "2026-12-16",
+  "year": 2027,
+  "presets": [
+    {
+      "id": "de-national",
+      "country": "DE",
+      "subdivisions": [],
+      "label": "Deutschland – bundesweit",
+      "coverage": "nationalOnly",
+      "kind": "publicHoliday",
+      "language": "de",
+      "source": {
+        "url": "https://www.bundesbank.de/de/aufgaben/unbarer-zahlungsverkehr/target/feiertagskalender-2027-749314",
+        "rightsURL": "https://www.bundesbank.de/de/startseite/benutzerhinweise/nutzungsbedingungen-fuer-den-allgemeinen-gebrauch-der-website-763554",
+        "attribution": "Quelle: Deutsche Bundesbank; factual dates checked against the 2027 nationwide/state holiday tables; Bavaria: Art. 1 FTG.",
+        "license": "Source-specific reuse terms; calendar facts; not a blanket Apache-2.0 data relicence"
+      },
+      "events": [
+        {
+          "id": "new-year",
+          "day": "2027-01-01",
+          "label": "Neujahr",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "good-friday",
+          "day": "2027-03-26",
+          "label": "Karfreitag",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "easter-monday",
+          "day": "2027-03-29",
+          "label": "Ostermontag",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "labour",
+          "day": "2027-05-01",
+          "label": "Tag der Arbeit",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "ascension",
+          "day": "2027-05-06",
+          "label": "Christi Himmelfahrt",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "whit-monday",
+          "day": "2027-05-17",
+          "label": "Pfingstmontag",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "unity",
+          "day": "2027-10-03",
+          "label": "Tag der Deutschen Einheit",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "christmas",
+          "day": "2027-12-25",
+          "label": "1. Weihnachtsfeiertag",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "boxing",
+          "day": "2027-12-26",
+          "label": "2. Weihnachtsfeiertag",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        }
+      ]
+    },
+    {
+      "id": "de-by-statewide",
+      "country": "DE",
+      "subdivisions": [
+        "DE-BY"
+      ],
+      "label": "Bayern – landesweit, ohne kommunale Feiertage",
+      "coverage": "statewideOnly",
+      "kind": "publicHoliday",
+      "language": "de",
+      "source": {
+        "url": "https://www.bundesbank.de/de/aufgaben/unbarer-zahlungsverkehr/target/feiertagskalender-2027-749314",
+        "rightsURL": "https://www.bundesbank.de/de/startseite/benutzerhinweise/nutzungsbedingungen-fuer-den-allgemeinen-gebrauch-der-website-763554",
+        "attribution": "Quelle: Deutsche Bundesbank; factual dates checked against the 2027 nationwide/state holiday tables; Bavaria: Art. 1 FTG.",
+        "license": "Source-specific reuse terms; calendar facts; not a blanket Apache-2.0 data relicence"
+      },
+      "events": [
+        {
+          "id": "new-year",
+          "day": "2027-01-01",
+          "label": "Neujahr",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "epiphany",
+          "day": "2027-01-06",
+          "label": "Heilige Drei Könige",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "good-friday",
+          "day": "2027-03-26",
+          "label": "Karfreitag",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "easter-monday",
+          "day": "2027-03-29",
+          "label": "Ostermontag",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "labour",
+          "day": "2027-05-01",
+          "label": "Tag der Arbeit",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "ascension",
+          "day": "2027-05-06",
+          "label": "Christi Himmelfahrt",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "whit-monday",
+          "day": "2027-05-17",
+          "label": "Pfingstmontag",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "corpus-christi",
+          "day": "2027-05-27",
+          "label": "Fronleichnam",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "unity",
+          "day": "2027-10-03",
+          "label": "Tag der Deutschen Einheit",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "all-saints",
+          "day": "2027-11-01",
+          "label": "Allerheiligen",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "christmas",
+          "day": "2027-12-25",
+          "label": "1. Weihnachtsfeiertag",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "boxing",
+          "day": "2027-12-26",
+          "label": "2. Weihnachtsfeiertag",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        }
+      ]
+    },
+    {
+      "id": "gb-england-wales",
+      "country": "GB",
+      "subdivisions": [
+        "GB-ENG",
+        "GB-WLS"
+      ],
+      "label": "England and Wales – bank holidays",
+      "coverage": "bankHolidayDivision",
+      "kind": "bankHoliday",
+      "language": "en-GB",
+      "source": {
+        "url": "https://www.gov.uk/bank-holidays",
+        "rightsURL": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: GOV.UK Bank Holidays.",
+        "license": "OGL-UK-3.0"
+      },
+      "events": [
+        {
+          "id": "new-year",
+          "day": "2027-01-01",
+          "label": "New Year's Day",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "good-friday",
+          "day": "2027-03-26",
+          "label": "Good Friday",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "easter-monday",
+          "day": "2027-03-29",
+          "label": "Easter Monday",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "early-may",
+          "day": "2027-05-03",
+          "label": "Early May bank holiday",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "spring-bank",
+          "day": "2027-05-31",
+          "label": "Spring bank holiday",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "summer-bank",
+          "day": "2027-08-30",
+          "label": "Summer bank holiday",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "christmas",
+          "day": "2027-12-27",
+          "label": "Christmas Day",
+          "nominalDay": "2027-12-25",
+          "occurrence": "substitute"
+        },
+        {
+          "id": "boxing",
+          "day": "2027-12-28",
+          "label": "Boxing Day",
+          "nominalDay": "2027-12-26",
+          "occurrence": "substitute"
+        }
+      ]
+    },
+    {
+      "id": "gb-scotland",
+      "country": "GB",
+      "subdivisions": [
+        "GB-SCT"
+      ],
+      "label": "Scotland – bank holidays",
+      "coverage": "bankHolidayDivision",
+      "kind": "bankHoliday",
+      "language": "en-GB",
+      "source": {
+        "url": "https://www.gov.uk/bank-holidays",
+        "rightsURL": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: GOV.UK Bank Holidays.",
+        "license": "OGL-UK-3.0"
+      },
+      "events": [
+        {
+          "id": "new-year",
+          "day": "2027-01-01",
+          "label": "New Year's Day",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "second-january",
+          "day": "2027-01-04",
+          "label": "2nd January",
+          "nominalDay": "2027-01-02",
+          "occurrence": "substitute"
+        },
+        {
+          "id": "good-friday",
+          "day": "2027-03-26",
+          "label": "Good Friday",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "early-may",
+          "day": "2027-05-03",
+          "label": "Early May bank holiday",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "spring-bank",
+          "day": "2027-05-31",
+          "label": "Spring bank holiday",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "summer-bank",
+          "day": "2027-08-02",
+          "label": "Summer bank holiday",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "st-andrew",
+          "day": "2027-11-30",
+          "label": "St Andrew's Day",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "christmas",
+          "day": "2027-12-27",
+          "label": "Christmas Day",
+          "nominalDay": "2027-12-25",
+          "occurrence": "substitute"
+        },
+        {
+          "id": "boxing",
+          "day": "2027-12-28",
+          "label": "Boxing Day",
+          "nominalDay": "2027-12-26",
+          "occurrence": "substitute"
+        }
+      ]
+    },
+    {
+      "id": "gb-northern-ireland",
+      "country": "GB",
+      "subdivisions": [
+        "GB-NIR"
+      ],
+      "label": "Northern Ireland – bank holidays",
+      "coverage": "bankHolidayDivision",
+      "kind": "bankHoliday",
+      "language": "en-GB",
+      "source": {
+        "url": "https://www.gov.uk/bank-holidays",
+        "rightsURL": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: GOV.UK Bank Holidays.",
+        "license": "OGL-UK-3.0"
+      },
+      "events": [
+        {
+          "id": "new-year",
+          "day": "2027-01-01",
+          "label": "New Year's Day",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "st-patrick",
+          "day": "2027-03-17",
+          "label": "St Patrick's Day",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "good-friday",
+          "day": "2027-03-26",
+          "label": "Good Friday",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "easter-monday",
+          "day": "2027-03-29",
+          "label": "Easter Monday",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "early-may",
+          "day": "2027-05-03",
+          "label": "Early May bank holiday",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "spring-bank",
+          "day": "2027-05-31",
+          "label": "Spring bank holiday",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "boyne",
+          "day": "2027-07-12",
+          "label": "Battle of the Boyne (Orangemen's Day)",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "summer-bank",
+          "day": "2027-08-30",
+          "label": "Summer bank holiday",
+          "nominalDay": null,
+          "occurrence": "onDate"
+        },
+        {
+          "id": "christmas",
+          "day": "2027-12-27",
+          "label": "Christmas Day",
+          "nominalDay": "2027-12-25",
+          "occurrence": "substitute"
+        },
+        {
+          "id": "boxing",
+          "day": "2027-12-28",
+          "label": "Boxing Day",
+          "nominalDay": "2027-12-26",
+          "occurrence": "substitute"
+        }
+      ]
+    }
+  ]
+}
