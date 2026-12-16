@@ -69,7 +69,8 @@ public struct TemporalScene: Sendable {
     public let size: Size
     public let title: String
     public let elements: [SceneElement]
-    init(size: Size,title: String,elements: [SceneElement]) {
-        self.size = size; self.title = title; self.elements = elements
+    public let fiscalIdentity: FiscalSceneIdentity?
+    init(size: Size,title: String,elements: [SceneElement],fiscalIdentity: FiscalSceneIdentity? = nil) {
+        self.size = size; self.title = title; self.elements = elements; self.fiscalIdentity = fiscalIdentity
     }
 }
