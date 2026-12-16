@@ -8,7 +8,12 @@ Native Swift temporal visualization for documents, publications and presentation
 
 - [Scope and design principles](Design/Scope.md)
 - [Architecture](Design/Architecture.md)
-- [Initial catalogue R0](Catalogue/R0/profiles.yaml)
-- [Catalogue evolution](Catalogue/README.md)
+- [Content and layout contracts](Design/Content-and-Layout.md)
+- [Catalogue R0](Catalogue/R0/profiles.yaml) — historical 25-profile proposal
+- [Catalogue R1](Catalogue/R1/profiles.yaml) — audited 28 geometry profiles
+- [R1 bindings and recipes](Catalogue/R1/bindings.yaml)
+- [R0 to R1 crosswalk](Catalogue/R1/migration.yaml)
+- [R1 audit](Catalogue/R1/audit.md)
+- [Planned visual qualification specimens](Catalogue/R1/specimens.yaml)
 
-This repository begins with specifications and a versioned visualization profile catalogue. No Swift implementation or released API is claimed.
+Design and catalogue work only. No Swift implementation, rendering qualification or released API is claimed.

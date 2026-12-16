@@ -1,0 +1,94 @@
+schema_version: 1
+revision: R1
+status: planned-not-run
+specimens:
+  - id: S01
+    profile: calendar.month-grid
+    mode: structure
+    acceptance: "2026-12; Monday start; compact editorial month; all labels correct."
+    state: not-run
+  - id: S02
+    profile: calendar.month-grid
+    mode: highlight
+    acceptance: "2026-12; supplied 7–9 and 24–26 December; stable cell geometry."
+    state: not-run
+  - id: S03
+    profile: calendar.month-grid
+    mode: annotation
+    acceptance: "2026-12; zero, one and several ordered symbols; bounded overflow."
+    state: not-run
+  - id: S04
+    profile: calendar.month-folio
+    mode: content
+    acceptance: "2026-12; varying text length and icon count; no clipping or unreadable shrink."
+    state: not-run
+  - id: S05
+    profile: calendar.year
+    mode: structure
+    acceptance: "Gregorian 2024 leap year; complete month decomposition."
+    state: not-run
+  - id: S06
+    profile: calendar.year-week-grid
+    mode: highlight
+    acceptance: "2026; ISO boundary weeks; 2025-12-29 belongs to ISO week 1 of 2026."
+    state: not-run
+  - id: S07
+    profile: calendar.year-day-matrix
+    mode: structure
+    acceptance: "February 2024 and 2025; nonexistent positions have no day identity."
+    state: not-run
+  - id: S08
+    profile: calendar.period-panels
+    mode: content
+    acceptance: "2026 quarter or year with one labelled graphic per month; declared fit."
+    state: not-run
+  - id: S09
+    profile: calendar.radial-year
+    mode: highlight
+    acceptance: "2026; equal-month and day-proportional variants; boundary consistency."
+    state: not-run
+  - id: S10
+    profile: clock.analog
+    mode: structure
+    acceptance: "Hour-only, minute-only and second-bearing values; missing precision is not invented."
+    state: not-run
+  - id: S11
+    profile: calendar.week-timetable
+    mode: content
+    acceptance: "Supplied overlapping entries; deterministic lanes, unchanged source times."
+    state: not-run
+  - id: S12
+    profile: calendar.day-hour-grid
+    mode: content
+    acceptance: "Nominal hour cells; DST gap/fold must not silently become elapsed positions."
+    state: not-run
+  - id: S13
+    profile: calendar.year-week-grid
+    mode: structure
+    acceptance: "Analytic binding fixture: missing versus zero; explicit legend; not yet admitted per host."
+    state: not-run
+  - id: S14
+    profile: calendar.month-folio
+    mode: content
+    acceptance: "Approved static small multiple; size budget and explicit fit/overflow."
+    state: not-run
+  - id: S15
+    profile: calendar.month-grid
+    mode: structure
+    acceptance: "Empty selections; explicit month; change host clock and time zone without date movement."
+    state: not-run
+  - id: S16
+    profile: calendar.month-grid
+    mode: structure
+    acceptance: "Sunday-start versus Monday-start; week labels retain explicit identity."
+    state: not-run
+  - id: S17
+    profile: calendar.day-folio
+    mode: content
+    acceptance: "Long label, RTL label and missing font; explicit bounded layout or diagnostic."
+    state: not-run
+  - id: S18
+    profile: calendar.year
+    mode: structure
+    acceptance: "Additional calendar with non-12-month year; qualification candidate, no support claim."
+    state: not-run

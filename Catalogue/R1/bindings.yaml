@@ -1,0 +1,33 @@
+schema_version: 1
+revision: R1
+status: candidate
+rules:
+  - "Bindings are independent of geometry; the host must admit the required capability."
+  - "Numeric encoding requires explicit scale, reduction and missing-value policy."
+  - "Small multiples require content mode, explicit size and approved static scene content."
+  - "Composition cannot introduce interaction or an implicit clock."
+bindings:
+  - id: binding.coverage
+    title: "Coverage"
+    kind: highlight
+    contract: "Ranges or selected units; unique civil-day coverage, named any/all/count/fraction."
+  - id: binding.activity-heatmap
+    title: "Activity Heatmap"
+    kind: analytic
+    contract: "Date-anchored values and explicit color scale; missing distinct from zero."
+  - id: binding.metric
+    title: "Metric Encoding"
+    kind: analytic
+    contract: "Declared measure, aggregation, scale, unit and optional numeric label."
+  - id: binding.category
+    title: "Category Encoding"
+    kind: analytic
+    contract: "Explicit category mapping, legend and conflict policy."
+  - id: recipe.small-multiples
+    title: "Calendar Small Multiples"
+    kind: composition
+    contract: "Approved static chart or graphic in each explicitly content-capable cell."
+  - id: recipe.comparison
+    title: "Calendar Comparison"
+    kind: composition
+    contract: "Comparable period panels with aligned semantic scope, scale and labels."

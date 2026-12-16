@@ -1,0 +1,231 @@
+schema_version: 1
+revision: R1
+status: audited-design-candidate
+profile_count: 28
+layout_kernels: ["period-grid","period-strip","period-facets","civil-time-lanes","agenda-flow","cyclic-layout"]
+content_modes: ["structure","highlight","annotation","content"]
+profiles:
+  - id: calendar.day-card
+    title: "Day Card"
+    layout: period-grid
+    temporal_context: day
+    anchor: day
+    modes: ["structure","highlight","annotation"]
+    priority: core
+    note: "Single date as typographic card, date badge or tear-off leaf."
+  - id: calendar.day-folio
+    title: "Day Folio"
+    layout: period-grid
+    temporal_context: day
+    anchor: day
+    modes: ["structure","highlight","annotation","content"]
+    priority: next
+    note: "Large date header and bounded editorial body."
+  - id: calendar.week-strip
+    title: "Week Strip"
+    layout: period-strip
+    temporal_context: week
+    anchor: day
+    modes: ["structure","highlight","annotation"]
+    priority: core
+    note: "Seven day positions under admitted week rules; horizontal or vertical."
+  - id: calendar.week-grid
+    title: "Week Content Grid"
+    layout: period-grid
+    temporal_context: week
+    anchor: day
+    modes: ["structure","highlight","annotation","content"]
+    priority: next
+    note: "Generous day cells; no hourly position or resource lanes."
+  - id: calendar.month-grid
+    title: "Month Grid"
+    layout: period-grid
+    temporal_context: month
+    anchor: day
+    modes: ["structure","highlight","annotation"]
+    priority: core
+    note: "Compact weekday-aligned month with explicit filler policy."
+  - id: calendar.month-folio
+    title: "Month Content Grid"
+    layout: period-grid
+    temporal_context: month
+    anchor: day
+    modes: ["structure","highlight","annotation","content"]
+    priority: core
+    note: "Day header and measured body, with coherent row heights."
+  - id: calendar.month-list
+    title: "Month List"
+    layout: agenda-flow
+    temporal_context: month
+    anchor: day
+    modes: ["structure","highlight","annotation","content"]
+    priority: next
+    note: "Chronological day rows with bounded labels or bodies; no time axis."
+  - id: calendar.multi-month
+    title: "Multi-Month Calendar"
+    layout: period-facets
+    temporal_context: range-of-months
+    anchor: day
+    modes: ["structure","highlight","annotation"]
+    priority: core
+    note: "Repeated compact month grids with shared week rules and margins."
+  - id: calendar.quarter
+    title: "Quarter Calendar"
+    layout: period-facets
+    temporal_context: quarter
+    anchor: day
+    modes: ["structure","highlight","annotation"]
+    priority: core
+    note: "Quarter of compact month grids under explicit periodization."
+  - id: calendar.half-year
+    title: "Half-Year Calendar"
+    layout: period-facets
+    temporal_context: half-year
+    anchor: day
+    modes: ["structure","highlight","annotation"]
+    priority: next
+    note: "Only when the selected periodization defines half-years; no primitive required."
+  - id: calendar.year
+    title: "Year Overview"
+    layout: period-facets
+    temporal_context: year
+    anchor: day
+    modes: ["structure","highlight","annotation"]
+    priority: core
+    note: "Compact month grids; layout adapts to admitted month count."
+  - id: calendar.year-day-matrix
+    title: "Year Day Matrix"
+    layout: period-grid
+    temporal_context: year
+    anchor: day
+    modes: ["structure","highlight","annotation"]
+    priority: next
+    note: "Months on rows, ordinal day positions on columns; nonexistent days are padding."
+  - id: calendar.year-week-grid
+    title: "Year Week Grid"
+    layout: period-grid
+    temporal_context: year
+    anchor: day
+    modes: ["structure","highlight","annotation"]
+    priority: core
+    note: "Continuous week-aligned daily grid; boundary weeks explicit."
+  - id: calendar.multi-year
+    title: "Multi-Year Calendar"
+    layout: period-facets
+    temporal_context: range-of-years
+    anchor: day
+    modes: ["structure","highlight"]
+    priority: next
+    note: "Compact comparable year panels; no daily text or badge promise."
+  - id: calendar.period-strip
+    title: "Period Strip"
+    layout: period-strip
+    temporal_context: period-range
+    anchor: declared-period
+    modes: ["structure","highlight","annotation"]
+    priority: core
+    note: "One ordered sequence of days, weeks, months, quarters or years; e.g. a linear month."
+  - id: calendar.period-grid
+    title: "Coarse Period Grid"
+    layout: period-grid
+    temporal_context: period-range
+    anchor: declared-period
+    modes: ["structure","highlight","annotation"]
+    priority: next
+    note: "Overview with one cell per declared coarse unit rather than individual days."
+  - id: calendar.period-panels
+    title: "Period Content Panels"
+    layout: period-facets
+    temporal_context: period-range
+    anchor: declared-period
+    modes: ["structure","highlight","annotation","content"]
+    priority: next
+    note: "Large month, quarter or other coarse cells with independent bounded bodies."
+  - id: calendar.radial-year
+    title: "Year Wheel"
+    layout: cyclic-layout
+    temporal_context: year
+    anchor: month-or-day
+    modes: ["structure","highlight","annotation"]
+    priority: next
+    note: "Calendar sectors; equal units versus day-proportional angle explicitly declared."
+  - id: calendar.radial-week
+    title: "Week Wheel"
+    layout: cyclic-layout
+    temporal_context: week
+    anchor: day
+    modes: ["structure","highlight","annotation"]
+    priority: next
+    note: "Seven civil-day sectors; reserve bounded marker space."
+  - id: calendar.day-hour-grid
+    title: "Day Hour Grid"
+    layout: period-grid
+    temporal_context: day-or-nominal-day
+    anchor: hour
+    modes: ["structure","highlight","annotation","content"]
+    priority: next
+    note: "Discrete civil hour cells with optional static content; not an elapsed axis."
+  - id: calendar.day-agenda
+    title: "Day Agenda"
+    layout: civil-time-lanes
+    temporal_context: day-or-nominal-day
+    anchor: timed-entry
+    modes: ["content"]
+    priority: next
+    note: "Supplied within-day intervals; graphic overlap lanes only."
+  - id: calendar.week-timetable
+    title: "Week Timetable"
+    layout: civil-time-lanes
+    temporal_context: week
+    anchor: timed-entry
+    modes: ["content"]
+    priority: next
+    note: "Static dated or explicitly undated reference-week programme; never allocate slots."
+  - id: calendar.multi-day-agenda
+    title: "Multi-Day Programme"
+    layout: civil-time-lanes
+    temporal_context: range-of-days
+    anchor: timed-entry
+    modes: ["content"]
+    priority: next
+    note: "Static programme columns; finite window and pre-split cross-day facts."
+  - id: calendar.agenda-list
+    title: "Agenda List"
+    layout: agenda-flow
+    temporal_context: range-of-days
+    anchor: dated-or-timed-entry
+    modes: ["content"]
+    priority: next
+    note: "Supplied dated or timed entries; chronological text flow."
+  - id: clock.day-cycle
+    title: "Day Cycle"
+    layout: cyclic-layout
+    temporal_context: nominal-day
+    anchor: time-or-time-range
+    modes: ["highlight","annotation"]
+    priority: next
+    note: "24-hour dial with supplied marks or ranges; not a timesheet or work allocator."
+  - id: clock.analog
+    title: "Analog Clock"
+    layout: cyclic-layout
+    temporal_context: time
+    anchor: time
+    modes: ["structure"]
+    priority: core
+    note: "One established civil time; sector or hands depending on supplied precision."
+  - id: clock.digital
+    title: "Digital Clock"
+    layout: agenda-flow
+    temporal_context: time
+    anchor: time
+    modes: ["structure"]
+    priority: core
+    note: "One established time, rendered only to supplied precision."
+  - id: clock.world
+    title: "World Clock"
+    layout: period-facets
+    temporal_context: local-time-set
+    anchor: local-time
+    modes: ["structure"]
+    priority: next
+    note: "Labelled explicitly supplied local times; no hidden conversion or live clock."

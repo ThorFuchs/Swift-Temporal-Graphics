@@ -1,0 +1,83 @@
+schema_version: 1
+from: R0
+to: R1
+source_count: 25
+target_profile_count: 28
+target_binding_and_recipe_count: 6
+mapping:
+  - from: calendar.day
+    to: ["calendar.day-card","calendar.day-folio"]
+    action: split
+  - from: calendar.week
+    to: ["calendar.week-strip","calendar.week-grid"]
+    action: split
+  - from: calendar.month
+    to: ["calendar.month-grid","calendar.month-folio","calendar.month-list"]
+    action: split
+  - from: calendar.multi-month
+    to: ["calendar.multi-month"]
+    action: retain
+  - from: calendar.quarter
+    to: ["calendar.quarter"]
+    action: retain
+  - from: calendar.half-year
+    to: ["calendar.half-year"]
+    action: retain-conditional
+  - from: calendar.year
+    to: ["calendar.year","calendar.year-day-matrix","calendar.year-week-grid"]
+    action: split
+  - from: calendar.multi-year
+    to: ["calendar.multi-year"]
+    action: retain
+  - from: calendar.period-strip
+    to: ["calendar.period-strip","calendar.period-grid","calendar.period-panels"]
+    action: split
+  - from: calendar.coverage
+    to: ["binding.coverage"]
+    action: reclassify
+  - from: calendar.activity-heatmap
+    to: ["binding.activity-heatmap"]
+    action: reclassify
+  - from: calendar.metric
+    to: ["binding.metric"]
+    action: reclassify
+  - from: calendar.category
+    to: ["binding.category"]
+    action: reclassify
+  - from: calendar.small-multiples
+    to: ["recipe.small-multiples"]
+    action: reclassify
+  - from: calendar.comparison
+    to: ["recipe.comparison"]
+    action: reclassify
+  - from: calendar.day-agenda
+    to: ["calendar.day-agenda"]
+    action: retain
+  - from: calendar.week-timetable
+    to: ["calendar.week-timetable"]
+    action: retain
+  - from: calendar.multi-day-agenda
+    to: ["calendar.multi-day-agenda"]
+    action: retain
+  - from: calendar.agenda-list
+    to: ["calendar.agenda-list"]
+    action: retain
+  - from: calendar.radial-year
+    to: ["calendar.radial-year"]
+    action: retain
+  - from: calendar.radial-week
+    to: ["calendar.radial-week"]
+    action: retain
+  - from: clock.day-cycle
+    to: ["clock.day-cycle"]
+    action: retain
+  - from: clock.analog
+    to: ["clock.analog"]
+    action: retain
+  - from: clock.digital
+    to: ["clock.digital"]
+    action: retain
+  - from: clock.world
+    to: ["clock.world"]
+    action: retain
+new_unmapped_profiles: ["calendar.day-hour-grid"]
