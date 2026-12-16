@@ -10,6 +10,27 @@ public struct ScopedCalendarObservance: Hashable, Sendable {
     public let event: CalendarObservance
 }
 
+/// Frozen editions, never a clock- or locale-driven "latest" alias.
+public enum CalendarPresetEdition: String, CaseIterable, Sendable {
+    case r1 = "R1"
+    case r2 = "R2"
+
+    fileprivate var revision: String {
+        switch self {
+        case .r1: "observance-r1-2024-2028-v1"
+        case .r2: "observance-r2-2024-2028-v1"
+        }
+    }
+
+    fileprivate var presetIDs: [String] {
+        let baseline = ["de-national","de-by-statewide","gb-england-wales","gb-scotland","gb-northern-ireland","fr-national","us-federal-regular"]
+        switch self {
+        case .r1: return baseline
+        case .r2: return baseline + ["at-national","ch-federal-only","ch-zh-cantonwide","it-national","se-national","no-national","dk-national","fi-national"]
+        }
+    }
+}
+
 /// One explicit immutable edition. R0's single-year API remains unchanged.
 public struct CalendarPresetSeries: Sendable {
     public let revision, asOf: String
@@ -23,15 +44,20 @@ public struct CalendarPresetSeries: Sendable {
         let years: [Int]
         let presetIDs: [String]
     }
+    /// Compatibility entry point: remains R1 even when newer editions exist.
     public static func bundled() throws -> Self {
+        try bundled(edition: .r1)
+    }
+
+    public static func bundled(edition: CalendarPresetEdition) throws -> Self {
         guard let directory = Bundle.module.url(forResource: "Resources", withExtension: nil)
         else { throw CalendarPresetError.invalidSnapshot }
-        let root = directory.appendingPathComponent("R1")
+        let root = directory.appendingPathComponent(edition.rawValue)
         let m = try JSONDecoder().decode(Manifest.self, from: Data(contentsOf: root.appendingPathComponent("manifest.json")))
         guard m.schemaVersion == 1, m.years == Array(2024...2028),
-              m.revision == "observance-r1-2024-2028-v1",
+              m.revision == edition.revision,
               m.asOf == "2026-12-16",
-              m.presetIDs == ["de-national","de-by-statewide","gb-england-wales","gb-scotland","gb-northern-ireland","fr-national","us-federal-regular"]
+              m.presetIDs == edition.presetIDs
         else { throw CalendarPresetError.invalidSnapshot }
         var values: [Int: CalendarPresetCatalog] = [:]
         for y in m.years {
@@ -46,7 +72,7 @@ public struct CalendarPresetSeries: Sendable {
         guard let first = values[2024] else { throw CalendarPresetError.invalidSnapshot }
         for c in values.values {
             for (p,q) in zip(first.presets,c.presets) {
-                guard p.country == q.country, p.subdivisions == q.subdivisions,
+                guard p.country == q.country, p.subdivisions == q.subdivisions, p.label == q.label,
                       p.coverage == q.coverage, p.kind == q.kind, p.language == q.language,
                       p.basis == q.basis, p.source == q.source
                 else { throw CalendarPresetError.invalidSnapshot }
