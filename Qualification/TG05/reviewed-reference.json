@@ -1,0 +1,250 @@
+{
+  "artifact_id": 16979723275,
+  "artifact_sha256": "1e79fbdc19ea51d478187e469c8b2f0f54e93b8eadc89e2acc1378c3e86c5556",
+  "raster_backend": "rsvg-convert version 2.63.4\n\nlibraries used:\n  cairo 1.18.6\n  pango 1.59.0\n  harfbuzz 15.2.0\n  fontconfig 2.18.4",
+  "reference_commit": "e1ebaf60b813b95b2ad679a754c7f3fb208fc1eb",
+  "reference_run": 49760090964,
+  "revision": "TG05-R3-reviewed-reference",
+  "specimens": {
+    "edge-four-rows": {
+      "height": 480,
+      "rgba_sha256": "839ec57e345ad354161a716247d890ebc0da21022877a0e09b4b787586a58789",
+      "svg_sha256": "fd9934d1cddd3e754212a274191b1747f706224f48b5e52680189e89f4a250e4",
+      "width": 800
+    },
+    "edge-german-print": {
+      "height": 794,
+      "rgba_sha256": "67d5c0cfa2914f629f3178976a75f4baa69265d63cd6f5804efea1ed117b6e6e",
+      "svg_sha256": "2a6339e0bff5a488128966b2329d6e42576df3f2e1d293964bf6dc3f1a65e904",
+      "width": 1123
+    },
+    "edge-leap-year": {
+      "height": 480,
+      "rgba_sha256": "18fb4fe66e7f78a343362ced5dbf3a4371c44f32efc7a05696f936593801c698",
+      "svg_sha256": "8b0d8def7f559f143c6d34b96c523240cd66ca86973fa361fe8ee96ca889525b",
+      "width": 800
+    },
+    "edge-six-rows": {
+      "height": 560,
+      "rgba_sha256": "92ae864b2f473cb856b994126d931bf7fd3d0584e956f4495c971eef994103a3",
+      "svg_sha256": "4dc91f97e0f30fd4e43575c4ca0d02a3c87a69e23d1b1f54b15ff1056202d4c1",
+      "width": 800
+    },
+    "edge-sunday-first": {
+      "height": 480,
+      "rgba_sha256": "6ecfaca5352315482204f52a1b2daa63c0196027df7966fa38e15193766cff9b",
+      "svg_sha256": "654d558e20794726da2e90b128f4c28401f33acb3ffc45d1e4f0bceaf6bcfb41",
+      "width": 800
+    },
+    "folio-annotation-botanical": {
+      "height": 590,
+      "rgba_sha256": "d75ac3a0234f6f2a7f6fb8674f0394baba54d178f98e9627736bd6f46af7e8bc",
+      "svg_sha256": "815dfafa9f649abc002946f67dddd3e5299cc2dcca695876de6cd86daaffe9bc",
+      "width": 800
+    },
+    "folio-annotation-editorial": {
+      "height": 590,
+      "rgba_sha256": "6ab1039dc67890e3f4e725d452b1068ff2fb790e793ee985398b058e6290deb0",
+      "svg_sha256": "bc185aad2301aaa3790daca2cd8bea20e0ef4a0f8a417fd48d5d5017f357e66d",
+      "width": 800
+    },
+    "folio-annotation-midnight": {
+      "height": 590,
+      "rgba_sha256": "39372e957f489da96c067f93858fca35c5d844e564397fcf410ac21a56ca14fb",
+      "svg_sha256": "a3fdc497b1af77fcb8364ea07105a0bca3a45a64150a67cf18e5a3e1ed35eee5",
+      "width": 800
+    },
+    "folio-annotation-modernist": {
+      "height": 590,
+      "rgba_sha256": "c8a612f21814a6fa61949bde0ea134d398d9d16b4eb978424429bf13aeb4f167",
+      "svg_sha256": "b01c67808c07b26bc499af8a5fb12078ebbffd79a951a367e8ad692c4e630048",
+      "width": 800
+    },
+    "folio-annotation-monochrome": {
+      "height": 590,
+      "rgba_sha256": "3338167d19b6588e1fdae2861f62a5f2fda92d132538cca162b6e2b0c8ac5480",
+      "svg_sha256": "5f5fd1aa123a8d80b71a63cc610fe2d5ed5a8ab215d5e7ed06aaa9887ca3aa61",
+      "width": 800
+    },
+    "folio-content-botanical": {
+      "height": 590,
+      "rgba_sha256": "58dac45db18052aafc0fd8824acb2194d16034f954778c8ee42f361a6147d117",
+      "svg_sha256": "49bb78807b0d28ce011212400da3dbf533db5224246118026eea66f5454fa9d8",
+      "width": 800
+    },
+    "folio-content-editorial": {
+      "height": 590,
+      "rgba_sha256": "219679c3c71b7f542eb621ff53198dc2abf8e6a3747012e16727bbbcfe31b018",
+      "svg_sha256": "20d73d213d0bb077c30fa2cb9951f4f8608265d0618e916bfc6102f13fb7c35a",
+      "width": 800
+    },
+    "folio-content-midnight": {
+      "height": 590,
+      "rgba_sha256": "01c22831c9af2a0e26e439e2729a576695a4ddf39b9572c732e64a5509285823",
+      "svg_sha256": "7fb71606e3c2dfb777928f61678a4ba4ff0e452d6f2ad13927fdd2f796296080",
+      "width": 800
+    },
+    "folio-content-modernist": {
+      "height": 590,
+      "rgba_sha256": "1efaffdc1c62814722e8752652d06d353031ee323cc8fae4a6dbd6563ce566ae",
+      "svg_sha256": "d46e3f1bb900c26498b914a9905a927f7577d2250bfa51ed9ab212600d5ca142",
+      "width": 800
+    },
+    "folio-content-monochrome": {
+      "height": 590,
+      "rgba_sha256": "b893c96e45d80a2eecfde32f22d52cd03ebeaad49f224c40ec796987d4d346fb",
+      "svg_sha256": "39ee9485a550d84d1be87f5afb8064ff70df217f030e27f27244538c8807e6c6",
+      "width": 800
+    },
+    "folio-highlight-botanical": {
+      "height": 590,
+      "rgba_sha256": "cdab14e60f4a6ebac4728d1467b9442fbf4d62a866fbd1611d0b14b920f9ad81",
+      "svg_sha256": "9a2bd1e6a7b497ad93ffb46ba85decdee88ce6f1c7c716391b5effe5887b38ba",
+      "width": 800
+    },
+    "folio-highlight-editorial": {
+      "height": 590,
+      "rgba_sha256": "54f869d89468b7f88e68a4f8ee04a47bfd8ef26cd561480e9fc32535c6b3a047",
+      "svg_sha256": "2432a1750d1d1a72cf832942739574968f8bd800e2b1d7c5c9ee0061648a2bec",
+      "width": 800
+    },
+    "folio-highlight-midnight": {
+      "height": 590,
+      "rgba_sha256": "003637b09caa719190eb09e690b8fc12814496db0ba101cb4985cab238ec2c33",
+      "svg_sha256": "732d962af0d9af076519e7ac9fe780903e2d610f12fa2c7e6ed85de6fea001c1",
+      "width": 800
+    },
+    "folio-highlight-modernist": {
+      "height": 590,
+      "rgba_sha256": "c2594d3fd00f08d1d95b0dfad4d0f166eab86b746481d196e70af58dd4d3fd91",
+      "svg_sha256": "aa8aba08c51e0759eef7176231d04d0be627a8c8b28705d645d9d96ece0b3337",
+      "width": 800
+    },
+    "folio-highlight-monochrome": {
+      "height": 590,
+      "rgba_sha256": "deeb93d021263fe14b41bf59ae0a7b5553ed1feaf946cadbc7c540eb57653113",
+      "svg_sha256": "d1b638a74829147caa537e1b88a658dc0b403cb4b91bd0a32e66b238c9af522f",
+      "width": 800
+    },
+    "folio-structure-botanical": {
+      "height": 590,
+      "rgba_sha256": "de003145523595dc234bc42872687a6bd59cc98e7aa79b046c618721954c3a6a",
+      "svg_sha256": "434225e0690f73c80c4e79c62234f04518d4fc13e1032e4d51258757c915c70a",
+      "width": 800
+    },
+    "folio-structure-editorial": {
+      "height": 590,
+      "rgba_sha256": "315a36d960bc5339c1d2420f03613d4726dca7a0dd72c847b1d3f52662cbf03c",
+      "svg_sha256": "c294b1233cbe354b935c34c08362a6939ce10408fe0aaed8e2a2de218d0d8e8e",
+      "width": 800
+    },
+    "folio-structure-midnight": {
+      "height": 590,
+      "rgba_sha256": "902a59caf216bf147239cdd40b97665683607501d99ff657bccf35008495da40",
+      "svg_sha256": "8a6806ba09cadeb7ad86a9463b954b0ec041b0d51a34d57a296e2f8b2647235c",
+      "width": 800
+    },
+    "folio-structure-modernist": {
+      "height": 590,
+      "rgba_sha256": "8e55ae65bd766ba0bfe2b084ca60283ecb258ca2b471f4690fef13451310e0fd",
+      "svg_sha256": "df41e8c11fc0d985ba181b0e25471b1d55d458388d8398a8e69d54bb468230ac",
+      "width": 800
+    },
+    "folio-structure-monochrome": {
+      "height": 590,
+      "rgba_sha256": "91fd69f7ffb55c3383347bf83cc023290cbce0fe634983dd189fc42029df5f28",
+      "svg_sha256": "0e83bf9f7deb58e78c1e6b111a4e3ee49f448c3fc457ab3ba3f8bd2c27ca12a5",
+      "width": 800
+    },
+    "grid-annotation-botanical": {
+      "height": 480,
+      "rgba_sha256": "56517f5c270b407a0a0376c23aa1089feab1c56491ff0fe80d994cd8bfff81f2",
+      "svg_sha256": "ac9919e22ca19c1c84759c95ce8a040a4163a08db343ad209983939c7049ef04",
+      "width": 800
+    },
+    "grid-annotation-editorial": {
+      "height": 480,
+      "rgba_sha256": "e238807bb8c17fe5418c439c18f3f61b9cfef4627571d573aa25d1717c3ffea3",
+      "svg_sha256": "e1e58e11ccec001a909b87a6797eef499a4cc4d6004263a4b86b1b5a52605c99",
+      "width": 800
+    },
+    "grid-annotation-midnight": {
+      "height": 480,
+      "rgba_sha256": "a2fce52d2515fc5f0aea68c4482c527b7cdeac615f36a8ad33bba601b9eda17e",
+      "svg_sha256": "5ddbcdf4eed0af3128ae37dd6b540d2b0f8d7742d576913e445229ac9b3780c0",
+      "width": 800
+    },
+    "grid-annotation-modernist": {
+      "height": 480,
+      "rgba_sha256": "18fc23bb06bbc495b9ece0825203cad4a0608fee287d652c4f5c60ef7bcb871c",
+      "svg_sha256": "e47acd44d851d94c9f3eb9077a8feea10589b1565a91420ed34e05c5a60afaac",
+      "width": 800
+    },
+    "grid-annotation-monochrome": {
+      "height": 480,
+      "rgba_sha256": "d37818994a75106538a37ae70b35f36a22b4b11281cae4e4ec5398cdf8262324",
+      "svg_sha256": "660908761d5012326e84b144bc0ca1207113ec4d87f77cc5427557000f49a31e",
+      "width": 800
+    },
+    "grid-highlight-botanical": {
+      "height": 480,
+      "rgba_sha256": "449f0b424b10e986d181dcdd30ade4e7c7a72ee07ac7cddd719bd92adcf0fce0",
+      "svg_sha256": "a26922b3fdd7ce6a82ada131300396b97d620b29fbfc043de13c1f2f830b748a",
+      "width": 800
+    },
+    "grid-highlight-editorial": {
+      "height": 480,
+      "rgba_sha256": "507b2c67b17da657c2db0519a0e41af2d29509dceab39665f6caa317ca584d95",
+      "svg_sha256": "fc99bb271e9f2957228da435fe373a73d8d78161ef1ab24c3afdaf7506a836df",
+      "width": 800
+    },
+    "grid-highlight-midnight": {
+      "height": 480,
+      "rgba_sha256": "ee78ad8e0597162e1eb567ec03d367d66ae76688e511bb8a242ee4f2f3fb1ea6",
+      "svg_sha256": "bf775769d6976434faed03aaad98120ffa6841b1b64ef65552068a8af2db2e3c",
+      "width": 800
+    },
+    "grid-highlight-modernist": {
+      "height": 480,
+      "rgba_sha256": "f9d8a779ee82c3d68dda032dea652cc355a00083b25cfec57643547dffd69270",
+      "svg_sha256": "1b312291394c2a530ceaccca11ab72db75d50d28289ebdccc5a60095a05a8bfb",
+      "width": 800
+    },
+    "grid-highlight-monochrome": {
+      "height": 480,
+      "rgba_sha256": "fd6989c872d496e9e2f0cd110bd5b4188f7244f97076c7871ebd641ce2c96ea7",
+      "svg_sha256": "2ba43a14cfc9038d0ca3c91dfc31abe1b65d355e76ecde0e5c5fe6c31f491684",
+      "width": 800
+    },
+    "grid-structure-botanical": {
+      "height": 480,
+      "rgba_sha256": "2b78db3d21c58fa82c9fb3f9901ebef4514ad05eb8937f244ae4b8d0386f41ba",
+      "svg_sha256": "ed54d0a9998143cdbc53f77fde72caf25a4a385cde2ea167f8d0cff6de331907",
+      "width": 800
+    },
+    "grid-structure-editorial": {
+      "height": 480,
+      "rgba_sha256": "5fedb66637d342041145a1817502cbf208c3eecf55b3d56bb92b8489035adada",
+      "svg_sha256": "dcc16b9b12c7f40ad408a27c56f10f412ee4b6724ca747fab20d9bf09a2a1996",
+      "width": 800
+    },
+    "grid-structure-midnight": {
+      "height": 480,
+      "rgba_sha256": "350f45a1cc927af6053ae23f36380f2411e69779e4a8975308161add83867ed5",
+      "svg_sha256": "67f9676a9750d65a90a69ba60c3f0fc21411cbce8eba19c5866b12314128c79f",
+      "width": 800
+    },
+    "grid-structure-modernist": {
+      "height": 480,
+      "rgba_sha256": "ba61ac34fb6af9a3433aef646202b1b585f7a8125f742a862689e6ca02fa66b8",
+      "svg_sha256": "db02ef4f1ec3245622b6ad9faf68ed8656ce1bd4c047184878f7ca86d17764c4",
+      "width": 800
+    },
+    "grid-structure-monochrome": {
+      "height": 480,
+      "rgba_sha256": "776dc26141ebadb544ddf981640fdd316bb540e326b75eff926906ccbaaeef03",
+      "svg_sha256": "bfc770e98cb5065910005b3a6a7f2241b51643b96cc1cec09cf800155d28328d",
+      "width": 800
+    }
+  }
+}

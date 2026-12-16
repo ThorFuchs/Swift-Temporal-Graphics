@@ -55,6 +55,9 @@ jobs:
               for i in range(0,len(encoded),4000):
                   print("VISUAL_WITNESS_CHUNK",name,i,encoded[i:i+4000])
           PY
+      - name: Reviewed TG05 SVG and decoded-pixel regression
+        if: runner.os == 'macOS'
+        run: python3 Qualification/TG05/pixel_baseline.py "$RUNNER_TEMP/tg05-native" Qualification/TG05/reviewed-reference.json
       - name: Upload native evidence (review candidate, not goldens)
         if: runner.os == 'macOS' && always() && steps.native.outcome == 'success'
         uses: actions/upload-artifact@v6.0.0
