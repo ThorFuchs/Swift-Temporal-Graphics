@@ -32,7 +32,7 @@ public struct AstroVisualModel: Sendable {
         self.tracks=tracks;self.headings=headings;self.marks=marks
     }
 }
-public enum AstroVisualError: Error, Equatable, Sendable { case invalidModel, overflow }
+public enum AstroVisualError: Error, Equatable, Sendable { case invalidModel, overflow, textOverflow(String) }
 
 /// Common typography and glyph component. Ink and typographic bounds are
 /// checked before placing any scene element. No guessed character widths.
@@ -55,7 +55,7 @@ private struct AstroSceneBuilder {
         let m=try measurer.measure(value,style:style)
         guard m.width.isFinite,m.ascent.isFinite,m.descent.isFinite,m.leadingOverhang.isFinite,
               m.width>=0,m.ascent>=0,m.descent>=0,m.leadingOverhang>=0,
-              m.width<=r.width+1e-8,m.ascent+m.descent<=r.height+1e-8 else { throw AstroVisualError.overflow }
+              m.width<=r.width+1e-8,m.ascent+m.descent<=r.height+1e-8 else { throw AstroVisualError.textOverflow(value) }
         let x=r.x+(center ? (r.width-m.width)/2 : 0)+m.leadingOverhang
         let baseline=r.y+(r.height-m.ascent-m.descent)/2+m.ascent
         elements.append(.init(role:role,anchor:anchor,primitive:.text(value,x:x,baseline:baseline,style:style)))
@@ -98,7 +98,7 @@ public struct AstroTrackRenderer: Sendable {
         let margin=l.margin, width=size.width-2*margin
         try b.text(model.title,in:Rect(x:margin,y:margin,width:width,height:f.space.xxl),size:f.type.title,role:.periodTitle,color:t.ink,display:true)
         try b.text(model.subtitle,in:Rect(x:margin,y:margin+f.space.xxl,width:width,height:f.space.lg),size:f.type.subtitle,role:.astroLegend,color:t.muted)
-        let widths:[Double]=[132,350,190,126,150,158,158]
+        let widths:[Double]=[132,334,190,142,150,158,158]
         var x=[margin]
         for w in widths { x.append(x.last!+w) }
         let top=l.headerHeight+margin
