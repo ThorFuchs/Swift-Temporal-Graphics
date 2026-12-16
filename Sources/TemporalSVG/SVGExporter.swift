@@ -36,6 +36,10 @@ public enum SVGExporter {
                 let dd = d < 10 ? "0\(d)" : String(d)
                 tag += " data-date=\"\(y)-\(mm)-\(dd)\""
             }
+            if let date = element.anchor, case let .month(y,m) = date.granule {
+                let mm = m < 10 ? "0\(m)" : String(m)
+                tag += " data-month=\"\(y)-\(mm)\""
+            }
             if let label = element.accessibilityLabel { tag += " aria-label=\"\(escape(label))\"" }
             switch element.primitive {
             case let .rect(r,fill,stroke,width,radius):

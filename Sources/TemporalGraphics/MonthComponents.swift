@@ -27,12 +27,12 @@ struct MonthComponents {
         return SceneElement(role:role,anchor:anchor,primitive:.text(value,x:x,baseline:box.y+metrics.ascent,style:style))
     }
     /// One supplied marker maps to one distinct geometry, not only a color.
-    func annotation(_ mark: AnnotationMark,at box: Rect,ordinal: Int,count: Int,anchor: CivilDate) throws -> SceneElement {
-        let r = f.space.xs
+    func annotation(_ mark: AnnotationMark,at box: Rect,ordinal: Int,count: Int,anchor: CivilDate,compact: Bool = false) throws -> SceneElement {
+        let r = compact ? f.space.xs/2 : f.space.xs
         let span = Double(count)*2*r + Double(count-1)*f.space.xs
         let x = box.x + (box.width-span)/2 + r + Double(ordinal)*(2*r+f.space.xs)
-        let y = box.y + box.height - f.space.sm - r
-        guard count > 0, span <= box.width-2*f.layout.contentInset else { throw GraphicsError.annotationOverflow }
+        let y = box.y + box.height - (compact ? f.space.xs : f.space.sm) - r
+        guard count > 0, span <= box.width-2*(compact ? f.space.xs : f.layout.contentInset) else { throw GraphicsError.annotationOverflow }
         let primitive: Primitive
         let role: ComponentRole
         func point(_ dx: Double,_ dy: Double) -> Point { Point(x:x+dx,y:y+dy) }
@@ -45,7 +45,7 @@ struct MonthComponents {
             primitive = .polygon([point(0,-r),point(r,0),point(0,r),point(-r,0)],fill:theme.warm)
         case .secondary:
             role = .annotationGlyph
-            let t = f.stroke.normal
+            let t = compact ? min(f.stroke.normal,r/2) : f.stroke.normal
             primitive = .polygon([point(-t,-r),point(t,-r),point(t,-t),point(r,-t),
                 point(r,t),point(t,t),point(t,r),point(-t,r),point(-t,t),point(-r,t),
                 point(-r,-t),point(-t,-t)],fill:theme.secondary)
