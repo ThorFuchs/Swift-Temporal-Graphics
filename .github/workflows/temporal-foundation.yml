@@ -1,7 +1,7 @@
 name: Temporal Foundation
 on:
   push:
-    branches: [main, "work/tg04-*", "work/tg05-*"]
+    branches: [main, "work/tg04-*", "work/tg05-*", "work/tg06-*", "work/tg07-*", "work/tg08-*", "work/astro-*"]
   pull_request:
 permissions:
   contents: read
@@ -24,6 +24,14 @@ jobs:
       - run: python3 Qualification/ObservanceR2/verify.py
       - run: node Atlas/A0/generate.mjs --check
       - run: python3 Qualification/TG05/qualify.py --fonts
+      - name: Independent Astro R0 reference fixture and registry qualification
+        run: python3 Qualification/AstroR0/verify.py
+      - name: Astro Unicode locked font coverage audit
+        run: python3 Qualification/AstroUnicode/audit_fonts.py
+      - name: Independent Astro catalog qualification
+        run: python3 Qualification/AstroCatalog/verify.py
+      - name: Independent Astro solar ingress qualification
+        run: python3 Qualification/AstroSolar/verify.py
       - name: Native CoreText specimens and independent geometry qualification
         id: native
         if: runner.os == 'macOS'
@@ -67,4 +75,118 @@ jobs:
         with:
           name: TG05-Native-Visual-Candidate
           path: ${{ runner.temp }}/tg05-native/
+          if-no-files-found: error
+      - name: Native month-facet specimens and independent geometry qualification
+        id: facets
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          swift run -c release temporal-facet-specimens "$RUNNER_TEMP/tg06-native"
+          swift run -c release temporal-facet-specimens "$RUNNER_TEMP/tg06-replay"
+          diff -r "$RUNNER_TEMP/tg06-native" "$RUNNER_TEMP/tg06-replay"
+          python3 Qualification/TG06/qualify.py "$RUNNER_TEMP/tg06-native"
+      - name: Independent month-facet PNG qualification
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/tg06-native"
+          rsvg-convert --version > raster-backend.txt
+          mkdir PNG
+          for svg in SVG/*.svg; do
+            rsvg-convert "$svg" -o "PNG/$(basename "$svg" .svg).png"
+          done
+          python3 "$GITHUB_WORKSPACE/Qualification/TG06/qualify.py" --raster "$PWD"
+      - name: Upload month-facet visual candidate
+        if: runner.os == 'macOS' && always() && steps.facets.outcome == 'success'
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: TG06-Month-Facet-Candidate
+          path: ${{ runner.temp }}/tg06-native/
+          if-no-files-found: error
+      - name: Native day/week localized specimens and independent geometry qualification
+        id: dayweek
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          swift run -c release temporal-day-week-specimens "$RUNNER_TEMP/tg07-native"
+          swift run -c release temporal-day-week-specimens "$RUNNER_TEMP/tg07-replay"
+          diff -r "$RUNNER_TEMP/tg07-native" "$RUNNER_TEMP/tg07-replay"
+          python3 Qualification/TG07/qualify.py "$RUNNER_TEMP/tg07-native"
+      - name: Independent day/week PNG qualification
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/tg07-native"
+          rsvg-convert --version > raster-backend.txt
+          mkdir PNG
+          for svg in SVG/*.svg; do
+            rsvg-convert "$svg" -o "PNG/$(basename "$svg" .svg).png"
+          done
+          python3 "$GITHUB_WORKSPACE/Qualification/TG07/qualify.py" --raster "$PWD"
+      - name: Upload localized day/week visual candidate
+        if: runner.os == 'macOS' && always() && steps.dayweek.outcome == 'success'
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: TG07-Day-Week-Candidate
+          path: ${{ runner.temp }}/tg07-native/
+          if-no-files-found: error
+
+      - name: Native fiscal specimens and independent geometry qualification
+        id: fiscal
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          swift run -c release temporal-fiscal-specimens "$RUNNER_TEMP/tg08-native"
+          swift run -c release temporal-fiscal-specimens "$RUNNER_TEMP/tg08-replay"
+          diff -r "$RUNNER_TEMP/tg08-native" "$RUNNER_TEMP/tg08-replay"
+          python3 Qualification/TG08/qualify.py "$RUNNER_TEMP/tg08-native"
+      - name: Independent fiscal PNG qualification
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/tg08-native"
+          rsvg-convert --version > raster-backend.txt
+          mkdir PNG
+          for svg in SVG/*.svg; do
+            rsvg-convert "$svg" -o "PNG/$(basename "$svg" .svg).png"
+          done
+          python3 "$GITHUB_WORKSPACE/Qualification/TG08/qualify.py" --raster "$PWD"
+      - name: Upload fiscal visual candidate
+        if: runner.os == 'macOS' && always() && steps.fiscal.outcome == 'success'
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: TG08-Fiscal-Candidate
+          path: ${{ runner.temp }}/tg08-native/
+          if-no-files-found: error
+
+      - name: Astro R2 independent symbol-font qualification
+        run: python3 Qualification/AstroR2/verify.py
+      - name: Astro R2 native outlined specimens and geometry qualification
+        if: runner.os == 'macOS'
+        id: astro
+        run: |
+          set -euo pipefail
+          swift run -c release temporal-astro-specimens "$RUNNER_TEMP/astro-r2"
+          swift run -c release temporal-astro-specimens "$RUNNER_TEMP/astro-replay"
+          diff -r "$RUNNER_TEMP/astro-r2" "$RUNNER_TEMP/astro-replay"
+          python3 Qualification/AstroR2/verify.py "$RUNNER_TEMP/astro-r2"
+      - name: Astro R2 independent SVG raster candidates
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/astro-r2"
+          rsvg-convert --version > raster-backend.txt
+          mkdir PNG
+          for svg in SVG/*.svg; do
+            rsvg-convert --format=png "$svg" -o "PNG/$(basename "$svg" .svg).png"
+          done
+      - name: Reviewed Astro R2 SVG and decoded-pixel regression
+        if: runner.os == 'macOS'
+        run: python3 Qualification/AstroR2/verify_visual_reference.py "$RUNNER_TEMP/astro-r2"
+      - name: Upload Astro R2 review candidate
+        if: runner.os == 'macOS' && always() && steps.astro.outcome == 'success'
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: Astro-R2-Native-Visual-Candidate
+          path: ${{ runner.temp }}/astro-r2/
           if-no-files-found: error

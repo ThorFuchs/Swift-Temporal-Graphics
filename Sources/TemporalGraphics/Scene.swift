@@ -38,7 +38,12 @@ public enum ComponentRole: String, Sendable {
     case cellSurface = "cell-surface", cellDivider = "cell-divider", dayNumber = "day-number"
     case highlightSingle = "highlight-single", highlightRange = "highlight-range"
     case annotationDot = "annotation-dot", annotationGlyph = "annotation-glyph", contentBody = "content-body"
-    case emptyPadding = "empty-padding"
+    case emptyPadding = "empty-padding", facetTitle = "facet-title"
+    case dateMonthLabel = "date-month-label", weekIdentity = "week-identity"
+    case astroTrackHeading = "astro-track-heading", astroMonthLabel = "astro-month-label"
+    case astroEventGlyph = "astro-event-glyph", astroEventLabel = "astro-event-label"
+    case astroEventDate = "astro-event-date", astroSourceTime = "astro-source-time"
+    case astroLegend = "astro-legend", astroTrackRule = "astro-track-rule"
 }
 public enum Primitive: Sendable {
     case rect(Rect,fill: String?,stroke: String?,strokeWidth: Double,radius: Double)
@@ -56,11 +61,20 @@ public struct SceneElement: Sendable {
         self.role = role; self.anchor = anchor; self.primitive = primitive; self.accessibilityLabel = accessibilityLabel
     }
 }
+/// Typed metadata; canonical fiscal identity is distinct from its displayed year.
+public struct FiscalSceneIdentity: Hashable, Sendable {
+    public let period: FiscalPeriod
+    public let naming: FiscalYearNaming
+    public init(period: FiscalPeriod,naming: FiscalYearNaming) {
+        self.period = period; self.naming = naming
+    }
+}
 public struct TemporalScene: Sendable {
     public let size: Size
     public let title: String
     public let elements: [SceneElement]
-    init(size: Size,title: String,elements: [SceneElement]) {
-        self.size = size; self.title = title; self.elements = elements
+    public let fiscalIdentity: FiscalSceneIdentity?
+    init(size: Size,title: String,elements: [SceneElement],fiscalIdentity: FiscalSceneIdentity? = nil) {
+        self.size = size; self.title = title; self.elements = elements; self.fiscalIdentity = fiscalIdentity
     }
 }

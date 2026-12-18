@@ -38,3 +38,15 @@ Native Swift temporal visualization for documents, publications and presentation
 
 - [Font lock, visual matrix and qualification contract](Design/TG05-Native-Visual-Qualification.md)
 - Run `swift run -c release temporal-specimens /path/to/empty/output` on macOS to generate actual locked-font outlined SVG specimens. The CI retains native render and raster/PDF review artifacts; no accepted visual goldens are implied.
+
+## Native month-facet candidate (TG06)
+
+- [TG05 reviewed F0 regression reference](Qualification/TG05/Reference-review.md) — 40 retained PNGs and a screen PDF proof.
+- [TG06 month-facet implementation contract](Design/TG06-Month-Facets.md) — native multi-month, quarter, Gregorian half-year and year profiles.
+- Run `swift run -c release temporal-facet-specimens /path/to/empty/output` on macOS for the 63-specimen candidate matrix.
+
+## Native day/week candidate (TG07)
+
+- [TG07 day/week and Gregorian localization contract](Design/TG07-Day-Week.md). Four day/week profiles, four bounded locale candidates; ISO week and display week remain separate.
+- Run `swift run -c release temporal-day-week-specimens /path/to/empty/output` on macOS for the 91-specimen candidate matrix.
+- TG08: explicitly configured Gregorian fiscal periodization; RTL and other calendar systems deferred.

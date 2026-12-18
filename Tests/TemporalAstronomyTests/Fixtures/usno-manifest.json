@@ -1,0 +1,28 @@
+{
+  "fixtures": [
+    {
+      "file": "usno-moon-2026.json",
+      "kind": "lunarPhases",
+      "year": 2026,
+      "apiVersion": "4.0.1",
+      "retrievedOn": "2026-12-16",
+      "representation": "transcribedReferenceFixture",
+      "sha256": "4732182fad44c91fc82564481b0a5f33efbd89b422236d3fc3bd874cc82fc4fc",
+      "queryURL": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026",
+      "tableURL": "https://aa.usno.navy.mil/calculated/moon/phases?year=2026",
+      "reportedScale": "universalTimeUnspecified"
+    },
+    {
+      "file": "usno-orbit-2026.json",
+      "kind": "earthOrbit",
+      "year": 2026,
+      "apiVersion": "4.0.1",
+      "retrievedOn": "2026-12-16",
+      "representation": "transcribedReferenceFixture",
+      "sha256": "990d70435ed2efe7839cb9eead71956104253b0abc65dc8e799ea98ae812f586",
+      "queryURL": "https://aa.usno.navy.mil/api/seasons?year=2026",
+      "tableURL": "https://aa.usno.navy.mil/calculated/seasons?dst=false&submit=Get+Data&tz=0.00&tz_label=false&tz_sign=-1&year=2026",
+      "reportedScale": "universalTimeUnspecified"
+    }
+  ]
+}

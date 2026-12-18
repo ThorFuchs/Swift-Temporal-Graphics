@@ -127,6 +127,15 @@ public struct CalendarBridge: Sendable {
         f.setLocalizedDateFormatFromTemplate("MMMM yyyy")
         return f.string(from:try dayCarrier(first,in:c))
     }
+    /// Locale-specific standalone month name, never a temporal identity.
+    public func monthName(_ month: CivilDate) throws -> String {
+        guard let first = try days(in:month).first else { throw CalendarBridgeError.unsupportedDate }
+        let c = structural
+        let f = DateFormatter()
+        f.locale = Locale(identifier:localeIdentifier); f.calendar = c; f.timeZone = c.timeZone
+        f.setLocalizedDateFormatFromTemplate("LLLL")
+        return f.string(from:try dayCarrier(first,in:c))
+    }
     public func weekdayLabels() -> [String] {
         let f = DateFormatter()
         f.locale = Locale(identifier:localeIdentifier); f.calendar = structural; f.timeZone = structural.timeZone
@@ -147,5 +156,42 @@ public struct CalendarBridge: Sendable {
               try civilDay(bounds.start,in:c) == day
         else { throw CalendarBridgeError.unsupportedDate }
         return bounds
+    }
+}
+
+
+extension CalendarBridge {
+    /// Structural UTC carrier, Gregorian calendar, caller-supplied locale.
+    /// No system-current calendar, locale or time zone participates.
+    public func dayLabels(_ day: CivilDate) throws -> CivilDayLabels {
+        let c = structural
+        let date = try dayCarrier(day,in:c)
+        let f = DateFormatter()
+        f.locale = Locale(identifier:localeIdentifier); f.calendar = c; f.timeZone = c.timeZone
+        func format(_ skeleton: String) -> String {
+            f.setLocalizedDateFormatFromTemplate(skeleton)
+            return f.string(from:date)
+        }
+        return CivilDayLabels(number:format("d"),weekdayShort:format("EEE"),
+                              weekdayLong:format("EEEE"),monthShort:format("LLL"),
+                              monthYear:format("MMMM yyyy"),fullDate:format("EEEE d MMMM yyyy"))
+    }
+
+    /// The two inclusive civil days are formatted, not interpreted as an
+    /// elapsed duration. DateIntervalFormatter supplies locale-specific grammar.
+    public func dayRangeTitle(first: CivilDate,last: CivilDate) throws -> String {
+        guard !(try last.precedes(first)) else { throw TemporalValueError.reversedRange }
+        let c = structural
+        let f = DateIntervalFormatter()
+        f.locale = Locale(identifier:localeIdentifier); f.calendar = c; f.timeZone = c.timeZone
+        f.dateTemplate = "yMMMd"
+        return f.string(from:try dayCarrier(first,in:c),to:try dayCarrier(last,in:c))
+    }
+
+    /// Optional locale weekend query, separate from displayFirstWeekday and
+    /// ISO-week attribution. A caller chooses whether it affects styling.
+    public func isLocaleWeekend(_ day: CivilDate) throws -> Bool {
+        let c = structural
+        return c.isDateInWeekend(try dayCarrier(day,in:c))
     }
 }

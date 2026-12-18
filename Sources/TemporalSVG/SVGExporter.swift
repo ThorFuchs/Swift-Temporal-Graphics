@@ -26,7 +26,18 @@ public enum SVGExporter {
     static func serialize(_ scene: TemporalScene,
                           text: (String,Double,Double,TextStyle,String) throws -> String) rethrows -> String {
         let w = scene.size.width, h = scene.size.height
-        var lines = ["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\(w)\" height=\"\(h)\" viewBox=\"0 0 \(w) \(h)\" role=\"img\">",
+        var fiscalAttributes = ""
+        if let fiscal = scene.fiscalIdentity {
+            let period = fiscal.period, year = period.fiscalYear
+            fiscalAttributes = " data-fiscal-start-month=\"\(year.calendar.startMonth)\"" +
+                " data-fiscal-start-year=\"\(year.startYear)\"" +
+                " data-fiscal-end-year=\"\(year.endYear)\"" +
+                " data-fiscal-year-naming=\"\(fiscal.naming.rawValue)\"" +
+                " data-fiscal-label-year=\"\(year.labelYear(fiscal.naming))\"" +
+                " data-fiscal-period=\"\(period.kind.rawValue)\"" +
+                " data-fiscal-period-index=\"\(period.index)\""
+        }
+        var lines = ["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\(w)\" height=\"\(h)\" viewBox=\"0 0 \(w) \(h)\" role=\"img\"\(fiscalAttributes)>",
                      "<title>\(escape(scene.title))</title>"]
         for element in scene.elements {
             let role = element.role.rawValue
@@ -35,6 +46,14 @@ public enum SVGExporter {
                 let mm = m < 10 ? "0\(m)" : String(m)
                 let dd = d < 10 ? "0\(d)" : String(d)
                 tag += " data-date=\"\(y)-\(mm)-\(dd)\""
+            }
+            if let date = element.anchor, case let .month(y,m) = date.granule {
+                let mm = m < 10 ? "0\(m)" : String(m)
+                tag += " data-month=\"\(y)-\(mm)\""
+            }
+            if let date = element.anchor, case let .week(y,w) = date.granule {
+                let ww = w < 10 ? "0\(w)" : String(w)
+                tag += " data-iso-week=\"\(y)-W\(ww)\""
             }
             if let label = element.accessibilityLabel { tag += " aria-label=\"\(escape(label))\"" }
             switch element.primitive {
