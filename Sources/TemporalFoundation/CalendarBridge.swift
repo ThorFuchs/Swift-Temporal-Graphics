@@ -127,6 +127,15 @@ public struct CalendarBridge: Sendable {
         f.setLocalizedDateFormatFromTemplate("MMMM yyyy")
         return f.string(from:try dayCarrier(first,in:c))
     }
+    /// Locale-specific standalone month name, never a temporal identity.
+    public func monthName(_ month: CivilDate) throws -> String {
+        guard let first = try days(in:month).first else { throw CalendarBridgeError.unsupportedDate }
+        let c = structural
+        let f = DateFormatter()
+        f.locale = Locale(identifier:localeIdentifier); f.calendar = c; f.timeZone = c.timeZone
+        f.setLocalizedDateFormatFromTemplate("LLLL")
+        return f.string(from:try dayCarrier(first,in:c))
+    }
     public func weekdayLabels() -> [String] {
         let f = DateFormatter()
         f.locale = Locale(identifier:localeIdentifier); f.calendar = structural; f.timeZone = structural.timeZone
@@ -149,3 +158,4 @@ public struct CalendarBridge: Sendable {
         return bounds
     }
 }
+

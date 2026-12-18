@@ -1,7 +1,7 @@
 name: Temporal Foundation
 on:
   push:
-    branches: [main, "work/tg04-*", "work/tg05-*"]
+    branches: [main, "work/tg04-*", "work/tg05-*", "work/tg06-*"]
   pull_request:
 permissions:
   contents: read
@@ -64,4 +64,31 @@ jobs:
         with:
           name: TG05-Native-Visual-Candidate
           path: ${{ runner.temp }}/tg05-native/
+          if-no-files-found: error
+      - name: Native month-facet specimens and independent geometry qualification
+        id: facets
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          swift run -c release temporal-facet-specimens "$RUNNER_TEMP/tg06-native"
+          swift run -c release temporal-facet-specimens "$RUNNER_TEMP/tg06-replay"
+          diff -r "$RUNNER_TEMP/tg06-native" "$RUNNER_TEMP/tg06-replay"
+          python3 Qualification/TG06/qualify.py "$RUNNER_TEMP/tg06-native"
+      - name: Independent month-facet PNG qualification
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/tg06-native"
+          rsvg-convert --version > raster-backend.txt
+          mkdir PNG
+          for svg in SVG/*.svg; do
+            rsvg-convert "$svg" -o "PNG/$(basename "$svg" .svg).png"
+          done
+          python3 "$GITHUB_WORKSPACE/Qualification/TG06/qualify.py" --raster "$PWD"
+      - name: Upload month-facet visual candidate
+        if: runner.os == 'macOS' && always() && steps.facets.outcome == 'success'
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: TG06-Month-Facet-Candidate
+          path: ${{ runner.temp }}/tg06-native/
           if-no-files-found: error
