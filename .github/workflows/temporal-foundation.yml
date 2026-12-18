@@ -10,12 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Swift-DiagramKit and Swift-VectorKit need Swift 6.4 tools: macOS runs on
-        # the family's Xcode 27 runner, like the other diagram packages.
-        os: [xcode-27, ubuntu-24.04]
+        os: [macos-15, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
-    env:
-      DEVELOPER_DIR: ${{ matrix.os == 'xcode-27' && '/Applications/Xcode_27.2.app/Contents/Developer' || '' }}
     steps:
       - uses: actions/checkout@v6.0.3
         with:
