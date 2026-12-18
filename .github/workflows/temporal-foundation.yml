@@ -156,3 +156,34 @@ jobs:
           path: ${{ runner.temp }}/tg08-native/
           if-no-files-found: error
 
+      - name: Astro R2 independent symbol-font qualification
+        run: python3 Qualification/AstroR2/verify.py
+      - name: Astro R2 native outlined specimens and geometry qualification
+        if: runner.os == 'macOS'
+        id: astro
+        run: |
+          set -euo pipefail
+          swift run -c release temporal-astro-specimens "$RUNNER_TEMP/astro-r2"
+          swift run -c release temporal-astro-specimens "$RUNNER_TEMP/astro-replay"
+          diff -r "$RUNNER_TEMP/astro-r2" "$RUNNER_TEMP/astro-replay"
+          python3 Qualification/AstroR2/verify.py "$RUNNER_TEMP/astro-r2"
+      - name: Astro R2 independent SVG raster candidates
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/astro-r2"
+          rsvg-convert --version > raster-backend.txt
+          mkdir PNG
+          for svg in SVG/*.svg; do
+            rsvg-convert --format=png "$svg" -o "PNG/$(basename "$svg" .svg).png"
+          done
+      - name: Reviewed Astro R2 SVG and decoded-pixel regression
+        if: runner.os == 'macOS'
+        run: python3 Qualification/AstroR2/verify_visual_reference.py "$RUNNER_TEMP/astro-r2"
+      - name: Upload Astro R2 review candidate
+        if: runner.os == 'macOS' && always() && steps.astro.outcome == 'success'
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: Astro-R2-Native-Visual-Candidate
+          path: ${{ runner.temp }}/astro-r2/
+          if-no-files-found: error

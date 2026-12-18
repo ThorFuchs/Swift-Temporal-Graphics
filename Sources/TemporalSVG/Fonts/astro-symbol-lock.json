@@ -1,0 +1,28 @@
+{
+  "bytes": 19132,
+  "file": "TemporalAstroSymbols-Regular.ttf",
+  "postScriptName": "TemporalAstroSymbols-Regular",
+  "scalars": [
+    "U+25CB",
+    "U+25CF",
+    "U+25D0",
+    "U+25D1",
+    "U+2648",
+    "U+2649",
+    "U+264A",
+    "U+264B",
+    "U+264C",
+    "U+264D",
+    "U+264E",
+    "U+264F",
+    "U+2650",
+    "U+2651",
+    "U+2652",
+    "U+2653"
+  ],
+  "schemaVersion": 1,
+  "sha256": "1e2d277752718b3e378dd14cf3ecb56b4f0b3be26466d00f65530f2997c30c6e",
+  "sourceSHA256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+  "subsetTool": "fontTools 4.61.1",
+  "version": "DejaVu Sans 2.37 subset R2"
+}

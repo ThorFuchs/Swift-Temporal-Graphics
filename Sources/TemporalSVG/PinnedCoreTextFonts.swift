@@ -34,8 +34,14 @@ public struct PinnedCoreTextFonts: TextMeasurer {
         let name,hash: String
     }
     private let sans,serif: Face
+    private let astronomy: Face?
+    private struct AstroLock: Decodable {
+        let schemaVersion,bytes: Int
+        let file,postScriptName,sha256: String
+        let scalars: [String]
+    }
 
-    public static func bundled() throws -> Self {
+    public static func bundled(includeAstronomySymbols: Bool = false) throws -> Self {
         guard let directory = Bundle.module.url(forResource:"Fonts",withExtension:nil)
         else { throw FontQualificationError.missingResource }
         let lock = try JSONDecoder().decode(Lock.self,from:Data(contentsOf:directory.appendingPathComponent("font-lock.json")))
@@ -51,10 +57,27 @@ public struct PinnedCoreTextFonts: TextMeasurer {
                   let actual = font.postScriptName, actual as String == name else { throw FontQualificationError.invalidFont }
             return Face(name:name,data:data,hash:hash)
         }
-        return try Self(sans:load("sans","NotoSans-Regular"),serif:load("serif","NotoSerif-Regular"))
+        var astro: Face?
+        if includeAstronomySymbols {
+            let item = try JSONDecoder().decode(AstroLock.self,from:Data(contentsOf:directory.appendingPathComponent("astro-symbol-lock.json")))
+            let expected = "1e2d277752718b3e378dd14cf3ecb56b4f0b3be26466d00f65530f2997c30c6e"
+            guard item.schemaVersion == 1,item.file == "TemporalAstroSymbols-Regular.ttf",
+                  item.postScriptName == "TemporalAstroSymbols-Regular",item.sha256 == expected,item.bytes == 19132,item.scalars.count == 16
+            else { throw FontQualificationError.invalidLock }
+            let data = try Data(contentsOf:directory.appendingPathComponent(item.file))
+            let hash = SHA256.hash(data:data).map{String(format:"%02x",$0)}.joined()
+            guard hash == expected,data.count == item.bytes else { throw FontQualificationError.hashMismatch }
+            guard let source = CGDataProvider(data:data as CFData),let font = CGFont(source),
+                  let name = font.postScriptName,name as String == item.postScriptName else { throw FontQualificationError.invalidFont }
+            astro = Face(name:item.postScriptName,data:data,hash:hash)
+        }
+        return try Self(sans:load("sans","NotoSans-Regular"),serif:load("serif","NotoSerif-Regular"),astronomy:astro)
     }
 
     private func shape(_ text: String,style: TextStyle) throws -> Shape {
+        if style.fontFamily == "Temporal Astro Symbols" {
+            return try shapeAstronomy(text,style:style)
+        }
         let face: Face
         switch style.fontFamily {
         case "Noto Sans, Arial, sans-serif": face = sans
@@ -115,6 +138,30 @@ public struct PinnedCoreTextFonts: TextMeasurer {
                                   descent:max(Double(descent),-Double(bounds.minY)),leadingOverhang:left)
         guard [metrics.width,metrics.ascent,metrics.descent,metrics.leadingOverhang].allSatisfy({$0.isFinite && $0 >= 0}),
               [bounds.minX,bounds.minY,bounds.maxX,bounds.maxY].allSatisfy({$0.isFinite})
+        else { throw FontQualificationError.invalidMetrics }
+        return Shape(metrics:metrics,path:path,name:face.name,hash:face.hash)
+    }
+
+    /// Only admitted single BMP scalars, directly mapped through the pinned
+    /// face. No CTLine fallback, emoji substitution or platform icon assets.
+    private func shapeAstronomy(_ text: String,style: TextStyle) throws -> Shape {
+        guard let face=astronomy, style.size.isFinite,style.size>0,style.size<=1_000,
+              text.utf16.count==1,var code=text.utf16.first,
+              [0x25CB,0x25CF,0x25D0,0x25D1].contains(Int(code)) || (0x2648...0x2653).contains(Int(code)),
+              let source=CGDataProvider(data:face.data as CFData),let graphics=CGFont(source)
+        else { throw FontQualificationError.unadmittedGlyphRun }
+        let font=CTFontCreateWithGraphicsFont(graphics,CGFloat(style.size),nil,nil)
+        var glyph: CGGlyph=0
+        guard CTFontGetGlyphsForCharacters(font,&code,&glyph,1),glyph != 0,
+              let path=CTFontCreatePathForGlyph(font,glyph,nil),!path.isEmpty
+        else { throw FontQualificationError.missingOutline }
+        let advance=CTFontGetAdvancesForGlyphs(font,.horizontal,&glyph,nil,1)
+        let bounds=path.boundingBoxOfPath
+        let left=max(0,-Double(bounds.minX))
+        let metrics=TextMetrics(width:max(advance,Double(bounds.maxX))+left,
+                                ascent:max(Double(CTFontGetAscent(font)),Double(bounds.maxY)),
+                                descent:max(Double(CTFontGetDescent(font)),-Double(bounds.minY)),leadingOverhang:left)
+        guard [metrics.width,metrics.ascent,metrics.descent,metrics.leadingOverhang].allSatisfy({$0.isFinite && $0>=0})
         else { throw FontQualificationError.invalidMetrics }
         return Shape(metrics:metrics,path:path,name:face.name,hash:face.hash)
     }
