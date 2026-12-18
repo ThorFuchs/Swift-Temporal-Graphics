@@ -21,7 +21,7 @@ let package = Package(
         .executable(name: "temporal-astro-specimens", targets: ["TemporalAstroSpecimens"])
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.2.0"),
     ],
     targets: [
         .target(name: "TemporalCore"),
