@@ -25,6 +25,8 @@ jobs:
         run: python3 Qualification/AstroR0/verify.py
       - name: Astro Unicode locked font coverage audit
         run: python3 Qualification/AstroUnicode/audit_fonts.py
+      - name: Independent Astro catalog qualification
+        run: python3 Qualification/AstroCatalog/verify.py
       - name: Native CoreText specimens and independent geometry qualification
         id: native
         if: runner.os == 'macOS'
