@@ -3,6 +3,8 @@ import PackageDescription
 
 let package = Package(
     name: "Swift-Temporal-Graphics",
+    // Swift-DiagramKit, below every engine, needs macOS 15 and iOS 18.
+    platforms: [.macOS(.v15), .iOS(.v18)],
     products: [
         .library(name: "TemporalCore", targets: ["TemporalCore"]),
         .library(name: "TemporalAstronomy", targets: ["TemporalAstronomy"]),
@@ -18,6 +20,9 @@ let package = Package(
         .executable(name: "temporal-fiscal-specimens", targets: ["TemporalFiscalSpecimens"]),
         .executable(name: "temporal-astro-specimens", targets: ["TemporalAstroSpecimens"])
     ],
+    dependencies: [
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.2.0"),
+    ],
     targets: [
         .target(name: "TemporalCore"),
         .target(name: "TemporalAstronomy", dependencies: ["TemporalCore"], resources: [.copy("Resources/CalendarCatalog"), .copy("Resources/SolarCatalog")]),
@@ -25,7 +30,8 @@ let package = Package(
         .target(name: "TemporalFoundation", dependencies: ["TemporalCore"]),
         .target(name: "TemporalDesign", path: "Design/Tokens",
                 sources: ["TokenSystem.swift", "AstroVisualTokens.swift"], resources: [.copy("atlas-tokens.json")]),
-        .target(name: "TemporalGraphics", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign"]),
+        .target(name: "TemporalGraphics", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign",
+                                                         .product(name: "DiagramKit", package: "Swift-DiagramKit")]),
         .target(name: "TemporalAstroGraphics", dependencies: ["TemporalCore", "TemporalAstronomy", "TemporalFoundation", "TemporalDesign", "TemporalGraphics"]),
         .target(name: "TemporalSVG", dependencies: ["TemporalGraphics", "TemporalCore"], resources: [.copy("Fonts")]),
         .executableTarget(name: "TemporalSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
