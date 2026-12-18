@@ -1,7 +1,7 @@
 name: Temporal Foundation
 on:
   push:
-    branches: [main, "work/tg04-*", "work/tg05-*", "work/tg06-*", "work/tg07-*", "work/tg08-*"]
+    branches: [main, "work/tg04-*", "work/tg05-*", "work/tg06-*", "work/tg07-*", "work/tg08-*", "work/astro-*"]
   pull_request:
 permissions:
   contents: read
@@ -21,6 +21,8 @@ jobs:
       - run: swift test -c release
       - run: node Atlas/A0/generate.mjs --check
       - run: python3 Qualification/TG05/qualify.py --fonts
+      - name: Independent Astro R0 reference fixture and registry qualification
+        run: python3 Qualification/AstroR0/verify.py
       - name: Native CoreText specimens and independent geometry qualification
         id: native
         if: runner.os == 'macOS'

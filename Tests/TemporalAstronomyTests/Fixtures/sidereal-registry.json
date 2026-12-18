@@ -1,0 +1,290 @@
+{
+  "referenceCommit": "e28c26536716e03c4530c93d08996e8d1fbb6a23",
+  "referenceHeaderBlob": "6c5baff92c64c64da6447c7b8044efe6ffd1480e",
+  "libraryVersion": "2.10.04",
+  "documentationVersion": "3.01.00",
+  "entries": [
+    {
+      "symbol": "SE_SIDM_FAGAN_BRADLEY",
+      "id": 0,
+      "swiftCase": "faganBradley",
+      "displayName": "Fagan/Bradley"
+    },
+    {
+      "symbol": "SE_SIDM_LAHIRI",
+      "id": 1,
+      "swiftCase": "lahiri",
+      "displayName": "Lahiri"
+    },
+    {
+      "symbol": "SE_SIDM_DELUCE",
+      "id": 2,
+      "swiftCase": "deLuce",
+      "displayName": "De Luce"
+    },
+    {
+      "symbol": "SE_SIDM_RAMAN",
+      "id": 3,
+      "swiftCase": "raman",
+      "displayName": "Raman"
+    },
+    {
+      "symbol": "SE_SIDM_USHASHASHI",
+      "id": 4,
+      "swiftCase": "ushashashi",
+      "displayName": "Ushashashi"
+    },
+    {
+      "symbol": "SE_SIDM_KRISHNAMURTI",
+      "id": 5,
+      "swiftCase": "krishnamurti",
+      "displayName": "Krishnamurti"
+    },
+    {
+      "symbol": "SE_SIDM_DJWHAL_KHUL",
+      "id": 6,
+      "swiftCase": "djwhalKhul",
+      "displayName": "Djwhal Khul"
+    },
+    {
+      "symbol": "SE_SIDM_YUKTESHWAR",
+      "id": 7,
+      "swiftCase": "yukteshwar",
+      "displayName": "Yukteshwar"
+    },
+    {
+      "symbol": "SE_SIDM_JN_BHASIN",
+      "id": 8,
+      "swiftCase": "jnBhasin",
+      "displayName": "J. N. Bhasin"
+    },
+    {
+      "symbol": "SE_SIDM_BABYL_KUGLER1",
+      "id": 9,
+      "swiftCase": "babylonianKugler1",
+      "displayName": "Babylonian – Kugler 1"
+    },
+    {
+      "symbol": "SE_SIDM_BABYL_KUGLER2",
+      "id": 10,
+      "swiftCase": "babylonianKugler2",
+      "displayName": "Babylonian – Kugler 2"
+    },
+    {
+      "symbol": "SE_SIDM_BABYL_KUGLER3",
+      "id": 11,
+      "swiftCase": "babylonianKugler3",
+      "displayName": "Babylonian – Kugler 3"
+    },
+    {
+      "symbol": "SE_SIDM_BABYL_HUBER",
+      "id": 12,
+      "swiftCase": "babylonianHuber",
+      "displayName": "Babylonian – Huber"
+    },
+    {
+      "symbol": "SE_SIDM_BABYL_ETPSC",
+      "id": 13,
+      "swiftCase": "babylonianEtaPiscium",
+      "displayName": "Babylonian – Eta Piscium"
+    },
+    {
+      "symbol": "SE_SIDM_ALDEBARAN_15TAU",
+      "id": 14,
+      "swiftCase": "aldebaran15Taurus",
+      "displayName": "Aldebaran at 15° Taurus"
+    },
+    {
+      "symbol": "SE_SIDM_HIPPARCHOS",
+      "id": 15,
+      "swiftCase": "hipparchos",
+      "displayName": "Hipparchos"
+    },
+    {
+      "symbol": "SE_SIDM_SASSANIAN",
+      "id": 16,
+      "swiftCase": "sassanian",
+      "displayName": "Sassanian"
+    },
+    {
+      "symbol": "SE_SIDM_GALCENT_0SAG",
+      "id": 17,
+      "swiftCase": "galacticCenter0Sagittarius",
+      "displayName": "Galactic center at 0° Sagittarius"
+    },
+    {
+      "symbol": "SE_SIDM_J2000",
+      "id": 18,
+      "swiftCase": "j2000",
+      "displayName": "J2000"
+    },
+    {
+      "symbol": "SE_SIDM_J1900",
+      "id": 19,
+      "swiftCase": "j1900",
+      "displayName": "J1900"
+    },
+    {
+      "symbol": "SE_SIDM_B1950",
+      "id": 20,
+      "swiftCase": "b1950",
+      "displayName": "B1950"
+    },
+    {
+      "symbol": "SE_SIDM_SURYASIDDHANTA",
+      "id": 21,
+      "swiftCase": "suryaSiddhanta",
+      "displayName": "Surya Siddhanta"
+    },
+    {
+      "symbol": "SE_SIDM_SURYASIDDHANTA_MSUN",
+      "id": 22,
+      "swiftCase": "suryaSiddhantaMeanSun",
+      "displayName": "Surya Siddhanta – mean Sun"
+    },
+    {
+      "symbol": "SE_SIDM_ARYABHATA",
+      "id": 23,
+      "swiftCase": "aryabhata",
+      "displayName": "Aryabhata"
+    },
+    {
+      "symbol": "SE_SIDM_ARYABHATA_MSUN",
+      "id": 24,
+      "swiftCase": "aryabhataMeanSun",
+      "displayName": "Aryabhata – mean Sun"
+    },
+    {
+      "symbol": "SE_SIDM_SS_REVATI",
+      "id": 25,
+      "swiftCase": "ssRevati",
+      "displayName": "SS Revati"
+    },
+    {
+      "symbol": "SE_SIDM_SS_CITRA",
+      "id": 26,
+      "swiftCase": "ssCitra",
+      "displayName": "SS Citra"
+    },
+    {
+      "symbol": "SE_SIDM_TRUE_CITRA",
+      "id": 27,
+      "swiftCase": "trueCitra",
+      "displayName": "True Citra"
+    },
+    {
+      "symbol": "SE_SIDM_TRUE_REVATI",
+      "id": 28,
+      "swiftCase": "trueRevati",
+      "displayName": "True Revati"
+    },
+    {
+      "symbol": "SE_SIDM_TRUE_PUSHYA",
+      "id": 29,
+      "swiftCase": "truePushya",
+      "displayName": "True Pushya"
+    },
+    {
+      "symbol": "SE_SIDM_GALCENT_RGILBRAND",
+      "id": 30,
+      "swiftCase": "galacticCenterGilBrand",
+      "displayName": "Galactic center – Gil Brand"
+    },
+    {
+      "symbol": "SE_SIDM_GALEQU_IAU1958",
+      "id": 31,
+      "swiftCase": "galacticEquatorIAU1958",
+      "displayName": "Galactic equator – IAU 1958"
+    },
+    {
+      "symbol": "SE_SIDM_GALEQU_TRUE",
+      "id": 32,
+      "swiftCase": "galacticEquatorTrue",
+      "displayName": "Galactic equator"
+    },
+    {
+      "symbol": "SE_SIDM_GALEQU_MULA",
+      "id": 33,
+      "swiftCase": "galacticEquatorMula",
+      "displayName": "Galactic equator – mid-Mula"
+    },
+    {
+      "symbol": "SE_SIDM_GALALIGN_MARDYKS",
+      "id": 34,
+      "swiftCase": "galacticAlignmentMardyks",
+      "displayName": "Mardyks"
+    },
+    {
+      "symbol": "SE_SIDM_TRUE_MULA",
+      "id": 35,
+      "swiftCase": "trueMula",
+      "displayName": "True Mula"
+    },
+    {
+      "symbol": "SE_SIDM_GALCENT_MULA_WILHELM",
+      "id": 36,
+      "swiftCase": "galacticCenterMulaWilhelm",
+      "displayName": "Galactic center – Wilhelm"
+    },
+    {
+      "symbol": "SE_SIDM_ARYABHATA_522",
+      "id": 37,
+      "swiftCase": "aryabhata522",
+      "displayName": "Aryabhata 522"
+    },
+    {
+      "symbol": "SE_SIDM_BABYL_BRITTON",
+      "id": 38,
+      "swiftCase": "babylonianBritton",
+      "displayName": "Babylonian – Britton"
+    },
+    {
+      "symbol": "SE_SIDM_TRUE_SHEORAN",
+      "id": 39,
+      "swiftCase": "trueSheoran",
+      "displayName": "Sheoran"
+    },
+    {
+      "symbol": "SE_SIDM_GALCENT_COCHRANE",
+      "id": 40,
+      "swiftCase": "galacticCenterCochrane",
+      "displayName": "Galactic center – Cochrane"
+    },
+    {
+      "symbol": "SE_SIDM_GALEQU_FIORENZA",
+      "id": 41,
+      "swiftCase": "galacticEquatorFiorenza",
+      "displayName": "Galactic equator – Fiorenza"
+    },
+    {
+      "symbol": "SE_SIDM_VALENS_MOON",
+      "id": 42,
+      "swiftCase": "valensMoon",
+      "displayName": "Vettius Valens"
+    },
+    {
+      "symbol": "SE_SIDM_LAHIRI_1940",
+      "id": 43,
+      "swiftCase": "lahiri1940",
+      "displayName": "Lahiri 1940"
+    },
+    {
+      "symbol": "SE_SIDM_LAHIRI_VP285",
+      "id": 44,
+      "swiftCase": "lahiriVP285",
+      "displayName": "Lahiri VP285"
+    },
+    {
+      "symbol": "SE_SIDM_KRISHNAMURTI_VP291",
+      "id": 45,
+      "swiftCase": "krishnamurtiVP291",
+      "displayName": "Krishnamurti VP291"
+    },
+    {
+      "symbol": "SE_SIDM_LAHIRI_ICRC",
+      "id": 46,
+      "swiftCase": "lahiriICRC",
+      "displayName": "Lahiri ICRC"
+    }
+  ]
+}
