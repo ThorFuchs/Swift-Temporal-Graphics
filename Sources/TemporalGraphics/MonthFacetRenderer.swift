@@ -86,6 +86,6 @@ public struct MonthFacetRenderer: Sendable {
                 }
             }
         }
-        return TemporalScene(size:size,title:p.title,elements:elements)
+        return TemporalScene(size:size,title:p.title,elements:elements,fiscalIdentity:p.fiscalIdentity)
     }
 }

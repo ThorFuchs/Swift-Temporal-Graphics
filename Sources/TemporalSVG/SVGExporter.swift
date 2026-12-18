@@ -26,7 +26,18 @@ public enum SVGExporter {
     static func serialize(_ scene: TemporalScene,
                           text: (String,Double,Double,TextStyle,String) throws -> String) rethrows -> String {
         let w = scene.size.width, h = scene.size.height
-        var lines = ["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\(w)\" height=\"\(h)\" viewBox=\"0 0 \(w) \(h)\" role=\"img\">",
+        var fiscalAttributes = ""
+        if let fiscal = scene.fiscalIdentity {
+            let period = fiscal.period, year = period.fiscalYear
+            fiscalAttributes = " data-fiscal-start-month=\"\(year.calendar.startMonth)\"" +
+                " data-fiscal-start-year=\"\(year.startYear)\"" +
+                " data-fiscal-end-year=\"\(year.endYear)\"" +
+                " data-fiscal-year-naming=\"\(fiscal.naming.rawValue)\"" +
+                " data-fiscal-label-year=\"\(year.labelYear(fiscal.naming))\"" +
+                " data-fiscal-period=\"\(period.kind.rawValue)\"" +
+                " data-fiscal-period-index=\"\(period.index)\""
+        }
+        var lines = ["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\(w)\" height=\"\(h)\" viewBox=\"0 0 \(w) \(h)\" role=\"img\"\(fiscalAttributes)>",
                      "<title>\(escape(scene.title))</title>"]
         for element in scene.elements {
             let role = element.role.rawValue
