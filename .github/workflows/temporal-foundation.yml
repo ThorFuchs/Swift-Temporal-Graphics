@@ -19,6 +19,9 @@ jobs:
       - run: swift --version
       - run: swift test
       - run: swift test -c release
+      - run: python3 Qualification/ObservanceR1/verify.py
+      - run: python3 Qualification/ObservanceR2/generate.py --check
+      - run: python3 Qualification/ObservanceR2/verify.py
       - run: node Atlas/A0/generate.mjs --check
       - run: python3 Qualification/TG05/qualify.py --fonts
       - name: Independent Astro R0 reference fixture and registry qualification

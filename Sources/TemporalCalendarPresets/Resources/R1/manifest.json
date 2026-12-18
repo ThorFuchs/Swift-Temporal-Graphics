@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "revision": "observance-r1-2024-2028-v1",
+  "asOf": "2026-12-16",
+  "years": [
+    2024,
+    2025,
+    2026,
+    2027,
+    2028
+  ],
+  "presetIDs": [
+    "de-national",
+    "de-by-statewide",
+    "gb-england-wales",
+    "gb-scotland",
+    "gb-northern-ireland",
+    "fr-national",
+    "us-federal-regular"
+  ]
+}
