@@ -40,6 +40,10 @@ public enum SVGExporter {
                 let mm = m < 10 ? "0\(m)" : String(m)
                 tag += " data-month=\"\(y)-\(mm)\""
             }
+            if let date = element.anchor, case let .week(y,w) = date.granule {
+                let ww = w < 10 ? "0\(w)" : String(w)
+                tag += " data-iso-week=\"\(y)-W\(ww)\""
+            }
             if let label = element.accessibilityLabel { tag += " aria-label=\"\(escape(label))\"" }
             switch element.primitive {
             case let .rect(r,fill,stroke,width,radius):

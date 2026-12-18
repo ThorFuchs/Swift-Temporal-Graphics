@@ -1,7 +1,7 @@
 name: Temporal Foundation
 on:
   push:
-    branches: [main, "work/tg04-*", "work/tg05-*", "work/tg06-*"]
+    branches: [main, "work/tg04-*", "work/tg05-*", "work/tg06-*", "work/tg07-*"]
   pull_request:
 permissions:
   contents: read
@@ -91,4 +91,31 @@ jobs:
         with:
           name: TG06-Month-Facet-Candidate
           path: ${{ runner.temp }}/tg06-native/
+          if-no-files-found: error
+      - name: Native day/week localized specimens and independent geometry qualification
+        id: dayweek
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          swift run -c release temporal-day-week-specimens "$RUNNER_TEMP/tg07-native"
+          swift run -c release temporal-day-week-specimens "$RUNNER_TEMP/tg07-replay"
+          diff -r "$RUNNER_TEMP/tg07-native" "$RUNNER_TEMP/tg07-replay"
+          python3 Qualification/TG07/qualify.py "$RUNNER_TEMP/tg07-native"
+      - name: Independent day/week PNG qualification
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/tg07-native"
+          rsvg-convert --version > raster-backend.txt
+          mkdir PNG
+          for svg in SVG/*.svg; do
+            rsvg-convert "$svg" -o "PNG/$(basename "$svg" .svg).png"
+          done
+          python3 "$GITHUB_WORKSPACE/Qualification/TG07/qualify.py" --raster "$PWD"
+      - name: Upload localized day/week visual candidate
+        if: runner.os == 'macOS' && always() && steps.dayweek.outcome == 'success'
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: TG07-Day-Week-Candidate
+          path: ${{ runner.temp }}/tg07-native/
           if-no-files-found: error

@@ -39,6 +39,7 @@ public enum ComponentRole: String, Sendable {
     case highlightSingle = "highlight-single", highlightRange = "highlight-range"
     case annotationDot = "annotation-dot", annotationGlyph = "annotation-glyph", contentBody = "content-body"
     case emptyPadding = "empty-padding", facetTitle = "facet-title"
+    case dateMonthLabel = "date-month-label", weekIdentity = "week-identity"
 }
 public enum Primitive: Sendable {
     case rect(Rect,fill: String?,stroke: String?,strokeWidth: Double,radius: Double)
