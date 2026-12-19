@@ -189,6 +189,62 @@ public struct PinnedCoreTextFonts: TextMeasurer {
         return segments.joined(separator:" ")
     }
 
+    /// One vector PDF page of the scene, drawn exactly like ``renderOutlined(_:)``: the same
+    /// rectangles, circles and polygons, and every label as the outline of the pinned face.
+    /// The page is the scene size in points; nothing depends on installed fonts.
+    public func renderPDF(_ scene: TemporalScene) throws -> Data {
+        let width = scene.size.width, height = scene.size.height
+        guard width.isFinite, height.isFinite, width > 0, height > 0 else { throw FontQualificationError.invalidMetrics }
+        let data = NSMutableData()
+        var box = CGRect(x:0,y:0,width:width,height:height)
+        guard let consumer = CGDataConsumer(data:data as CFMutableData),
+              let context = CGContext(consumer:consumer,mediaBox:&box,[kCGPDFContextTitle:scene.title] as CFDictionary)
+        else { throw FontQualificationError.invalidMetrics }
+        context.beginPDFPage(nil)
+        // Scene coordinates run downward from the top-left corner, like SVG.
+        context.translateBy(x:0,y:height)
+        context.scaleBy(x:1,y:-1)
+        func color(_ value: String) throws -> CGColor {
+            let hex = value.hasPrefix("#") ? value.dropFirst() : Substring(value)
+            guard hex.count == 6, let rgb = UInt32(hex,radix:16) else { throw FontQualificationError.invalidMetrics }
+            return CGColor(srgbRed:CGFloat((rgb >> 16) & 0xff)/255,green:CGFloat((rgb >> 8) & 0xff)/255,
+                           blue:CGFloat(rgb & 0xff)/255,alpha:1)
+        }
+        for element in scene.elements {
+            switch element.primitive {
+            case let .rect(r,fill,stroke,lineWidth,radius):
+                let rect = CGRect(x:r.x,y:r.y,width:r.width,height:r.height)
+                let corner = min(CGFloat(radius),rect.width/2,rect.height/2)
+                let path = corner > 0 ? CGPath(roundedRect:rect,cornerWidth:corner,cornerHeight:corner,transform:nil)
+                                      : CGPath(rect:rect,transform:nil)
+                if let fill {
+                    context.addPath(path); context.setFillColor(try color(fill)); context.fillPath()
+                }
+                if let stroke {
+                    context.addPath(path); context.setStrokeColor(try color(stroke))
+                    context.setLineWidth(CGFloat(lineWidth)); context.strokePath()
+                }
+            case let .text(value,x,baseline,style):
+                let shaped = try shape(value,style:style)
+                var transform = CGAffineTransform(translationX:x,y:baseline).scaledBy(x:1,y:-1)
+                guard let path = shaped.path.copy(using:&transform) else { throw FontQualificationError.missingOutline }
+                context.addPath(path); context.setFillColor(try color(style.color)); context.fillPath()
+            case let .circle(x,y,radius,fill):
+                context.addEllipse(in:CGRect(x:x-radius,y:y-radius,width:2*radius,height:2*radius))
+                context.setFillColor(try color(fill)); context.fillPath()
+            case let .polygon(points,fill):
+                guard let first = points.first else { continue }
+                context.move(to:CGPoint(x:first.x,y:first.y))
+                for point in points.dropFirst() { context.addLine(to:CGPoint(x:point.x,y:point.y)) }
+                context.closePath()
+                context.setFillColor(try color(fill)); context.fillPath()
+            }
+        }
+        context.endPDFPage()
+        context.closePDF()
+        return data as Data
+    }
+
     /// Font-independent static SVG. A label remains semantically available as
     /// an aria-label and data-date; the visible marks are actual glyph outlines.
     /// No font installation or external resource is needed to show the paths.

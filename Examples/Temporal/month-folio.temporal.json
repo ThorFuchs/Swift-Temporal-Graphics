@@ -1,0 +1,11 @@
+{
+  "profile": "calendar.month-folio",
+  "period": "2026-12",
+  "locale": "de_DE",
+  "theme": "editorial",
+  "content": {
+    "2026-12-04": ["Museum"],
+    "2026-12-16": ["Ausstellung", "Eröffnung"],
+    "2026-12-24": ["Konzert"]
+  }
+}

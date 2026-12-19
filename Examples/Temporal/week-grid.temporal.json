@@ -1,0 +1,9 @@
+{
+  "profile": "calendar.week-grid",
+  "period": "2026-W51",
+  "content": {
+    "2026-12-14": ["Museum", "Notes"],
+    "2026-12-17": ["Exhibition", "Opening"],
+    "2026-12-20": ["Walk"]
+  }
+}
