@@ -14,6 +14,7 @@ let package = Package(
         .library(name: "TemporalDesign", targets: ["TemporalDesign"]),
         .library(name: "TemporalGraphics", targets: ["TemporalGraphics"]),
         .library(name: "TemporalSVG", targets: ["TemporalSVG"]),
+        .library(name: "TemporalDiagrams", targets: ["TemporalDiagrams"]),
         .executable(name: "temporal-specimens", targets: ["TemporalSpecimens"]),
         .executable(name: "temporal-facet-specimens", targets: ["TemporalFacetSpecimens"]),
         .executable(name: "temporal-day-week-specimens", targets: ["TemporalDayWeekSpecimens"]),
@@ -34,6 +35,8 @@ let package = Package(
                                                          .product(name: "DiagramKit", package: "Swift-DiagramKit")]),
         .target(name: "TemporalAstroGraphics", dependencies: ["TemporalCore", "TemporalAstronomy", "TemporalFoundation", "TemporalDesign", "TemporalGraphics"]),
         .target(name: "TemporalSVG", dependencies: ["TemporalGraphics", "TemporalCore"], resources: [.copy("Fonts")]),
+        .target(name: "TemporalDiagrams", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG",
+                                                         .product(name: "DiagramKit", package: "Swift-DiagramKit")]),
         .executableTarget(name: "TemporalSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .executableTarget(name: "TemporalFacetSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .executableTarget(name: "TemporalDayWeekSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
@@ -44,6 +47,8 @@ let package = Package(
         .testTarget(name: "TemporalCoreTests", dependencies: ["TemporalCore"]),
         .testTarget(name: "TemporalCalendarPresetsTests", dependencies: ["TemporalCalendarPresets", "TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .testTarget(name: "TemporalFoundationTests", dependencies: ["TemporalFoundation", "TemporalCore"]),
+        .testTarget(name: "TemporalDiagramsTests", dependencies: ["TemporalDiagrams", "TemporalGraphics", "TemporalCore",
+                                                                  .product(name: "DiagramKit", package: "Swift-DiagramKit")]),
         .testTarget(name: "TemporalGraphicsTests", dependencies: ["TemporalGraphics", "TemporalDesign", "TemporalSVG", "TemporalCore", "TemporalFoundation"])
     ]
 )

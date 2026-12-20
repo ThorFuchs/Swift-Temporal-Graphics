@@ -1,0 +1,6 @@
+{
+  "profile": "calendar.quarter",
+  "period": "2026-Q4",
+  "theme": "botanical",
+  "annotations": { "2026-10-01": ["accent"], "2026-11-15": ["accent", "warm", "secondary"], "2026-12-31": ["warm"] }
+}

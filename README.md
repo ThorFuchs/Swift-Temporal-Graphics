@@ -50,3 +50,8 @@ Native Swift temporal visualization for documents, publications and presentation
 - [TG07 day/week and Gregorian localization contract](Design/TG07-Day-Week.md). Four day/week profiles, four bounded locale candidates; ISO week and display week remain separate.
 - Run `swift run -c release temporal-day-week-specimens /path/to/empty/output` on macOS for the 91-specimen candidate matrix.
 - TG08: explicitly configured Gregorian fiscal periodization; RTL and other calendar systems deferred.
+
+## Calendars in Swift-DiagramKit (TG09)
+
+- [TG09 diagram engine contract](Design/TG09-Diagram-Engine.md). Product `TemporalDiagrams`: language `temporal`, fence `temporal`, files `*.temporal.json`, ten profiles of TG04–TG08 including fiscal periods.
+- `try DiagramRegistry(TemporalDiagramEngine.registrations)`; examples in [Examples/Temporal](Examples/Temporal). Outlined SVG and PDF with the pinned fonts on Apple platforms.

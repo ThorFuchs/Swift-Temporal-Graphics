@@ -1,0 +1,6 @@
+{
+  "profile": "calendar.year",
+  "period": { "startMonth": 4, "fiscalYear": 2027, "naming": "endYear" },
+  "locale": "en_GB",
+  "theme": "modernist"
+}

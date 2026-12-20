@@ -1,0 +1,263 @@
+// SPDX-License-Identifier: Apache-2.0
+import DiagramKit
+import XCTest
+import TemporalCore
+import TemporalGraphics
+@testable import TemporalDiagrams
+
+/// Deterministic metrics fixture only, as in TemporalGraphicsTests. Not a real font.
+private struct FixtureMetrics: TextMeasurer {
+    func measure(_ text: String, style: TextStyle) -> TextMetrics {
+        TextMetrics(width: Double(text.count) * style.size * 0.52, ascent: style.size * 0.78, descent: style.size * 0.22)
+    }
+}
+
+final class TemporalDiagramEngineTests: XCTestCase {
+    private func request(_ source: String, appearance: DiagramAppearance = .light, chartSize: DiagramSize? = nil,
+                         idPrefix: String? = nil) -> DiagramRequest {
+        DiagramRequest(language: .temporal, source: source, appearance: appearance, chartSize: chartSize, idPrefix: idPrefix)
+    }
+
+    private func scene(_ source: String, appearance: DiagramAppearance = .light,
+                       chartSize: DiagramSize? = nil) throws -> TemporalScene {
+        try TemporalDiagramEngine.scene(for: request(source, appearance: appearance, chartSize: chartSize),
+                                        measurer: FixtureMetrics())
+    }
+
+    private func diagnostic(_ source: String, chartSize: DiagramSize? = nil, idPrefix: String? = nil) -> DiagramError? {
+        do {
+            _ = try TemporalDiagramEngine.scene(for: request(source, chartSize: chartSize, idPrefix: idPrefix),
+                                                measurer: FixtureMetrics())
+            return nil
+        } catch {
+            return error
+        }
+    }
+
+    private func roles(_ scene: TemporalScene, _ role: ComponentRole) -> Int {
+        scene.elements.filter { $0.role == role }.count
+    }
+
+    // MARK: Registration
+
+    @MainActor
+    func testDescriptorAndRegistry() throws {
+        let descriptor = TemporalDiagramEngine.descriptor
+        XCTAssertEqual(descriptor.language.id, "temporal")
+        XCTAssertEqual(descriptor.fenceNames, ["temporal"])
+        XCTAssertEqual(descriptor.fileExtensions, ["temporal.json"])
+        XCTAssertEqual(descriptor.sourceFormat, .json)
+        XCTAssertEqual(descriptor.package, "Swift-Temporal-Graphics")
+        XCTAssertTrue(descriptor.supportsDarkAppearance)
+        let registry = try DiagramRegistry(TemporalDiagramEngine.registrations)
+        XCTAssertEqual(registry.language(forFence: "temporal"), .temporal)
+        XCTAssertEqual(registry.language(forFileName: "december.temporal.json"), .temporal)
+        XCTAssertEqual(registry.language(forFileName: "DECEMBER.TEMPORAL.JSON"), .temporal)
+        XCTAssertNil(registry.language(forFileName: "december.json"))
+    }
+
+    // MARK: Every profile
+
+    func testMonthProfilesFollowWeekRows() throws {
+        let december = try scene(#"{"profile": "calendar.month-grid", "period": "2026-12"}"#)
+        XCTAssertEqual(december.size, Size(width: 800, height: 480))
+        XCTAssertEqual(roles(december, .dayNumber), 31)
+        let august = try scene(#"{"profile": "calendar.month-grid", "period": "2020-08"}"#)
+        XCTAssertEqual(august.size, Size(width: 800, height: 560))
+        let folio = try scene(#"""
+            {"profile": "calendar.month-folio", "period": "2020-08",
+             "content": {"2020-08-04": ["Museum"], "2020-08-31": ["Exhibition", "opening"]}}
+            """#)
+        XCTAssertEqual(folio.size, Size(width: 800, height: 672))
+        XCTAssertEqual(roles(folio, .contentBody), 3)
+    }
+
+    func testFacetProfiles() throws {
+        let multi = try scene(#"{"profile": "calendar.multi-month", "period": {"first": "2026-11", "last": "2027-02"}}"#)
+        XCTAssertEqual(roles(multi, .facetTitle), 4)
+        XCTAssertEqual(multi.size, Size(width: 900, height: 680))
+        let quarter = try scene(#"{"profile": "calendar.quarter", "period": "2026-Q4", "theme": "botanical"}"#)
+        XCTAssertEqual(quarter.title, "Q4 2026")
+        XCTAssertEqual(quarter.size, Size(width: 900, height: 410))
+        let half = try scene(#"{"profile": "calendar.half-year", "period": "2026-H2"}"#)
+        XCTAssertEqual(roles(half, .facetTitle), 6)
+        let year = try scene(#"{"profile": "calendar.year", "period": "2027", "locale": "de_DE"}"#)
+        XCTAssertEqual(roles(year, .facetTitle), 12)
+        XCTAssertEqual(year.size, Size(width: 900, height: 1200))
+    }
+
+    func testFiscalPeriods() throws {
+        let quarter = try scene(#"""
+            {"profile": "calendar.quarter", "locale": "en_GB",
+             "period": {"startMonth": 4, "fiscalYear": 2024, "quarter": 4}}
+            """#)
+        XCTAssertEqual(quarter.title, "FY 2024 / Q4")
+        XCTAssertEqual(quarter.fiscalIdentity?.period.fiscalYear.startYear, 2023)
+        let year = try scene(#"""
+            {"profile": "calendar.year", "period": {"startMonth": 10, "fiscalYear": 2026, "naming": "startYear"}}
+            """#)
+        XCTAssertEqual(year.title, "FY 2026")
+        XCTAssertEqual(year.fiscalIdentity?.naming, .startYear)
+        let half = try scene(#"{"profile": "calendar.half-year", "period": {"startMonth": 7, "fiscalYear": 2027, "half": 2}}"#)
+        XCTAssertEqual(half.title, "FY 2027 / H2")
+    }
+
+    func testDayAndWeekProfiles() throws {
+        let card = try scene(#"{"profile": "calendar.day-card", "period": "2024-02-29", "locale": "fr_FR"}"#)
+        XCTAssertEqual(card.size, Size(width: 480, height: 440))
+        let folio = try scene(#"""
+            {"profile": "calendar.day-folio", "period": "2026-12-16",
+             "content": {"2026-12-16": ["Winter exhibition", "Opening", "Gallery notes"]}}
+            """#)
+        XCTAssertEqual(roles(folio, .contentBody), 3)
+        let iso = try scene(#"{"profile": "calendar.week-grid", "period": "2020-W53", "locale": "en_GB"}"#)
+        XCTAssertEqual(roles(iso, .weekIdentity), 1)
+        let display = try scene(#"""
+            {"profile": "calendar.week-strip", "period": {"weekContaining": "2027-01-01"},
+             "orientation": "vertical", "firstWeekday": "sunday"}
+            """#)
+        XCTAssertEqual(display.size, Size(width: 650, height: 1350))
+        XCTAssertEqual(roles(display, .weekIdentity), 0)
+        XCTAssertEqual(roles(display, .dayNumber), 7)
+    }
+
+    // MARK: Modes, theme and size
+
+    func testHighlightAndAnnotations() throws {
+        let highlight = try scene(#"""
+            {"profile": "calendar.month-grid", "period": "2026-12",
+             "highlight": {"days": ["2026-12-16"], "ranges": [["2026-12-07", "2026-12-09"], ["2026-12-24", "2026-12-26"]]}}
+            """#)
+        XCTAssertEqual(roles(highlight, .highlightSingle), 1)
+        XCTAssertEqual(roles(highlight, .highlightRange), 2)
+        let marks = try scene(#"""
+            {"profile": "calendar.week-strip", "period": "2026-W51",
+             "annotations": {"2026-12-14": ["accent"], "2026-12-17": ["accent", "warm", "secondary"]}}
+            """#)
+        XCTAssertEqual(roles(marks, .annotationDot), 2)
+        XCTAssertEqual(roles(marks, .annotationGlyph), 2)
+    }
+
+    func testAppearanceThemeAndSize() throws {
+        func paper(_ scene: TemporalScene) -> String? {
+            guard case let .rect(_, fill, _, _, _) = scene.elements[0].primitive else { return nil }
+            return fill
+        }
+        let source = #"{"profile": "calendar.month-grid", "period": "2026-12"}"#
+        XCTAssertEqual(paper(try scene(source)), "#F7F2E8")                       // editorial
+        XCTAssertEqual(paper(try scene(source, appearance: .dark)), "#222D36")    // midnight
+        let fixed = #"{"profile": "calendar.month-grid", "period": "2026-12", "theme": "modernist"}"#
+        XCTAssertEqual(paper(try scene(fixed, appearance: .dark)), paper(try scene(fixed)))
+        XCTAssertEqual(try scene(source, chartSize: DiagramSize(width: 1000, height: 600)).size, Size(width: 1000, height: 600))
+        let sized = #"{"profile": "calendar.month-grid", "period": "2026-12", "size": {"width": 900, "height": 520}}"#
+        XCTAssertEqual(try scene(sized, chartSize: DiagramSize(width: 1000, height: 600)).size, Size(width: 900, height: 520))
+    }
+
+    // MARK: Rejections
+
+    func testRejectionsNamePointers() {
+        let cases: [(String, String)] = [
+            ("not json", "not valid JSON"),
+            (#"{"period": "2026-12"}"#, "missing key profile"),
+            (#"{"profile": "calendar.gantt", "period": "2026-12"}"#, "at /profile"),
+            (#"{"profile": "calendar.month-grid", "period": "2026-12", "colour": "red"}"#, "unknown key at /colour"),
+            (#"{"profile": "calendar.month-grid", "period": "2026-13"}"#, "at /period"),
+            (#"{"profile": "calendar.month-grid", "period": "2026-12", "locale": "ja_JP"}"#, "at /locale"),
+            (#"{"profile": "calendar.month-grid", "period": "2026-12", "content": {"2026-12-01": ["x"]}}"#, "at /content"),
+            (#"{"profile": "calendar.month-grid", "period": "2026-12", "orientation": "vertical"}"#, "at /orientation"),
+            (#"{"profile": "calendar.month-grid", "period": "2026-12", "highlight": {"days": ["2026-11-30"]}}"#, "outside the calendar"),
+            (#"{"profile": "calendar.month-grid", "period": "2026-12", "highlight": {}, "annotations": {}}"#, "exclude each other"),
+            (#"{"profile": "calendar.month-grid", "period": "2026-12", "annotations": {"2026-12-01": []}}"#, "/annotations/2026-12-01"),
+            (#"{"profile": "calendar.month-grid", "period": "2026-12", "size": {"width": 80, "height": 60}}"#, "too small"),
+            (#"{"profile": "calendar.month-grid", "period": "2026-12", "size": {"width": true, "height": 60}}"#, "/size/width"),
+            (#"{"profile": "calendar.multi-month", "period": {"first": "2026-01", "last": "2027-06"}}"#, "2 to 12 months"),
+            (#"{"profile": "calendar.quarter", "period": {"startMonth": 13, "fiscalYear": 2024, "quarter": 1}}"#, "/period/startMonth"),
+            (#"{"profile": "calendar.year", "period": {"startMonth": 4, "fiscalYear": 2024, "quarter": 1}}"#, "/period/quarter"),
+            (#"{"profile": "calendar.week-grid", "period": "2025-W53"}"#, "at /period"),
+            (#"{"profile": "calendar.week-grid", "period": "2026-W51", "content": {"2026-12-14": ["a", "b", "c"]}}"#, "1 to 2 lines"),
+            (#"{"profile": "calendar.day-folio", "period": "2026-12-16", "content": {"2026-12-16": ["a\nb"]}}"#, "line breaks"),
+        ]
+        for (source, expected) in cases {
+            guard case .parse(let diagnostic) = diagnostic(source) else {
+                XCTFail("expected a parse error for \(source)"); continue
+            }
+            XCTAssertTrue(diagnostic.message.contains(expected), "\(diagnostic.message) does not mention \(expected)")
+        }
+    }
+
+    func testRequestOptions() {
+        let source = #"{"profile": "calendar.month-grid", "period": "2026-12"}"#
+        guard case .invalidOptions = diagnostic(source, idPrefix: "1bad") else { return XCTFail("idPrefix") }
+        XCTAssertNil(diagnostic(source, idPrefix: "cal-1"))
+        guard case .invalidOptions = diagnostic(source, chartSize: DiagramSize(width: 0, height: 100)) else {
+            return XCTFail("chartSize")
+        }
+        let long = #"{"profile": "calendar.month-grid", "period": "2026-12", "description": ""# + String(repeating: "x", count: 70_000) + #""}"#
+        XCTAssertEqual(diagnostic(long), .tooLong(limit: TemporalDiagramEngine.maximumSourceLength))
+        do {
+            _ = try TemporalDiagramEngine.scene(for: DiagramRequest(language: .mermaid, source: source), measurer: FixtureMetrics())
+            XCTFail("expected unsupportedLanguage")
+        } catch {
+            XCTAssertEqual(error, .unsupportedLanguage(.mermaid))
+        }
+    }
+
+    /// Every document in Examples/Temporal lays out, and its profile is the one its file name says.
+    func testExamples() throws {
+        let directory = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().appendingPathComponent("Examples/Temporal")
+        let names = try FileManager.default.contentsOfDirectory(atPath: directory.path)
+            .filter { $0.hasSuffix(".temporal.json") }.sorted()
+        XCTAssertEqual(names.count, 6)
+        for name in names {
+            let source = try String(contentsOf: directory.appendingPathComponent(name), encoding: .utf8)
+            let spec = try TemporalDiagramSpec(json: source)
+            XCTAssertTrue(spec.profile.rawValue.hasSuffix(name.replacingOccurrences(of: ".temporal.json", with: ""))
+                          || name.hasPrefix("fiscal"), name)
+            XCTAssertNoThrow(try scene(source), name)
+            #if canImport(CoreText) && canImport(CryptoKit)
+            // With the pinned faces: the outlined SVG and the PDF page.
+            switch TemporalDiagramEngine.artwork(for: request(source)) {
+            case .success(let artwork):
+                XCTAssertTrue(artwork.pdf.starts(with: Data("%PDF".utf8)), name)
+                XCTAssertGreaterThan(artwork.svg?.count ?? 0, 1_000, name)
+            case .failure(let error):
+                XCTFail("\(name): \(error)")
+            }
+            #endif
+        }
+    }
+
+    // MARK: Drawing
+
+    @MainActor
+    func testRenderThroughRegistry() async throws {
+        let registry = try DiagramRegistry(TemporalDiagramEngine.registrations)
+        let request = request(#"{"profile": "calendar.month-grid", "period": "2026-12", "locale": "de_DE"}"#)
+        #if canImport(CoreText) && canImport(CryptoKit)
+        let artwork = try await registry.render(request)
+        XCTAssertEqual(artwork.language, .temporal)
+        XCTAssertEqual(artwork.width, 800)
+        XCTAssertEqual(artwork.height, 480)
+        XCTAssertEqual(artwork.engineVersion, TemporalDiagramEngine.engineVersion)
+        XCTAssertTrue(artwork.pdf.starts(with: Data("%PDF".utf8)))
+        let svg = try XCTUnwrap(artwork.svg)
+        XCTAssertTrue(svg.contains("data-date=\"2026-12-16\""))
+        XCTAssertTrue(svg.contains("aria-label=\"Dezember 2026\""))
+        XCTAssertFalse(svg.contains("<text"))
+        // Rejected sources are cached; the second render does not draw.
+        let bad = self.request(#"{"profile": "calendar.month-grid"}"#)
+        do { _ = try await registry.render(bad); XCTFail("expected a parse error") } catch let error as DiagramError {
+            guard case .parse = error else { return XCTFail("\(error)") }
+        }
+        XCTAssertNotNil(registry.cached(bad))
+        #else
+        do {
+            _ = try await registry.render(request)
+            XCTFail("drawing needs CoreText")
+        } catch let error as DiagramError {
+            XCTAssertTrue(error.isTransient)
+        }
+        #endif
+    }
+}
