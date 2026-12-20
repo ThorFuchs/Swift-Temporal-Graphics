@@ -55,3 +55,7 @@ Native Swift temporal visualization for documents, publications and presentation
 
 - [TG09 diagram engine contract](Design/TG09-Diagram-Engine.md). Product `TemporalDiagrams`: language `temporal`, fence `temporal`, files `*.temporal.json`, ten profiles of TG04–TG08 including fiscal periods.
 - `try DiagramRegistry(TemporalDiagramEngine.registrations)`; examples in [Examples/Temporal](Examples/Temporal). Outlined SVG and PDF with the pinned fonts on Apple platforms.
+
+## Releases
+
+The version is in [VERSION](VERSION). Merging a pull request that changes it lets the Release workflow create the tag and the GitHub release. Depend on the package with `.upToNextMinor(from: "0.1.0")`.
