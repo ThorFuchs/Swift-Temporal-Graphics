@@ -1,0 +1,30 @@
+[
+  {
+    "motif": "meetings.board-meeting",
+    "collection": "business-studio",
+    "revision": 1
+  },
+  {
+    "motif": "delivery.milestone",
+    "collection": "business-studio",
+    "revision": 1
+  },
+  {
+    "motif": "food.coffee",
+    "collection": "editorial",
+    "revision": 1
+  },
+  {
+    "motif": "celebrations.birthday",
+    "collection": "illustrated",
+    "revision": 1
+  },
+  {
+    "motif": "little-joys.heart",
+    "collection": "playful-3d",
+    "revision": 1
+  },
+  {
+    "motif": "travel.flight"
+  }
+]

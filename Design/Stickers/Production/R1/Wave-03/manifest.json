@@ -1,0 +1,215 @@
+{
+  "status": "unreviewed-design-studies",
+  "collection": "business-studio",
+  "catalogueCommit": "2673514612842468de5bb1edf571052cf6980099",
+  "sheets": [
+    {
+      "pack": "finance",
+      "motifs": [
+        {
+          "id": "finance.budget",
+          "label": "Budget",
+          "visualBrief": "Ledger with planned allocation blocks"
+        },
+        {
+          "id": "finance.forecast",
+          "label": "Forecast",
+          "visualBrief": "A rising and falling dotted projection line"
+        },
+        {
+          "id": "finance.invoice",
+          "label": "Invoice",
+          "visualBrief": "Itemized bill sheet with simple currency mark"
+        },
+        {
+          "id": "finance.payroll",
+          "label": "Payroll",
+          "visualBrief": "A stack of wage envelopes"
+        },
+        {
+          "id": "finance.expense",
+          "label": "Expense claim",
+          "visualBrief": "Receipts clipped to a claim sheet"
+        },
+        {
+          "id": "finance.month-close",
+          "label": "Financial close",
+          "visualBrief": "Closed ledger with a calendar tab"
+        },
+        {
+          "id": "finance.audit",
+          "label": "Audit",
+          "visualBrief": "Magnifier examining a ledger entry"
+        },
+        {
+          "id": "finance.tax-filing",
+          "label": "Tax filing",
+          "visualBrief": "Formal tax document and submission envelope"
+        },
+        {
+          "id": "finance.procurement",
+          "label": "Procurement",
+          "visualBrief": "Purchase order beside a small carton"
+        }
+      ],
+      "file": "finance.png",
+      "sha256": "df0cc87247564459995d2025508b447a336bc4cb81f6425ff911fc7a23991201"
+    },
+    {
+      "pack": "customers",
+      "motifs": [
+        {
+          "id": "customers.prospecting",
+          "label": "Prospecting",
+          "visualBrief": "Magnifying glass locating a new contact card"
+        },
+        {
+          "id": "customers.discovery",
+          "label": "Customer discovery",
+          "visualBrief": "Two conversation cards and a listening notebook"
+        },
+        {
+          "id": "customers.proposal",
+          "label": "Proposal",
+          "visualBrief": "Professionally bound proposal folder"
+        },
+        {
+          "id": "customers.negotiation",
+          "label": "Negotiation",
+          "visualBrief": "Two sets of documents facing across a table"
+        },
+        {
+          "id": "customers.contract",
+          "label": "Contract signing",
+          "visualBrief": "Agreement sheet and fountain pen"
+        },
+        {
+          "id": "customers.onboarding",
+          "label": "Customer onboarding",
+          "visualBrief": "Welcome folder with first-step markers"
+        },
+        {
+          "id": "customers.demonstration",
+          "label": "Product demonstration",
+          "visualBrief": "Product display beside a small audience"
+        },
+        {
+          "id": "customers.service-review",
+          "label": "Service review",
+          "visualBrief": "Service scorecard with a customer card"
+        },
+        {
+          "id": "customers.renewal",
+          "label": "Renewal",
+          "visualBrief": "Agreement folder with a renewal loop"
+        }
+      ],
+      "file": "customers.png",
+      "sha256": "1cb1ae2d50a5137d9e6a7230dc655c617b14fd0a202f88d26bd7126293d9ac2c"
+    },
+    {
+      "pack": "engineering",
+      "motifs": [
+        {
+          "id": "engineering.coding",
+          "label": "Coding",
+          "visualBrief": "Laptop with abstract code lines"
+        },
+        {
+          "id": "engineering.build",
+          "label": "Build",
+          "visualBrief": "Interlocking assembled components"
+        },
+        {
+          "id": "engineering.debug",
+          "label": "Debugging",
+          "visualBrief": "Magnifier over a circuit trace"
+        },
+        {
+          "id": "engineering.code-review",
+          "label": "Code review",
+          "visualBrief": "Two code panes and a review mark"
+        },
+        {
+          "id": "engineering.deploy",
+          "label": "Deployment",
+          "visualBrief": "Package moving into a server rack"
+        },
+        {
+          "id": "engineering.maintenance",
+          "label": "Maintenance",
+          "visualBrief": "Spanner beside a server module"
+        },
+        {
+          "id": "engineering.outage",
+          "label": "Service outage",
+          "visualBrief": "Inactive server with an amber indicator"
+        },
+        {
+          "id": "engineering.incident-resolved",
+          "label": "Incident resolved",
+          "visualBrief": "Restored server with a check"
+        },
+        {
+          "id": "engineering.security-check",
+          "label": "Security review",
+          "visualBrief": "Shield beside an inspection checklist"
+        }
+      ],
+      "file": "engineering.png",
+      "sha256": "0b7e08f44e63a850a575020162d63b165551514b883e9f6f9c0f18cb5a3b5be1"
+    },
+    {
+      "pack": "research",
+      "motifs": [
+        {
+          "id": "research.hypothesis",
+          "label": "Hypothesis",
+          "visualBrief": "Question card beside a diagram of possible relations"
+        },
+        {
+          "id": "research.experiment",
+          "label": "Experiment",
+          "visualBrief": "Two labeled-but-unreadable laboratory vessels"
+        },
+        {
+          "id": "research.data-collection",
+          "label": "Data collection",
+          "visualBrief": "Clipboard with incoming observation marks"
+        },
+        {
+          "id": "research.analysis",
+          "label": "Analysis",
+          "visualBrief": "Magnifier over a small scatterplot"
+        },
+        {
+          "id": "research.literature-review",
+          "label": "Literature review",
+          "visualBrief": "Several scholarly papers and index tabs"
+        },
+        {
+          "id": "research.peer-review",
+          "label": "Peer review",
+          "visualBrief": "Manuscript with two colored review slips"
+        },
+        {
+          "id": "research.lab-session",
+          "label": "Laboratory session",
+          "visualBrief": "Microscope and sample slide"
+        },
+        {
+          "id": "research.fieldwork",
+          "label": "Fieldwork",
+          "visualBrief": "Field notebook and compass"
+        },
+        {
+          "id": "research.survey",
+          "label": "Survey",
+          "visualBrief": "Response sheet with checkboxes"
+        }
+      ],
+      "file": "research.png",
+      "sha256": "e944354d2c138cc740111022916d0a1657d4c321ae8dcb7fb2c7f8642e1ecc37"
+    }
+  ]
+}

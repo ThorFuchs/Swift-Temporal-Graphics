@@ -1,0 +1,885 @@
+{
+  "status": "proposal-and-unreviewed-studies",
+  "baseCatalogueCommit": "2673514612842468de5bb1edf571052cf6980099",
+  "baseCatalogueBlob": "e929a9b4a18ad3e9dcfd3ecdd3d87728a6ed0ccb",
+  "packCount": 10,
+  "requestedPlacements": 90,
+  "existingMotifReferences": 32,
+  "proposedNewMotifs": 58,
+  "packs": [
+    {
+      "id": "home-reset",
+      "title": "Home Reset",
+      "collection": "editorial",
+      "entries": [
+        {
+          "motifID": "home.cleaning",
+          "label": "Cleaning",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "home",
+          "catalogueVisualBrief": "Cleaning cloth and spray bottle",
+          "status": "design-study"
+        },
+        {
+          "motifID": "home.laundry",
+          "label": "Laundry",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "home",
+          "catalogueVisualBrief": "Folded towels and laundry basket",
+          "status": "design-study"
+        },
+        {
+          "motifID": "home.bed-linen",
+          "label": "Fresh bed linen",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "home",
+          "catalogueVisualBrief": "Folded linen and pillow",
+          "status": "design-study"
+        },
+        {
+          "motifID": "home.decluttering",
+          "label": "Decluttering",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "home",
+          "catalogueVisualBrief": "Open sorting boxes with neatly arranged objects",
+          "status": "design-study"
+        },
+        {
+          "motifID": "home.vacuuming",
+          "label": "Vacuuming",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "home.dishwashing",
+          "label": "Washing dishes",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "home.window-cleaning",
+          "label": "Window cleaning",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "home.bathroom-cleaning",
+          "label": "Bathroom cleaning",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "home.pantry-inventory",
+          "label": "Pantry inventory",
+          "origin": "proposed-new",
+          "status": "design-study"
+        }
+      ],
+      "study": {
+        "file": "studies/home-reset.png",
+        "sha256": "71225b921de8724455a0ff2b51ee9a787b4ec4db7d8030be41c571dbb2474d1c",
+        "byteCount": 3204712,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA",
+        "alphaCornerValues": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "generation": {
+          "tool": "ChatGPT ImageGen",
+          "date": "2026-12-17",
+          "prompt": "Create one original 3×3 sheet of nine isolated, different sticker illustrations for a premium digital calendar. Pack Home Reset. Style: sophisticated hand-painted paper illustration with warm natural colors and subtle stationery texture. Include these nine distinct subjects, exactly in row-major order, from top left to bottom right:\n1. Cleaning\n2. Laundry\n3. Fresh bed linen\n4. Decluttering\n5. Vacuuming\n6. Washing dishes\n7. Window cleaning\n8. Bathroom cleaning\n9. Pantry inventory\nEach complete subject stays centered within its own cell, generous separation and transparent margins, nothing touching neighboring cells or page edges. True transparent background. No text, numbers, labels, gridlines, logos, lettering or watermarks. Reusable clean original artwork. This is a review study."
+        },
+        "status": "unreviewed-design-study"
+      }
+    },
+    {
+      "id": "meal-planning",
+      "title": "Meal Planning and Kitchen",
+      "collection": "editorial",
+      "entries": [
+        {
+          "motifID": "home.cooking",
+          "label": "Home cooking",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "home",
+          "catalogueVisualBrief": "Saucepan and wooden spoon",
+          "status": "design-study"
+        },
+        {
+          "motifID": "errands.groceries",
+          "label": "Grocery shopping",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "errands",
+          "catalogueVisualBrief": "Canvas grocery bag filled with produce",
+          "status": "design-study"
+        },
+        {
+          "motifID": "food.baking",
+          "label": "Baking",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "food",
+          "catalogueVisualBrief": "Mixing bowl and whisk",
+          "status": "design-study"
+        },
+        {
+          "motifID": "meal.weekly-menu",
+          "label": "Plan the weekly menu",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "meal.batch-cooking",
+          "label": "Batch cooking",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "meal.leftovers",
+          "label": "Use leftovers",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "meal.recipe-trial",
+          "label": "Try a recipe",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "meal.lunchbox-prep",
+          "label": "Prepare a lunchbox",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "meal.freezer-prep",
+          "label": "Freezer meal prep",
+          "origin": "proposed-new",
+          "status": "design-study"
+        }
+      ],
+      "study": {
+        "file": "studies/meal-planning.png",
+        "sha256": "42744283b0fc6a02a4612735d3daa193e5f1ddf3a68e9c58f8ea045965dd5ea8",
+        "byteCount": 2451017,
+        "width": 1261,
+        "height": 1247,
+        "mode": "RGBA",
+        "alphaCornerValues": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "generation": {
+          "tool": "ChatGPT ImageGen",
+          "date": "2026-12-17",
+          "prompt": "Create one original 3×3 sheet of nine isolated, different sticker illustrations for a premium digital calendar. Pack Meal Planning and Kitchen. Style: sophisticated hand-painted paper illustration with warm natural colors and subtle stationery texture. Include these nine distinct subjects, exactly in row-major order, from top left to bottom right:\n1. Home cooking\n2. Grocery shopping\n3. Baking\n4. Plan the weekly menu\n5. Batch cooking\n6. Use leftovers\n7. Try a recipe\n8. Prepare a lunchbox\n9. Freezer meal prep\nEach complete subject stays centered within its own cell, generous separation and transparent margins, nothing touching neighboring cells or page edges. True transparent background. No text, numbers, labels, gridlines, logos, lettering or watermarks. Reusable clean original artwork. This is a review study."
+        },
+        "status": "unreviewed-design-study"
+      }
+    },
+    {
+      "id": "personal-finance",
+      "title": "Personal Finance",
+      "collection": "business-studio",
+      "entries": [
+        {
+          "motifID": "personal-finance.salary-day",
+          "label": "Salary day",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "personal-finance.bill-due",
+          "label": "Bill due",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "personal-finance.savings-goal",
+          "label": "Savings goal",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "personal-finance.subscription-renewal",
+          "label": "Subscription renewal",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "personal-finance.tax-preparation",
+          "label": "Prepare personal tax documents",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "personal-finance.bank-transfer",
+          "label": "Personal bank transfer",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "personal-finance.budget-review",
+          "label": "Personal budget review",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "personal-finance.emergency-fund",
+          "label": "Emergency fund",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "personal-finance.insurance-renewal",
+          "label": "Insurance renewal",
+          "origin": "proposed-new",
+          "status": "design-study"
+        }
+      ],
+      "study": {
+        "file": "studies/personal-finance.png",
+        "sha256": "7dea54f70964b8ce5231e374cebdca1694fc570dd0220079cc371abeb0f980c5",
+        "byteCount": 1592881,
+        "width": 1277,
+        "height": 1231,
+        "mode": "RGBA",
+        "alphaCornerValues": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "generation": {
+          "tool": "ChatGPT ImageGen",
+          "date": "2026-12-17",
+          "prompt": "Create one original 3×3 sheet of nine isolated, different sticker illustrations for a premium digital calendar. Pack Personal Finance. Style: professional understated premium 3D object illustration, graphite, deep navy, muted petrol, warm ivory, subtle brass. Include these nine distinct subjects, exactly in row-major order, from top left to bottom right:\n1. Salary day\n2. Bill due\n3. Savings goal\n4. Subscription renewal\n5. Prepare personal tax documents\n6. Personal bank transfer\n7. Personal budget review\n8. Emergency fund\n9. Insurance renewal\nEach complete subject stays centered within its own cell, generous separation and transparent margins, nothing touching neighboring cells or page edges. True transparent background. No text, numbers, labels, gridlines, logos, lettering or watermarks. Reusable clean original artwork. This is a review study."
+        },
+        "status": "unreviewed-design-study"
+      }
+    },
+    {
+      "id": "pets-care",
+      "title": "Pets and Animal Care",
+      "collection": "illustrated",
+      "entries": [
+        {
+          "motifID": "home.pet-care",
+          "label": "Pet care",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "home",
+          "catalogueVisualBrief": "Pet bowl and grooming brush",
+          "status": "design-study"
+        },
+        {
+          "motifID": "animals.dog",
+          "label": "Dog",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "animals",
+          "catalogueVisualBrief": "Small friendly dog",
+          "status": "design-study"
+        },
+        {
+          "motifID": "animals.cat",
+          "label": "Cat",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "animals",
+          "catalogueVisualBrief": "Small domestic cat",
+          "status": "design-study"
+        },
+        {
+          "motifID": "pet-care.vet",
+          "label": "Veterinarian visit",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "pet-care.dog-walk",
+          "label": "Walk the dog",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "pet-care.grooming",
+          "label": "Pet grooming",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "pet-care.feeding",
+          "label": "Feeding a pet",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "pet-care.pet-sitting",
+          "label": "Pet sitting",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "pet-care.pet-birthday",
+          "label": "Pet birthday",
+          "origin": "proposed-new",
+          "status": "design-study"
+        }
+      ],
+      "study": {
+        "file": "studies/pets-care.png",
+        "sha256": "73a55e34a220071175ed7cbc2de8a2ab92f59772048c02a2a9db73dc34d97baa",
+        "byteCount": 2504839,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA",
+        "alphaCornerValues": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "generation": {
+          "tool": "ChatGPT ImageGen",
+          "date": "2026-12-17",
+          "prompt": "Create one original 3×3 sheet of nine isolated, different sticker illustrations for a premium digital calendar. Pack Pets and Animal Care. Style: refined hand-painted illustration, natural materials, rich but harmonious colors and clear silhouettes. Include these nine distinct subjects, exactly in row-major order, from top left to bottom right:\n1. Pet care\n2. Dog\n3. Cat\n4. Veterinarian visit\n5. Walk the dog\n6. Pet grooming\n7. Feeding a pet\n8. Pet sitting\n9. Pet birthday\nEach complete subject stays centered within its own cell, generous separation and transparent margins, nothing touching neighboring cells or page edges. True transparent background. No text, numbers, labels, gridlines, logos, lettering or watermarks. Reusable clean original artwork. This is a review study."
+        },
+        "status": "unreviewed-design-study"
+      }
+    },
+    {
+      "id": "weather-sky",
+      "title": "Weather and Sky",
+      "collection": "illustrated",
+      "entries": [
+        {
+          "motifID": "weather.sunny",
+          "label": "Sunny weather",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "weather.cloudy",
+          "label": "Cloudy weather",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "weather.rain",
+          "label": "Rainy weather",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "weather.wind",
+          "label": "Windy weather",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "weather.thunderstorm",
+          "label": "Thunderstorm",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "weather.frost",
+          "label": "Frost",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "weather.snowfall",
+          "label": "Snowfall",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "sky.moon-phase",
+          "label": "Moon phase",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "sky.meteor-shower",
+          "label": "Meteor shower",
+          "origin": "proposed-new",
+          "status": "design-study"
+        }
+      ],
+      "study": {
+        "file": "studies/weather-sky.png",
+        "sha256": "fdbe2b99a2f7e60024365bbb70a18186b6d4450cb170d68ffc625546ddb7dfcc",
+        "byteCount": 2292577,
+        "width": 1292,
+        "height": 1218,
+        "mode": "RGBA",
+        "alphaCornerValues": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "generation": {
+          "tool": "ChatGPT ImageGen",
+          "date": "2026-12-17",
+          "prompt": "Create one original 3×3 sheet of nine isolated, different sticker illustrations for a premium digital calendar. Pack Weather and Sky. Style: refined hand-painted illustration, natural materials, rich but harmonious colors and clear silhouettes. Include these nine distinct subjects, exactly in row-major order, from top left to bottom right:\n1. Sunny weather\n2. Cloudy weather\n3. Rainy weather\n4. Windy weather\n5. Thunderstorm\n6. Frost\n7. Snowfall\n8. Moon phase\n9. Meteor shower\nEach complete subject stays centered within its own cell, generous separation and transparent margins, nothing touching neighboring cells or page edges. True transparent background. No text, numbers, labels, gridlines, logos, lettering or watermarks. Reusable clean original artwork. This is a review study."
+        },
+        "status": "unreviewed-design-study"
+      }
+    },
+    {
+      "id": "planner-essentials",
+      "title": "Planner Essentials",
+      "collection": "editorial",
+      "entries": [
+        {
+          "motifID": "productivity.task",
+          "label": "Task",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "productivity",
+          "catalogueVisualBrief": "Single unchecked task card",
+          "status": "design-study"
+        },
+        {
+          "motifID": "productivity.task-done",
+          "label": "Completed task",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "productivity",
+          "catalogueVisualBrief": "Single checked task card",
+          "status": "design-study"
+        },
+        {
+          "motifID": "productivity.reminder",
+          "label": "Reminder",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "productivity",
+          "catalogueVisualBrief": "Small desk bell and blank note",
+          "status": "design-study"
+        },
+        {
+          "motifID": "productivity.waiting",
+          "label": "Waiting for response",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "productivity",
+          "catalogueVisualBrief": "Hourglass beside an outgoing message card",
+          "status": "design-study"
+        },
+        {
+          "motifID": "planner.rescheduled",
+          "label": "Rescheduled appointment",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "planner.cancelled",
+          "label": "Cancelled appointment",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "planner.confirmed-reservation",
+          "label": "Confirmed reservation",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "planner.recurrence",
+          "label": "Recurring appointment",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "planner.priority",
+          "label": "Priority",
+          "origin": "proposed-new",
+          "status": "design-study"
+        }
+      ],
+      "study": {
+        "file": "studies/planner-essentials.png",
+        "sha256": "a5b4f0c570c7bf62a3814995c150eed8e586755627509113d8f283d74e69a1cb",
+        "byteCount": 2429853,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA",
+        "alphaCornerValues": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "generation": {
+          "tool": "ChatGPT ImageGen",
+          "date": "2026-12-17",
+          "prompt": "Create one original 3×3 sheet of nine isolated, different sticker illustrations for a premium digital calendar. Pack Planner Essentials. Style: sophisticated hand-painted paper illustration with warm natural colors and subtle stationery texture. Include these nine distinct subjects, exactly in row-major order, from top left to bottom right:\n1. Task\n2. Completed task\n3. Reminder\n4. Waiting for response\n5. Rescheduled appointment\n6. Cancelled appointment\n7. Confirmed reservation\n8. Recurring appointment\n9. Priority\nEach complete subject stays centered within its own cell, generous separation and transparent margins, nothing touching neighboring cells or page edges. True transparent background. No text, numbers, labels, gridlines, logos, lettering or watermarks. Reusable clean original artwork. This is a review study."
+        },
+        "status": "unreviewed-design-study"
+      }
+    },
+    {
+      "id": "family-school",
+      "title": "Family and School Days",
+      "collection": "illustrated",
+      "entries": [
+        {
+          "motifID": "people.family-time",
+          "label": "Family time",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "people",
+          "catalogueVisualBrief": "Group of different-sized mugs on a family table",
+          "status": "design-study"
+        },
+        {
+          "motifID": "people.school-pickup",
+          "label": "School pickup",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "people",
+          "catalogueVisualBrief": "School backpack beside a gate",
+          "status": "design-study"
+        },
+        {
+          "motifID": "people.childcare",
+          "label": "Childcare",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "people",
+          "catalogueVisualBrief": "Small toy basket and changing bag",
+          "status": "design-study"
+        },
+        {
+          "motifID": "people.playdate",
+          "label": "Playdate",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "people",
+          "catalogueVisualBrief": "Two toy blocks and a ball",
+          "status": "design-study"
+        },
+        {
+          "motifID": "family-school.parent-meeting",
+          "label": "Parent teacher meeting",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "family-school.field-trip",
+          "label": "School field trip",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "family-school.school-break",
+          "label": "Start of school holidays",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "family-school.family-outing",
+          "label": "Family outing",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "family-school.school-performance",
+          "label": "School performance",
+          "origin": "proposed-new",
+          "status": "design-study"
+        }
+      ],
+      "study": {
+        "file": "studies/family-school.png",
+        "sha256": "6eadee8fc88fb8e1facbb50f8b540ec42bdcf36037e283098a6ad88546c7cac2",
+        "byteCount": 3086977,
+        "width": 1263,
+        "height": 1246,
+        "mode": "RGBA",
+        "alphaCornerValues": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "generation": {
+          "tool": "ChatGPT ImageGen",
+          "date": "2026-12-17",
+          "prompt": "Create one original 3×3 sheet of nine isolated, different sticker illustrations for a premium digital calendar. Pack Family and School Days. Style: refined hand-painted illustration, natural materials, rich but harmonious colors and clear silhouettes. Include these nine distinct subjects, exactly in row-major order, from top left to bottom right:\n1. Family time\n2. School pickup\n3. Childcare\n4. Playdate\n5. Parent teacher meeting\n6. School field trip\n7. Start of school holidays\n8. Family outing\n9. School performance\nEach complete subject stays centered within its own cell, generous separation and transparent margins, nothing touching neighboring cells or page edges. True transparent background. No text, numbers, labels, gridlines, logos, lettering or watermarks. Reusable clean original artwork. This is a review study."
+        },
+        "status": "unreviewed-design-study"
+      }
+    },
+    {
+      "id": "reading-hobbies",
+      "title": "Reading and Hobbies",
+      "collection": "illustrated",
+      "entries": [
+        {
+          "motifID": "leisure.reading",
+          "label": "Reading",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "leisure",
+          "catalogueVisualBrief": "Novel and cozy armchair",
+          "status": "design-study"
+        },
+        {
+          "motifID": "learning.library",
+          "label": "Library visit",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "learning",
+          "catalogueVisualBrief": "Small library shelf and library card",
+          "status": "design-study"
+        },
+        {
+          "motifID": "leisure.knitting",
+          "label": "Knitting",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "leisure",
+          "catalogueVisualBrief": "Yarn and knitting needles",
+          "status": "design-study"
+        },
+        {
+          "motifID": "leisure.crafts",
+          "label": "Crafts",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "leisure",
+          "catalogueVisualBrief": "Scissors, glue and craft paper",
+          "status": "design-study"
+        },
+        {
+          "motifID": "leisure.photography",
+          "label": "Photography",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "leisure",
+          "catalogueVisualBrief": "Camera and a scenic print",
+          "status": "design-study"
+        },
+        {
+          "motifID": "reading.book-start",
+          "label": "Start a book",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "reading.book-finish",
+          "label": "Finish a book",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "reading.book-club",
+          "label": "Book club",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "reading.library-return",
+          "label": "Return library books",
+          "origin": "proposed-new",
+          "status": "design-study"
+        }
+      ],
+      "study": {
+        "file": "studies/reading-hobbies.png",
+        "sha256": "877ac52ff1551b595e85821caec2456a2e16a28d0a7f62bb4791779f07d528cd",
+        "byteCount": 2873277,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA",
+        "alphaCornerValues": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "generation": {
+          "tool": "ChatGPT ImageGen",
+          "date": "2026-12-17",
+          "prompt": "Create one original 3×3 sheet of nine isolated, different sticker illustrations for a premium digital calendar. Pack Reading and Hobbies. Style: refined hand-painted illustration, natural materials, rich but harmonious colors and clear silhouettes. Include these nine distinct subjects, exactly in row-major order, from top left to bottom right:\n1. Reading\n2. Library visit\n3. Knitting\n4. Crafts\n5. Photography\n6. Start a book\n7. Finish a book\n8. Book club\n9. Return library books\nEach complete subject stays centered within its own cell, generous separation and transparent margins, nothing touching neighboring cells or page edges. True transparent background. No text, numbers, labels, gridlines, logos, lettering or watermarks. Reusable clean original artwork. This is a review study."
+        },
+        "status": "unreviewed-design-study"
+      }
+    },
+    {
+      "id": "travel-details",
+      "title": "Travel Details",
+      "collection": "illustrated",
+      "entries": [
+        {
+          "motifID": "travel.flight",
+          "label": "Flight",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "travel",
+          "catalogueVisualBrief": "Passenger airplane",
+          "status": "design-study"
+        },
+        {
+          "motifID": "travel.packing",
+          "label": "Packing",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "travel",
+          "catalogueVisualBrief": "Open suitcase with neatly packed clothes",
+          "status": "design-study"
+        },
+        {
+          "motifID": "travel.hotel",
+          "label": "Hotel stay",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "travel",
+          "catalogueVisualBrief": "Hotel room key and bedside lamp",
+          "status": "design-study"
+        },
+        {
+          "motifID": "travel.passport",
+          "label": "Travel documents",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "travel",
+          "catalogueVisualBrief": "Generic passport-style booklet without emblem or text",
+          "status": "design-study"
+        },
+        {
+          "motifID": "travel.car-rental",
+          "label": "Car rental",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "travel",
+          "catalogueVisualBrief": "Car keys beside a rental folder",
+          "status": "design-study"
+        },
+        {
+          "motifID": "travel.check-in",
+          "label": "Travel check-in",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "travel.security",
+          "label": "Airport security",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "travel.baggage-drop",
+          "label": "Baggage drop",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "travel.boarding",
+          "label": "Boarding",
+          "origin": "proposed-new",
+          "status": "design-study"
+        }
+      ],
+      "study": {
+        "file": "studies/travel-details.png",
+        "sha256": "da862af7e6770a86416f474fef905c454696049939c7e55e055249bf33fdf353",
+        "byteCount": 2490758,
+        "width": 1291,
+        "height": 1218,
+        "mode": "RGBA",
+        "alphaCornerValues": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "generation": {
+          "tool": "ChatGPT ImageGen",
+          "date": "2026-12-17",
+          "prompt": "Create one original 3×3 sheet of nine isolated, different sticker illustrations for a premium digital calendar. Pack Travel Details. Style: refined hand-painted illustration, natural materials, rich but harmonious colors and clear silhouettes. Include these nine distinct subjects, exactly in row-major order, from top left to bottom right:\n1. Flight\n2. Packing\n3. Hotel stay\n4. Travel documents\n5. Car rental\n6. Travel check-in\n7. Airport security\n8. Baggage drop\n9. Boarding\nEach complete subject stays centered within its own cell, generous separation and transparent margins, nothing touching neighboring cells or page edges. True transparent background. No text, numbers, labels, gridlines, logos, lettering or watermarks. Reusable clean original artwork. This is a review study."
+        },
+        "status": "unreviewed-design-study"
+      }
+    },
+    {
+      "id": "kind-notes",
+      "title": "Kind Notes and Small Wins",
+      "collection": "playful-3d",
+      "entries": [
+        {
+          "motifID": "emotions.gratitude",
+          "label": "Gratitude",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "emotions",
+          "catalogueVisualBrief": "Hands gently holding a small heart",
+          "status": "design-study"
+        },
+        {
+          "motifID": "emotions.pride",
+          "label": "Pride",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "emotions",
+          "catalogueVisualBrief": "Content face with upright posture and subtle laurel",
+          "status": "design-study"
+        },
+        {
+          "motifID": "celebrations.personal-achievement",
+          "label": "Personal achievement",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "celebrations",
+          "catalogueVisualBrief": "Small trophy on a pedestal",
+          "status": "design-study"
+        },
+        {
+          "motifID": "celebrations.congratulations",
+          "label": "Congratulations",
+          "origin": "existing-catalogue",
+          "existingPrimaryPack": "celebrations",
+          "catalogueVisualBrief": "Open congratulatory card with a celebratory flourish",
+          "status": "design-study"
+        },
+        {
+          "motifID": "kind-notes.thank-you",
+          "label": "Say thank you",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "kind-notes.encouragement",
+          "label": "Encouragement",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "kind-notes.small-reward",
+          "label": "Small reward",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "kind-notes.hard-day",
+          "label": "Got through a hard day",
+          "origin": "proposed-new",
+          "status": "design-study"
+        },
+        {
+          "motifID": "kind-notes.write-friend",
+          "label": "Write a friend",
+          "origin": "proposed-new",
+          "status": "design-study"
+        }
+      ],
+      "study": {
+        "file": "studies/kind-notes.png",
+        "sha256": "863f829e5864564d23e9e82468b42ccad12bf3d11aa9de85662eda1a13d8cafc",
+        "byteCount": 2020736,
+        "width": 1288,
+        "height": 1221,
+        "mode": "RGBA",
+        "alphaCornerValues": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "generation": {
+          "tool": "ChatGPT ImageGen",
+          "date": "2026-12-17",
+          "prompt": "Create one original 3×3 sheet of nine isolated, different sticker illustrations for a premium digital calendar. Pack Kind Notes and Small Wins. Style: charming tactile colorful sculpted 3D miniature objects with soft materiality. Include these nine distinct subjects, exactly in row-major order, from top left to bottom right:\n1. Gratitude\n2. Pride\n3. Personal achievement\n4. Congratulations\n5. Say thank you\n6. Encouragement\n7. Small reward\n8. Got through a hard day\n9. Write a friend\nEach complete subject stays centered within its own cell, generous separation and transparent margins, nothing touching neighboring cells or page edges. True transparent background. No text, numbers, labels, gridlines, logos, lettering or watermarks. Reusable clean original artwork. This is a review study."
+        },
+        "status": "unreviewed-design-study"
+      }
+    }
+  ]
+}

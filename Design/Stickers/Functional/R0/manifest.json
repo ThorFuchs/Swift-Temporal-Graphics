@@ -1,0 +1,68 @@
+{
+  "status": "proposal-and-unreviewed-studies",
+  "studies": [
+    {
+      "file": "studies/blank-labels.png",
+      "sha256": "4ce3d747f159bf64f3bc726191f0851f7959acd9cc024250828f00535fe95e53",
+      "byteCount": 2004236,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaCornerValues": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-17",
+        "prompt": "Create one original 3×3 concept sheet of nine different BLANK planner label stickers for a premium digital calendar: rounded rectangle label, bookmark label, small framed writing box, pill shaped label, tabbed rectangle, outlined label, banner ribbon, ticket shape, label with understated corner floral flourish. All labels are blank with generous clean center areas. Three columns three rows, each separated. Elegant editorial stationery aesthetic, warm ivory, blush, sage, muted petrol and soft ochre. Real transparent background, isolated objects, no letterforms, no pseudo-text, no symbols, no watermark, no gridlines, no heavy shadows."
+      },
+      "status": "unreviewed-design-study",
+      "id": "blank-labels"
+    },
+    {
+      "file": "studies/tracker-studies.png",
+      "sha256": "6cf5c5aaffe5fae64704f16b5f1d26c1d1c065ef39d2b0a7e70812f240d7f49e",
+      "byteCount": 1827110,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaCornerValues": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-17",
+        "prompt": "Create one original 3×3 concept sheet of nine different blank planner tracker stickers for premium digital calendar. Visual samples: row of seven empty circles, row of seven empty squares, a five-column blank checklist, a small 7×5 habit grid, a minimal seven-day water drops row, sleep stars, a three-step progression of unfilled rings, a short blank bar tracker, and a weekly row of seven unfilled hearts. Functional legibility, elegant minimal stationery style in warm ivory, sage, navy, muted rose and ochre. Nine well-separated independent objects on transparent background. No text, numbers, check marks, labels, arbitrary marks, watermark, gridlines between stickers or shadows."
+      },
+      "status": "unreviewed-design-study",
+      "id": "tracker-studies"
+    },
+    {
+      "file": "studies/washi-tapes.png",
+      "sha256": "1a17dbf2cab998c6d3fe54ffbd197ef14693b0d093e60a49a1cde5f719b74a77",
+      "byteCount": 2048775,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "alphaCornerValues": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-17",
+        "prompt": "Create one original 3×3 review sheet of nine individual horizontal decorative washi tape strips for a premium digital calendar. Nine different complementary designs arranged in three columns by three rows, each strip approximately 3.2 times as wide as it is high, with visible delicate torn paper ends. Motifs left to right row by row: translucent sage botanical sprigs; soft blue fine waves; warm ivory dotted gold; muted pink tiny blossoms; charcoal narrow pinstripes; soft ochre gingham; muted petrol fine geometric pattern; ivory paper with small stars; dusty green leafy branches. The strips themselves have translucent paper-like texture and understated semi-transparency. Generous empty space between all strips, each fully within its cell. Real transparent background, no letters, words, numbers, logos or extraneous decorations."
+      },
+      "status": "unreviewed-design-study",
+      "id": "washi-tapes"
+    }
+  ]
+}

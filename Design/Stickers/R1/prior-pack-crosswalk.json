@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "note": "Earlier pack proposals are covered by canonical packs; this is a navigation map, not an alias identity map.",
+  "crosswalk": {
+    "Celebrations": [
+      "celebrations"
+    ],
+    "Work & Business": [
+      "meetings",
+      "strategy",
+      "delivery",
+      "finance",
+      "customers",
+      "engineering"
+    ],
+    "Productivity": [
+      "productivity"
+    ],
+    "Travel & Adventure": [
+      "travel",
+      "outdoors"
+    ],
+    "Food & Drinks": [
+      "food"
+    ],
+    "Sports & Wellness": [
+      "fitness",
+      "care",
+      "rest"
+    ],
+    "Home & Everyday": [
+      "home",
+      "errands",
+      "people"
+    ],
+    "Creativity & Learning": [
+      "creative",
+      "learning",
+      "research",
+      "leisure"
+    ],
+    "Spring & Summer": [
+      "spring",
+      "summer"
+    ],
+    "Autumn & Winter": [
+      "autumn",
+      "winter"
+    ],
+    "Festive Occasions": [
+      "festivities"
+    ],
+    "Little Joys": [
+      "little-joys",
+      "emotions",
+      "animals",
+      "stationery"
+    ]
+  }
+}

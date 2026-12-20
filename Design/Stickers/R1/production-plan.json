@@ -1,0 +1,2536 @@
+{
+  "schemaVersion": 1,
+  "catalogRevision": 1,
+  "status": "planned-no-assets",
+  "pilotGroups": [
+    {
+      "id": "P01",
+      "title": "Executive meetings",
+      "pack": "meetings",
+      "collection": "business-studio",
+      "format": "3x3",
+      "entries": [
+        {
+          "motif": "meetings.one-to-one",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "meetings.team-sync",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "meetings.workshop",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "meetings.board-meeting",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "meetings.stand-up",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "meetings.presentation",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "meetings.conference",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "meetings.offsite",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "meetings.retrospective",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "title": "Project delivery",
+      "pack": "delivery",
+      "collection": "business-studio",
+      "format": "3x3",
+      "entries": [
+        {
+          "motif": "delivery.kickoff",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.milestone",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.deadline",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.handover",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.release",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.quality-gate",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.blocked",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.signoff",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.dependency",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "title": "Editorial everyday",
+      "pack": "food",
+      "collection": "editorial",
+      "format": "3x3",
+      "entries": [
+        {
+          "motif": "food.coffee",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.tea",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.breakfast",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.lunch",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.dinner",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.restaurant",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.picnic",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.baking",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.dessert",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "title": "Illustrated celebrations",
+      "pack": "celebrations",
+      "collection": "illustrated",
+      "format": "3x3",
+      "entries": [
+        {
+          "motif": "celebrations.birthday",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.anniversary",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.wedding",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.engagement",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.new-baby",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.housewarming",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.party",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.congratulations",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.farewell",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "title": "Little joys",
+      "pack": "little-joys",
+      "collection": "playful-3d",
+      "format": "3x3",
+      "entries": [
+        {
+          "motif": "little-joys.heart",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.star",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.rainbow",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.sparkles",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.clover",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.bow",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.paper-plane",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.cloud",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.bubbles",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        }
+      ]
+    }
+  ],
+  "comparisonAnchors": [
+    "meetings.presentation",
+    "food.coffee",
+    "celebrations.birthday"
+  ],
+  "requests": [
+    {
+      "motif": "meetings.one-to-one",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P01"
+    },
+    {
+      "motif": "meetings.team-sync",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P01"
+    },
+    {
+      "motif": "meetings.workshop",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P01"
+    },
+    {
+      "motif": "meetings.board-meeting",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P01"
+    },
+    {
+      "motif": "meetings.stand-up",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P01"
+    },
+    {
+      "motif": "meetings.presentation",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P01"
+    },
+    {
+      "motif": "meetings.conference",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P01"
+    },
+    {
+      "motif": "meetings.offsite",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P01"
+    },
+    {
+      "motif": "meetings.retrospective",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P01"
+    },
+    {
+      "motif": "delivery.kickoff",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P02"
+    },
+    {
+      "motif": "delivery.milestone",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P02"
+    },
+    {
+      "motif": "delivery.deadline",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P02"
+    },
+    {
+      "motif": "delivery.handover",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P02"
+    },
+    {
+      "motif": "delivery.release",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P02"
+    },
+    {
+      "motif": "delivery.quality-gate",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P02"
+    },
+    {
+      "motif": "delivery.blocked",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P02"
+    },
+    {
+      "motif": "delivery.signoff",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P02"
+    },
+    {
+      "motif": "delivery.dependency",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P02"
+    },
+    {
+      "motif": "food.coffee",
+      "collection": "editorial",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P03"
+    },
+    {
+      "motif": "food.tea",
+      "collection": "editorial",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P03"
+    },
+    {
+      "motif": "food.breakfast",
+      "collection": "editorial",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P03"
+    },
+    {
+      "motif": "food.lunch",
+      "collection": "editorial",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P03"
+    },
+    {
+      "motif": "food.dinner",
+      "collection": "editorial",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P03"
+    },
+    {
+      "motif": "food.restaurant",
+      "collection": "editorial",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P03"
+    },
+    {
+      "motif": "food.picnic",
+      "collection": "editorial",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P03"
+    },
+    {
+      "motif": "food.baking",
+      "collection": "editorial",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P03"
+    },
+    {
+      "motif": "food.dessert",
+      "collection": "editorial",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P03"
+    },
+    {
+      "motif": "celebrations.birthday",
+      "collection": "illustrated",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P04"
+    },
+    {
+      "motif": "celebrations.anniversary",
+      "collection": "illustrated",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P04"
+    },
+    {
+      "motif": "celebrations.wedding",
+      "collection": "illustrated",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P04"
+    },
+    {
+      "motif": "celebrations.engagement",
+      "collection": "illustrated",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P04"
+    },
+    {
+      "motif": "celebrations.new-baby",
+      "collection": "illustrated",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P04"
+    },
+    {
+      "motif": "celebrations.housewarming",
+      "collection": "illustrated",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P04"
+    },
+    {
+      "motif": "celebrations.party",
+      "collection": "illustrated",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P04"
+    },
+    {
+      "motif": "celebrations.congratulations",
+      "collection": "illustrated",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P04"
+    },
+    {
+      "motif": "celebrations.farewell",
+      "collection": "illustrated",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P04"
+    },
+    {
+      "motif": "little-joys.heart",
+      "collection": "playful-3d",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P05"
+    },
+    {
+      "motif": "little-joys.star",
+      "collection": "playful-3d",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P05"
+    },
+    {
+      "motif": "little-joys.rainbow",
+      "collection": "playful-3d",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P05"
+    },
+    {
+      "motif": "little-joys.sparkles",
+      "collection": "playful-3d",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P05"
+    },
+    {
+      "motif": "little-joys.clover",
+      "collection": "playful-3d",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P05"
+    },
+    {
+      "motif": "little-joys.bow",
+      "collection": "playful-3d",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P05"
+    },
+    {
+      "motif": "little-joys.paper-plane",
+      "collection": "playful-3d",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P05"
+    },
+    {
+      "motif": "little-joys.cloud",
+      "collection": "playful-3d",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P05"
+    },
+    {
+      "motif": "little-joys.bubbles",
+      "collection": "playful-3d",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P05"
+    },
+    {
+      "motif": "meetings.presentation",
+      "collection": "editorial",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P06"
+    },
+    {
+      "motif": "meetings.presentation",
+      "collection": "illustrated",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P06"
+    },
+    {
+      "motif": "meetings.presentation",
+      "collection": "playful-3d",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P06"
+    },
+    {
+      "motif": "food.coffee",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P06"
+    },
+    {
+      "motif": "food.coffee",
+      "collection": "illustrated",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P06"
+    },
+    {
+      "motif": "food.coffee",
+      "collection": "playful-3d",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P06"
+    },
+    {
+      "motif": "celebrations.birthday",
+      "collection": "business-studio",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P06"
+    },
+    {
+      "motif": "celebrations.birthday",
+      "collection": "editorial",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P06"
+    },
+    {
+      "motif": "celebrations.birthday",
+      "collection": "playful-3d",
+      "revision": 1,
+      "status": "planned",
+      "batch": "P06"
+    }
+  ],
+  "initialBaseCoverage": [
+    {
+      "motif": "meetings.one-to-one",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "meetings.team-sync",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "meetings.workshop",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "meetings.board-meeting",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "meetings.all-hands",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "meetings.stand-up",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "meetings.panel",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "meetings.presentation",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "meetings.conference",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "meetings.roundtable",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "meetings.offsite",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "meetings.retrospective",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "strategy.vision",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "strategy.goal-setting",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "strategy.roadmap",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "strategy.prioritization",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "strategy.decision",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "strategy.scenario-planning",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "strategy.risk-review",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "strategy.alignment",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "strategy.market-assessment",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "strategy.competitive-review",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "strategy.objective-review",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "strategy.governance",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "delivery.kickoff",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "delivery.milestone",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "delivery.deadline",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "delivery.handover",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "delivery.release",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "delivery.quality-gate",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "delivery.blocked",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "delivery.signoff",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "delivery.dependency",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "delivery.sprint-start",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "delivery.testing-complete",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "delivery.scope-change",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "finance.budget",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "finance.forecast",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "finance.invoice",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "finance.payroll",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "finance.expense",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "finance.month-close",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "finance.audit",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "finance.tax-filing",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "finance.procurement",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "finance.payment",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "finance.fundraising",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "finance.financial-review",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "customers.prospecting",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "customers.discovery",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "customers.proposal",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "customers.negotiation",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "customers.contract",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "customers.onboarding",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "customers.demonstration",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "customers.service-review",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "customers.renewal",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "customers.support",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "customers.feedback",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "customers.partnership",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "productivity.task",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "productivity.task-done",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "productivity.focus",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "productivity.reminder",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "productivity.daily-plan",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "productivity.weekly-plan",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "productivity.habit",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "productivity.note-taking",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "productivity.inbox-zero",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "productivity.file-organizing",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "productivity.follow-up",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "productivity.waiting",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "learning.course",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "learning.lecture",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "learning.exam",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "learning.study",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "learning.homework",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "learning.language-practice",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "learning.certification",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "learning.tutoring",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "learning.skills-practice",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "learning.graduation",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "learning.library",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "learning.study-group",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "research.hypothesis",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "research.experiment",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "research.data-collection",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "research.analysis",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "research.literature-review",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "research.peer-review",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "research.lab-session",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "research.fieldwork",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "research.survey",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "research.prototype-test",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "research.dataset",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "research.publication",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "engineering.coding",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "engineering.build",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "engineering.debug",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "engineering.code-review",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "engineering.deploy",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "engineering.maintenance",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "engineering.outage",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "engineering.incident-resolved",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "engineering.security-check",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "engineering.backup",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "engineering.architecture",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "engineering.infrastructure",
+      "collection": "business-studio",
+      "revision": 1
+    },
+    {
+      "motif": "creative.brainstorm",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "creative.concept-sketch",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "creative.design-review",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "creative.writing",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "creative.editing",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "creative.illustration",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "creative.typography",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "creative.composition",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "creative.recording",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "creative.rehearsal",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "creative.prototyping",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "creative.portfolio",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "home.laundry",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "home.cleaning",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "home.repair",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "home.gardening",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "home.plant-watering",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "home.cooking",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "home.moving",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "home.decluttering",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "home.pet-care",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "home.recycling",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "home.home-improvement",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "home.bed-linen",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "errands.groceries",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "errands.pharmacy",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "errands.bank",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "errands.appointment",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "errands.post-office",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "errands.parcel-pickup",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "errands.car-service",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "errands.fuel",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "errands.haircut",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "errands.shopping",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "errands.paperwork",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "errands.donation",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "food.coffee",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "food.tea",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "food.breakfast",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "food.lunch",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "food.dinner",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "food.restaurant",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "food.picnic",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "food.baking",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "food.dessert",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "food.ice-cream",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "food.smoothie",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "food.water",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "people.family-time",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "people.friends",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "people.date-night",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "people.catch-up",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "people.visit",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "people.playdate",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "people.school-pickup",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "people.childcare",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "people.reunion",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "people.volunteering",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "people.community",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "people.guest",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "care.doctor",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "care.dentist",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "care.eye-exam",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "care.vaccination",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "care.therapy",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "care.medication",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "care.physiotherapy",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "care.health-screening",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "care.blood-test",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "care.hearing-check",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "care.personal-care",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "care.optician",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "travel.flight",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "travel.train",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "travel.road-trip",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "travel.ferry",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "travel.bus",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "travel.hotel",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "travel.packing",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "travel.passport",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "travel.arrival",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "travel.departure",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "travel.connection",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "travel.car-rental",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "outdoors.hiking",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "outdoors.camping",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "outdoors.beach-day",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "outdoors.park-visit",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "outdoors.mountain-trip",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "outdoors.fishing",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "outdoors.sailing",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "outdoors.kayaking",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "outdoors.stargazing",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "outdoors.birdwatching",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "outdoors.nature-walk",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "outdoors.campfire",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "fitness.running",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "fitness.cycling",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "fitness.swimming",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "fitness.strength",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "fitness.yoga",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "fitness.pilates",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "fitness.tennis",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "fitness.football",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "fitness.basketball",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "fitness.dance",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "fitness.climbing",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "fitness.skating",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "leisure.board-game",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "leisure.puzzle",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "leisure.gaming",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "leisure.movie-night",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "leisure.concert",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "leisure.theatre",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "leisure.museum",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "leisure.exhibition",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "leisure.reading",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "leisure.crafts",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "leisure.knitting",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "leisure.photography",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "rest.meditation",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "rest.spa",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "rest.nap",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "rest.day-off",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "rest.digital-detox",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "rest.journaling",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "rest.breathing",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "rest.retreat",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "rest.slow-morning",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "rest.bath",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "rest.sauna",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "rest.quiet-time",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "spring.bud",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "spring.crocus",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "spring.tulip",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "spring.cherry-blossom",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "spring.daffodil",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "spring.spring-rain",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "spring.seedling",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "spring.nest",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "spring.ladybird",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "spring.butterfly",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "spring.spring-sunrise",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "spring.lily-of-the-valley",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "summer.summer-sun",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "summer.seashell",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "summer.sandcastle",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "summer.watermelon",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "summer.sunflower",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "summer.palm",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "summer.sunglasses",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "summer.sunhat",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "summer.beach-umbrella",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "summer.firefly",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "summer.summer-storm",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "summer.berries",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "autumn.maple-leaf",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "autumn.acorn",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "autumn.chestnut",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "autumn.pumpkin",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "autumn.pinecone",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "autumn.mushrooms",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "autumn.harvest-basket",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "autumn.fog",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "autumn.ginkgo",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "autumn.orchard",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "autumn.scarf",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "autumn.rain-boots",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "winter.snowflake",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "winter.snowman",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "winter.icicle",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "winter.frost",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "winter.snowy-fir",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "winter.mittens",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "winter.winter-hat",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "winter.sled",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "winter.fireplace",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "winter.winter-lantern",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "winter.hot-water-bottle",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "winter.snow-globe",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "festivities.new-year",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "festivities.lunar-new-year",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "festivities.easter",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "festivities.christmas",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "festivities.hanukkah",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "festivities.diwali",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "festivities.eid-al-fitr",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "festivities.eid-al-adha",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "festivities.halloween",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "festivities.thanksgiving",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "festivities.vesak",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "festivities.nowruz",
+      "collection": "illustrated",
+      "revision": 1
+    },
+    {
+      "motif": "celebrations.birthday",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "celebrations.anniversary",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "celebrations.wedding",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "celebrations.engagement",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "celebrations.new-baby",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "celebrations.housewarming",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "celebrations.retirement",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "celebrations.promotion",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "celebrations.party",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "celebrations.congratulations",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "celebrations.personal-achievement",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "celebrations.farewell",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "emotions.joy",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "emotions.calm",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "emotions.pride",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "emotions.gratitude",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "emotions.affection",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "emotions.hope",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "emotions.excitement",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "emotions.surprise",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "emotions.tiredness",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "emotions.sadness",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "emotions.stress",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "emotions.reflection",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "little-joys.heart",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "little-joys.star",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "little-joys.rainbow",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "little-joys.sparkles",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "little-joys.clover",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "little-joys.bow",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "little-joys.paper-plane",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "little-joys.cloud",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "little-joys.bubbles",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "little-joys.crescent",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "little-joys.horseshoe",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "little-joys.gem",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "animals.fox",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "animals.cat",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "animals.dog",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "animals.rabbit",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "animals.hedgehog",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "animals.owl",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "animals.bee",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "animals.squirrel",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "animals.dolphin",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "animals.deer",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "animals.bear",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "animals.penguin",
+      "collection": "playful-3d",
+      "revision": 1
+    },
+    {
+      "motif": "stationery.washi",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "stationery.paperclip",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "stationery.pin",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "stationery.postage-stamp",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "stationery.tab",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "stationery.ribbon-tail",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "stationery.torn-paper",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "stationery.corner-flourish",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "stationery.botanical-sprig",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "stationery.ink-splash",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "stationery.bookmark",
+      "collection": "editorial",
+      "revision": 1
+    },
+    {
+      "motif": "stationery.seal",
+      "collection": "editorial",
+      "revision": 1
+    }
+  ],
+  "specification": {
+    "master": {
+      "width": 1024,
+      "height": 1024,
+      "format": "RGBA PNG"
+    },
+    "package": {
+      "width": 512,
+      "height": 512,
+      "format": "RGBA PNG",
+      "colorSpace": "sRGB"
+    },
+    "optionalSmallPreviewPx": 128,
+    "alpha": "true transparency, no baked checkerboard or colored ground",
+    "safeArea": "8% minimum transparent margin on each side; fit actual optical bounds within square",
+    "reviewSizesPx": [
+      24,
+      32,
+      48,
+      64,
+      128,
+      512
+    ],
+    "sheetPolicy": "3x3 concept/production planning grid; individual masters preferred. A sheet is not nine admitted assets. No segmentation without verifying actual transparency, isolation, crop, optical alignment and each motif identity.",
+    "assetIdentity": "<motif>@<collection>@<positive-revision>",
+    "noLiveGeneration": true
+  }
+}

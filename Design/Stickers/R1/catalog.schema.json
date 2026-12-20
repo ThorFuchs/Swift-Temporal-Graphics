@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GD-R4 R1 motif plan (not admitted artwork)",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "catalogID": {
+      "const": "graphics-design-stickers"
+    },
+    "revision": {
+      "const": 1
+    },
+    "status": {
+      "const": "motif-plan-only"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "packIDs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 5,
+            "maxItems": 5,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "packIDs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "packs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "domain": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "defaultCollection": {
+            "enum": [
+              "business-studio",
+              "editorial",
+              "illustrated",
+              "playful-3d"
+            ]
+          },
+          "motifIDs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 12,
+            "maxItems": 12,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "domain",
+          "label",
+          "scope",
+          "defaultCollection",
+          "motifIDs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 30,
+      "maxItems": 30,
+      "uniqueItems": true
+    },
+    "motifs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "primaryPack": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "visualBrief": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "defaultCollection": {
+            "enum": [
+              "business-studio",
+              "editorial",
+              "illustrated",
+              "playful-3d"
+            ]
+          },
+          "status": {
+            "const": "planned"
+          },
+          "searchTerms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "minItems": 1,
+            "maxItems": 16,
+            "uniqueItems": true
+          },
+          "assetIDs": {
+            "type": "array",
+            "maxItems": 0
+          }
+        },
+        "required": [
+          "id",
+          "primaryPack",
+          "label",
+          "visualBrief",
+          "defaultCollection",
+          "status",
+          "searchTerms",
+          "assetIDs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 360,
+      "maxItems": 360,
+      "uniqueItems": true
+    },
+    "collections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": [
+              "business-studio",
+              "editorial",
+              "illustrated",
+              "playful-3d"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "palette": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "treatment": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "avoid": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "description",
+          "palette",
+          "treatment",
+          "avoid"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true
+    },
+    "assets": {
+      "type": "array",
+      "maxItems": 0
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "catalogID",
+    "revision",
+    "status",
+    "description",
+    "domains",
+    "packs",
+    "motifs",
+    "collections",
+    "assets"
+  ],
+  "additionalProperties": false
+}

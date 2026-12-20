@@ -1,0 +1,371 @@
+{
+  "status": "unreviewed-design-studies",
+  "collection": "editorial",
+  "catalogueCommit": "2673514612842468de5bb1edf571052cf6980099",
+  "sheets": [
+    {
+      "pack": "productivity",
+      "motifs": [
+        {
+          "id": "productivity.task",
+          "label": "Task",
+          "visualBrief": "Single unchecked task card"
+        },
+        {
+          "id": "productivity.task-done",
+          "label": "Task completed",
+          "visualBrief": "Single checked task card"
+        },
+        {
+          "id": "productivity.focus",
+          "label": "Focus session",
+          "visualBrief": "Desk timer and one open notebook"
+        },
+        {
+          "id": "productivity.reminder",
+          "label": "Reminder",
+          "visualBrief": "Small desk bell and blank note"
+        },
+        {
+          "id": "productivity.daily-plan",
+          "label": "Daily planning",
+          "visualBrief": "One-day planner page"
+        },
+        {
+          "id": "productivity.weekly-plan",
+          "label": "Weekly planning",
+          "visualBrief": "Seven-column planner strip"
+        },
+        {
+          "id": "productivity.habit",
+          "label": "Habit tracking",
+          "visualBrief": "Small habit grid with repeated checks"
+        },
+        {
+          "id": "productivity.note-taking",
+          "label": "Note taking",
+          "visualBrief": "Open notebook with short abstract lines and pen"
+        },
+        {
+          "id": "productivity.inbox-zero",
+          "label": "Inbox cleared",
+          "visualBrief": "Empty in-tray with a check mark"
+        }
+      ],
+      "file": "productivity.png",
+      "sha256": "5682b805d305444590b17cacf0d8905d950476fa2d4faebdcf9e8bb5c0869e7b"
+    },
+    {
+      "pack": "learning",
+      "motifs": [
+        {
+          "id": "learning.course",
+          "label": "Course",
+          "visualBrief": "Stack of course modules tied together"
+        },
+        {
+          "id": "learning.lecture",
+          "label": "Lecture",
+          "visualBrief": "Chalkboard and teacher lectern"
+        },
+        {
+          "id": "learning.exam",
+          "label": "Exam",
+          "visualBrief": "Timed answer sheet and pencil"
+        },
+        {
+          "id": "learning.study",
+          "label": "Study session",
+          "visualBrief": "Open textbook with highlighted passage"
+        },
+        {
+          "id": "learning.homework",
+          "label": "Homework",
+          "visualBrief": "Exercise book and pencil"
+        },
+        {
+          "id": "learning.language-practice",
+          "label": "Language practice",
+          "visualBrief": "Two abstract speech cards with contrasting glyph shapes"
+        },
+        {
+          "id": "learning.certification",
+          "label": "Certification",
+          "visualBrief": "Professional certificate with seal"
+        },
+        {
+          "id": "learning.tutoring",
+          "label": "Tutoring",
+          "visualBrief": "Two small desks facing a workbook"
+        },
+        {
+          "id": "learning.skills-practice",
+          "label": "Skills practice",
+          "visualBrief": "A repeated practice exercise sheet"
+        }
+      ],
+      "file": "learning.png",
+      "sha256": "d2fbcb47b76c124a4e6e6de43a4253977fa1a9ef05e3e21f68070691e0dea307"
+    },
+    {
+      "pack": "creative",
+      "motifs": [
+        {
+          "id": "creative.brainstorm",
+          "label": "Brainstorming",
+          "visualBrief": "Cluster of idea cards around a lightbulb"
+        },
+        {
+          "id": "creative.concept-sketch",
+          "label": "Concept sketch",
+          "visualBrief": "Drawing pad with rough geometric sketches"
+        },
+        {
+          "id": "creative.design-review",
+          "label": "Design review",
+          "visualBrief": "Two layout boards with review notes"
+        },
+        {
+          "id": "creative.writing",
+          "label": "Writing",
+          "visualBrief": "Manuscript page and fountain pen"
+        },
+        {
+          "id": "creative.editing",
+          "label": "Editing",
+          "visualBrief": "Page with abstract red correction marks"
+        },
+        {
+          "id": "creative.illustration",
+          "label": "Illustration work",
+          "visualBrief": "Artist brush beside a small image panel"
+        },
+        {
+          "id": "creative.typography",
+          "label": "Typography study",
+          "visualBrief": "Letterform study sheets without legible words"
+        },
+        {
+          "id": "creative.composition",
+          "label": "Music composition",
+          "visualBrief": "Musical staff and pencil"
+        },
+        {
+          "id": "creative.recording",
+          "label": "Recording session",
+          "visualBrief": "Studio microphone and waveform strip"
+        }
+      ],
+      "file": "creative.png",
+      "sha256": "d9bc828bfcfe881d67f1d9533df60a2ef4ab52993d1b200fb019785fc705102a"
+    },
+    {
+      "pack": "home",
+      "motifs": [
+        {
+          "id": "home.laundry",
+          "label": "Laundry",
+          "visualBrief": "Folded towels and laundry basket"
+        },
+        {
+          "id": "home.cleaning",
+          "label": "Cleaning",
+          "visualBrief": "Cleaning cloth and spray bottle"
+        },
+        {
+          "id": "home.repair",
+          "label": "Home repair",
+          "visualBrief": "Screwdriver and small toolbox"
+        },
+        {
+          "id": "home.gardening",
+          "label": "Gardening",
+          "visualBrief": "Garden trowel and soil bed"
+        },
+        {
+          "id": "home.plant-watering",
+          "label": "Plant watering",
+          "visualBrief": "Watering can beside a potted plant"
+        },
+        {
+          "id": "home.cooking",
+          "label": "Home cooking",
+          "visualBrief": "Saucepan and wooden spoon"
+        },
+        {
+          "id": "home.moving",
+          "label": "Moving home",
+          "visualBrief": "Stack of moving boxes"
+        },
+        {
+          "id": "home.decluttering",
+          "label": "Decluttering",
+          "visualBrief": "Open sorting boxes with neatly arranged objects"
+        },
+        {
+          "id": "home.pet-care",
+          "label": "Pet care",
+          "visualBrief": "Pet bowl and grooming brush"
+        }
+      ],
+      "file": "home.png",
+      "sha256": "5c8f8e5b4f69d70da2d6eaba7759ce0728ed99e287f4b439a7c44b54ee79c710"
+    },
+    {
+      "pack": "errands",
+      "motifs": [
+        {
+          "id": "errands.groceries",
+          "label": "Grocery shopping",
+          "visualBrief": "Canvas grocery bag filled with produce"
+        },
+        {
+          "id": "errands.pharmacy",
+          "label": "Pharmacy visit",
+          "visualBrief": "Small pharmacy paper bag and medicine box"
+        },
+        {
+          "id": "errands.bank",
+          "label": "Bank visit",
+          "visualBrief": "Bank card and personal bank envelope"
+        },
+        {
+          "id": "errands.appointment",
+          "label": "Personal appointment",
+          "visualBrief": "Appointment slip with a clock"
+        },
+        {
+          "id": "errands.post-office",
+          "label": "Post office",
+          "visualBrief": "Letter and postal counter scale"
+        },
+        {
+          "id": "errands.parcel-pickup",
+          "label": "Parcel pickup",
+          "visualBrief": "Parcel with pickup tag"
+        },
+        {
+          "id": "errands.car-service",
+          "label": "Car service",
+          "visualBrief": "Car wheel beside a service wrench"
+        },
+        {
+          "id": "errands.fuel",
+          "label": "Refueling",
+          "visualBrief": "Fuel pump with no brand"
+        },
+        {
+          "id": "errands.haircut",
+          "label": "Haircut",
+          "visualBrief": "Hairdressing scissors and comb"
+        }
+      ],
+      "file": "errands.png",
+      "sha256": "a3943e7356c529ff120da1b493f7638949f302e5dbbd313cf97560330ba941b6"
+    },
+    {
+      "pack": "people",
+      "motifs": [
+        {
+          "id": "people.family-time",
+          "label": "Family time",
+          "visualBrief": "Group of different-sized mugs on a family table"
+        },
+        {
+          "id": "people.friends",
+          "label": "Meet friends",
+          "visualBrief": "Two cups and an extra chair at a cafe table"
+        },
+        {
+          "id": "people.date-night",
+          "label": "Date night",
+          "visualBrief": "Two candlelit place settings"
+        },
+        {
+          "id": "people.catch-up",
+          "label": "Catch-up call",
+          "visualBrief": "Telephone receiver and two speech bubbles"
+        },
+        {
+          "id": "people.visit",
+          "label": "Personal visit",
+          "visualBrief": "Doorway with a small welcome mat"
+        },
+        {
+          "id": "people.playdate",
+          "label": "Playdate",
+          "visualBrief": "Two toy blocks and a ball"
+        },
+        {
+          "id": "people.school-pickup",
+          "label": "School pickup",
+          "visualBrief": "School backpack beside a gate"
+        },
+        {
+          "id": "people.childcare",
+          "label": "Childcare",
+          "visualBrief": "Small toy basket and changing bag"
+        },
+        {
+          "id": "people.reunion",
+          "label": "Reunion",
+          "visualBrief": "Several figures gathering around a long table"
+        }
+      ],
+      "file": "people.png",
+      "sha256": "ebbac647d3ee95ab28997be02cd33f82c46c767a704b9e87da9e8be697c0bac3"
+    },
+    {
+      "pack": "care",
+      "motifs": [
+        {
+          "id": "care.doctor",
+          "label": "Doctor appointment",
+          "visualBrief": "Stethoscope and appointment card"
+        },
+        {
+          "id": "care.dentist",
+          "label": "Dentist",
+          "visualBrief": "Tooth model and dental mirror"
+        },
+        {
+          "id": "care.eye-exam",
+          "label": "Eye examination",
+          "visualBrief": "Eye-test chart with abstract symbols and glasses"
+        },
+        {
+          "id": "care.vaccination",
+          "label": "Vaccination",
+          "visualBrief": "Bandage and vaccination record card"
+        },
+        {
+          "id": "care.therapy",
+          "label": "Therapy session",
+          "visualBrief": "Two comfortable chairs in a quiet room"
+        },
+        {
+          "id": "care.medication",
+          "label": "Medication reminder",
+          "visualBrief": "Closed medicine container and timer"
+        },
+        {
+          "id": "care.physiotherapy",
+          "label": "Physiotherapy",
+          "visualBrief": "Resistance band and treatment bench"
+        },
+        {
+          "id": "care.health-screening",
+          "label": "Health screening",
+          "visualBrief": "Clipboard and measuring cuff"
+        },
+        {
+          "id": "care.blood-test",
+          "label": "Blood test",
+          "visualBrief": "Laboratory sample tube and requisition"
+        }
+      ],
+      "file": "care.png",
+      "sha256": "63cf158d52ca8ba6f3b861b96cdf1119fdedc1644dfbab242a7615efeb01bc6b"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Sticker design studies — Wave 05
+
+Original ImageGen studies for catalog motifs, grouped by collection. The manifest records the requested row-major mapping, full prompts and SHA-256 digests. These mappings are generation requests and must be checked against the images before use. The images are review studies, and several may contain missing or extra motifs, crowded cells, lettering, transparent-background residue, or stylistic deviations. Festive traditions require culturally specific accuracy review. The source atlases are not individually cropped, normalized, reviewed, or admitted assets. The sticker catalog remains plan-only until a separate admission step.

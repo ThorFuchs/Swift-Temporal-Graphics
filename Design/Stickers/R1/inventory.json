@@ -1,0 +1,18 @@
+{
+  "status": "PASS_INITIAL_STRUCTURAL_CHECKS_ONLY",
+  "domains": 6,
+  "packs": 30,
+  "motifs": 360,
+  "collections": 4,
+  "uniqueMotifIDs": 360,
+  "uniqueDisplayLabels": 360,
+  "baseAssetRequests": 360,
+  "pilotGroups": 5,
+  "pilotPrimaryRequests": 45,
+  "pilotComparisonRequests": 9,
+  "pilotRequests": 54,
+  "assetsGenerated": 0,
+  "assetsAdmitted": 0,
+  "professionalDefaultPacks": 7,
+  "professionalDefaultMotifs": 84
+}

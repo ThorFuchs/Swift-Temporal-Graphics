@@ -1,0 +1,360 @@
+{
+  "status": "incomplete-review-studies",
+  "catalogueCommit": "2673514612842468de5bb1edf571052cf6980099",
+  "catalogueGitBlob": "e929a9b4a18ad3e9dcfd3ecdd3d87728a6ed0ccb",
+  "planGitBlob": "6e924711f4711287349ef036344561fb90b78c8b",
+  "sheetGroupRows": [
+    {
+      "id": "P02",
+      "title": "Project delivery",
+      "collection": "business-studio",
+      "entries": [
+        {
+          "motif": "delivery.kickoff",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.milestone",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.deadline",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.handover",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.release",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.quality-gate",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.blocked",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.signoff",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "delivery.dependency",
+          "collection": "business-studio",
+          "revision": 1,
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "title": "Editorial everyday",
+      "collection": "editorial",
+      "entries": [
+        {
+          "motif": "food.coffee",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.tea",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.breakfast",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.lunch",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.dinner",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.restaurant",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.picnic",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.baking",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "food.dessert",
+          "collection": "editorial",
+          "revision": 1,
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "title": "Illustrated celebrations",
+      "collection": "illustrated",
+      "entries": [
+        {
+          "motif": "celebrations.birthday",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.anniversary",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.wedding",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.engagement",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.new-baby",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.housewarming",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.party",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.congratulations",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "celebrations.farewell",
+          "collection": "illustrated",
+          "revision": 1,
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "title": "Little joys",
+      "collection": "playful-3d",
+      "entries": [
+        {
+          "motif": "little-joys.heart",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.star",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.rainbow",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.sparkles",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.clover",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.bow",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.paper-plane",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.cloud",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        },
+        {
+          "motif": "little-joys.bubbles",
+          "collection": "playful-3d",
+          "revision": 1,
+          "status": "planned"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "file": "sheets/P02-Project-Delivery.png",
+      "sha256": "e6eb45b864acf6728a722a92937968bd8b464f6c94bbf439e5fe884a5b78bed7"
+    },
+    {
+      "file": "sheets/P03-Editorial-Everyday.png",
+      "sha256": "d05305bf279c06cafe54df26e2cc1e39113d0d4e9f4182c3ba249464a28f70d3"
+    },
+    {
+      "file": "sheets/P04-Illustrated-Celebrations.png",
+      "sha256": "70b0a0e4fa76b23ee1d08c12220bf6d339119b288328a181e3044127ad14c4a8"
+    },
+    {
+      "file": "sheets/P05-Little-Joys.png",
+      "sha256": "ea1a2bbec64ecc93f5503632970a20e3a6add48e36b90f0a7be7a76f905c4cf2"
+    },
+    {
+      "motif": "meetings.all-hands",
+      "file": "individual-studies/meetings.all-hands.png",
+      "sha256": "fbc979b0a92bd6c1729f49cfeb842488666f5657a716107ca7ffb28deb8b01ce",
+      "status": "unreviewed-study"
+    },
+    {
+      "motif": "meetings.panel",
+      "file": "individual-studies/meetings.panel.png",
+      "sha256": "557a39eb8fc5c1e09b5cced9c795a6209397ee4eebafcb70ff5a265a7cc32a57",
+      "status": "unreviewed-study"
+    },
+    {
+      "motif": "meetings.roundtable",
+      "file": "individual-studies/meetings.roundtable.png",
+      "sha256": "a28544eace3a6765d8118c036274dfdf9ce5dc030238e115303f2cb991413291",
+      "status": "unreviewed-study"
+    },
+    {
+      "motif": "strategy.vision",
+      "file": "individual-studies/strategy.vision.png",
+      "sha256": "f749bc5fabcbf077fd93aa3e015f0fd9e86b9d8103a26ea5c8e7375f9baf59e8",
+      "status": "unreviewed-study"
+    },
+    {
+      "motif": "strategy.goal-setting",
+      "file": "individual-studies/strategy.goal-setting.png",
+      "sha256": "ecd51e3185303d69ae1f21d5060858d9c13e754848a61b9a1ca6cd237fa35f7f",
+      "status": "unreviewed-study"
+    },
+    {
+      "motif": "strategy.roadmap",
+      "file": "individual-studies/strategy.roadmap.png",
+      "sha256": "9c38865a026efced4ebe78c1ab63be85e2c67a9d8b35ace96dc830a2533cde5c",
+      "status": "unreviewed-study"
+    },
+    {
+      "motif": "strategy.prioritization",
+      "file": "individual-studies/strategy.prioritization.png",
+      "sha256": "aeda018f4d720bd904031ab1d7100a960961d153e799e3efb939289d190f1550",
+      "status": "unreviewed-study"
+    },
+    {
+      "motif": "strategy.decision",
+      "file": "individual-studies/strategy.decision.png",
+      "sha256": "06d80ecf3db10546dccd3b27d2d8285571e612e409cb9d7c860b450c5062632e",
+      "status": "unreviewed-study"
+    },
+    {
+      "motif": "strategy.scenario-planning",
+      "file": "individual-studies/strategy.scenario-planning.png",
+      "sha256": "467d4402fd544076a871067f975d14429a39297838a543873654d81630b412cf",
+      "status": "unreviewed-study"
+    },
+    {
+      "motif": "strategy.risk-review",
+      "file": "individual-studies/strategy.risk-review.png",
+      "sha256": "9cb9870b35a333009749956fd2c708434ca36bcb69db9a6cea6cf2f3c0f3f598",
+      "status": "unreviewed-study"
+    },
+    {
+      "motif": "strategy.alignment",
+      "file": "individual-studies/strategy.alignment.png",
+      "sha256": "d38ce54a107949dc97e661965f56f4592f9e432666f9b6e01363e79c1cf1cdd3",
+      "status": "unreviewed-study"
+    },
+    {
+      "motif": "strategy.market-assessment",
+      "file": "individual-studies/strategy.market-assessment.png",
+      "sha256": "3e59b559142995da7caec643890e73c8c0705a3aafa4ef1c7ea49934f63ca8ff",
+      "status": "unreviewed-study"
+    },
+    {
+      "motif": "strategy.competitive-review",
+      "file": "individual-studies/strategy.competitive-review.png",
+      "sha256": "ba821fb9d0e5d9d3e9911ecba903054dbc57ef7843233fec72cb865b3fe1c5ea",
+      "status": "unreviewed-study"
+    },
+    {
+      "motif": "strategy.objective-review",
+      "file": "individual-studies/strategy.objective-review.png",
+      "sha256": "f12015943e01843ce563164f27d53cc679fbf884e2e962892894cbdc3da4db2d",
+      "status": "unreviewed-study"
+    },
+    {
+      "motif": "strategy.governance",
+      "file": "individual-studies/strategy.governance.png",
+      "sha256": "70ef3ec287bb1d857ce294ca04c48d2b57ee1e290dcf7aa9f38d074cc9f33121",
+      "status": "unreviewed-study"
+    }
+  ]
+}

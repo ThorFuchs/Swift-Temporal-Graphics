@@ -1,0 +1,3 @@
+# Editorial studies — Wave 04
+
+Seven original ImageGen sheets, generated on 2026-12-16, each requested as nine motifs. The manifest records the requested row-major mapping and catalog visual briefs. These are review studies; validate the mapping against each image, especially where subjects extend beyond their cells. Some sheets contain background alpha artifacts, lettering or visually similar motifs. The people sheet has crowded or touching cells. All seven sheets and individual derivatives need their own review before asset admission. Each represented pack still has three unpictured catalogue motifs.

@@ -1,0 +1,798 @@
+{
+  "repository": "ThorFuchs/Swift-Graphics-Design",
+  "commit": "15d27ccc569bb18cfa3be6450ecacc14c1fdacab",
+  "files": [
+    {
+      "path": "Design/Stickers/Expansion/R0/README.md",
+      "bytes": 1242,
+      "sha256": "cb80c18ed31a0f6c2fc206942ad1eccc4893bf9d4bf4542a9237b5005f5d92b0",
+      "gitBlob": "2ab2dbdb40f66cbdccd1292effc81a6fafdf6aa3"
+    },
+    {
+      "path": "Design/Stickers/Expansion/R0/manifest.json",
+      "bytes": 34427,
+      "sha256": "d6a03042eb0ff08d5752d3e2546497dfb9148d914da8a713315856406bd0f12f",
+      "gitBlob": "c37e8779adc083bf33d9ec36c0349393ef33ac25"
+    },
+    {
+      "path": "Design/Stickers/Expansion/R0/studies/family-school.png",
+      "bytes": 3086977,
+      "sha256": "6eadee8fc88fb8e1facbb50f8b540ec42bdcf36037e283098a6ad88546c7cac2",
+      "gitBlob": "65260e06d74deb311f82881f0c92bf89ba1261e8",
+      "width": 1263,
+      "height": 1246
+    },
+    {
+      "path": "Design/Stickers/Expansion/R0/studies/home-reset.png",
+      "bytes": 3204712,
+      "sha256": "71225b921de8724455a0ff2b51ee9a787b4ec4db7d8030be41c571dbb2474d1c",
+      "gitBlob": "64c1c60f8ad5c8e4bf1d76d3be1f048ce9b97c5c",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Expansion/R0/studies/kind-notes.png",
+      "bytes": 2020736,
+      "sha256": "863f829e5864564d23e9e82468b42ccad12bf3d11aa9de85662eda1a13d8cafc",
+      "gitBlob": "090eadaed3c62c14a31d1a96ff0d6d832624df41",
+      "width": 1288,
+      "height": 1221
+    },
+    {
+      "path": "Design/Stickers/Expansion/R0/studies/meal-planning.png",
+      "bytes": 2451017,
+      "sha256": "42744283b0fc6a02a4612735d3daa193e5f1ddf3a68e9c58f8ea045965dd5ea8",
+      "gitBlob": "aba51797783727bac738b1cc16b936d6542c9041",
+      "width": 1261,
+      "height": 1247
+    },
+    {
+      "path": "Design/Stickers/Expansion/R0/studies/personal-finance.png",
+      "bytes": 1592881,
+      "sha256": "7dea54f70964b8ce5231e374cebdca1694fc570dd0220079cc371abeb0f980c5",
+      "gitBlob": "0847b111ea43ce6b51c6c8dfa852d05ac2101245",
+      "width": 1277,
+      "height": 1231
+    },
+    {
+      "path": "Design/Stickers/Expansion/R0/studies/pets-care.png",
+      "bytes": 2504839,
+      "sha256": "73a55e34a220071175ed7cbc2de8a2ab92f59772048c02a2a9db73dc34d97baa",
+      "gitBlob": "4676d777d27dcbbbcae6111d73b2eb937275fbef",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Expansion/R0/studies/planner-essentials.png",
+      "bytes": 2429853,
+      "sha256": "a5b4f0c570c7bf62a3814995c150eed8e586755627509113d8f283d74e69a1cb",
+      "gitBlob": "5f39913eaaf41d3a53a46bceebc0f5525b148b79",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Expansion/R0/studies/reading-hobbies.png",
+      "bytes": 2873277,
+      "sha256": "877ac52ff1551b595e85821caec2456a2e16a28d0a7f62bb4791779f07d528cd",
+      "gitBlob": "b23d137817679789f3cc0b50d84d71841817ad0e",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Expansion/R0/studies/travel-details.png",
+      "bytes": 2490758,
+      "sha256": "da862af7e6770a86416f474fef905c454696049939c7e55e055249bf33fdf353",
+      "gitBlob": "335202c75108efdeb93ac883f41f50fccc559fcb",
+      "width": 1291,
+      "height": 1218
+    },
+    {
+      "path": "Design/Stickers/Expansion/R0/studies/weather-sky.png",
+      "bytes": 2292577,
+      "sha256": "fdbe2b99a2f7e60024365bbb70a18186b6d4450cb170d68ffc625546ddb7dfcc",
+      "gitBlob": "fd2711122dd362f6a0bd21a3b152cf6512b72c78",
+      "width": 1292,
+      "height": 1218
+    },
+    {
+      "path": "Design/Stickers/Functional/R0/Architecture.md",
+      "bytes": 6444,
+      "sha256": "eaa2fac3bd2f095ab4fb04deeaf0fb398c5a50fbe512e61d7ff9699e95155022",
+      "gitBlob": "9739e667a6017d05b5878ffba8ca14e826ab5e8a"
+    },
+    {
+      "path": "Design/Stickers/Functional/R0/manifest.json",
+      "bytes": 3741,
+      "sha256": "ab35e709785085a203e8dadece57f515b723c4d374ef50a13bd21302dda09cbb",
+      "gitBlob": "f323f8d825d0ddbe77f56b4a1b1b68edcea9d607"
+    },
+    {
+      "path": "Design/Stickers/Functional/R0/studies/blank-labels.png",
+      "bytes": 2004236,
+      "sha256": "4ce3d747f159bf64f3bc726191f0851f7959acd9cc024250828f00535fe95e53",
+      "gitBlob": "674fc5ef82aadcdc819b31dd1abd71e043076489",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Functional/R0/studies/tracker-studies.png",
+      "bytes": 1827110,
+      "sha256": "6cf5c5aaffe5fae64704f16b5f1d26c1d1c065ef39d2b0a7e70812f240d7f49e",
+      "gitBlob": "7f5f48d9163baf3aff06c48e05ff98be94f49d64",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Functional/R0/studies/washi-tapes.png",
+      "bytes": 2048775,
+      "sha256": "1a17dbf2cab998c6d3fe54ffbd197ef14693b0d093e60a49a1cde5f719b74a77",
+      "gitBlob": "05e70b2f53456c2fdda61debf72cf2c803e104a0",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/README.md",
+      "bytes": 2243,
+      "sha256": "e7ef5705e4ab9f554ab1e0bf1c4a424d381b2930213009ec6bb64c98db110beb",
+      "gitBlob": "ea491f6d4d50531f5674a0b2e7cb022da410213f"
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/assets/business-studio/meetings/board-meeting.png",
+      "bytes": 196104,
+      "sha256": "7378981495cdcf1e799912d037754d78567e3e3095a5cad9d1a0dd0d43be0063",
+      "gitBlob": "2a873991def10cb6309ab588da1f6bc1265bd233",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/assets/business-studio/meetings/conference.png",
+      "bytes": 157945,
+      "sha256": "3a8260f28af9232ef281ee893d8c92fdbc728b36f14bd5658f7be93ed1e84fc4",
+      "gitBlob": "04c980bdeff430925274defca56902398a4fd7a6",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/assets/business-studio/meetings/offsite.png",
+      "bytes": 156948,
+      "sha256": "0e328e62076ba2627f9b27005d8d38be6861757077a5197f586e68573f552427",
+      "gitBlob": "6fc0c6700362d4c43f2357a035190839d6fcd3fd",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/assets/business-studio/meetings/one-to-one.png",
+      "bytes": 105592,
+      "sha256": "2fd3362a738257e30a53f5c231dae1171d52d39504e675927d627c9da1e958d9",
+      "gitBlob": "7539a0b377c357488df94f2662a0425b7c937c00",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/assets/business-studio/meetings/presentation.png",
+      "bytes": 131082,
+      "sha256": "385a318bdefb6b82dfb51de50d66801aa0a241fd7b33870e5dfa8ceb6d95862e",
+      "gitBlob": "c6db6fed0693e3c79896b4f25755fe7b3af37c0d",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/assets/business-studio/meetings/retrospective.png",
+      "bytes": 173527,
+      "sha256": "35c577300c6fde1a4b1706133557c34749259922f8b8f485307c52ca1f4ee038",
+      "gitBlob": "19adbc2e5498ba7bf29ef7810b0c6fb56a2cfb74",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/assets/business-studio/meetings/stand-up.png",
+      "bytes": 143885,
+      "sha256": "121e059a2adf7869ad5fea3a370588223f88d165dd52dd5219cf410ff114d036",
+      "gitBlob": "db82d79621f5e1bbaa262ba944421e1793089549",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/assets/business-studio/meetings/team-sync.png",
+      "bytes": 186685,
+      "sha256": "0c435f9d84847746248ae93fe55bb1297de15a5ee4b4a9b9fdccdf82b7d0c86f",
+      "gitBlob": "a8cfa4350b0690d36cdf5ede1a6c4c5bb1996d03",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/assets/business-studio/meetings/workshop.png",
+      "bytes": 158586,
+      "sha256": "e9444dd40b98bfe2316df0a3e9154d9297419d5e0f35a815564f989df4c530c2",
+      "gitBlob": "0cecd70f05ddb9107ad3d860b704fa7565947298",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/manifest.json",
+      "bytes": 11591,
+      "sha256": "4bf32d5a0fd9372764482edaaabc6e36b743ec30a8305f6f7445fcd737d26144",
+      "gitBlob": "a9b73de9b13584e3875ff634fdede8d8af6c731e"
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/review/Executive-Meetings-R1.png",
+      "bytes": 644048,
+      "sha256": "c3111e84318ab94305427de65c915e8047c07661e886f098ad38db625505b25e",
+      "gitBlob": "7fddd5673bba39a6ded42e0e0ed34b9faac98218",
+      "width": 1350,
+      "height": 1380
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/review/Executive-Meetings-size-proof.png",
+      "bytes": 378339,
+      "sha256": "939edb0ad87796339f44df2252bfe2cc8c9e187c982b19fa415be7d9c5c2b35c",
+      "gitBlob": "4aecd0100f950cab3740b146d41c9978015814b5",
+      "width": 1476,
+      "height": 1255
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/source/Executive-Meetings-source-sheet.png",
+      "bytes": 1265410,
+      "sha256": "d8d3f5c1ac9ba7f060f2f59581c559139437aa827fbdb351560fcc3172879832",
+      "gitBlob": "41201b09666ceef3d8d61985fb6ead93270e472c",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Production/R1/P01/source/generation-brief.md",
+      "bytes": 3103,
+      "sha256": "a191c0ac3632c4b087519487d8c57cbec2e7d0e2d2f3c60fad981fd923a450d4",
+      "gitBlob": "141b3b345152547cb8cbf57b400e19333690ad2e"
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/README.md",
+      "bytes": 875,
+      "sha256": "844ca93cb4de58c98c7b6258c6f59b850bf701d2cebce2aaa683a79c2c0f17c7",
+      "gitBlob": "ce3d490c6958b622fa294d375a94e19d3224b0a1"
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/meetings.all-hands.png",
+      "bytes": 1230379,
+      "sha256": "fbc979b0a92bd6c1729f49cfeb842488666f5657a716107ca7ffb28deb8b01ce",
+      "gitBlob": "f6fbeef1c820fd8c17412b7da37ac19080a09969",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/meetings.panel.png",
+      "bytes": 1241068,
+      "sha256": "557a39eb8fc5c1e09b5cced9c795a6209397ee4eebafcb70ff5a265a7cc32a57",
+      "gitBlob": "a857a284675f75bf7375bb32d71dbe349e1670ff",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/meetings.roundtable.png",
+      "bytes": 1246653,
+      "sha256": "a28544eace3a6765d8118c036274dfdf9ce5dc030238e115303f2cb991413291",
+      "gitBlob": "1f23e66c71df08c56ce27dca477b7f3059d9a1a6",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/strategy.alignment.png",
+      "bytes": 1176158,
+      "sha256": "d38ce54a107949dc97e661965f56f4592f9e432666f9b6e01363e79c1cf1cdd3",
+      "gitBlob": "9fb14d336f416826599f05c0cf1943d5c16d8e56",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/strategy.competitive-review.png",
+      "bytes": 1400749,
+      "sha256": "ba821fb9d0e5d9d3e9911ecba903054dbc57ef7843233fec72cb865b3fe1c5ea",
+      "gitBlob": "c7d7fb3aaf2c7f2a11bcc857181a0c11b044738e",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/strategy.decision.png",
+      "bytes": 1533438,
+      "sha256": "06d80ecf3db10546dccd3b27d2d8285571e612e409cb9d7c860b450c5062632e",
+      "gitBlob": "cda2faf8e690be80ae3a184c0628c22509c03782",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/strategy.goal-setting.png",
+      "bytes": 935286,
+      "sha256": "ecd51e3185303d69ae1f21d5060858d9c13e754848a61b9a1ca6cd237fa35f7f",
+      "gitBlob": "9268c420e140f5da442c6698c619bde5dcb1064c",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/strategy.governance.png",
+      "bytes": 1657510,
+      "sha256": "70ef3ec287bb1d857ce294ca04c48d2b57ee1e290dcf7aa9f38d074cc9f33121",
+      "gitBlob": "bcf20f00818c28722443e8fbd73ace33061b953b",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/strategy.market-assessment.png",
+      "bytes": 1672572,
+      "sha256": "3e59b559142995da7caec643890e73c8c0705a3aafa4ef1c7ea49934f63ca8ff",
+      "gitBlob": "8b7687f5fc160b79405169ec92d86e5ec69d2a03",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/strategy.objective-review.png",
+      "bytes": 1415542,
+      "sha256": "f12015943e01843ce563164f27d53cc679fbf884e2e962892894cbdc3da4db2d",
+      "gitBlob": "b6a0ff3effc7ece8151e9da006c4956a9c9e2485",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/strategy.prioritization.png",
+      "bytes": 1375250,
+      "sha256": "aeda018f4d720bd904031ab1d7100a960961d153e799e3efb939289d190f1550",
+      "gitBlob": "eb38ba445503a5564cd5716795546df135cd0d44",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/strategy.risk-review.png",
+      "bytes": 1576728,
+      "sha256": "9cb9870b35a333009749956fd2c708434ca36bcb69db9a6cea6cf2f3c0f3f598",
+      "gitBlob": "c5306c0ddf9a5c488844246c07d78ae6ce549ca6",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/strategy.roadmap.png",
+      "bytes": 1464947,
+      "sha256": "9c38865a026efced4ebe78c1ab63be85e2c67a9d8b35ace96dc830a2533cde5c",
+      "gitBlob": "5a6dbafcd32eacb96a88f1624803eb161c59e5af",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/strategy.scenario-planning.png",
+      "bytes": 1565283,
+      "sha256": "467d4402fd544076a871067f975d14429a39297838a543873654d81630b412cf",
+      "gitBlob": "e98e8bf1e091d59a8632fc50771d37fdb9f60722",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/individual-studies/strategy.vision.png",
+      "bytes": 955317,
+      "sha256": "f749bc5fabcbf077fd93aa3e015f0fd9e86b9d8103a26ea5c8e7375f9baf59e8",
+      "gitBlob": "4be056dd6cc4aa62b0111a65fb720644089642fe",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/manifest.json",
+      "bytes": 10471,
+      "sha256": "179bf29690e573d435d13818df0fefcbd111b3b241dde66ca9616ca06cbb75cf",
+      "gitBlob": "9a0c6742a7538eb2571b1808423fb960d6334bd2"
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/sheets/P02-Project-Delivery.png",
+      "bytes": 1251366,
+      "sha256": "e6eb45b864acf6728a722a92937968bd8b464f6c94bbf439e5fe884a5b78bed7",
+      "gitBlob": "87a0ff31d5470a04fc31fd8e0bef0f37ccc837f7",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/sheets/P03-Editorial-Everyday.png",
+      "bytes": 2263571,
+      "sha256": "d05305bf279c06cafe54df26e2cc1e39113d0d4e9f4182c3ba249464a28f70d3",
+      "gitBlob": "4be0e65773dd223c65d18a6bdd571c39918f695f",
+      "width": 1269,
+      "height": 1240
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/sheets/P04-Illustrated-Celebrations.png",
+      "bytes": 2361653,
+      "sha256": "70b0a0e4fa76b23ee1d08c12220bf6d339119b288328a181e3044127ad14c4a8",
+      "gitBlob": "64a27212a1e1af51bff02537a892b3af17cfc607",
+      "width": 1263,
+      "height": 1246
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-02/sheets/P05-Little-Joys.png",
+      "bytes": 1305119,
+      "sha256": "ea1a2bbec64ecc93f5503632970a20e3a6add48e36b90f0a7be7a76f905c4cf2",
+      "gitBlob": "870282c4f1a6a39151523197d67d82c1b447b9c5",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-03/README.md",
+      "bytes": 566,
+      "sha256": "73d381826103343a7026ae8d687c99c032e25cedd764f2f477eba8d642e939fc",
+      "gitBlob": "da5da0eecc88b28cdb8c5694fab332cd515c461b"
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-03/customers.png",
+      "bytes": 1541537,
+      "sha256": "1cb1ae2d50a5137d9e6a7230dc655c617b14fd0a202f88d26bd7126293d9ac2c",
+      "gitBlob": "7cbb6d0b11b2d1bcbbf627717468f294d1186473",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-03/engineering.png",
+      "bytes": 1244478,
+      "sha256": "0b7e08f44e63a850a575020162d63b165551514b883e9f6f9c0f18cb5a3b5be1",
+      "gitBlob": "57cf914a199d10f8ca853b3b0aa3735dc0a30db2",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-03/finance.png",
+      "bytes": 1452298,
+      "sha256": "df0cc87247564459995d2025508b447a336bc4cb81f6425ff911fc7a23991201",
+      "gitBlob": "0e5311eeb9eb3bf7bd313e302a4f3e67e0cddbd7",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-03/manifest.json",
+      "bytes": 6602,
+      "sha256": "03b5c98231701faa302354a44714009bc05af726cf26aedcbff3305e14e8e0ff",
+      "gitBlob": "5192bc4240a0c17cb272a2307fe702fa30613851"
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-03/research.png",
+      "bytes": 1451996,
+      "sha256": "e944354d2c138cc740111022916d0a1657d4c321ae8dcb7fb2c7f8642e1ecc37",
+      "gitBlob": "eb6c5ebc6fff5897791fa4b38f2e5b9b19afe4a3",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-04/README.md",
+      "bytes": 612,
+      "sha256": "cf5b590260b81a043eebb480bf261601d1f5aa2728b17990f218b89035989e51",
+      "gitBlob": "3bb65742adbbbaa021a97b4558d8404523330e37"
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-04/care.png",
+      "bytes": 2536363,
+      "sha256": "63cf158d52ca8ba6f3b861b96cdf1119fdedc1644dfbab242a7615efeb01bc6b",
+      "gitBlob": "009f6fb7e4fd80cce5ddabd16dddbf763c8669a9",
+      "width": 1312,
+      "height": 1199
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-04/creative.png",
+      "bytes": 2690188,
+      "sha256": "d9bc828bfcfe881d67f1d9533df60a2ef4ab52993d1b200fb019785fc705102a",
+      "gitBlob": "bedc3aa7e92ac5ea62b4b48929b594c56d63b0cc",
+      "width": 1290,
+      "height": 1219
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-04/errands.png",
+      "bytes": 2574988,
+      "sha256": "a3943e7356c529ff120da1b493f7638949f302e5dbbd313cf97560330ba941b6",
+      "gitBlob": "ffc4b6691bb3dea6901ffc3d8220b8a08b08b0f1",
+      "width": 1278,
+      "height": 1230
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-04/home.png",
+      "bytes": 2305025,
+      "sha256": "5c8f8e5b4f69d70da2d6eaba7759ce0728ed99e287f4b439a7c44b54ee79c710",
+      "gitBlob": "2361c0796db9ba00b80915d07099deed47cba080",
+      "width": 1293,
+      "height": 1217
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-04/learning.png",
+      "bytes": 2382565,
+      "sha256": "d2fbcb47b76c124a4e6e6de43a4253977fa1a9ef05e3e21f68070691e0dea307",
+      "gitBlob": "773db6dd02fb2ced64281785734af75f4b0512b6",
+      "width": 1263,
+      "height": 1246
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-04/manifest.json",
+      "bytes": 11114,
+      "sha256": "20580ec5df15cf50fad6b8e58918daae69fa3b6641a406b213dd332440b1526e",
+      "gitBlob": "ef48ba7afef27f7e6d15bb8a98ed50f91867e624"
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-04/people.png",
+      "bytes": 2377630,
+      "sha256": "ebbac647d3ee95ab28997be02cd33f82c46c767a704b9e87da9e8be697c0bac3",
+      "gitBlob": "5367049a5569832618296ba6a28077d761b27eb5",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-04/productivity.png",
+      "bytes": 1998554,
+      "sha256": "5682b805d305444590b17cacf0d8905d950476fa2d4faebdcf9e8bb5c0869e7b",
+      "gitBlob": "cfaa69c656b0731aa4bc3ea26b7a3793f08d358e",
+      "width": 1312,
+      "height": 1199
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/README.md",
+      "bytes": 674,
+      "sha256": "aab3b5a946a160210d8931854d81991352d33c4e5846729930a0a870989f9f81",
+      "gitBlob": "2f51f1020c9bb283020851500f34b9eaf86af86c"
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/animals.png",
+      "bytes": 1616989,
+      "sha256": "7ca714dd1fc963580842391c8ac26e705e3e033937f8b5d9c50008743475440f",
+      "gitBlob": "d50424c6b5837069d1cf0160e5ed28ac9214cc1f",
+      "width": 1287,
+      "height": 1222
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/autumn.png",
+      "bytes": 2333396,
+      "sha256": "cbdbd6f949b86a86c8f6f59419e85abbb7732deb35bf57479e7d6dcf80d6fbf8",
+      "gitBlob": "55c2c416dc055a02786330ff35d4d371b04ff84f",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/business-studio-01.png",
+      "bytes": 1463199,
+      "sha256": "537e4d5e20a96fc1af81d6c597bcc56760699926bb2edce3d296a6e481da00c8",
+      "gitBlob": "7e5a95c577a293528f4ac535c33f55ca71b3fbda",
+      "width": 1278,
+      "height": 1230
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/business-studio-02.png",
+      "bytes": 1156105,
+      "sha256": "b519908df79894ab67c38ca460a5748cb914e84bf962bef1f4c7e0c06f89a122",
+      "gitBlob": "8a2b09d716edbc570369a3afe0b19a74d41b3f69",
+      "width": 1290,
+      "height": 1219
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/celebrations-default-extra.png",
+      "bytes": 1511273,
+      "sha256": "a128fc238c131adbae0f86dceabc4f40478a5b7bbd29e50d0251067af85adbd0",
+      "gitBlob": "3d47c40b2da35f0aecff7543bce8cc889426030f",
+      "width": 1920,
+      "height": 819
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/celebrations-default.png",
+      "bytes": 1898396,
+      "sha256": "6f893bd9b521c6793582da3a757ba0f18e55779773794f74c2da38441c6c52f9",
+      "gitBlob": "b940acda9b24b49d178cd0486a107aac903f48b1",
+      "width": 1293,
+      "height": 1216
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/editorial-01.png",
+      "bytes": 2619039,
+      "sha256": "73cc2e85ea6898b415dac1d516e62e954c23841aba35e5996313b169f24e6e18",
+      "gitBlob": "79975eb744dacf0b3bbfd1886b9a78bb81503a1f",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/editorial-02.png",
+      "bytes": 1973621,
+      "sha256": "a07b625d681b97eb795b5a592936b12ea28183113cb792837d11366c4397fcc4",
+      "gitBlob": "891a77ef6ba24d6f8e71aab033ef972fbf961e4c",
+      "width": 1293,
+      "height": 1216
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/editorial-03.png",
+      "bytes": 3586978,
+      "sha256": "5ee9dd500af9f3e352cecb9cc3885424f8a9dbf341271d2104e427b6e92bc99d",
+      "gitBlob": "49bca9e661d9a01ff5fa958e93ae50943c498ca3",
+      "width": 1293,
+      "height": 1216
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/emotions.png",
+      "bytes": 2327889,
+      "sha256": "739099887e503e8c768b3fce843251386ad98484630afb5251426200cfe92b0b",
+      "gitBlob": "5108bed91880b22778b6d425a880f22d71a25ff3",
+      "width": 1263,
+      "height": 1246
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/festivities.png",
+      "bytes": 2579465,
+      "sha256": "a307b975b03ea3e4af24d2eee858713559f59cee0c586e1f06b770912627daf8",
+      "gitBlob": "09bd44eddfc3350f80987e04fc35f1d780ca347e",
+      "width": 1261,
+      "height": 1247
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/fitness.png",
+      "bytes": 2260014,
+      "sha256": "b9cd3d5096a1f51df4c556f674149f0ca72960c868b854b89d1dadb6a785aa02",
+      "gitBlob": "491b15567150da4719c75c1a282ef6c40f248776",
+      "width": 1263,
+      "height": 1246
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/illustrated-01.png",
+      "bytes": 3036468,
+      "sha256": "c330b15dae380f1af1663c7322868ae780725c27a6311b2bfadb128452ef3d35",
+      "gitBlob": "3cf7cc2ca881a86a416fb125bc307aaba27c6faa",
+      "width": 1289,
+      "height": 1221
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/illustrated-02.png",
+      "bytes": 2474879,
+      "sha256": "9d6e76a5fb59cc021ad8dace116e25dcfebb44168dc069ae6e0689155fb3cba2",
+      "gitBlob": "dbbe01bc2756ccf4a1d1a81d900e7f9e409001a1",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/illustrated-03.png",
+      "bytes": 2403246,
+      "sha256": "7d97a17ae160d4a99096e499854a0c66e45160814c158c392e1f9d83fef2b453",
+      "gitBlob": "3882092d1fad8dd44fa14e4de886dfbf36dbc3bd",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/illustrated-04.png",
+      "bytes": 1199326,
+      "sha256": "60efa4e39f912d312b742ddb68b7bc78cc0871ef1997f849a7d66337527e101d",
+      "gitBlob": "ede63a9fea18a011ad04aa89b195e2ae170d2da7",
+      "width": 1263,
+      "height": 1246
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/leisure.png",
+      "bytes": 2595939,
+      "sha256": "eeba82aa0b37250ff2691352f89228f8d32c0ccc86a99dc9b755d1fec133f567",
+      "gitBlob": "22a318e52681c40233f253ed6eb1d7d82e4c35ec",
+      "width": 1288,
+      "height": 1221
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/manifest.json",
+      "bytes": 71123,
+      "sha256": "174f305f90102a81635b178f5b5254fe88ef4642eb3d9485bc8978586f5bc1fc",
+      "gitBlob": "dbda69fe7052b6d50d3c906c770a6f9db8ab6e05"
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/outdoors.png",
+      "bytes": 2543293,
+      "sha256": "acd70c377f611d9e5bcae434887d17f0767b512906f64eb7d8b57fefe8a4a41d",
+      "gitBlob": "1e5979846cdac7220178f2ee6b6243418bba1823",
+      "width": 1312,
+      "height": 1199
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/playful-3d-01.png",
+      "bytes": 2222950,
+      "sha256": "64fd0895441183c62ef251f97ace1ca5f08761d49925d541a989809924bf1889",
+      "gitBlob": "6c72b3878f74635d574636978e9a6ffffdf6f3ac",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/playful-3d-02.png",
+      "bytes": 858052,
+      "sha256": "09cd489a7ee9a1e0457ae9d152d16692ead7709877c9b0666a0bc4380b034a0c",
+      "gitBlob": "a308fe23f32619679cba43480adbc19896faa0fd",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/request-coverage.json",
+      "bytes": 95119,
+      "sha256": "ff38b89c02f8bb409d65b7d839b5d0cb9ec539b1498005a59f8d821d5218cce7",
+      "gitBlob": "4793a89b1c21aee21f47b5eb3c639cd3eb923f80"
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/rest.png",
+      "bytes": 3003203,
+      "sha256": "bd83dada950b1ea731c92822e53e8f1bf1dd0db2f770598c977f0f3f0c57cea7",
+      "gitBlob": "8d5d270eb51d7617ef0e4b9bdffdd0cf16d6567b",
+      "width": 1312,
+      "height": 1199
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/spring.png",
+      "bytes": 2064024,
+      "sha256": "152ca36b921941537d4fa87ce8daff12241bb63c6405ae53e7eea81721acdf9a",
+      "gitBlob": "9ca19aad76a250f04e54d81355825e89d645c6a2",
+      "width": 1312,
+      "height": 1199
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/stationery.png",
+      "bytes": 1459838,
+      "sha256": "0bb4ba62c192805afdeb337d73e306538e518eed1ecf95fc0b29b839d7eb9224",
+      "gitBlob": "1fef4ea666ecfec92a4a898ae14f14b5933c57c2",
+      "width": 1312,
+      "height": 1199
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/summer.png",
+      "bytes": 1812900,
+      "sha256": "3d7413ca41a170d7fc2bd3b92539e4f58643409b56260b1390b6128bb65de879",
+      "gitBlob": "9898e8140ba8288de3a14d082e6b1a7cda241b13",
+      "width": 1312,
+      "height": 1199
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/travel.png",
+      "bytes": 2450743,
+      "sha256": "85418fd58aa625baa9afe40d38aad9aaffb50256069c6c07b669b06c3af44d7f",
+      "gitBlob": "dfd93b8808ae4acbfed09bc3d50aa388c6bac205",
+      "width": 1261,
+      "height": 1247
+    },
+    {
+      "path": "Design/Stickers/Production/R1/Wave-05/winter.png",
+      "bytes": 2326242,
+      "sha256": "9f6d2d0c8916a0ccf944ce757cc24f43b24cd58479b1702f3bdf69a013ee082b",
+      "gitBlob": "d5021726ec5388ae248712b897e587be9fc78ba7",
+      "width": 1263,
+      "height": 1246
+    },
+    {
+      "path": "Design/Stickers/Architecture.md",
+      "bytes": 12968,
+      "sha256": "14168dd9e11d9617c1d1b2faddf44d9f848d6af13d39806ce35a88c33b45615b",
+      "gitBlob": "e3f226a9baba9cbb354411354b069edcbc9193e2"
+    },
+    {
+      "path": "Design/Stickers/R1/catalog.json",
+      "bytes": 134811,
+      "sha256": "d4092c84463518caabcbd18f82940caeb4624fbd512169f769c3756ab9bc2076",
+      "gitBlob": "e929a9b4a18ad3e9dcfd3ecdd3d87728a6ed0ccb"
+    },
+    {
+      "path": "Design/Stickers/R1/selector.schema.json",
+      "bytes": 736,
+      "sha256": "56a0206a767ad068d1e32e241b04a783219511ff7dd8c34ad296a3e7c0c862e4",
+      "gitBlob": "e3a515559a3f266a1790430760987dbf8228af7d"
+    },
+    {
+      "path": "Design/Stickers/R1/catalog.schema.json",
+      "bytes": 5828,
+      "sha256": "a23463b7d9be2ab1392e0631c38f51127a569d07b29d61e7076dfe50ca9b472f",
+      "gitBlob": "b8be299cd0fe30aaaabf8b16dac1acf0945701e2"
+    },
+    {
+      "path": "Design/Stickers/R1/inventory.json",
+      "bytes": 425,
+      "sha256": "c654790bb4c1a447931c96be2be1726da67da8ba8dc40ffc6274d10f26ec7fb3",
+      "gitBlob": "19d89c90b253faaf612b43e0b69088b3a55eb60e"
+    },
+    {
+      "path": "Design/Stickers/R1/production-plan.json",
+      "bytes": 55038,
+      "sha256": "0b219f74e986f78a51bd983c72ab3e9225b3b875cc82a0204996b72005ea5239",
+      "gitBlob": "6e924711f4711287349ef036344561fb90b78c8b"
+    },
+    {
+      "path": "Design/Stickers/R1/selectors.example.json",
+      "bytes": 520,
+      "sha256": "f5d9d1817e22a8a86c63e958f68840b29602b367080901e340c8b7a861f6f64c",
+      "gitBlob": "c75a3c352a07a18068db0f6819b60c5fe41e5f35"
+    },
+    {
+      "path": "Design/Stickers/R1/prior-pack-crosswalk.json",
+      "bytes": 1067,
+      "sha256": "02d0d19920fdb0a69388d5e340ee5125df22a8fc0c0c5d520437f2b9617e779c",
+      "gitBlob": "ea93be79957c8646cf5fe7721c1b9e66b5daeac1"
+    }
+  ]
+}

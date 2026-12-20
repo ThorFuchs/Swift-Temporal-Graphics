@@ -1,0 +1,1457 @@
+{
+  "status": "unreviewed-design-studies",
+  "catalogueCommit": "2673514612842468de5bb1edf571052cf6980099",
+  "catalogueGitBlob": "e929a9b4a18ad3e9dcfd3ecdd3d87728a6ed0ccb",
+  "sheets": [
+    {
+      "sheetID": "travel",
+      "collection": "illustrated",
+      "file": "travel.png",
+      "byteCount": 2450743,
+      "sha256": "85418fd58aa625baa9afe40d38aad9aaffb50256069c6c07b669b06c3af44d7f",
+      "requestedMotifs": [
+        {
+          "id": "travel.flight",
+          "label": "Flight",
+          "visualBrief": "Passenger airplane"
+        },
+        {
+          "id": "travel.train",
+          "label": "Train journey",
+          "visualBrief": "Passenger train at a platform"
+        },
+        {
+          "id": "travel.road-trip",
+          "label": "Road trip",
+          "visualBrief": "Small car on a winding road"
+        },
+        {
+          "id": "travel.ferry",
+          "label": "Ferry",
+          "visualBrief": "Passenger ferry on calm water"
+        },
+        {
+          "id": "travel.bus",
+          "label": "Bus journey",
+          "visualBrief": "Coach bus at a stop"
+        },
+        {
+          "id": "travel.hotel",
+          "label": "Hotel stay",
+          "visualBrief": "Hotel room key and bedside lamp"
+        },
+        {
+          "id": "travel.packing",
+          "label": "Packing",
+          "visualBrief": "Open suitcase with neatly packed clothes"
+        },
+        {
+          "id": "travel.passport",
+          "label": "Travel documents",
+          "visualBrief": "Generic passport-style booklet without emblem or text"
+        },
+        {
+          "id": "travel.arrival",
+          "label": "Arrival",
+          "visualBrief": "Arrival gate and inward arrow"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of nine different stickers for a premium digital calendar in the Illustrated collection. Hand-painted miniature illustrations, natural materials, refined brushwork, harmonious colors and clear legible silhouettes. Exactly nine separate illustrations in exactly three rows and three columns, each positioned in the center of its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order, left to right, top to bottom:\n1. Flight: Passenger airplane\n2. Train journey: Passenger train at a platform\n3. Road trip: Small car on a winding road\n4. Ferry: Passenger ferry on calm water\n5. Bus journey: Coach bus at a stop\n6. Hotel stay: Hotel room key and bedside lamp\n7. Packing: Open suitcase with neatly packed clothes\n8. Travel documents: Generic passport-style booklet without emblem or text\n9. Arrival: Arrival gate and inward arrow\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "outdoors",
+      "collection": "illustrated",
+      "file": "outdoors.png",
+      "byteCount": 2543293,
+      "sha256": "acd70c377f611d9e5bcae434887d17f0767b512906f64eb7d8b57fefe8a4a41d",
+      "requestedMotifs": [
+        {
+          "id": "outdoors.hiking",
+          "label": "Hiking",
+          "visualBrief": "Hiking boots and trail marker"
+        },
+        {
+          "id": "outdoors.camping",
+          "label": "Camping",
+          "visualBrief": "Tent and camping lantern"
+        },
+        {
+          "id": "outdoors.beach-day",
+          "label": "Beach day",
+          "visualBrief": "Beach towel and small beach bag"
+        },
+        {
+          "id": "outdoors.park-visit",
+          "label": "Park visit",
+          "visualBrief": "Park bench and a path"
+        },
+        {
+          "id": "outdoors.mountain-trip",
+          "label": "Mountain excursion",
+          "visualBrief": "Mountain ridgeline and trail viewpoint"
+        },
+        {
+          "id": "outdoors.fishing",
+          "label": "Fishing",
+          "visualBrief": "Fishing rod and float"
+        },
+        {
+          "id": "outdoors.sailing",
+          "label": "Sailing",
+          "visualBrief": "Small sailing boat"
+        },
+        {
+          "id": "outdoors.kayaking",
+          "label": "Kayaking",
+          "visualBrief": "Kayak and paddle"
+        },
+        {
+          "id": "outdoors.stargazing",
+          "label": "Stargazing",
+          "visualBrief": "Small telescope under a starry sky"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of nine different stickers for a premium digital calendar in the Illustrated collection. Hand-painted miniature illustrations, natural materials, refined brushwork, harmonious colors and clear legible silhouettes. Exactly nine separate illustrations in exactly three rows and three columns, each positioned in the center of its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order, left to right, top to bottom:\n1. Hiking: Hiking boots and trail marker\n2. Camping: Tent and camping lantern\n3. Beach day: Beach towel and small beach bag\n4. Park visit: Park bench and a path\n5. Mountain excursion: Mountain ridgeline and trail viewpoint\n6. Fishing: Fishing rod and float\n7. Sailing: Small sailing boat\n8. Kayaking: Kayak and paddle\n9. Stargazing: Small telescope under a starry sky\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "fitness",
+      "collection": "illustrated",
+      "file": "fitness.png",
+      "byteCount": 2260014,
+      "sha256": "b9cd3d5096a1f51df4c556f674149f0ca72960c868b854b89d1dadb6a785aa02",
+      "requestedMotifs": [
+        {
+          "id": "fitness.running",
+          "label": "Running",
+          "visualBrief": "Running shoes"
+        },
+        {
+          "id": "fitness.cycling",
+          "label": "Cycling",
+          "visualBrief": "Bicycle and helmet"
+        },
+        {
+          "id": "fitness.swimming",
+          "label": "Swimming",
+          "visualBrief": "Swim goggles and lane float"
+        },
+        {
+          "id": "fitness.strength",
+          "label": "Strength training",
+          "visualBrief": "Pair of dumbbells"
+        },
+        {
+          "id": "fitness.yoga",
+          "label": "Yoga",
+          "visualBrief": "Yoga mat and calm pose silhouette"
+        },
+        {
+          "id": "fitness.pilates",
+          "label": "Pilates",
+          "visualBrief": "Pilates ring and mat"
+        },
+        {
+          "id": "fitness.tennis",
+          "label": "Tennis",
+          "visualBrief": "Tennis racket and ball"
+        },
+        {
+          "id": "fitness.football",
+          "label": "Football",
+          "visualBrief": "Football and goal net"
+        },
+        {
+          "id": "fitness.basketball",
+          "label": "Basketball",
+          "visualBrief": "Basketball and hoop"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of nine different stickers for a premium digital calendar in the Illustrated collection. Hand-painted miniature illustrations, natural materials, refined brushwork, harmonious colors and clear legible silhouettes. Exactly nine separate illustrations in exactly three rows and three columns, each positioned in the center of its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order, left to right, top to bottom:\n1. Running: Running shoes\n2. Cycling: Bicycle and helmet\n3. Swimming: Swim goggles and lane float\n4. Strength training: Pair of dumbbells\n5. Yoga: Yoga mat and calm pose silhouette\n6. Pilates: Pilates ring and mat\n7. Tennis: Tennis racket and ball\n8. Football: Football and goal net\n9. Basketball: Basketball and hoop\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "leisure",
+      "collection": "illustrated",
+      "file": "leisure.png",
+      "byteCount": 2595939,
+      "sha256": "eeba82aa0b37250ff2691352f89228f8d32c0ccc86a99dc9b755d1fec133f567",
+      "requestedMotifs": [
+        {
+          "id": "leisure.board-game",
+          "label": "Board game",
+          "visualBrief": "Board, dice and playing pieces"
+        },
+        {
+          "id": "leisure.puzzle",
+          "label": "Puzzle",
+          "visualBrief": "Several jigsaw pieces"
+        },
+        {
+          "id": "leisure.gaming",
+          "label": "Gaming",
+          "visualBrief": "Generic game controller"
+        },
+        {
+          "id": "leisure.movie-night",
+          "label": "Movie night",
+          "visualBrief": "Popcorn tub and film ticket"
+        },
+        {
+          "id": "leisure.concert",
+          "label": "Concert",
+          "visualBrief": "Stage lights and concert ticket"
+        },
+        {
+          "id": "leisure.theatre",
+          "label": "Theatre",
+          "visualBrief": "Theatre curtain and ticket"
+        },
+        {
+          "id": "leisure.museum",
+          "label": "Museum visit",
+          "visualBrief": "Museum gallery display"
+        },
+        {
+          "id": "leisure.exhibition",
+          "label": "Exhibition visit",
+          "visualBrief": "Two framed artworks on a gallery wall"
+        },
+        {
+          "id": "leisure.reading",
+          "label": "Reading for pleasure",
+          "visualBrief": "Novel and cozy armchair"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of nine different stickers for a premium digital calendar in the Illustrated collection. Hand-painted miniature illustrations, natural materials, refined brushwork, harmonious colors and clear legible silhouettes. Exactly nine separate illustrations in exactly three rows and three columns, each positioned in the center of its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order, left to right, top to bottom:\n1. Board game: Board, dice and playing pieces\n2. Puzzle: Several jigsaw pieces\n3. Gaming: Generic game controller\n4. Movie night: Popcorn tub and film ticket\n5. Concert: Stage lights and concert ticket\n6. Theatre: Theatre curtain and ticket\n7. Museum visit: Museum gallery display\n8. Exhibition visit: Two framed artworks on a gallery wall\n9. Reading for pleasure: Novel and cozy armchair\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "rest",
+      "collection": "illustrated",
+      "file": "rest.png",
+      "byteCount": 3003203,
+      "sha256": "bd83dada950b1ea731c92822e53e8f1bf1dd0db2f770598c977f0f3f0c57cea7",
+      "requestedMotifs": [
+        {
+          "id": "rest.meditation",
+          "label": "Meditation",
+          "visualBrief": "Meditation cushion and smooth stone"
+        },
+        {
+          "id": "rest.spa",
+          "label": "Spa visit",
+          "visualBrief": "Rolled towels and spa stones"
+        },
+        {
+          "id": "rest.nap",
+          "label": "Nap",
+          "visualBrief": "Small cushion with a sleeping moon motif"
+        },
+        {
+          "id": "rest.day-off",
+          "label": "Day off",
+          "visualBrief": "Hammock and blank day card"
+        },
+        {
+          "id": "rest.digital-detox",
+          "label": "Digital detox",
+          "visualBrief": "Phone turned face down beside a leaf"
+        },
+        {
+          "id": "rest.journaling",
+          "label": "Journaling",
+          "visualBrief": "Personal diary with a closed elastic strap"
+        },
+        {
+          "id": "rest.breathing",
+          "label": "Breathing exercise",
+          "visualBrief": "Soft concentric breathing rings"
+        },
+        {
+          "id": "rest.retreat",
+          "label": "Quiet retreat",
+          "visualBrief": "Small cabin in peaceful surroundings"
+        },
+        {
+          "id": "rest.slow-morning",
+          "label": "Slow morning",
+          "visualBrief": "Sunlight on a windowsill and slippers"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of nine different stickers for a premium digital calendar in the Illustrated collection. Hand-painted miniature illustrations, natural materials, refined brushwork, harmonious colors and clear legible silhouettes. Exactly nine separate illustrations in exactly three rows and three columns, each positioned in the center of its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order, left to right, top to bottom:\n1. Meditation: Meditation cushion and smooth stone\n2. Spa visit: Rolled towels and spa stones\n3. Nap: Small cushion with a sleeping moon motif\n4. Day off: Hammock and blank day card\n5. Digital detox: Phone turned face down beside a leaf\n6. Journaling: Personal diary with a closed elastic strap\n7. Breathing exercise: Soft concentric breathing rings\n8. Quiet retreat: Small cabin in peaceful surroundings\n9. Slow morning: Sunlight on a windowsill and slippers\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "spring",
+      "collection": "illustrated",
+      "file": "spring.png",
+      "byteCount": 2064024,
+      "sha256": "152ca36b921941537d4fa87ce8daff12241bb63c6405ae53e7eea81721acdf9a",
+      "requestedMotifs": [
+        {
+          "id": "spring.bud",
+          "label": "New bud",
+          "visualBrief": "Small twig with swelling green buds"
+        },
+        {
+          "id": "spring.crocus",
+          "label": "Crocus",
+          "visualBrief": "Purple crocus flowers"
+        },
+        {
+          "id": "spring.tulip",
+          "label": "Tulip",
+          "visualBrief": "Two colorful tulips"
+        },
+        {
+          "id": "spring.cherry-blossom",
+          "label": "Cherry blossom",
+          "visualBrief": "Pink cherry blossom cluster"
+        },
+        {
+          "id": "spring.daffodil",
+          "label": "Daffodil",
+          "visualBrief": "Golden daffodil"
+        },
+        {
+          "id": "spring.spring-rain",
+          "label": "Spring rain",
+          "visualBrief": "Fine rain drops over new green leaves"
+        },
+        {
+          "id": "spring.seedling",
+          "label": "Seedling",
+          "visualBrief": "Young green seedling emerging from soil"
+        },
+        {
+          "id": "spring.nest",
+          "label": "Bird nest",
+          "visualBrief": "Small nest with eggs"
+        },
+        {
+          "id": "spring.ladybird",
+          "label": "Ladybird",
+          "visualBrief": "Red ladybird on a green leaf"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of nine different stickers for a premium digital calendar in the Illustrated collection. Hand-painted miniature illustrations, natural materials, refined brushwork, harmonious colors and clear legible silhouettes. Exactly nine separate illustrations in exactly three rows and three columns, each positioned in the center of its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order, left to right, top to bottom:\n1. New bud: Small twig with swelling green buds\n2. Crocus: Purple crocus flowers\n3. Tulip: Two colorful tulips\n4. Cherry blossom: Pink cherry blossom cluster\n5. Daffodil: Golden daffodil\n6. Spring rain: Fine rain drops over new green leaves\n7. Seedling: Young green seedling emerging from soil\n8. Bird nest: Small nest with eggs\n9. Ladybird: Red ladybird on a green leaf\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "summer",
+      "collection": "illustrated",
+      "file": "summer.png",
+      "byteCount": 1812900,
+      "sha256": "3d7413ca41a170d7fc2bd3b92539e4f58643409b56260b1390b6128bb65de879",
+      "requestedMotifs": [
+        {
+          "id": "summer.summer-sun",
+          "label": "Summer sun",
+          "visualBrief": "Warm round golden sun"
+        },
+        {
+          "id": "summer.seashell",
+          "label": "Seashell",
+          "visualBrief": "Curved cream seashell"
+        },
+        {
+          "id": "summer.sandcastle",
+          "label": "Sandcastle",
+          "visualBrief": "Small sandcastle with a plain flag shape"
+        },
+        {
+          "id": "summer.watermelon",
+          "label": "Watermelon",
+          "visualBrief": "Fresh watermelon slice"
+        },
+        {
+          "id": "summer.sunflower",
+          "label": "Sunflower",
+          "visualBrief": "Bright sunflower"
+        },
+        {
+          "id": "summer.palm",
+          "label": "Palm tree",
+          "visualBrief": "Small curved palm tree"
+        },
+        {
+          "id": "summer.sunglasses",
+          "label": "Sunglasses",
+          "visualBrief": "Colorful sunglasses"
+        },
+        {
+          "id": "summer.sunhat",
+          "label": "Sunhat",
+          "visualBrief": "Straw sunhat"
+        },
+        {
+          "id": "summer.beach-umbrella",
+          "label": "Beach umbrella",
+          "visualBrief": "Striped beach umbrella"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of nine different stickers for a premium digital calendar in the Illustrated collection. Hand-painted miniature illustrations, natural materials, refined brushwork, harmonious colors and clear legible silhouettes. Exactly nine separate illustrations in exactly three rows and three columns, each positioned in the center of its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order, left to right, top to bottom:\n1. Summer sun: Warm round golden sun\n2. Seashell: Curved cream seashell\n3. Sandcastle: Small sandcastle with a plain flag shape\n4. Watermelon: Fresh watermelon slice\n5. Sunflower: Bright sunflower\n6. Palm tree: Small curved palm tree\n7. Sunglasses: Colorful sunglasses\n8. Sunhat: Straw sunhat\n9. Beach umbrella: Striped beach umbrella\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "autumn",
+      "collection": "illustrated",
+      "file": "autumn.png",
+      "byteCount": 2333396,
+      "sha256": "cbdbd6f949b86a86c8f6f59419e85abbb7732deb35bf57479e7d6dcf80d6fbf8",
+      "requestedMotifs": [
+        {
+          "id": "autumn.maple-leaf",
+          "label": "Maple leaf",
+          "visualBrief": "Orange maple leaf"
+        },
+        {
+          "id": "autumn.acorn",
+          "label": "Acorn",
+          "visualBrief": "Acorns with textured caps"
+        },
+        {
+          "id": "autumn.chestnut",
+          "label": "Chestnut",
+          "visualBrief": "Chestnut and spiky shell"
+        },
+        {
+          "id": "autumn.pumpkin",
+          "label": "Harvest pumpkin",
+          "visualBrief": "Plain orange pumpkin with stem, not carved"
+        },
+        {
+          "id": "autumn.pinecone",
+          "label": "Pinecone",
+          "visualBrief": "Brown pinecone"
+        },
+        {
+          "id": "autumn.mushrooms",
+          "label": "Mushrooms",
+          "visualBrief": "Two woodland mushrooms"
+        },
+        {
+          "id": "autumn.harvest-basket",
+          "label": "Harvest basket",
+          "visualBrief": "Basket of autumn produce"
+        },
+        {
+          "id": "autumn.fog",
+          "label": "Autumn fog",
+          "visualBrief": "Misty hill and bare tree silhouette"
+        },
+        {
+          "id": "autumn.ginkgo",
+          "label": "Ginkgo leaf",
+          "visualBrief": "Golden fan-shaped ginkgo leaf"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of nine different stickers for a premium digital calendar in the illustrated collection. Hand-painted miniature illustrations, natural materials, refined brushwork and harmonious colors. Exactly nine separate illustrations in exactly three rows and three columns, each positioned in the center of its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order, left to right, top to bottom:\n1. Maple leaf: Orange maple leaf\n2. Acorn: Acorns with textured caps\n3. Chestnut: Chestnut and spiky shell\n4. Harvest pumpkin: Plain orange pumpkin with stem, not carved\n5. Pinecone: Brown pinecone\n6. Mushrooms: Two woodland mushrooms\n7. Harvest basket: Basket of autumn produce\n8. Autumn fog: Misty hill and bare tree silhouette\n9. Ginkgo leaf: Golden fan-shaped ginkgo leaf\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "winter",
+      "collection": "illustrated",
+      "file": "winter.png",
+      "byteCount": 2326242,
+      "sha256": "9f6d2d0c8916a0ccf944ce757cc24f43b24cd58479b1702f3bdf69a013ee082b",
+      "requestedMotifs": [
+        {
+          "id": "winter.snowflake",
+          "label": "Snowflake",
+          "visualBrief": "Geometric ice crystal"
+        },
+        {
+          "id": "winter.snowman",
+          "label": "Snowman",
+          "visualBrief": "Small cheerful snowman"
+        },
+        {
+          "id": "winter.icicle",
+          "label": "Icicles",
+          "visualBrief": "Three sparkling icicles"
+        },
+        {
+          "id": "winter.frost",
+          "label": "Frost",
+          "visualBrief": "Frost crystals on a bare twig"
+        },
+        {
+          "id": "winter.snowy-fir",
+          "label": "Snow-covered fir",
+          "visualBrief": "Fir tree laden with snow"
+        },
+        {
+          "id": "winter.mittens",
+          "label": "Mittens",
+          "visualBrief": "Pair of knitted mittens"
+        },
+        {
+          "id": "winter.winter-hat",
+          "label": "Winter hat",
+          "visualBrief": "Knitted hat with pompom"
+        },
+        {
+          "id": "winter.sled",
+          "label": "Sled",
+          "visualBrief": "Wooden winter sled"
+        },
+        {
+          "id": "winter.fireplace",
+          "label": "Fireplace",
+          "visualBrief": "Cozy small fireplace"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of nine different stickers for a premium digital calendar in the illustrated collection. Hand-painted miniature illustrations, natural materials, refined brushwork and harmonious colors. Exactly nine separate illustrations in exactly three rows and three columns, each positioned in the center of its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order, left to right, top to bottom:\n1. Snowflake: Geometric ice crystal\n2. Snowman: Small cheerful snowman\n3. Icicles: Three sparkling icicles\n4. Frost: Frost crystals on a bare twig\n5. Snow-covered fir: Fir tree laden with snow\n6. Mittens: Pair of knitted mittens\n7. Winter hat: Knitted hat with pompom\n8. Sled: Wooden winter sled\n9. Fireplace: Cozy small fireplace\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "festivities",
+      "collection": "illustrated",
+      "file": "festivities.png",
+      "byteCount": 2579465,
+      "sha256": "a307b975b03ea3e4af24d2eee858713559f59cee0c586e1f06b770912627daf8",
+      "requestedMotifs": [
+        {
+          "id": "festivities.new-year",
+          "label": "New Year",
+          "visualBrief": "Fireworks and a clock without numerals"
+        },
+        {
+          "id": "festivities.lunar-new-year",
+          "label": "Lunar New Year",
+          "visualBrief": "Red lantern and auspicious citrus, culturally respectful"
+        },
+        {
+          "id": "festivities.easter",
+          "label": "Easter",
+          "visualBrief": "Decorated eggs in a small basket"
+        },
+        {
+          "id": "festivities.christmas",
+          "label": "Christmas",
+          "visualBrief": "Decorated evergreen tree"
+        },
+        {
+          "id": "festivities.hanukkah",
+          "label": "Hanukkah",
+          "visualBrief": "Nine-branched hanukkiah with appropriate candle arrangement"
+        },
+        {
+          "id": "festivities.diwali",
+          "label": "Diwali",
+          "visualBrief": "Small lit diya lamps"
+        },
+        {
+          "id": "festivities.eid-al-fitr",
+          "label": "Eid al-Fitr",
+          "visualBrief": "Festive lantern and sweets"
+        },
+        {
+          "id": "festivities.eid-al-adha",
+          "label": "Eid al-Adha",
+          "visualBrief": "Gift of shared food on a festive tray"
+        },
+        {
+          "id": "festivities.halloween",
+          "label": "Halloween",
+          "visualBrief": "Carved jack-o-lantern"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of nine different stickers for a premium digital calendar in the illustrated collection. Hand-painted miniature illustrations, natural materials, refined brushwork and harmonious colors. Exactly nine separate illustrations in exactly three rows and three columns, each positioned in the center of its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order, left to right, top to bottom:\n1. New Year: Fireworks and a clock without numerals\n2. Lunar New Year: Red lantern and auspicious citrus, culturally respectful\n3. Easter: Decorated eggs in a small basket\n4. Christmas: Decorated evergreen tree\n5. Hanukkah: Nine-branched hanukkiah with appropriate candle arrangement\n6. Diwali: Small lit diya lamps\n7. Eid al-Fitr: Festive lantern and sweets\n8. Eid al-Adha: Gift of shared food on a festive tray\n9. Halloween: Carved jack-o-lantern\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "emotions",
+      "collection": "playful-3d",
+      "file": "emotions.png",
+      "byteCount": 2327889,
+      "sha256": "739099887e503e8c768b3fce843251386ad98484630afb5251426200cfe92b0b",
+      "requestedMotifs": [
+        {
+          "id": "emotions.joy",
+          "label": "Joy",
+          "visualBrief": "Radiant smiling face in a small sunburst shape"
+        },
+        {
+          "id": "emotions.calm",
+          "label": "Calm",
+          "visualBrief": "Peaceful face with soft ripples"
+        },
+        {
+          "id": "emotions.pride",
+          "label": "Pride",
+          "visualBrief": "Content face with upright posture and subtle laurel"
+        },
+        {
+          "id": "emotions.gratitude",
+          "label": "Gratitude",
+          "visualBrief": "Hands gently holding a small heart"
+        },
+        {
+          "id": "emotions.affection",
+          "label": "Affection",
+          "visualBrief": "Two figures embracing"
+        },
+        {
+          "id": "emotions.hope",
+          "label": "Hope",
+          "visualBrief": "Warm light at the end of a little pathway"
+        },
+        {
+          "id": "emotions.excitement",
+          "label": "Excitement",
+          "visualBrief": "Wide-eyed cheerful expression with small motion marks"
+        },
+        {
+          "id": "emotions.surprise",
+          "label": "Surprise",
+          "visualBrief": "Delighted surprised face"
+        },
+        {
+          "id": "emotions.tiredness",
+          "label": "Tiredness",
+          "visualBrief": "Sleepy expression with drooping eyelids"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of nine different stickers for a premium digital calendar in the playful-3d collection. Playful tactile 3D miniature objects, charming well-defined shapes, softly modeled material and tasteful color. Exactly nine separate illustrations in exactly three rows and three columns, each positioned in the center of its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order, left to right, top to bottom:\n1. Joy: Radiant smiling face in a small sunburst shape\n2. Calm: Peaceful face with soft ripples\n3. Pride: Content face with upright posture and subtle laurel\n4. Gratitude: Hands gently holding a small heart\n5. Affection: Two figures embracing\n6. Hope: Warm light at the end of a little pathway\n7. Excitement: Wide-eyed cheerful expression with small motion marks\n8. Surprise: Delighted surprised face\n9. Tiredness: Sleepy expression with drooping eyelids\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "animals",
+      "collection": "playful-3d",
+      "file": "animals.png",
+      "byteCount": 1616989,
+      "sha256": "7ca714dd1fc963580842391c8ac26e705e3e033937f8b5d9c50008743475440f",
+      "requestedMotifs": [
+        {
+          "id": "animals.fox",
+          "label": "Fox",
+          "visualBrief": "Original small red fox, not a branded or existing character"
+        },
+        {
+          "id": "animals.cat",
+          "label": "Cat",
+          "visualBrief": "Small domestic cat"
+        },
+        {
+          "id": "animals.dog",
+          "label": "Dog",
+          "visualBrief": "Small friendly dog"
+        },
+        {
+          "id": "animals.rabbit",
+          "label": "Rabbit",
+          "visualBrief": "Rabbit with upright ears"
+        },
+        {
+          "id": "animals.hedgehog",
+          "label": "Hedgehog",
+          "visualBrief": "Round little hedgehog"
+        },
+        {
+          "id": "animals.owl",
+          "label": "Owl",
+          "visualBrief": "Small owl on a twig"
+        },
+        {
+          "id": "animals.bee",
+          "label": "Bee",
+          "visualBrief": "Rounded honeybee"
+        },
+        {
+          "id": "animals.squirrel",
+          "label": "Squirrel",
+          "visualBrief": "Squirrel with curled tail"
+        },
+        {
+          "id": "animals.dolphin",
+          "label": "Dolphin",
+          "visualBrief": "Playful dolphin"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of nine different stickers for a premium digital calendar in the playful-3d collection. Playful tactile 3D miniature objects, charming well-defined shapes, softly modeled material and tasteful color. Exactly nine separate illustrations in exactly three rows and three columns, each positioned in the center of its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order, left to right, top to bottom:\n1. Fox: Original small red fox, not a branded or existing character\n2. Cat: Small domestic cat\n3. Dog: Small friendly dog\n4. Rabbit: Rabbit with upright ears\n5. Hedgehog: Round little hedgehog\n6. Owl: Small owl on a twig\n7. Bee: Rounded honeybee\n8. Squirrel: Squirrel with curled tail\n9. Dolphin: Playful dolphin\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "stationery",
+      "collection": "editorial",
+      "file": "stationery.png",
+      "byteCount": 1459838,
+      "sha256": "0bb4ba62c192805afdeb337d73e306538e518eed1ecf95fc0b29b839d7eb9224",
+      "requestedMotifs": [
+        {
+          "id": "stationery.washi",
+          "label": "Washi tape",
+          "visualBrief": "Short patterned washi tape strip"
+        },
+        {
+          "id": "stationery.paperclip",
+          "label": "Paperclip",
+          "visualBrief": "Decorative brass paperclip"
+        },
+        {
+          "id": "stationery.pin",
+          "label": "Pushpin",
+          "visualBrief": "Small colorful pushpin"
+        },
+        {
+          "id": "stationery.postage-stamp",
+          "label": "Postage stamp",
+          "visualBrief": "Fictional decorative postage stamp with no country or value"
+        },
+        {
+          "id": "stationery.tab",
+          "label": "Index tab",
+          "visualBrief": "Small pastel paper index tab"
+        },
+        {
+          "id": "stationery.ribbon-tail",
+          "label": "Ribbon tail",
+          "visualBrief": "Decorative loose ribbon tail"
+        },
+        {
+          "id": "stationery.torn-paper",
+          "label": "Torn paper",
+          "visualBrief": "Small torn-edge paper patch"
+        },
+        {
+          "id": "stationery.corner-flourish",
+          "label": "Corner flourish",
+          "visualBrief": "Delicate ornamental corner"
+        },
+        {
+          "id": "stationery.botanical-sprig",
+          "label": "Botanical sprig",
+          "visualBrief": "Neutral leafy decorative sprig"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of nine different stickers for a premium digital calendar in the editorial collection. Elegant hand-painted stationery illustrations, warm natural colors and subtle paper textures, calm and sophisticated. Exactly nine separate illustrations in exactly three rows and three columns, each positioned in the center of its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order, left to right, top to bottom:\n1. Washi tape: Short patterned washi tape strip\n2. Paperclip: Decorative brass paperclip\n3. Pushpin: Small colorful pushpin\n4. Postage stamp: Fictional decorative postage stamp with no country or value\n5. Index tab: Small pastel paper index tab\n6. Ribbon tail: Decorative loose ribbon tail\n7. Torn paper: Small torn-edge paper patch\n8. Corner flourish: Delicate ornamental corner\n9. Botanical sprig: Neutral leafy decorative sprig\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "business-studio-01",
+      "collection": "business-studio",
+      "file": "business-studio-01.png",
+      "byteCount": 1463199,
+      "sha256": "537e4d5e20a96fc1af81d6c597bcc56760699926bb2edce3d296a6e481da00c8",
+      "requestedMotifs": [
+        {
+          "id": "delivery.sprint-start",
+          "label": "Sprint start",
+          "visualBrief": "A small starting line and sprint board"
+        },
+        {
+          "id": "delivery.testing-complete",
+          "label": "Testing complete",
+          "visualBrief": "Test checklist with all marks checked"
+        },
+        {
+          "id": "delivery.scope-change",
+          "label": "Scope change",
+          "visualBrief": "Project frame with one newly outlined section"
+        },
+        {
+          "id": "finance.payment",
+          "label": "Payment",
+          "visualBrief": "Two coins passing between accounts"
+        },
+        {
+          "id": "finance.fundraising",
+          "label": "Fundraising",
+          "visualBrief": "A growing set of capital blocks"
+        },
+        {
+          "id": "finance.financial-review",
+          "label": "Financial review",
+          "visualBrief": "Balance sheet and calculator"
+        },
+        {
+          "id": "customers.support",
+          "label": "Customer support",
+          "visualBrief": "Headset beside a help ticket"
+        },
+        {
+          "id": "customers.feedback",
+          "label": "Customer feedback",
+          "visualBrief": "Feedback card with a speech bubble"
+        },
+        {
+          "id": "customers.partnership",
+          "label": "Partnership",
+          "visualBrief": "Two complementary interlocking blocks"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of exactly 9 distinct stickers for a premium digital calendar in the business-studio collection. Premium mature Business Studio editorial 3D objects, navy, graphite, petrol, warm ivory, subtle brass. Place the requested illustrations in row-major order in exactly three columns and three rows, starting at top left. When fewer than nine are requested, leave the remaining cells entirely empty and transparent. Each illustration centered within its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order:\n1. Sprint start: A small starting line and sprint board\n2. Testing complete: Test checklist with all marks checked\n3. Scope change: Project frame with one newly outlined section\n4. Payment: Two coins passing between accounts\n5. Fundraising: A growing set of capital blocks\n6. Financial review: Balance sheet and calculator\n7. Customer support: Headset beside a help ticket\n8. Customer feedback: Feedback card with a speech bubble\n9. Partnership: Two complementary interlocking blocks\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "business-studio-02",
+      "collection": "business-studio",
+      "file": "business-studio-02.png",
+      "byteCount": 1156105,
+      "sha256": "b519908df79894ab67c38ca460a5748cb914e84bf962bef1f4c7e0c06f89a122",
+      "requestedMotifs": [
+        {
+          "id": "research.prototype-test",
+          "label": "Prototype test",
+          "visualBrief": "Small test model on a measuring platform"
+        },
+        {
+          "id": "research.dataset",
+          "label": "Dataset preparation",
+          "visualBrief": "Ordered grid of data cards"
+        },
+        {
+          "id": "research.publication",
+          "label": "Publication",
+          "visualBrief": "Bound journal issue with a bookmark"
+        },
+        {
+          "id": "engineering.backup",
+          "label": "Backup",
+          "visualBrief": "Two storage disks and a copy arrow"
+        },
+        {
+          "id": "engineering.architecture",
+          "label": "Architecture design",
+          "visualBrief": "Layered system blueprint"
+        },
+        {
+          "id": "engineering.infrastructure",
+          "label": "Infrastructure work",
+          "visualBrief": "Three linked server racks"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of exactly 6 distinct stickers for a premium digital calendar in the business-studio collection. Premium mature Business Studio editorial 3D objects, navy, graphite, petrol, warm ivory, subtle brass. Place the requested illustrations in row-major order in exactly three columns and three rows, starting at top left. When fewer than nine are requested, leave the remaining cells entirely empty and transparent. Each illustration centered within its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order:\n1. Prototype test: Small test model on a measuring platform\n2. Dataset preparation: Ordered grid of data cards\n3. Publication: Bound journal issue with a bookmark\n4. Backup: Two storage disks and a copy arrow\n5. Architecture design: Layered system blueprint\n6. Infrastructure work: Three linked server racks\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "editorial-01",
+      "collection": "editorial",
+      "file": "editorial-01.png",
+      "byteCount": 2619039,
+      "sha256": "73cc2e85ea6898b415dac1d516e62e954c23841aba35e5996313b169f24e6e18",
+      "requestedMotifs": [
+        {
+          "id": "productivity.file-organizing",
+          "label": "File organizing",
+          "visualBrief": "Orderly row of labeled but unreadable folders"
+        },
+        {
+          "id": "productivity.follow-up",
+          "label": "Follow-up",
+          "visualBrief": "Returned envelope with a small curved arrow"
+        },
+        {
+          "id": "productivity.waiting",
+          "label": "Waiting for response",
+          "visualBrief": "Hourglass beside an outgoing message card"
+        },
+        {
+          "id": "learning.graduation",
+          "label": "Graduation",
+          "visualBrief": "Graduation cap and rolled diploma"
+        },
+        {
+          "id": "learning.library",
+          "label": "Library visit",
+          "visualBrief": "Small library shelf and library card"
+        },
+        {
+          "id": "learning.study-group",
+          "label": "Study group",
+          "visualBrief": "Three open books surrounding shared notes"
+        },
+        {
+          "id": "creative.rehearsal",
+          "label": "Rehearsal",
+          "visualBrief": "Music stand and metronome"
+        },
+        {
+          "id": "creative.prototyping",
+          "label": "Creative prototyping",
+          "visualBrief": "Paper mockup pieces on a cutting mat"
+        },
+        {
+          "id": "creative.portfolio",
+          "label": "Portfolio preparation",
+          "visualBrief": "Portfolio case with a set of artworks"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of exactly 9 distinct stickers for a premium digital calendar in the editorial collection. Elegant hand-painted stationery illustrations, warm natural colors and subtle paper textures, calm and sophisticated. Place the requested illustrations in row-major order in exactly three columns and three rows, starting at top left. When fewer than nine are requested, leave the remaining cells entirely empty and transparent. Each illustration centered within its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order:\n1. File organizing: Orderly row of labeled but unreadable folders\n2. Follow-up: Returned envelope with a small curved arrow\n3. Waiting for response: Hourglass beside an outgoing message card\n4. Graduation: Graduation cap and rolled diploma\n5. Library visit: Small library shelf and library card\n6. Study group: Three open books surrounding shared notes\n7. Rehearsal: Music stand and metronome\n8. Creative prototyping: Paper mockup pieces on a cutting mat\n9. Portfolio preparation: Portfolio case with a set of artworks\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "editorial-02",
+      "collection": "editorial",
+      "file": "editorial-02.png",
+      "byteCount": 1973621,
+      "sha256": "a07b625d681b97eb795b5a592936b12ea28183113cb792837d11366c4397fcc4",
+      "requestedMotifs": [
+        {
+          "id": "home.recycling",
+          "label": "Recycling",
+          "visualBrief": "Paper and glass in separated bins"
+        },
+        {
+          "id": "home.home-improvement",
+          "label": "Home improvement",
+          "visualBrief": "Paint roller and sample card"
+        },
+        {
+          "id": "home.bed-linen",
+          "label": "Fresh bed linen",
+          "visualBrief": "Folded linen and pillow"
+        },
+        {
+          "id": "errands.shopping",
+          "label": "Shopping",
+          "visualBrief": "Two shopping bags with no logos"
+        },
+        {
+          "id": "errands.paperwork",
+          "label": "Personal paperwork",
+          "visualBrief": "Identity-free document wallet and pen"
+        },
+        {
+          "id": "errands.donation",
+          "label": "Donation drop-off",
+          "visualBrief": "Donation box containing folded goods"
+        },
+        {
+          "id": "food.ice-cream",
+          "label": "Ice cream",
+          "visualBrief": "Two-scoop ice cream cone"
+        },
+        {
+          "id": "food.smoothie",
+          "label": "Smoothie",
+          "visualBrief": "Glass of fruit smoothie"
+        },
+        {
+          "id": "food.water",
+          "label": "Water break",
+          "visualBrief": "Clear glass and water carafe"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of exactly 9 distinct stickers for a premium digital calendar in the editorial collection. Elegant hand-painted stationery illustrations, warm natural colors and subtle paper textures, calm and sophisticated. Place the requested illustrations in row-major order in exactly three columns and three rows, starting at top left. When fewer than nine are requested, leave the remaining cells entirely empty and transparent. Each illustration centered within its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order:\n1. Recycling: Paper and glass in separated bins\n2. Home improvement: Paint roller and sample card\n3. Fresh bed linen: Folded linen and pillow\n4. Shopping: Two shopping bags with no logos\n5. Personal paperwork: Identity-free document wallet and pen\n6. Donation drop-off: Donation box containing folded goods\n7. Ice cream: Two-scoop ice cream cone\n8. Smoothie: Glass of fruit smoothie\n9. Water break: Clear glass and water carafe\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "editorial-03",
+      "collection": "editorial",
+      "file": "editorial-03.png",
+      "byteCount": 3586978,
+      "sha256": "5ee9dd500af9f3e352cecb9cc3885424f8a9dbf341271d2104e427b6e92bc99d",
+      "requestedMotifs": [
+        {
+          "id": "people.volunteering",
+          "label": "Volunteering",
+          "visualBrief": "Hands sorting supplies for a shared cause"
+        },
+        {
+          "id": "people.community",
+          "label": "Community gathering",
+          "visualBrief": "Several small houses around a gathering space"
+        },
+        {
+          "id": "people.guest",
+          "label": "Hosting guests",
+          "visualBrief": "Guest room key and welcome flowers"
+        },
+        {
+          "id": "care.hearing-check",
+          "label": "Hearing check",
+          "visualBrief": "Hearing-test headphones"
+        },
+        {
+          "id": "care.personal-care",
+          "label": "Personal care",
+          "visualBrief": "Comb, towel and care bottle"
+        },
+        {
+          "id": "care.optician",
+          "label": "Optician visit",
+          "visualBrief": "Spectacle frames on a fitting tray"
+        },
+        {
+          "id": "stationery.ink-splash",
+          "label": "Ink splash",
+          "visualBrief": "Small decorative watercolor ink splash"
+        },
+        {
+          "id": "stationery.bookmark",
+          "label": "Bookmark",
+          "visualBrief": "Decorative bookmark with tassel"
+        },
+        {
+          "id": "stationery.seal",
+          "label": "Wax seal",
+          "visualBrief": "Unlettered ornamental wax seal"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of exactly 9 distinct stickers for a premium digital calendar in the editorial collection. Elegant hand-painted stationery illustrations, warm natural colors and subtle paper textures, calm and sophisticated. Place the requested illustrations in row-major order in exactly three columns and three rows, starting at top left. When fewer than nine are requested, leave the remaining cells entirely empty and transparent. Each illustration centered within its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order:\n1. Volunteering: Hands sorting supplies for a shared cause\n2. Community gathering: Several small houses around a gathering space\n3. Hosting guests: Guest room key and welcome flowers\n4. Hearing check: Hearing-test headphones\n5. Personal care: Comb, towel and care bottle\n6. Optician visit: Spectacle frames on a fitting tray\n7. Ink splash: Small decorative watercolor ink splash\n8. Bookmark: Decorative bookmark with tassel\n9. Wax seal: Unlettered ornamental wax seal\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "illustrated-01",
+      "collection": "illustrated",
+      "file": "illustrated-01.png",
+      "byteCount": 3036468,
+      "sha256": "c330b15dae380f1af1663c7322868ae780725c27a6311b2bfadb128452ef3d35",
+      "requestedMotifs": [
+        {
+          "id": "travel.departure",
+          "label": "Departure",
+          "visualBrief": "Departure gate and outward arrow"
+        },
+        {
+          "id": "travel.connection",
+          "label": "Travel connection",
+          "visualBrief": "Two connected transport route markers"
+        },
+        {
+          "id": "travel.car-rental",
+          "label": "Car rental",
+          "visualBrief": "Car keys beside a rental folder"
+        },
+        {
+          "id": "outdoors.birdwatching",
+          "label": "Birdwatching",
+          "visualBrief": "Binoculars and bird silhouette"
+        },
+        {
+          "id": "outdoors.nature-walk",
+          "label": "Nature walk",
+          "visualBrief": "Woodland path and walking shoes"
+        },
+        {
+          "id": "outdoors.campfire",
+          "label": "Campfire",
+          "visualBrief": "Small contained outdoor campfire"
+        },
+        {
+          "id": "fitness.dance",
+          "label": "Dance class",
+          "visualBrief": "Dance shoes and movement ribbons"
+        },
+        {
+          "id": "fitness.climbing",
+          "label": "Climbing",
+          "visualBrief": "Climbing holds and climbing shoe"
+        },
+        {
+          "id": "fitness.skating",
+          "label": "Skating",
+          "visualBrief": "Pair of ice skates"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of exactly 9 distinct stickers for a premium digital calendar in the illustrated collection. Hand-painted miniature illustrations, natural materials, refined brushwork and harmonious colors. Place the requested illustrations in row-major order in exactly three columns and three rows, starting at top left. When fewer than nine are requested, leave the remaining cells entirely empty and transparent. Each illustration centered within its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order:\n1. Departure: Departure gate and outward arrow\n2. Travel connection: Two connected transport route markers\n3. Car rental: Car keys beside a rental folder\n4. Birdwatching: Binoculars and bird silhouette\n5. Nature walk: Woodland path and walking shoes\n6. Campfire: Small contained outdoor campfire\n7. Dance class: Dance shoes and movement ribbons\n8. Climbing: Climbing holds and climbing shoe\n9. Skating: Pair of ice skates\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "illustrated-02",
+      "collection": "illustrated",
+      "file": "illustrated-02.png",
+      "byteCount": 2474879,
+      "sha256": "9d6e76a5fb59cc021ad8dace116e25dcfebb44168dc069ae6e0689155fb3cba2",
+      "requestedMotifs": [
+        {
+          "id": "leisure.crafts",
+          "label": "Craft session",
+          "visualBrief": "Scissors, glue and craft paper"
+        },
+        {
+          "id": "leisure.knitting",
+          "label": "Knitting",
+          "visualBrief": "Yarn and knitting needles"
+        },
+        {
+          "id": "leisure.photography",
+          "label": "Photography outing",
+          "visualBrief": "Camera and a scenic print"
+        },
+        {
+          "id": "rest.bath",
+          "label": "Bath",
+          "visualBrief": "Bathtub with foam"
+        },
+        {
+          "id": "rest.sauna",
+          "label": "Sauna",
+          "visualBrief": "Wooden sauna bucket and ladle"
+        },
+        {
+          "id": "rest.quiet-time",
+          "label": "Quiet time",
+          "visualBrief": "Comfortable chair beside a reading lamp"
+        },
+        {
+          "id": "spring.butterfly",
+          "label": "Butterfly",
+          "visualBrief": "Delicate butterfly"
+        },
+        {
+          "id": "spring.spring-sunrise",
+          "label": "Spring sunrise",
+          "visualBrief": "Fresh pale sunrise above green fields"
+        },
+        {
+          "id": "spring.lily-of-the-valley",
+          "label": "Lily of the valley",
+          "visualBrief": "Tiny bell-shaped white flowers"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of exactly 9 distinct stickers for a premium digital calendar in the illustrated collection. Hand-painted miniature illustrations, natural materials, refined brushwork and harmonious colors. Place the requested illustrations in row-major order in exactly three columns and three rows, starting at top left. When fewer than nine are requested, leave the remaining cells entirely empty and transparent. Each illustration centered within its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order:\n1. Craft session: Scissors, glue and craft paper\n2. Knitting: Yarn and knitting needles\n3. Photography outing: Camera and a scenic print\n4. Bath: Bathtub with foam\n5. Sauna: Wooden sauna bucket and ladle\n6. Quiet time: Comfortable chair beside a reading lamp\n7. Butterfly: Delicate butterfly\n8. Spring sunrise: Fresh pale sunrise above green fields\n9. Lily of the valley: Tiny bell-shaped white flowers\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "illustrated-03",
+      "collection": "illustrated",
+      "file": "illustrated-03.png",
+      "byteCount": 2403246,
+      "sha256": "7d97a17ae160d4a99096e499854a0c66e45160814c158c392e1f9d83fef2b453",
+      "requestedMotifs": [
+        {
+          "id": "summer.firefly",
+          "label": "Firefly",
+          "visualBrief": "Glowing firefly in twilight"
+        },
+        {
+          "id": "summer.summer-storm",
+          "label": "Summer storm",
+          "visualBrief": "Summer storm cloud with rain"
+        },
+        {
+          "id": "summer.berries",
+          "label": "Summer berries",
+          "visualBrief": "Small group of ripe berries"
+        },
+        {
+          "id": "autumn.orchard",
+          "label": "Apple orchard",
+          "visualBrief": "Small apple branch with ripe fruit"
+        },
+        {
+          "id": "autumn.scarf",
+          "label": "Autumn scarf",
+          "visualBrief": "Folded autumn-colored scarf"
+        },
+        {
+          "id": "autumn.rain-boots",
+          "label": "Rain boots",
+          "visualBrief": "Pair of rain boots with puddle"
+        },
+        {
+          "id": "winter.winter-lantern",
+          "label": "Winter lantern",
+          "visualBrief": "Warm lantern in snow"
+        },
+        {
+          "id": "winter.hot-water-bottle",
+          "label": "Hot-water bottle",
+          "visualBrief": "Knitted-covered hot-water bottle"
+        },
+        {
+          "id": "winter.snow-globe",
+          "label": "Snow globe",
+          "visualBrief": "Glass snow globe with a simple winter landscape"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of exactly 9 distinct stickers for a premium digital calendar in the illustrated collection. Hand-painted miniature illustrations, natural materials, refined brushwork and harmonious colors. Place the requested illustrations in row-major order in exactly three columns and three rows, starting at top left. When fewer than nine are requested, leave the remaining cells entirely empty and transparent. Each illustration centered within its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order:\n1. Firefly: Glowing firefly in twilight\n2. Summer storm: Summer storm cloud with rain\n3. Summer berries: Small group of ripe berries\n4. Apple orchard: Small apple branch with ripe fruit\n5. Autumn scarf: Folded autumn-colored scarf\n6. Rain boots: Pair of rain boots with puddle\n7. Winter lantern: Warm lantern in snow\n8. Hot-water bottle: Knitted-covered hot-water bottle\n9. Snow globe: Glass snow globe with a simple winter landscape\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "illustrated-04",
+      "collection": "illustrated",
+      "file": "illustrated-04.png",
+      "byteCount": 1199326,
+      "sha256": "60efa4e39f912d312b742ddb68b7bc78cc0871ef1997f849a7d66337527e101d",
+      "requestedMotifs": [
+        {
+          "id": "festivities.thanksgiving",
+          "label": "Thanksgiving",
+          "visualBrief": "Seasonal communal feast centerpiece"
+        },
+        {
+          "id": "festivities.vesak",
+          "label": "Vesak",
+          "visualBrief": "Lotus and festival lantern"
+        },
+        {
+          "id": "festivities.nowruz",
+          "label": "Nowruz",
+          "visualBrief": "Carefully depicted haft-sin-inspired festive table"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of exactly 3 distinct stickers for a premium digital calendar in the illustrated collection. Hand-painted miniature illustrations, natural materials, refined brushwork and harmonious colors. Place the requested illustrations in row-major order in exactly three columns and three rows, starting at top left. When fewer than nine are requested, leave the remaining cells entirely empty and transparent. Each illustration centered within its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order:\n1. Thanksgiving: Seasonal communal feast centerpiece\n2. Vesak: Lotus and festival lantern\n3. Nowruz: Carefully depicted haft-sin-inspired festive table\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "playful-3d-01",
+      "collection": "playful-3d",
+      "file": "playful-3d-01.png",
+      "byteCount": 2222950,
+      "sha256": "64fd0895441183c62ef251f97ace1ca5f08761d49925d541a989809924bf1889",
+      "requestedMotifs": [
+        {
+          "id": "celebrations.retirement",
+          "label": "Retirement",
+          "visualBrief": "Leisure hat and celebratory card"
+        },
+        {
+          "id": "celebrations.promotion",
+          "label": "Promotion",
+          "visualBrief": "Upward career step and congratulations card"
+        },
+        {
+          "id": "celebrations.personal-achievement",
+          "label": "Personal achievement",
+          "visualBrief": "Small trophy on a pedestal"
+        },
+        {
+          "id": "emotions.sadness",
+          "label": "Sadness",
+          "visualBrief": "Quiet sad expression with a single tear"
+        },
+        {
+          "id": "emotions.stress",
+          "label": "Stress",
+          "visualBrief": "Overloaded figure with tangled thought lines"
+        },
+        {
+          "id": "emotions.reflection",
+          "label": "Reflection",
+          "visualBrief": "Thoughtful figure resting chin on hand"
+        },
+        {
+          "id": "little-joys.crescent",
+          "label": "Crescent moon",
+          "visualBrief": "Small golden crescent"
+        },
+        {
+          "id": "little-joys.horseshoe",
+          "label": "Lucky horseshoe",
+          "visualBrief": "Polished lucky horseshoe"
+        },
+        {
+          "id": "little-joys.gem",
+          "label": "Gem",
+          "visualBrief": "Small faceted colorful gemstone"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of exactly 9 distinct stickers for a premium digital calendar in the playful-3d collection. Playful tactile 3D miniature objects, charming well-defined shapes, softly modeled material and tasteful color. Place the requested illustrations in row-major order in exactly three columns and three rows, starting at top left. When fewer than nine are requested, leave the remaining cells entirely empty and transparent. Each illustration centered within its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order:\n1. Retirement: Leisure hat and celebratory card\n2. Promotion: Upward career step and congratulations card\n3. Personal achievement: Small trophy on a pedestal\n4. Sadness: Quiet sad expression with a single tear\n5. Stress: Overloaded figure with tangled thought lines\n6. Reflection: Thoughtful figure resting chin on hand\n7. Crescent moon: Small golden crescent\n8. Lucky horseshoe: Polished lucky horseshoe\n9. Gem: Small faceted colorful gemstone\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "playful-3d-02",
+      "collection": "playful-3d",
+      "file": "playful-3d-02.png",
+      "byteCount": 858052,
+      "sha256": "09cd489a7ee9a1e0457ae9d152d16692ead7709877c9b0666a0bc4380b034a0c",
+      "requestedMotifs": [
+        {
+          "id": "animals.deer",
+          "label": "Deer",
+          "visualBrief": "Gentle young deer"
+        },
+        {
+          "id": "animals.bear",
+          "label": "Bear",
+          "visualBrief": "Small brown bear"
+        },
+        {
+          "id": "animals.penguin",
+          "label": "Penguin",
+          "visualBrief": "Round little penguin"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of exactly 3 distinct stickers for a premium digital calendar in the playful-3d collection. Playful tactile 3D miniature objects, charming well-defined shapes, softly modeled material and tasteful color. Place the requested illustrations in row-major order in exactly three columns and three rows, starting at top left. When fewer than nine are requested, leave the remaining cells entirely empty and transparent. Each illustration centered within its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order:\n1. Deer: Gentle young deer\n2. Bear: Small brown bear\n3. Penguin: Round little penguin\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "celebrations-default",
+      "collection": "playful-3d",
+      "file": "celebrations-default.png",
+      "byteCount": 1898396,
+      "sha256": "6f893bd9b521c6793582da3a757ba0f18e55779773794f74c2da38441c6c52f9",
+      "requestedMotifs": [
+        {
+          "id": "celebrations.birthday",
+          "label": "Birthday",
+          "visualBrief": "Small birthday cake with candles"
+        },
+        {
+          "id": "celebrations.anniversary",
+          "label": "Anniversary",
+          "visualBrief": "Two intertwined rings and a flower"
+        },
+        {
+          "id": "celebrations.wedding",
+          "label": "Wedding",
+          "visualBrief": "Wedding floral arch and rings"
+        },
+        {
+          "id": "celebrations.engagement",
+          "label": "Engagement",
+          "visualBrief": "Open engagement ring box"
+        },
+        {
+          "id": "celebrations.new-baby",
+          "label": "New baby",
+          "visualBrief": "Tiny baby booties"
+        },
+        {
+          "id": "celebrations.housewarming",
+          "label": "Housewarming",
+          "visualBrief": "Small house and wrapped housewarming gift"
+        },
+        {
+          "id": "celebrations.retirement",
+          "label": "Retirement",
+          "visualBrief": "Leisure hat and celebratory card"
+        },
+        {
+          "id": "celebrations.promotion",
+          "label": "Promotion",
+          "visualBrief": "Upward career step and congratulations card"
+        },
+        {
+          "id": "celebrations.party",
+          "label": "Party",
+          "visualBrief": "Party hat and confetti"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original 3×3 sheet of nine different stickers for a premium digital calendar in the Playful 3D collection. Playful tactile sculpted miniature objects, charming well-defined shapes, softly modeled material and tasteful color. Exactly nine separate illustrations in exactly three rows and three columns, each positioned in the center of its own cell, generous gutters and margins, none crossing any cell boundary. Real transparent background, no extraneous marks in gutters, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Arrange exactly in this order, left to right, top to bottom:\n1. Birthday: Small birthday cake with candles\n2. Anniversary: Two intertwined rings and a flower\n3. Wedding: Wedding floral arch and rings\n4. Engagement: Open engagement ring box\n5. New baby: Tiny baby booties\n6. Housewarming: Small house and wrapped housewarming gift\n7. Retirement: Leisure hat and celebratory card\n8. Promotion: Upward career step and congratulations card\n9. Party: Party hat and confetti\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    },
+    {
+      "sheetID": "celebrations-default-extra",
+      "collection": "playful-3d",
+      "file": "celebrations-default-extra.png",
+      "byteCount": 1511273,
+      "sha256": "a128fc238c131adbae0f86dceabc4f40478a5b7bbd29e50d0251067af85adbd0",
+      "requestedMotifs": [
+        {
+          "id": "celebrations.congratulations",
+          "label": "Congratulations",
+          "visualBrief": "Open congratulatory card with a celebratory flourish"
+        },
+        {
+          "id": "celebrations.farewell",
+          "label": "Farewell",
+          "visualBrief": "Farewell card and waving hand"
+        }
+      ],
+      "generation": {
+        "tool": "ChatGPT ImageGen",
+        "date": "2026-12-16",
+        "prompt": "Create one original review sheet with exactly two distinct isolated stickers for a premium digital calendar in the Playful 3D collection. Playful tactile sculpted miniature objects, charming well-defined shapes, softly modeled material and tasteful color. Arrange the two illustrations side by side, with generous margins and empty transparent space around each one. Actual transparent background, no extraneous marks, no backdrop, gridlines, captions, text, letters, numerals, branding or watermark. Exactly these two motifs, left to right:\n1. Congratulations: Open congratulatory card with a celebratory flourish\n2. Farewell: Farewell card and waving hand\nThis is a review sheet for Swift Graphics Design."
+      },
+      "status": "unreviewed-design-study"
+    }
+  ]
+}
