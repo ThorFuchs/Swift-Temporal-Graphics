@@ -4,6 +4,12 @@ These nine original ImageGen PNGs are review fixtures for an optional calendar f
 
 [Day and month input](https://github.com/ThorFuchs/Swift-Temporal-Graphics/issues/23) · [Offline selection](https://github.com/ThorFuchs/Swift-Temporal-Graphics/issues/24) · [Layout and export](https://github.com/ThorFuchs/Swift-Temporal-Graphics/issues/25) · [Functional studies](https://github.com/ThorFuchs/Swift-Temporal-Graphics/issues/26)
 
+## Full R1 archive
+
+[Browse the complete collection](https://github.com/ThorFuchs/Swift-Temporal-Graphics/blob/8abf52e0dac5b6f0c9911b8002bebf9f37d189a8/Design/Stickers/README.md) · [File inventory with SHA-256](https://github.com/ThorFuchs/Swift-Temporal-Graphics/blob/8abf52e0dac5b6f0c9911b8002bebf9f37d189a8/Design/Stickers/inventory.json) · [Verification script](https://github.com/ThorFuchs/Swift-Temporal-Graphics/blob/8abf52e0dac5b6f0c9911b8002bebf9f37d189a8/Tools/verify_sticker_archive.py)
+
+The separate `archive/calendar-stickers-r1` branch contains all 105 original files from the review pack, including 81 PNGs. For local search, open `Design/Stickers/Galerie.html` in a checkout of that branch. Keep this archive out of the release branch. The semantic catalogue is still a plan. The calendar consumes only selected resources after admission.
+
 ## Executive Meetings
 
 | One-to-one | Team sync | Workshop |
@@ -61,4 +67,4 @@ The [design repository](https://github.com/ThorFuchs/Swift-Graphics-Design/blob/
 | Ten planner packs | [Expansion R0](https://github.com/ThorFuchs/Swift-Graphics-Design/blob/15d27ccc569bb18cfa3be6450ecacc14c1fdacab/Design/Stickers/Expansion/R0/manifest.json) |
 | Labels, markers, trackers and tape | [Functional R0](https://github.com/ThorFuchs/Swift-Graphics-Design/blob/15d27ccc569bb18cfa3be6450ecacc14c1fdacab/Design/Stickers/Functional/R0/Architecture.md) |
 
-Keep the full-size studies upstream. A calendar client should load only the individually admitted resources it needs.
+The upstream design repository remains the source of the archived studies. A calendar client should load only the individually admitted resources it needs.
