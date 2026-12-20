@@ -1,0 +1,289 @@
+{
+  "status": "review-candidate",
+  "runtimeAdmission": false,
+  "sourceRepository": "ThorFuchs/Swift-Graphics-Design",
+  "sourceRevision": "15d27ccc569bb18cfa3be6450ecacc14c1fdacab",
+  "sourcePath": "Design/Stickers/Production/R1/P01/manifest.json",
+  "rightsNoticeReview": "pending",
+  "assets": [
+    {
+      "selector": {
+        "motif": "meetings.one-to-one",
+        "collection": "business-studio",
+        "revision": 1
+      },
+      "label": {
+        "locale": "en",
+        "text": "One-to-one"
+      },
+      "file": "one-to-one.png",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "colorSpace": "sRGB",
+      "pixelFormat": "RGBA8",
+      "byteCount": 105592,
+      "sha256": "2fd3362a738257e30a53f5c231dae1171d52d39504e675927d627c9da1e958d9",
+      "alphaBoundsPx": [
+        43,
+        134,
+        469,
+        378
+      ],
+      "opticalBoundsPx": [
+        45,
+        135,
+        467,
+        376
+      ]
+    },
+    {
+      "selector": {
+        "motif": "meetings.team-sync",
+        "collection": "business-studio",
+        "revision": 1
+      },
+      "label": {
+        "locale": "en",
+        "text": "Team sync"
+      },
+      "file": "team-sync.png",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "colorSpace": "sRGB",
+      "pixelFormat": "RGBA8",
+      "byteCount": 186685,
+      "sha256": "0c435f9d84847746248ae93fe55bb1297de15a5ee4b4a9b9fdccdf82b7d0c86f",
+      "alphaBoundsPx": [
+        43,
+        46,
+        469,
+        465
+      ],
+      "opticalBoundsPx": [
+        46,
+        55,
+        467,
+        463
+      ]
+    },
+    {
+      "selector": {
+        "motif": "meetings.workshop",
+        "collection": "business-studio",
+        "revision": 1
+      },
+      "label": {
+        "locale": "en",
+        "text": "Workshop"
+      },
+      "file": "workshop.png",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "colorSpace": "sRGB",
+      "pixelFormat": "RGBA8",
+      "byteCount": 158586,
+      "sha256": "e9444dd40b98bfe2316df0a3e9154d9297419d5e0f35a815564f989df4c530c2",
+      "alphaBoundsPx": [
+        62,
+        43,
+        449,
+        469
+      ],
+      "opticalBoundsPx": [
+        64,
+        45,
+        447,
+        466
+      ]
+    },
+    {
+      "selector": {
+        "motif": "meetings.board-meeting",
+        "collection": "business-studio",
+        "revision": 1
+      },
+      "label": {
+        "locale": "en",
+        "text": "Board meeting"
+      },
+      "file": "board-meeting.png",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "colorSpace": "sRGB",
+      "pixelFormat": "RGBA8",
+      "byteCount": 196104,
+      "sha256": "7378981495cdcf1e799912d037754d78567e3e3095a5cad9d1a0dd0d43be0063",
+      "alphaBoundsPx": [
+        43,
+        87,
+        469,
+        425
+      ],
+      "opticalBoundsPx": [
+        45,
+        90,
+        467,
+        424
+      ]
+    },
+    {
+      "selector": {
+        "motif": "meetings.stand-up",
+        "collection": "business-studio",
+        "revision": 1
+      },
+      "label": {
+        "locale": "en",
+        "text": "Daily stand-up"
+      },
+      "file": "stand-up.png",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "colorSpace": "sRGB",
+      "pixelFormat": "RGBA8",
+      "byteCount": 143885,
+      "sha256": "121e059a2adf7869ad5fea3a370588223f88d165dd52dd5219cf410ff114d036",
+      "alphaBoundsPx": [
+        43,
+        97,
+        469,
+        415
+      ],
+      "opticalBoundsPx": [
+        45,
+        98,
+        467,
+        413
+      ]
+    },
+    {
+      "selector": {
+        "motif": "meetings.presentation",
+        "collection": "business-studio",
+        "revision": 1
+      },
+      "label": {
+        "locale": "en",
+        "text": "Presentation"
+      },
+      "file": "presentation.png",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "colorSpace": "sRGB",
+      "pixelFormat": "RGBA8",
+      "byteCount": 131082,
+      "sha256": "385a318bdefb6b82dfb51de50d66801aa0a241fd7b33870e5dfa8ceb6d95862e",
+      "alphaBoundsPx": [
+        70,
+        43,
+        442,
+        469
+      ],
+      "opticalBoundsPx": [
+        72,
+        46,
+        440,
+        467
+      ]
+    },
+    {
+      "selector": {
+        "motif": "meetings.conference",
+        "collection": "business-studio",
+        "revision": 1
+      },
+      "label": {
+        "locale": "en",
+        "text": "Conference"
+      },
+      "file": "conference.png",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "colorSpace": "sRGB",
+      "pixelFormat": "RGBA8",
+      "byteCount": 157945,
+      "sha256": "3a8260f28af9232ef281ee893d8c92fdbc728b36f14bd5658f7be93ed1e84fc4",
+      "alphaBoundsPx": [
+        76,
+        43,
+        435,
+        469
+      ],
+      "opticalBoundsPx": [
+        79,
+        45,
+        433,
+        467
+      ]
+    },
+    {
+      "selector": {
+        "motif": "meetings.offsite",
+        "collection": "business-studio",
+        "revision": 1
+      },
+      "label": {
+        "locale": "en",
+        "text": "Offsite"
+      },
+      "file": "offsite.png",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "colorSpace": "sRGB",
+      "pixelFormat": "RGBA8",
+      "byteCount": 156948,
+      "sha256": "0e328e62076ba2627f9b27005d8d38be6861757077a5197f586e68573f552427",
+      "alphaBoundsPx": [
+        43,
+        92,
+        469,
+        420
+      ],
+      "opticalBoundsPx": [
+        45,
+        94,
+        467,
+        418
+      ]
+    },
+    {
+      "selector": {
+        "motif": "meetings.retrospective",
+        "collection": "business-studio",
+        "revision": 1
+      },
+      "label": {
+        "locale": "en",
+        "text": "Retrospective"
+      },
+      "file": "retrospective.png",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "colorSpace": "sRGB",
+      "pixelFormat": "RGBA8",
+      "byteCount": 173527,
+      "sha256": "35c577300c6fde1a4b1706133557c34749259922f8b8f485307c52ca1f4ee038",
+      "alphaBoundsPx": [
+        43,
+        67,
+        469,
+        445
+      ],
+      "opticalBoundsPx": [
+        45,
+        69,
+        467,
+        443
+      ]
+    }
+  ]
+}

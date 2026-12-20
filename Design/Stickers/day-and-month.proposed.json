@@ -1,0 +1,23 @@
+{
+  "profile": "calendar.month-grid",
+  "period": "2026-12",
+  "locale": "de_DE",
+  "stickers": [
+    {
+      "day": "2026-12-16",
+      "sticker": {
+        "motif": "meetings.team-sync",
+        "collection": "business-studio",
+        "revision": 1
+      }
+    },
+    {
+      "month": "2026-12",
+      "sticker": {
+        "motif": "meetings.conference",
+        "collection": "business-studio",
+        "revision": 1
+      }
+    }
+  ]
+}
