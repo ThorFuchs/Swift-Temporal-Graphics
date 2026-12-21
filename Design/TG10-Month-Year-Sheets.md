@@ -1,6 +1,6 @@
 # TG10 — Design system for month and year sheets
 
-Status: workstream. Waves TG10a and TG10c (placeholders) implemented, TG10b and TG10d planned.
+Status: workstream. Waves TG10a, TG10b and TG10c implemented, TG10d planned.
 
 Source: draft E1, `Design/TG10/Gestaltungssystem-Monat-Jahr-E1.md`
 (18 Dec 2026, German). The draft's Python prototype and previews are the
@@ -37,11 +37,40 @@ baseline, Sunday emphasis. Specimens: `swift run temporal-sheet-specimens DIR`
 (macOS): 15 cases incl. the A3 wall print as PDF and the 164 pt bottleneck as
 a report-only entry.
 
-**TG10b — year views.** Month tile = month with margin 0, `yearTile`,
-`fixed6`, shared tile size and title size (all 12 abbreviated or none),
-tile gap G ≥ 3·max(g_x, g_y), year title, column choice over {1,2,3,4,6}
-(sheet: largest u*; scroll: most columns reaching u_ideal), weekday reserve
-for mixed visibility (§8.3), 1 × 12 with alternating side image.
+**TG10b — year views (implemented).** `YearSheetLayout` / `YearSheetRenderer`
+with `YearSheetPreset` (`.screen`, `.print` with a 10 mm margin floor). A tile
+is a month with margin 0 (`yearTile`, `fixed6`), solved by the month solver at
+one u shared by all twelve tiles: identical tile size, cell size and title
+size; the widest month title binds, and all twelve titles are abbreviated or
+none. Year title 3.6 u + gap 2.4 u, margin 2.4 u, tile gap G = 2.6 u
+(≥ 3·max g). Compensation stages 1–4 act on all tiles together and are
+reported once (`YearSheetReport.tile`).
+
+Column choice over {1,2,3,4,6} (§10.2), every candidate in the report with
+u* without and with compensation:
+- sheet (W and H given): among the counts that reach u_ideal with the
+  admitted stages, the largest u* without compensation; otherwise the largest
+  compensated u*. Ties within 1 % go to the count that leaves the least
+  height unused (within 2 % of H), then to more columns.
+- scroll (height free): the most columns that reach u_ideal; u = u_ideal and
+  the height follows from the natural tile height.
+On a sheet the remaining height widens the row gaps up to 3 G; the rest stays
+below. Each tile keeps its decoration slot (band or side image) with month
+artwork (`artwork: [monthNumber: SheetArtwork]`) or a placeholder; one column
+with side images alternates the side from tile to tile. Tile titles are
+`facet-title`, the year is the `period-title`.
+
+Results with the fixture metrics: 600 × 800 → 3 × 4 at u 9.45 (draft: 9.45);
+A3 portrait, 4:1 bands, print at 0.75 m → 3 × 4 at u_ideal 12.2 (stage 2);
+A3 landscape, 3:1 bands → 4 × 3 at u 11.1 (stage 4, reduced; 6 × 2 reaches
+11.2 but leaves a third of the height empty); tablet
+1024 × 1366 with 1:1 side images → 2 × 6 (u_max 11); 375 scroll → 2 × 6;
+390 scroll with 2:3 side images → 1 × 12. Specimens `year-*` (A3 also PDF),
+with Swift-Illustrations editions where the 3:1 headers fit; 1:1 and 2:3 side
+images stay placeholders until portrait variants exist (Swift-Illustrations
+issue 6). Open: a frame around the whole year sheet, weekday reserve for mixed
+visibility (§8.3), neutral 14 % tone for a missing image instead of the
+placeholder.
 
 **TG10c — decoration zones (implemented, placeholders).** `SheetDecoration`
 on `SheetPreset` (`preset.decorated(_:)`): band top or between (ratio chain

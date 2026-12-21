@@ -57,6 +57,8 @@ struct SheetCompression: Equatable {
     var t1 = 0.0, t2 = 0.0
     var reserved: [SheetReservedArea] = []
     var stage = 0
+    /// Year views: every tile abbreviates once one tile has to (§7.2).
+    var abbreviatesTitle = false
 }
 
 /// Placed geometry of a month sheet. All values in pt, origin top left.
@@ -249,7 +251,7 @@ struct MonthSheetSolver {
         }
         let titleAvailable = 7*wcAv+6*gx+weekColumn+weekGap-titleInsetLeft-titleInsetRight
         var titleWidth = m.title*titleCap, abbreviated = false
-        if titleWidth > titleAvailable, c.reserved.contains(.title) {
+        if c.abbreviatesTitle || (titleWidth > titleAvailable && c.reserved.contains(.title)) {
             abbreviated = true; titleWidth = m.titleAbbreviated*titleCap
         }
         let fw = wcAv >= wcNeed-1e-9, fh = hcAv >= hcNeed-1e-9, ft = titleWidth <= titleAvailable+1e-9
@@ -362,7 +364,7 @@ struct MonthSheetSolver {
 
     /// Placement with distribution of the remaining area (§3.5):
     /// cells up to k_max·u within the ratio band, then gaps, then margins.
-    private func finish(u: Double,_ c: SheetCompression,status: SheetStatus,uStar: Double,
+    func finish(u: Double,_ c: SheetCompression,status: SheetStatus,uStar: Double,
                         trace: [SheetLayoutReport.Step]) -> (MonthSheetGeometry,SheetLayoutReport) {
         let d = demand(u:u,c), p = preset, m = metrics
         let rows = d.rows
@@ -469,5 +471,9 @@ public struct MonthSheetLayout: Sendable {
                                       bandShareCap:print ? 0.42 : 1)
         (geometry,report) = try solver.solve(fitting:fitting)
         self.month = month; self.preset = preset
+    }
+
+    init(geometry: MonthSheetGeometry,report: SheetLayoutReport,month: SheetMonth,preset: SheetPreset) {
+        self.geometry = geometry; self.report = report; self.month = month; self.preset = preset
     }
 }

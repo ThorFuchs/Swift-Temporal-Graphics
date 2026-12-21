@@ -5,6 +5,12 @@ merged (see `.github/workflows/release.yml`).
 
 ## Unreleased
 
+- TG10b: year views: `YearSheetLayout` (one u for twelve tiles, shared title
+  size, all titles abbreviated or none, column choice over 1/2/3/4/6 for
+  sheets and scrolling screens, `YearSheetReport` with every candidate),
+  `YearSheetRenderer` (year title, tiles with band or side artwork or
+  placeholders, alternating side images in one column), `YearSheetPreset`
+  `.screen`/`.print`; 7 `year-*` specimens.
 - TG10c: month artwork in the image zones: `SheetArtwork` (JPEG/PNG header
   check, focal-point cover crop, 45 % recomposition limit), `Primitive.image`
   in SVG and PDF, `GraphicsError.artworkDoesNotFit`, specimens with
