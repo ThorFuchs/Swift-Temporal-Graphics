@@ -72,6 +72,28 @@ public struct MonthSheetGeometry: Equatable, Sendable {
     public struct WeekColumn: Equatable, Sendable {
         public let x, width, capHeight, fontSize: Double
     }
+    /// A slot for month artwork (band or side image), width : height = ratio.
+    public struct ImageZone: Equatable, Sendable {
+        public enum Kind: String, Sendable { case band, side }
+        public let kind: Kind
+        public let rect: Rect
+        public let ratio: Double
+        public let density: SheetImageDensity
+    }
+    public struct Frame: Equatable, Sendable {
+        /// Outer edge of the frame.
+        public let rect: Rect
+        public let style: SheetDecoration.Frame.Style
+        /// Rule or band width in pt.
+        public let width: Double
+        /// Corner zone edge q in pt; each corner centre sits on the frame centre line.
+        public let cornerSize: Double
+        public let corners: [SheetCorner]
+        public func centre(of corner: SheetCorner) -> Point {
+            Point(x:corner.isLeft ? rect.x+width/2 : rect.x+rect.width-width/2,
+                  y:corner.isTop ? rect.y+width/2 : rect.y+rect.height-width/2)
+        }
+    }
     public let size: Size
     public let u: Double
     public let faces: SheetTypefaces
@@ -85,6 +107,13 @@ public struct MonthSheetGeometry: Equatable, Sendable {
     public let referenceRows, drawnRows: Int
     /// Free zone below the drawn rows (natural6, v-align top): notes or image.
     public let freeBelowGrid: Double
+    public let band: ImageZone?
+    public let side: ImageZone?
+    /// Marker strip beside the block, from block top to the reference grid bottom.
+    public let marker: Rect?
+    public let frame: Frame?
+    /// Title centred between two top corner zones.
+    public let titleCentred: Bool
 
     public func cell(row: Int,column: Int) -> Rect {
         Rect(x:gridX+Double(column)*(cellWidth+gapX),y:gridY+Double(row)*(cellHeight+gapY),
@@ -97,7 +126,8 @@ public struct MonthSheetGeometry: Equatable, Sendable {
             && a.weekColumn == b.weekColumn && a.gridX == b.gridX && a.gridY == b.gridY
             && a.cellWidth == b.cellWidth && a.cellHeight == b.cellHeight
             && a.gapX == b.gapX && a.gapY == b.gapY && a.drawnRows == b.drawnRows
-            && a.margins == b.margins
+            && a.margins == b.margins && a.band == b.band && a.side == b.side
+            && a.marker == b.marker && a.frame == b.frame
     }
 }
 
@@ -112,6 +142,13 @@ struct SheetDemand {
     var weekdayForm: WeekdaySymbolForm?
     var weekdayCap, weekdayBand, weekColumn, weekGap, weekCap: Double
     var abbreviated: Bool
+    // Decoration (§9): frame inset, corner reserves, image zones.
+    var frameWidth, inset, cornerSize, bottomExtra: Double
+    var titleInsetLeft, titleInsetRight: Double
+    var contentWidth, contentHeight: Double
+    var bandRatio: Double?
+    var imageGap, sideWidth, sideHeight, sideGap, markerWidth, markerGap: Double
+    var fitsBand: Bool
 }
 
 struct MonthSheetSolver {
@@ -120,19 +157,73 @@ struct MonthSheetSolver {
     let metrics: SheetTypeMetrics
     let month: SheetMonth
     let size: Size
+    /// Largest band share of the inner height on this medium (print: 0.42).
+    let bandShareCap: Double
 
     var referenceRows: Int { preset.rows == .fill ? month.rows : 6 }
+
+    /// Stage-3 sub-steps that apply to this preset, in order.
+    var stage3Areas: [SheetReservedArea] {
+        SheetReservedArea.allCases.filter { $0 != .decoration || preset.decoration.isCompressible }
+    }
 
     func demand(u: Double,_ c: SheetCompression) -> SheetDemand {
         let p = preset, m = metrics
         let rows = referenceRows
         let titleCap = (c.reserved.contains(.title) ? p.titleCap.minimum : p.titleCap.ideal)*u
-        let margin = max(p.margin.at(c.t1)*u,p.marginFloor)
+        var margin = max(p.margin.at(c.t1)*u,p.marginFloor)
         let gx = p.gapX.at(c.t1)*u, gy = p.gapY.at(c.t1)*u
         let aT = p.titleGap.at(c.t1)*u
         let pad = p.padding.at(c.t2)*u
         let kw = p.cellWidth.at(c.t2), kh = p.cellHeight.at(c.t2)
-        let W = size.width-2*margin, H = size.height-2*margin
+        let deco = p.decoration, compress = c.reserved.contains(.decoration)
+        // Frame: rule or painted border, inner clearance, corner zones (§9.4).
+        var frameWidth = 0.0, inset = 0.0, q = 0.0, bottomExtra = 0.0
+        var titleInsetLeft = 0.0, titleInsetRight = 0.0
+        if let fr = deco.frame {
+            frameWidth = fr.style == .line ? max(fr.lineWidth*u,fr.lineFloor) : fr.bandWidth*u
+            inset = frameWidth+fr.clearance*u
+            q = fr.cornerSize*u
+            if !fr.corners.isEmpty {
+                let reach = fr.growsIn ? q/2 : q
+                margin = max(margin,(fr.growsIn ? q/2 : 0)+0.4*u)
+                if fr.corners.contains(where:{ !$0.isTop }) { bottomExtra = max(0,reach+0.3*u-inset) }
+                // The title zone ends before a top corner (clear 0.6 u), unless a top band takes the first line.
+                let r = max(0,reach+fr.titleClearance*u-fr.clearance*u)
+                let titleOnTop = deco.band?.anchor != .top
+                if titleOnTop {
+                    if fr.centresTitle { titleInsetLeft = r; titleInsetRight = r }
+                    else if fr.corners.contains(.topRight) { titleInsetRight = r }
+                    else if fr.corners.contains(.topLeft) { titleInsetLeft = r }
+                }
+            }
+        }
+        let W = size.width-2*margin-2*inset, H = size.height-2*margin-2*inset-bottomExtra
+        let aB = deco.imageGap.at(c.t1)*u
+        // Band: ratio 3:1 → 4:1 → 5:1 → 7:1 in stage 3c until its share fits.
+        var bandRatio: Double?, bandHeight = 0.0, fitsBand = true
+        if let band = deco.band {
+            let share = min(band.maxShare,bandShareCap)
+            var r = band.ratio
+            if compress {
+                for candidate in band.ratios where candidate >= band.ratio {
+                    r = candidate
+                    if W/candidate <= share*H*0.85 { break }
+                }
+            }
+            bandRatio = r; bandHeight = W/r
+            if !compress { fitsBand = bandHeight <= share*H+1e-6 }
+        }
+        let bandTop = deco.band?.anchor == .top ? bandHeight+aB : 0
+        let bandBetween = deco.band?.anchor == .between ? bandHeight+aB : 0
+        var sideWidth = 0.0, sideHeight = 0.0, sideGap = 0.0
+        if let side = deco.side {
+            let share = compress ? side.minShare : side.maxShare
+            sideWidth = min((H-bandTop)*side.ratio,share*W)
+            sideHeight = sideWidth/side.ratio
+            sideGap = side.gap*u
+        }
+        let markerWidth = (deco.marker?.width ?? 0)*u, markerGap = (deco.marker?.gap ?? 0)*u
 
         let weekdayCap = max(p.weekdayCap*u,legibility.weekdayFloor)
         let weekdayBand = p.showsWeekdays ? weekdayCap+2*p.weekdayPadding*u+p.weekdayGap*u : 0
@@ -140,8 +231,8 @@ struct MonthSheetSolver {
         let weekColumn = p.showsWeekNumbers ? m.weekColumn*weekCap : 0
         let weekGap = p.showsWeekNumbers ? p.weekNumberGap*u : 0
 
-        let horizontal = weekColumn+weekGap+6*gx
-        let vertical = titleCap+aT+weekdayBand+Double(rows-1)*gy
+        let horizontal = weekColumn+weekGap+6*gx+sideWidth+sideGap+markerWidth+markerGap
+        let vertical = bandTop+titleCap+aT+bandBetween+weekdayBand+Double(rows-1)*gy
         let wcAv = (W-horizontal)/7, hcAv = (H-vertical)/Double(rows)
 
         var wcNeed = max(kw*u,m.widestDay*u+2*pad)
@@ -156,18 +247,23 @@ struct MonthSheetSolver {
                 }
             }
         }
-        let titleAvailable = 7*wcAv+6*gx+weekColumn+weekGap
+        let titleAvailable = 7*wcAv+6*gx+weekColumn+weekGap-titleInsetLeft-titleInsetRight
         var titleWidth = m.title*titleCap, abbreviated = false
         if titleWidth > titleAvailable, c.reserved.contains(.title) {
             abbreviated = true; titleWidth = m.titleAbbreviated*titleCap
         }
         let fw = wcAv >= wcNeed-1e-9, fh = hcAv >= hcNeed-1e-9, ft = titleWidth <= titleAvailable+1e-9
-        return SheetDemand(fits:fw && fh && ft && W > 0 && H > 0,fitsWidth:fw,fitsHeight:fh,fitsTitle:ft,
+        return SheetDemand(fits:fw && fh && ft && fitsBand && W > 0 && H > 0,fitsWidth:fw,fitsHeight:fh,fitsTitle:ft,
                            cellWidthAvailable:wcAv,cellHeightAvailable:hcAv,cellWidthNeed:wcNeed,cellHeightNeed:hcNeed,
                            titleWidth:titleWidth,titleAvailable:titleAvailable,rows:rows,margin:margin,
                            gapX:gx,gapY:gy,titleGap:aT,padding:pad,titleCap:titleCap,weekdayForm:form,
                            weekdayCap:weekdayCap,weekdayBand:weekdayBand,weekColumn:weekColumn,weekGap:weekGap,
-                           weekCap:weekCap,abbreviated:abbreviated)
+                           weekCap:weekCap,abbreviated:abbreviated,
+                           frameWidth:frameWidth,inset:inset,cornerSize:q,bottomExtra:bottomExtra,
+                           titleInsetLeft:titleInsetLeft,titleInsetRight:titleInsetRight,
+                           contentWidth:W,contentHeight:H,bandRatio:bandRatio,imageGap:aB,
+                           sideWidth:sideWidth,sideHeight:sideHeight,sideGap:sideGap,
+                           markerWidth:markerWidth,markerGap:markerGap,fitsBand:fitsBand)
     }
 
     /// Largest u that satisfies every condition (bisection; demand grows with u).
@@ -219,7 +315,7 @@ struct MonthSheetSolver {
         guard maxStage >= 3 else { try refuse(needed:3,uStar:u0,trace:trace) }
         var reserved: [SheetReservedArea] = []
         var last = 0.0
-        for area in SheetReservedArea.allCases {
+        for area in stage3Areas {
             reserved.append(area)
             let r = reserved
             last = uStar(SheetCompression(t1:1,t2:1,reserved:r,stage:3))
@@ -240,7 +336,7 @@ struct MonthSheetSolver {
         case ...0: SheetCompression()
         case 1: SheetCompression(t1:1,stage:1)
         case 2: SheetCompression(t1:1,t2:1,stage:2)
-        default: SheetCompression(t1:1,t2:1,reserved:SheetReservedArea.allCases,stage:min(stage,4))
+        default: SheetCompression(t1:1,t2:1,reserved:stage3Areas,stage:min(stage,4))
         }
     }
 
@@ -254,6 +350,9 @@ struct MonthSheetSolver {
         if !d.fitsWidth { deficit[.width] = (d.cellWidthNeed-d.cellWidthAvailable)*7 }
         if !d.fitsHeight { deficit[.height] = (d.cellHeightNeed-d.cellHeightAvailable)*Double(d.rows) }
         if !d.fitsTitle { deficit[.title] = d.titleWidth-d.titleAvailable }
+        if !d.fitsBand, let r = d.bandRatio, let band = preset.decoration.band {
+            deficit[.height] = max(deficit[.height] ?? 0,d.contentWidth/r-min(band.maxShare,bandShareCap)*d.contentHeight)
+        }
         let binding = deficit.max { $0.value < $1.value }?.key
         throw SheetLayoutError.doesNotFit(SheetLayoutReport(
             status:.bottleneck,stage:needed,reserved:c.reserved,u:0,uStar:uStar,trace:trace,
@@ -280,14 +379,45 @@ struct MonthSheetSolver {
             let addY = min(restY/Double(rows-1),max(0,p.gapY.maximum*u-gy))
             gy += addY; restY -= addY*Double(rows-1)
         }
+        let deco = p.decoration
+        // The outer box hugs the block horizontally; vertically it keeps the margin (v-align top).
         let left = d.margin+restX/2, top = d.margin
-        let x0 = left
-        var y = top
+        let outerWidth = size.width-2*left
+        let cx = left+d.inset, cw = outerWidth-2*d.inset
+        var y = top+d.inset
+        var band: MonthSheetGeometry.ImageZone?
+        if let b = deco.band, b.anchor == .top, let r = d.bandRatio {
+            band = .init(kind:.band,rect:Rect(x:cx,y:y,width:cw,height:cw/r),ratio:r,density:b.density)
+            y += cw/r+d.imageGap
+        }
+        let blockTop = y
+        let blockWidth = d.weekColumn+d.weekGap+7*wc+6*gx
+        var bx = cx
+        var side: MonthSheetGeometry.ImageZone?
+        if let sd = deco.side, sd.edge == .left {
+            side = .init(kind:.side,rect:Rect(x:bx,y:y,width:d.sideWidth,height:d.sideHeight),ratio:sd.ratio,density:sd.density)
+            bx += d.sideWidth+d.sideGap
+        }
+        var markerX: Double?
+        if let mk = deco.marker, mk.edge == .left { markerX = bx; bx += d.markerWidth+d.markerGap }
+        if let mk = deco.marker, mk.edge == .right { markerX = bx+blockWidth+d.markerGap }
+        if let sd = deco.side, sd.edge == .right {
+            side = .init(kind:.side,rect:Rect(x:cx+cw-d.sideWidth,y:y,width:d.sideWidth,height:d.sideHeight),
+                         ratio:sd.ratio,density:sd.density)
+        }
+        let x0 = bx
+        let centred = deco.frame?.centresTitle == true && d.titleInsetLeft > 0
+        let titleX = centred ? x0+d.titleInsetLeft+(blockWidth-d.titleInsetLeft-d.titleInsetRight-d.titleWidth)/2
+                             : x0+d.titleInsetLeft
         let title = MonthSheetGeometry.Title(
-            x:x0,baseline:y+d.titleCap,capHeight:d.titleCap,fontSize:m.size(m.faces.title,cap:d.titleCap),
+            x:titleX,baseline:y+d.titleCap,capHeight:d.titleCap,fontSize:m.size(m.faces.title,cap:d.titleCap),
             yearFontSize:m.size(m.faces.titleYear,cap:d.titleCap),width:d.titleWidth,
             yearOffset:(d.abbreviated ? m.titleAbbreviatedLead : m.titleNameLead)*d.titleCap,abbreviated:d.abbreviated)
         y += d.titleCap+d.titleGap
+        if let b = deco.band, b.anchor == .between, let r = d.bandRatio {
+            band = .init(kind:.band,rect:Rect(x:x0,y:y,width:blockWidth,height:blockWidth/r),ratio:r,density:b.density)
+            y += blockWidth/r+d.imageGap
+        }
         var weekdays: MonthSheetGeometry.Labels?
         if p.showsWeekdays, let form = d.weekdayForm {
             weekdays = .init(top:y,baseline:y+p.weekdayPadding*u+d.weekdayCap,capHeight:d.weekdayCap,
@@ -300,12 +430,20 @@ struct MonthSheetSolver {
         let drawn = p.rows == .fixed6 ? 6 : month.rows
         let reference = Double(rows)*hc+Double(rows-1)*gy
         let used = Double(drawn)*hc+Double(drawn-1)*gy
+        // The frame hugs the block on all sides (draft E1); remaining height stays below it.
+        let frame: MonthSheetGeometry.Frame? = deco.frame.map { fr in
+            .init(rect:Rect(x:left,y:top,width:outerWidth,height:y+reference+d.inset+d.bottomExtra-top),
+                  style:fr.style,width:d.frameWidth,cornerSize:d.cornerSize,corners:fr.corners.sorted())
+        }
+        let marker = markerX.map { Rect(x:$0,y:blockTop,width:d.markerWidth,height:y+reference-blockTop) }
         let geometry = MonthSheetGeometry(
             size:size,u:u,faces:m.faces,dayFontSize:m.size(m.faces.day,cap:u),padding:d.padding,
-            margins:(left,top,size.width-left-(d.weekColumn+d.weekGap+7*wc+6*gx),size.height-y-reference),
+            margins:(left,top,left,size.height-y-reference-d.inset-d.bottomExtra),
             title:title,weekdays:weekdays,weekColumn:week,
             gridX:x0+d.weekColumn+d.weekGap,gridY:y,cellWidth:wc,cellHeight:hc,gapX:gx,gapY:gy,
-            referenceRows:rows,drawnRows:drawn,freeBelowGrid:size.height-y-used-d.margin)
+            referenceRows:rows,drawnRows:drawn,
+            freeBelowGrid:size.height-y-used-top-d.inset-d.bottomExtra,
+            band:band,side:side,marker:marker,frame:frame,titleCentred:centred)
         let report = SheetLayoutReport(status:status,stage:c.stage,reserved:c.reserved,u:u,uStar:uStar,trace:trace,
                                        binding:nil,deficit:[:],suggestion:nil,weekdayForm:d.weekdayForm,
                                        titleAbbreviated:d.abbreviated)
@@ -325,7 +463,10 @@ public struct MonthSheetLayout: Sendable {
                 fitting: SheetFitting = .standard,faces: SheetTypefaces? = nil,measurer: any SheetTextMeasurer) throws {
         let legibility = try SheetLegibility.of(medium,role:preset.role)
         let metrics = try SheetTypeMetrics(month:month,preset:preset,faces:faces ?? .standard(for:medium),measurer:measurer)
-        let solver = MonthSheetSolver(preset:preset,legibility:legibility,metrics:metrics,month:month,size:size)
+        let print: Bool
+        if case .print = medium { print = true } else { print = false }
+        let solver = MonthSheetSolver(preset:preset,legibility:legibility,metrics:metrics,month:month,size:size,
+                                      bandShareCap:print ? 0.42 : 1)
         (geometry,report) = try solver.solve(fitting:fitting)
         self.month = month; self.preset = preset
     }

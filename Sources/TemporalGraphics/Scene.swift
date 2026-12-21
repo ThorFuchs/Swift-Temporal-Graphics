@@ -44,6 +44,8 @@ public enum ComponentRole: String, Sendable {
     case astroEventGlyph = "astro-event-glyph", astroEventLabel = "astro-event-label"
     case astroEventDate = "astro-event-date", astroSourceTime = "astro-source-time"
     case astroLegend = "astro-legend", astroTrackRule = "astro-track-rule"
+    case imageZone = "image-zone", imagePlaceholder = "image-placeholder", markerStrip = "marker-strip"
+    case sheetFrame = "sheet-frame", cornerOrnament = "corner-ornament"
 }
 public enum Primitive: Sendable {
     case rect(Rect,fill: String?,stroke: String?,strokeWidth: Double,radius: Double)
