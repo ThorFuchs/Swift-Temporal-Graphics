@@ -290,7 +290,11 @@ public struct PinnedCoreTextFonts: TextMeasurer {
                   ink[0]+ink[2] <= scene.size.width+1e-8,ink[1]+ink[3] <= scene.size.height+1e-8
             else { throw FontQualificationError.invalidMetrics }
             let box = ink.map{String($0)}.joined(separator:" ")
-            return "<path \(tag) aria-label=\"\(SVGExporter.escape(value))\" data-font=\"\(shaped.name)\" data-font-sha256=\"\(shaped.hash)\" data-font-size=\"\(style.size)\" data-ink-box=\"\(box)\" data-origin=\"\(x) \(baseline)\" d=\"\(try pathData(shaped.path))\" transform=\"translate(\(x) \(baseline)) scale(1 -1)\" fill=\"\(SVGExporter.escape(style.color))\"/>"
+            // An element's own accessible name (e.g. the full weekday behind an
+            // initial) wins; otherwise the visible text is the label.
+            let aria = tag.contains(" aria-label=") ? " data-text=\"\(SVGExporter.escape(value))\""
+                                                     : " aria-label=\"\(SVGExporter.escape(value))\""
+            return "<path \(tag)\(aria) data-font=\"\(shaped.name)\" data-font-sha256=\"\(shaped.hash)\" data-font-size=\"\(style.size)\" data-ink-box=\"\(box)\" data-origin=\"\(x) \(baseline)\" d=\"\(try pathData(shaped.path))\" transform=\"translate(\(x) \(baseline)) scale(1 -1)\" fill=\"\(SVGExporter.escape(style.color))\"/>"
         }
     }
 }
