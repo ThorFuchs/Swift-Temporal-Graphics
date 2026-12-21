@@ -53,13 +53,19 @@ public struct TemporalDiagramSpec: Sendable {
         case content([CivilDate: [String]])
     }
 
+    /// The calendar profile to draw.
     public let profile: Profile
+    /// The resolved period: a month, a month facet (calendar or fiscal) or a day or week.
     public let period: Period
+    /// How the locale presents the Gregorian calendar, such as names and the display week start.
     public let presentation: GregorianPresentation
     /// The explicit theme, or nil to follow the request's appearance.
     public let theme: ThemeName?
+    /// Weekdays drawn muted, such as weekends.
     public let mutedWeekdays: Set<Weekday>
+    /// The direction of week strips.
     public let orientation: WeekStripOrientation
+    /// What the calendar carries beyond its structure.
     public let content: Content
     /// The explicit size, or nil for the request's chart size or the profile default.
     public let size: Size?
@@ -401,15 +407,18 @@ public struct TemporalDiagramSpec: Sendable {
 
 /// Why a `*.temporal.json` document was rejected: a reason and the JSON pointer of the value.
 public struct TemporalSpecError: Error, Equatable, Sendable, CustomStringConvertible {
+    /// What is wrong with the value.
     public let message: String
     /// The RFC 6901 pointer of the offending value; empty for the whole document.
     public let pointer: String
 
+    /// Creates an error for the value at `pointer`.
     public init(_ message: String, at pointer: String = "") {
         self.message = message
         self.pointer = pointer
     }
 
+    /// The message, followed by the pointer when there is one.
     public var description: String { pointer.isEmpty ? message : "\(message) at \(pointer)" }
 }
 

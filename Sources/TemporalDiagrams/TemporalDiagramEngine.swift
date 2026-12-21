@@ -62,6 +62,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
     /// The most results ``cached(_:)`` keeps.
     public var cacheLimit = 64
 
+    /// Creates an engine with an empty cache.
     public init() {}
 
     /// Draws the request off the main actor.
