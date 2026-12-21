@@ -5,6 +5,13 @@ merged (see `.github/workflows/release.yml`).
 
 ## Unreleased
 
+- TG10a: month sheets on one base unit u (cap height of the day number):
+  `SheetMonth`, `SheetPreset`, `SheetLegibility`, `MonthSheetLayout` with
+  compensation stages 0–4 and `SheetLayoutReport`, `MonthSheetRenderer`,
+  week-number column (Thursday rule), row modes, `temporal-sheet-specimens`.
+  `CalendarBridge.weekdaySymbols(form:)`, `monthName(_:abbreviated:)`,
+  `CapHeightMeasuring` for `PinnedCoreTextFonts` and `CoreTextMeasurer`.
+  Existing profiles unchanged. See `Design/TG10-Month-Year-Sheets.md`.
 - Doc comments for the remaining public members of `TemporalDiagrams`
   (`TemporalDiagramSpec`, `TemporalSpecError`, `TemporalDiagramEngine.init`).
   No behaviour change.

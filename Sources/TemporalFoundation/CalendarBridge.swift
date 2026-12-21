@@ -9,6 +9,9 @@ public enum Weekday: Int, CaseIterable, Sendable {
     case sunday = 1, monday, tuesday, wednesday, thursday, friday, saturday
 }
 
+/// Weekday label forms: full name, abbreviation, initial.
+public enum WeekdaySymbolForm: String, CaseIterable, Sendable { case wide, short, narrow }
+
 public struct CivilDayCoverage: Equatable, Sendable {
     public let first: CivilDate
     public let last: CivilDate
@@ -143,6 +146,35 @@ public struct CalendarBridge: Sendable {
         guard let symbols, symbols.count == 7 else { return [] }
         let start = displayFirstWeekday.rawValue - 1
         return (0..<7).map { symbols[(start + $0) % 7] }
+    }
+
+    /// Standalone weekday names in display order. `wide` is the full name,
+    /// `short` the abbreviated and `narrow` the initial form. Initials can be
+    /// ambiguous; callers keep the wide name as the accessible name.
+    public func weekdaySymbols(form: WeekdaySymbolForm) -> [String] {
+        let f = DateFormatter()
+        f.locale = Locale(identifier:localeIdentifier); f.calendar = structural; f.timeZone = structural.timeZone
+        let symbols: [String]?
+        switch form {
+        case .wide: symbols = f.standaloneWeekdaySymbols
+        case .short: symbols = f.shortStandaloneWeekdaySymbols
+        case .narrow: symbols = f.veryShortStandaloneWeekdaySymbols
+        }
+        guard let symbols, symbols.count == 7 else { return [] }
+        let start = displayFirstWeekday.rawValue - 1
+        return (0..<7).map { symbols[(start + $0) % 7] }
+    }
+    /// Locale-specific standalone month name, full or CLDR-abbreviated.
+    public func monthName(_ month: CivilDate,abbreviated: Bool) throws -> String {
+        guard !abbreviated else {
+            guard let first = try days(in:month).first else { throw CalendarBridgeError.unsupportedDate }
+            let c = structural
+            let f = DateFormatter()
+            f.locale = Locale(identifier:localeIdentifier); f.calendar = c; f.timeZone = c.timeZone
+            f.setLocalizedDateFormatFromTemplate("LLL")
+            return f.string(from:try dayCarrier(first,in:c))
+        }
+        return try monthName(month)
     }
 
     /// Host civil-day bounds in a named time zone. This is intentionally a

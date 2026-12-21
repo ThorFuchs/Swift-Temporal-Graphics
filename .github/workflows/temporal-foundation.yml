@@ -103,6 +103,31 @@ jobs:
           name: TG06-Month-Facet-Candidate
           path: ${{ runner.temp }}/tg06-native/
           if-no-files-found: error
+      - name: TG10 month-sheet specimens (replayed) and preview log
+        id: sheets
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          swift run -c release temporal-sheet-specimens "$RUNNER_TEMP/tg10-native"
+          swift run -c release temporal-sheet-specimens "$RUNNER_TEMP/tg10-replay"
+          diff -r "$RUNNER_TEMP/tg10-native" "$RUNNER_TEMP/tg10-replay"
+          cat "$RUNNER_TEMP/tg10-native/manifest.json"
+          cd "$RUNNER_TEMP/tg10-native"
+          mkdir PNG
+          for svg in SVG/*.svg; do
+            name="$(basename "$svg" .svg)"
+            rsvg-convert -w 720 "$svg" -o "PNG/$name.png"
+            echo "TG10-PREVIEW-BEGIN $name"
+            base64 -i "PNG/$name.png" | fold -w 4000
+            echo "TG10-PREVIEW-END $name"
+          done
+      - name: Upload month-sheet visual candidate
+        if: runner.os == 'macOS' && always() && steps.sheets.outcome == 'success'
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: TG10-Month-Sheet-Candidate
+          path: ${{ runner.temp }}/tg10-native/
+          if-no-files-found: error
       - name: Native day/week localized specimens and independent geometry qualification
         id: dayweek
         if: runner.os == 'macOS'

@@ -20,7 +20,7 @@ Analytical binding is separately gated per profile and specimen. A color scale o
 
 ## Geometry and quality
 
-Compact profiles deliberately refuse cell bodies. Spacious content profiles must not be forced into the compact layout. Select a finite canvas or allowed intrinsic size, measure text with the selected font provider, then lay out and export. Preserve readable minimum font size; refuse infeasible requests or use an explicitly requested visible overflow policy. Do not silently drop, clip or shrink meaning away.
+Compact profiles deliberately refuse cell bodies. Spacious content profiles must not be forced into the compact layout. Select a finite canvas or allowed intrinsic size, measure text with the selected font provider, then lay out and export. Preserve readable minimum font size; refuse infeasible requests or use an explicitly requested visible overflow policy. Do not silently drop, clip or shrink meaning away. TG10 month and year sheets (decision 2026-12-21) compensate by default: spacing, cell padding, weekday label form, title size/abbreviation and finally all roles proportionally, never below the medium's legibility floor. Every applied stage is reported in the layout report; `.refuse` stays available as an explicit policy, and a preset change is never taken silently.
 
 Modes are allowed requests, not necessarily independently mixable overlays. R1 does not yet admit arbitrary stacking of content, annotations and analytical encodings. Explicit combination contracts, budgets, font metrics and supported content resources must be qualified before implementation admission.
 

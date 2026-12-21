@@ -260,4 +260,22 @@ public struct PinnedCoreTextFonts: TextMeasurer {
         }
     }
 }
+
+/// TG10 sizes every role by cap height; read from the pinned faces' OS/2 table.
+extension PinnedCoreTextFonts: CapHeightMeasuring {
+    public func capHeightPerEm(fontFamily: String) throws -> Double {
+        let face: Face
+        switch fontFamily {
+        case "Noto Sans, Arial, sans-serif": face = sans
+        case "Noto Serif, Georgia, serif": face = serif
+        default: throw FontQualificationError.unsupportedStack
+        }
+        guard let source = CGDataProvider(data:face.data as CFData),let graphicsFont = CGFont(source)
+        else { throw FontQualificationError.invalidFont }
+        let font = CTFontCreateWithGraphicsFont(graphicsFont,1000,nil,nil)
+        let value = Double(CTFontGetCapHeight(font))/1000
+        guard value.isFinite, value > 0 else { throw FontQualificationError.invalidMetrics }
+        return value
+    }
+}
 #endif

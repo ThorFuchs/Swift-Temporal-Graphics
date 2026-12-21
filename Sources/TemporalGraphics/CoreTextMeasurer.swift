@@ -27,4 +27,14 @@ public struct CoreTextMeasurer: TextMeasurer {
         return TextMetrics(width:width,ascent:Double(ascent),descent:Double(descent))
     }
 }
+extension CoreTextMeasurer: CapHeightMeasuring {
+    public func capHeightPerEm(fontFamily: String) throws -> Double {
+        let name: String
+        if fontFamily == textStack { name = textFamily }
+        else if fontFamily == displayStack { name = displayFamily }
+        else { throw GraphicsError.invalidText }
+        let font = CTFontCreateWithName(name as CFString,1000,nil)
+        return Double(CTFontGetCapHeight(font))/1000
+    }
+}
 #endif

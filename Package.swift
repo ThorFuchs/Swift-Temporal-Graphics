@@ -19,7 +19,8 @@ let package = Package(
         .executable(name: "temporal-facet-specimens", targets: ["TemporalFacetSpecimens"]),
         .executable(name: "temporal-day-week-specimens", targets: ["TemporalDayWeekSpecimens"]),
         .executable(name: "temporal-fiscal-specimens", targets: ["TemporalFiscalSpecimens"]),
-        .executable(name: "temporal-astro-specimens", targets: ["TemporalAstroSpecimens"])
+        .executable(name: "temporal-astro-specimens", targets: ["TemporalAstroSpecimens"]),
+        .executable(name: "temporal-sheet-specimens", targets: ["TemporalSheetSpecimens"])
     ],
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.2.0"),
@@ -41,6 +42,7 @@ let package = Package(
         .executableTarget(name: "TemporalFacetSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .executableTarget(name: "TemporalDayWeekSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .executableTarget(name: "TemporalFiscalSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
+        .executableTarget(name: "TemporalSheetSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .executableTarget(name: "TemporalAstroSpecimens", dependencies: ["TemporalAstroGraphics", "TemporalAstronomy", "TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .testTarget(name: "TemporalAstroGraphicsTests", dependencies: ["TemporalAstroGraphics", "TemporalAstronomy", "TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .testTarget(name: "TemporalAstronomyTests", dependencies: ["TemporalAstronomy", "TemporalCore"], resources: [.copy("Fixtures")]),
