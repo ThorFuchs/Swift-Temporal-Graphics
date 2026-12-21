@@ -17,6 +17,9 @@ jobs:
         with:
           persist-credentials: false
       - run: swift --version
+      - name: HarfBuzz and FreeType for Swift-Typography on Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q libharfbuzz-dev libfreetype-dev pkg-config
       - run: swift test
       - run: swift test -c release
       - run: python3 Qualification/ObservanceR1/verify.py
@@ -102,6 +105,32 @@ jobs:
         with:
           name: TG06-Month-Facet-Candidate
           path: ${{ runner.temp }}/tg06-native/
+          if-no-files-found: error
+      - name: TG10 month-sheet specimens (replayed) and preview log
+        id: sheets
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          swift run -c release temporal-sheet-specimens "$RUNNER_TEMP/tg10-native"
+          swift run -c release temporal-sheet-specimens "$RUNNER_TEMP/tg10-replay"
+          # PDFs carry their creation date; SVGs and the manifest must replay byte for byte.
+          diff -r --exclude="*.pdf" "$RUNNER_TEMP/tg10-native" "$RUNNER_TEMP/tg10-replay"
+          cat "$RUNNER_TEMP/tg10-native/manifest.json"
+          cd "$RUNNER_TEMP/tg10-native"
+          mkdir PNG
+          for svg in SVG/*.svg; do
+            name="$(basename "$svg" .svg)"
+            rsvg-convert -w 720 "$svg" -o "PNG/$name.png"
+            echo "TG10-PREVIEW-BEGIN $name"
+            base64 -i "PNG/$name.png" | fold -w 4000
+            echo "TG10-PREVIEW-END $name"
+          done
+      - name: Upload month-sheet visual candidate
+        if: runner.os == 'macOS' && always() && steps.sheets.outcome == 'success'
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: TG10-Month-Sheet-Candidate
+          path: ${{ runner.temp }}/tg10-native/
           if-no-files-found: error
       - name: Native day/week localized specimens and independent geometry qualification
         id: dayweek

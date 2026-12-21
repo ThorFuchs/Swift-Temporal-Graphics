@@ -1,0 +1,332 @@
+import TemporalFoundation
+
+/// Advance widths per unit of cap height, measured once with the provider.
+/// Widths scale linearly with the size, so the solver works on numbers only.
+struct SheetTypeMetrics: Sendable {
+    /// Cap height per em of each face, keyed by face ID.
+    let capPerEm: [String: Double]
+    let faces: SheetTypefaces
+    let widestDay: Double
+    let weekday: [WeekdaySymbolForm: Double]
+    let weekColumn: Double
+    let title: Double, titleAbbreviated: Double
+    let titleNameLead: Double, titleAbbreviatedLead: Double
+
+    static let reference = 100.0
+
+    init(month: SheetMonth,preset: SheetPreset,faces: SheetTypefaces,measurer: any SheetTextMeasurer) throws {
+        var caps: [String: Double] = [:]
+        for face in faces.all {
+            let c = try measurer.capHeightPerEm(fontFamily:face)
+            guard c.isFinite, c > 0.2, c < 1.5 else { throw GraphicsError.invalidText }
+            caps[face] = c
+        }
+        let r = Self.reference
+        /// Advance of `s` in `face` per pt of cap height.
+        func width(_ s: String,_ face: String) throws -> Double {
+            let m = try measurer.measure(s,style:TextStyle(fontFamily:face,size:r,color:"#000000"))
+            guard m.width.isFinite, m.width > 0 else { throw GraphicsError.invalidText }
+            return m.width/r/caps[face]!
+        }
+        capPerEm = caps
+        self.faces = faces
+        widestDay = try (1...31).map { try width(String($0),faces.day) }.max()!
+        var wd: [WeekdaySymbolForm: Double] = [:]
+        for (form,labels) in month.weekdayLabels {
+            let face = form == .wide ? faces.weekdayWide : faces.weekday
+            wd[form] = try labels.map { try width($0,face) }.max()!
+        }
+        weekday = wd
+        weekColumn = preset.showsWeekNumbers
+            ? try max(width("53",faces.weekNumber),width(month.weekNumberHeading,faces.weekHeading)) : 0
+        func measureTitle(_ name: String) throws -> (Double,Double) {
+            guard preset.titleShowsYear else { return (try width(name,faces.title),0) }
+            let lead = try width(name+" ",faces.title)
+            return (lead+(try width(month.year,faces.titleYear)),lead)
+        }
+        (title,titleNameLead) = try measureTitle(month.monthName)
+        (titleAbbreviated,titleAbbreviatedLead) = try measureTitle(month.monthAbbreviation)
+    }
+
+    /// Font size that gives `face` the cap height `cap`.
+    func size(_ face: String,cap: Double) -> Double { cap/capPerEm[face]! }
+}
+
+/// Compression state: t1 spacing, t2 cell padding, stage-3 reserved areas.
+struct SheetCompression: Equatable {
+    var t1 = 0.0, t2 = 0.0
+    var reserved: [SheetReservedArea] = []
+    var stage = 0
+}
+
+/// Placed geometry of a month sheet. All values in pt, origin top left.
+public struct MonthSheetGeometry: Equatable, Sendable {
+    public struct Title: Equatable, Sendable {
+        public let x, baseline, capHeight, fontSize, yearFontSize, width, yearOffset: Double
+        public let abbreviated: Bool
+    }
+    public struct Labels: Equatable, Sendable {
+        public let top, baseline, capHeight, fontSize, headingFontSize: Double
+        public let form: WeekdaySymbolForm
+    }
+    public struct WeekColumn: Equatable, Sendable {
+        public let x, width, capHeight, fontSize: Double
+    }
+    public let size: Size
+    public let u: Double
+    public let faces: SheetTypefaces
+    public let dayFontSize: Double
+    public let padding: Double
+    public let margins: (left: Double, top: Double, right: Double, bottom: Double)
+    public let title: Title
+    public let weekdays: Labels?
+    public let weekColumn: WeekColumn?
+    public let gridX, gridY, cellWidth, cellHeight, gapX, gapY: Double
+    public let referenceRows, drawnRows: Int
+    /// Free zone below the drawn rows (natural6, v-align top): notes or image.
+    public let freeBelowGrid: Double
+
+    public func cell(row: Int,column: Int) -> Rect {
+        Rect(x:gridX+Double(column)*(cellWidth+gapX),y:gridY+Double(row)*(cellHeight+gapY),
+             width:cellWidth,height:cellHeight)
+    }
+    public var cellRatio: Double { cellWidth/cellHeight }
+
+    public static func == (a: Self,b: Self) -> Bool {
+        a.size == b.size && a.u == b.u && a.title == b.title && a.weekdays == b.weekdays
+            && a.weekColumn == b.weekColumn && a.gridX == b.gridX && a.gridY == b.gridY
+            && a.cellWidth == b.cellWidth && a.cellHeight == b.cellHeight
+            && a.gapX == b.gapX && a.gapY == b.gapY && a.drawnRows == b.drawnRows
+            && a.margins == b.margins
+    }
+}
+
+/// Demand of one month at base unit u in a sheet W × H (§3.1–3.2).
+struct SheetDemand {
+    var fits: Bool
+    var fitsWidth, fitsHeight, fitsTitle: Bool
+    var cellWidthAvailable, cellHeightAvailable, cellWidthNeed, cellHeightNeed: Double
+    var titleWidth, titleAvailable: Double
+    var rows: Int
+    var margin, gapX, gapY, titleGap, padding, titleCap: Double
+    var weekdayForm: WeekdaySymbolForm?
+    var weekdayCap, weekdayBand, weekColumn, weekGap, weekCap: Double
+    var abbreviated: Bool
+}
+
+struct MonthSheetSolver {
+    let preset: SheetPreset
+    let legibility: SheetLegibility
+    let metrics: SheetTypeMetrics
+    let month: SheetMonth
+    let size: Size
+
+    var referenceRows: Int { preset.rows == .fill ? month.rows : 6 }
+
+    func demand(u: Double,_ c: SheetCompression) -> SheetDemand {
+        let p = preset, m = metrics
+        let rows = referenceRows
+        let titleCap = (c.reserved.contains(.title) ? p.titleCap.minimum : p.titleCap.ideal)*u
+        let margin = max(p.margin.at(c.t1)*u,p.marginFloor)
+        let gx = p.gapX.at(c.t1)*u, gy = p.gapY.at(c.t1)*u
+        let aT = p.titleGap.at(c.t1)*u
+        let pad = p.padding.at(c.t2)*u
+        let kw = p.cellWidth.at(c.t2), kh = p.cellHeight.at(c.t2)
+        let W = size.width-2*margin, H = size.height-2*margin
+
+        let weekdayCap = max(p.weekdayCap*u,legibility.weekdayFloor)
+        let weekdayBand = p.showsWeekdays ? weekdayCap+2*p.weekdayPadding*u+p.weekdayGap*u : 0
+        let weekCap = max(p.weekNumberCap*u,legibility.weekNumberFloor)
+        let weekColumn = p.showsWeekNumbers ? m.weekColumn*weekCap : 0
+        let weekGap = p.showsWeekNumbers ? p.weekNumberGap*u : 0
+
+        let horizontal = weekColumn+weekGap+6*gx
+        let vertical = titleCap+aT+weekdayBand+Double(rows-1)*gy
+        let wcAv = (W-horizontal)/7, hcAv = (H-vertical)/Double(rows)
+
+        var wcNeed = max(kw*u,m.widestDay*u+2*pad)
+        let hcNeed = max(kh*u,u+2*pad)
+        var form: WeekdaySymbolForm?
+        if p.showsWeekdays, !p.weekdayForms.isEmpty {
+            let forms = c.reserved.contains(.weekdays) ? p.weekdayForms : [p.weekdayForms[0]]
+            for f in forms {
+                let w = (m.weekday[f] ?? .infinity)*weekdayCap
+                if w+0.3*u <= max(wcAv,wcNeed) || f == forms.last {
+                    form = f; wcNeed = max(wcNeed,w+0.3*u); break
+                }
+            }
+        }
+        let titleAvailable = 7*wcAv+6*gx+weekColumn+weekGap
+        var titleWidth = m.title*titleCap, abbreviated = false
+        if titleWidth > titleAvailable, c.reserved.contains(.title) {
+            abbreviated = true; titleWidth = m.titleAbbreviated*titleCap
+        }
+        let fw = wcAv >= wcNeed-1e-9, fh = hcAv >= hcNeed-1e-9, ft = titleWidth <= titleAvailable+1e-9
+        return SheetDemand(fits:fw && fh && ft && W > 0 && H > 0,fitsWidth:fw,fitsHeight:fh,fitsTitle:ft,
+                           cellWidthAvailable:wcAv,cellHeightAvailable:hcAv,cellWidthNeed:wcNeed,cellHeightNeed:hcNeed,
+                           titleWidth:titleWidth,titleAvailable:titleAvailable,rows:rows,margin:margin,
+                           gapX:gx,gapY:gy,titleGap:aT,padding:pad,titleCap:titleCap,weekdayForm:form,
+                           weekdayCap:weekdayCap,weekdayBand:weekdayBand,weekColumn:weekColumn,weekGap:weekGap,
+                           weekCap:weekCap,abbreviated:abbreviated)
+    }
+
+    /// Largest u that satisfies every condition (bisection; demand grows with u).
+    func uStar(_ c: SheetCompression,ceiling: Double? = nil) -> Double {
+        var lo = 0.2, hi = (ceiling ?? legibility.uMax)*1.0001
+        guard demand(u:lo,c).fits else { return 0 }
+        if demand(u:hi,c).fits { return hi }
+        for _ in 0..<48 {
+            let mid = (lo+hi)/2
+            if demand(u:mid,c).fits { lo = mid } else { hi = mid }
+        }
+        return lo
+    }
+
+    /// Smallest t in 0…1 for which `make(t)` still reaches u_ideal.
+    private func relax(_ make: (Double) -> SheetCompression) -> SheetCompression {
+        let target = legibility.uIdeal
+        var lo = 0.0, hi = 1.0
+        for _ in 0..<24 {
+            let mid = (lo+hi)/2
+            if uStar(make(mid),ceiling:target) >= target { hi = mid } else { lo = mid }
+        }
+        return make(hi)
+    }
+
+    func solve(fitting: SheetFitting) throws -> (MonthSheetGeometry,SheetLayoutReport) {
+        guard [size.width,size.height].allSatisfy({ $0.isFinite && $0 > 0 && $0 <= 100_000 })
+        else { throw SheetLayoutError.invalidRequest }
+        let ideal = legibility.uIdeal, maxStage = fitting.maxStage
+        var trace: [SheetLayoutReport.Step] = []
+        let zero = SheetCompression()
+        let u0 = uStar(zero)
+        trace.append(.init(stage:"0",uStar:u0))
+        if u0 >= ideal {
+            let u = min(u0,legibility.uMax)
+            return finish(u:u,zero,status:u0 >= legibility.uMax ? .surplus : .ok,uStar:u0,trace:trace)
+        }
+        // Stages 1 and 2: continuous, only as far as u_ideal needs.
+        let continuous: [(Int,(Double) -> SheetCompression)] = [
+            (1,{ SheetCompression(t1:$0,stage:1) }),
+            (2,{ SheetCompression(t1:1,t2:$0,stage:2) })]
+        for (stage,make) in continuous {
+            guard stage <= maxStage else { try refuse(needed:stage,uStar:u0,trace:trace) }
+            let full = uStar(make(1))
+            trace.append(.init(stage:String(stage),uStar:full))
+            if full >= ideal { return finish(u:ideal,relax(make),status:.ok,uStar:full,trace:trace) }
+        }
+        // Stage 3: reserved areas, cumulative; spacing is given back afterwards.
+        guard maxStage >= 3 else { try refuse(needed:3,uStar:u0,trace:trace) }
+        var reserved: [SheetReservedArea] = []
+        var last = 0.0
+        for area in SheetReservedArea.allCases {
+            reserved.append(area)
+            let r = reserved
+            last = uStar(SheetCompression(t1:1,t2:1,reserved:r,stage:3))
+            trace.append(.init(stage:"3:"+r.map(\.rawValue).joined(separator:"+"),uStar:last))
+            if last >= ideal {
+                return finish(u:ideal,relax({ SheetCompression(t1:$0,t2:$0,reserved:r,stage:3) }),status:.ok,uStar:last,trace:trace)
+            }
+        }
+        // Stage 4: all roles proportionally below u_ideal, not below u_min.
+        guard maxStage >= 4 else { try refuse(needed:4,uStar:last,trace:trace) }
+        guard last >= legibility.uMin else { try refuse(needed:5,uStar:last,trace:trace) }
+        return finish(u:last,SheetCompression(t1:1,t2:1,reserved:reserved,stage:4),status:.reduced,uStar:last,trace:trace)
+    }
+
+    /// Compression after every admitted stage up to `stage` is fully applied.
+    private func exhausted(_ stage: Int) -> SheetCompression {
+        switch stage {
+        case ...0: SheetCompression()
+        case 1: SheetCompression(t1:1,stage:1)
+        case 2: SheetCompression(t1:1,t2:1,stage:2)
+        default: SheetCompression(t1:1,t2:1,reserved:SheetReservedArea.allCases,stage:min(stage,4))
+        }
+    }
+
+    /// Refusal report. `needed` is the first stage the policy does not admit
+    /// (5 = preset change). The deficit is measured at u_ideal after every
+    /// admitted stage, or at u_min when even stage 4 is exhausted.
+    private func refuse(needed: Int,uStar: Double,trace: [SheetLayoutReport.Step]) throws -> Never {
+        let c = exhausted(needed-1)
+        let d = demand(u:needed == 5 ? legibility.uMin : legibility.uIdeal,c)
+        var deficit: [SheetBinding: Double] = [:]
+        if !d.fitsWidth { deficit[.width] = (d.cellWidthNeed-d.cellWidthAvailable)*7 }
+        if !d.fitsHeight { deficit[.height] = (d.cellHeightNeed-d.cellHeightAvailable)*Double(d.rows) }
+        if !d.fitsTitle { deficit[.title] = d.titleWidth-d.titleAvailable }
+        let binding = deficit.max { $0.value < $1.value }?.key
+        throw SheetLayoutError.doesNotFit(SheetLayoutReport(
+            status:.bottleneck,stage:needed,reserved:c.reserved,u:0,uStar:uStar,trace:trace,
+            binding:binding,deficit:deficit,suggestion:needed == 5 ? preset.fallback : nil,
+            weekdayForm:d.weekdayForm,titleAbbreviated:d.abbreviated))
+    }
+
+    /// Placement with distribution of the remaining area (§3.5):
+    /// cells up to k_max·u within the ratio band, then gaps, then margins.
+    private func finish(u: Double,_ c: SheetCompression,status: SheetStatus,uStar: Double,
+                        trace: [SheetLayoutReport.Step]) -> (MonthSheetGeometry,SheetLayoutReport) {
+        let d = demand(u:u,c), p = preset, m = metrics
+        let rows = d.rows
+        var wc = min(max(d.cellWidthAvailable,d.cellWidthNeed),p.cellWidth.maximum*u)
+        var hc = min(max(d.cellHeightAvailable,d.cellHeightNeed),p.cellHeight.maximum*u)
+        if wc/hc > p.cellRatio.upperBound { wc = max(p.cellRatio.upperBound*hc,d.cellWidthNeed) }
+        if wc/hc < p.cellRatio.lowerBound { hc = max(wc/p.cellRatio.lowerBound,d.cellHeightNeed) }
+        var gx = d.gapX, gy = d.gapY
+        var restX = max(0,(d.cellWidthAvailable-wc)*7)
+        let addX = min(restX/6,max(0,p.gapX.maximum*u-gx))
+        gx += addX; restX -= addX*6
+        var restY = max(0,(d.cellHeightAvailable-hc)*Double(rows))
+        if p.rows == .fill, rows > 1 {
+            let addY = min(restY/Double(rows-1),max(0,p.gapY.maximum*u-gy))
+            gy += addY; restY -= addY*Double(rows-1)
+        }
+        let left = d.margin+restX/2, top = d.margin
+        let x0 = left
+        var y = top
+        let title = MonthSheetGeometry.Title(
+            x:x0,baseline:y+d.titleCap,capHeight:d.titleCap,fontSize:m.size(m.faces.title,cap:d.titleCap),
+            yearFontSize:m.size(m.faces.titleYear,cap:d.titleCap),width:d.titleWidth,
+            yearOffset:(d.abbreviated ? m.titleAbbreviatedLead : m.titleNameLead)*d.titleCap,abbreviated:d.abbreviated)
+        y += d.titleCap+d.titleGap
+        var weekdays: MonthSheetGeometry.Labels?
+        if p.showsWeekdays, let form = d.weekdayForm {
+            weekdays = .init(top:y,baseline:y+p.weekdayPadding*u+d.weekdayCap,capHeight:d.weekdayCap,
+                             fontSize:m.size(form == .wide ? m.faces.weekdayWide : m.faces.weekday,cap:d.weekdayCap),
+                             headingFontSize:m.size(m.faces.weekHeading,cap:d.weekCap),form:form)
+            y += d.weekdayBand
+        }
+        let week: MonthSheetGeometry.WeekColumn? = p.showsWeekNumbers
+            ? .init(x:x0,width:d.weekColumn,capHeight:d.weekCap,fontSize:m.size(m.faces.weekNumber,cap:d.weekCap)) : nil
+        let drawn = p.rows == .fixed6 ? 6 : month.rows
+        let reference = Double(rows)*hc+Double(rows-1)*gy
+        let used = Double(drawn)*hc+Double(drawn-1)*gy
+        let geometry = MonthSheetGeometry(
+            size:size,u:u,faces:m.faces,dayFontSize:m.size(m.faces.day,cap:u),padding:d.padding,
+            margins:(left,top,size.width-left-(d.weekColumn+d.weekGap+7*wc+6*gx),size.height-y-reference),
+            title:title,weekdays:weekdays,weekColumn:week,
+            gridX:x0+d.weekColumn+d.weekGap,gridY:y,cellWidth:wc,cellHeight:hc,gapX:gx,gapY:gy,
+            referenceRows:rows,drawnRows:drawn,freeBelowGrid:size.height-y-used-d.margin)
+        let report = SheetLayoutReport(status:status,stage:c.stage,reserved:c.reserved,u:u,uStar:uStar,trace:trace,
+                                       binding:nil,deficit:[:],suggestion:nil,weekdayForm:d.weekdayForm,
+                                       titleAbbreviated:d.abbreviated)
+        return (geometry,report)
+    }
+}
+
+/// Solve a month sheet: largest u in the medium's band, compensation only as
+/// far as the fitting policy admits, and a report for every outcome.
+public struct MonthSheetLayout: Sendable {
+    public let geometry: MonthSheetGeometry
+    public let report: SheetLayoutReport
+    public let month: SheetMonth
+    public let preset: SheetPreset
+
+    public init(month: SheetMonth,preset: SheetPreset,medium: SheetMedium,size: Size,
+                fitting: SheetFitting = .standard,faces: SheetTypefaces? = nil,measurer: any SheetTextMeasurer) throws {
+        let legibility = try SheetLegibility.of(medium,role:preset.role)
+        let metrics = try SheetTypeMetrics(month:month,preset:preset,faces:faces ?? .standard(for:medium),measurer:measurer)
+        let solver = MonthSheetSolver(preset:preset,legibility:legibility,metrics:metrics,month:month,size:size)
+        (geometry,report) = try solver.solve(fitting:fitting)
+        self.month = month; self.preset = preset
+    }
+}
