@@ -1,12 +1,13 @@
 {
   "profile": "calendar.sheet-month",
-  "period": "2027-03",
+  "period": "2027-05",
   "locale": "de_DE",
   "theme": "editorial",
-  "size": { "width": 420, "height": 600 },
+  "size": { "width": 420, "height": 640 },
   "sheet": {
     "preset": "month-compact",
+    "holidays": "de-national",
     "decoration": { "band": { "ratio": "3:1" } }
   },
-  "highlight": { "days": ["2027-03-20"] }
+  "annotations": { "2027-05-12": ["accent"], "2027-05-20": ["accent", "warm"] }
 }

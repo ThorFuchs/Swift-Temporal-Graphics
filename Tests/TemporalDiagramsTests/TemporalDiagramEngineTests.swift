@@ -265,6 +265,26 @@ final class TemporalDiagramEngineTests: XCTestCase {
         XCTAssertEqual(roles(scroll, .dayNumber), 366)
     }
 
+    func testSheetHolidaysAndAnnotations() throws {
+        let month = try scene(#"""
+        {"profile": "calendar.sheet-month", "period": "2027-05", "locale": "de_DE", "size": {"width": 420, "height": 600},
+         "sheet": {"holidays": "de-national"}, "annotations": {"2027-05-12": ["accent", "secondary"]}}
+        """#)
+        // 1 May, Ascension 6 May, Whit Monday 17 May: warm numbers with names, and a legend below the grid.
+        let named = month.elements.filter { $0.role == .dayNumber && $0.accessibilityLabel != nil }
+        XCTAssertEqual(named.count, 3)
+        XCTAssertEqual(roles(month, .contentBody), 3)
+        XCTAssertEqual(roles(month, .annotationDot) + roles(month, .annotationGlyph), 2)
+        let noNames = try scene(#"""
+        {"profile": "calendar.sheet-month", "period": "2027-05", "sheet": {"holidays": "de-national", "holidayNames": false}}
+        """#)
+        XCTAssertEqual(roles(noNames, .contentBody), 0)
+        let year = try scene(#"""
+        {"profile": "calendar.sheet-year", "period": "2027", "sheet": {"holidays": "de-by-statewide"}}
+        """#)
+        XCTAssertEqual(year.elements.filter { $0.role == .dayNumber && $0.accessibilityLabel != nil }.count, 12)
+    }
+
     func testSheetRejectionsNamePointers() {
         func message(_ source: String) -> String? {
             guard case .parse(let diagnostic)? = diagnostic(source) else { return nil }
@@ -283,7 +303,11 @@ final class TemporalDiagramEngineTests: XCTestCase {
         XCTAssertEqual(message(#"{"profile": "calendar.sheet-year", "period": "2027", "highlight": {"days": []}}"#),
                        "calendar.sheet-year carries no highlight yet at /highlight")
         XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "content": {}}"#),
-                       "calendar.sheet-month carries highlight only; marks and folio entries come later at /content")
+                       "calendar.sheet-month carries highlight or annotations; folio entries come later at /content")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"holidays": "de"}}"#)?
+                        .hasPrefix("unknown holiday preset de; expected one of de-national"), true)
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2030-05", "sheet": {"holidays": "de-national"}}"#),
+                       "the holiday presets cover 2024 to 2028 at /sheet/holidays")
         // Refusal: the document admits no compensation and the sheet is small.
         let refused = message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "size": {"width": 200, "height": 200}, "sheet": {"fitting": "refuse"}}"#)
         XCTAssertTrue(refused?.hasPrefix("the sheet does not fit at a legible size; it needs compensation stage 1") == true, refused ?? "nil")

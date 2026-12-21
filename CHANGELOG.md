@@ -5,6 +5,12 @@ merged (see `.github/workflows/release.yml`).
 
 ## Unreleased
 
+- TG10 marks and holidays: `SheetMarks` (holidays with names, 1–3 marks per
+  day), `SheetPreset.reserving(marks:legendLines:)` with a mark row in the
+  cells and holiday names below the grid, both inside the solver; year tiles
+  colour holidays. In the `temporal` language: `sheet.holidays` (Observance
+  R2 presets), `sheet.holidayNames`, and `annotations` on month sheets.
+
 ## 0.2.0 — 2026-12-21
 
 - TG10 in the `temporal` language: profiles `calendar.sheet-month` and

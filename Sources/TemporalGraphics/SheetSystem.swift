@@ -1,5 +1,6 @@
 import Foundation
 import TemporalFoundation
+import TemporalCore
 
 // TG10 — design system for month and year sheets (draft E1, 2026-12-18).
 //
@@ -153,6 +154,21 @@ public struct SheetPreset: Equatable, Sendable {
     public var fallback: String?
     /// Image and decoration zones (§9). Empty by default.
     public var decoration = SheetDecoration()
+    /// Extra cell height in u below the day number for a row of marks (0 = none).
+    public var markReserve = 0.0
+    /// Entries listed below the grid, such as holiday names ("6 Christi
+    /// Himmelfahrt"). The solver measures them and reserves the lines they
+    /// wrap to at the narrowest block width it can place.
+    public var legendEntries: [String] = []
+
+    /// The same preset with room for marks in every cell and the legend entries
+    /// (`SheetMarks.legendEntries(in:)`) below the grid.
+    public func reserving(marks: Bool,legend: [String] = []) -> SheetPreset {
+        var copy = self
+        copy.markReserve = marks ? 0.75 : 0
+        copy.legendEntries = legend
+        return copy
+    }
 
     /// The same preset with the given decoration zones.
     public func decorated(_ decoration: SheetDecoration) -> SheetPreset {
@@ -200,6 +216,35 @@ public struct SheetPreset: Equatable, Sendable {
 
 
 /// Stage-3 sub-steps: reserved areas that give way before the font does.
+/// Marks and holidays on a sheet (step 3 of the TG10 plan; E1 §12 left them open).
+/// Holidays draw their day number in the emphasis colour with the holiday name
+/// as accessible name, and list the names below the grid where the preset
+/// reserves legend lines. Marks need `markReserve` in the preset.
+public struct SheetMarks: Sendable {
+    /// Observed day → holiday names (one day can carry two).
+    public var holidays: [CivilDate: [String]]
+    /// Day → up to three marks, drawn as distinct shapes below the number.
+    public var marks: [CivilDate: [AnnotationMark]]
+    public init(holidays: [CivilDate: [String]] = [:],marks: [CivilDate: [AnnotationMark]] = [:]) {
+        self.holidays = holidays; self.marks = marks
+    }
+    public var isEmpty: Bool { holidays.isEmpty && marks.isEmpty }
+    /// "(substitute day)" in the sheet language, appended to the name of a
+    /// holiday observed on a substitute day (such as Christmas on a Monday).
+    public static func substituteNote(language: String) -> String {
+        ["de": "(Ersatztag)", "en": "(substitute day)", "fr": "(jour de remplacement)", "pl": "(dzień zastępczy)"][language]
+            ?? "(substitute day)"
+    }
+    /// The holiday entries of `month` in day order: "6 Christi Himmelfahrt".
+    public func legendEntries(in month: SheetMonth) -> [(day: CivilDate,text: String)] {
+        month.projection.cells.flatMap { cell -> [(day: CivilDate,text: String)] in
+            guard case let .day(date) = cell, case let .day(_,_,number) = date.granule,
+                  let names = holidays[date] else { return [] }
+            return names.map { (date,"\(number) \($0)") }
+        }
+    }
+}
+
 public enum SheetReservedArea: String, Sendable, CaseIterable {
     /// 3a: shorter weekday forms.
     case weekdays

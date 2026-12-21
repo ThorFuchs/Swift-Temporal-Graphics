@@ -23,7 +23,8 @@ public struct MonthSheetRenderer: Sendable {
 
     public func scene(_ layout: MonthSheetLayout,mode: MonthContentMode = .structure,theme name: ThemeName,
                       emphasizedWeekdays: Set<Weekday> = [.sunday],
-                      artwork: [MonthSheetGeometry.ImageZone.Kind: SheetArtwork] = [:]) throws -> TemporalScene {
+                      artwork: [MonthSheetGeometry.ImageZone.Kind: SheetArtwork] = [:],
+                      marks: SheetMarks = SheetMarks()) throws -> TemporalScene {
         let theme = try tokens.theme(name), f = tokens.foundation
         let g = layout.geometry, month = layout.month, p = layout.preset, faces = g.faces
         let projection = month.projection
@@ -43,6 +44,12 @@ public struct MonthSheetRenderer: Sendable {
             }
         case .annotation, .content: throw GraphicsError.unsupportedMode
         }
+        // Marks need the reserve below the number; every anchor lies in the month.
+        guard Set(marks.marks.keys).isSubset(of:days) else { throw GraphicsError.invalidAnchor }
+        guard marks.marks.values.allSatisfy({ (1...3).contains($0.count) }) else { throw GraphicsError.annotationOverflow }
+        if !marks.marks.isEmpty, g.markReserve <= 0 { throw GraphicsError.unsupportedMode }
+        guard marks.holidays.values.allSatisfy({ !$0.isEmpty && $0.allSatisfy { !$0.isEmpty && $0.count <= 80 } })
+        else { throw GraphicsError.invalidText }
         func text(_ value: String,x: Double,baseline: Double,size: Double,family: String,color: String,
                   role: ComponentRole,anchor: CivilDate? = nil,label: String? = nil) -> SceneElement {
             SceneElement(role:role,anchor:anchor,primitive:.text(value,x:x,baseline:baseline,
@@ -80,8 +87,9 @@ public struct MonthSheetRenderer: Sendable {
             }
         }
         // Week column: right-aligned, same baseline as the day numbers of its row.
+        // With a mark reserve the number and the mark row are centred as one stack.
         func dayBaseline(_ cell: Rect) -> Double {
-            p.numberPlacement == .center ? cell.y+cell.height/2+g.u/2 : cell.y+g.padding+g.u
+            p.numberPlacement == .center ? cell.y+(cell.height-g.markReserve)/2+g.u/2 : cell.y+g.padding+g.u
         }
         if let wk = g.weekColumn {
             if let wd = g.weekdays {
@@ -122,9 +130,57 @@ public struct MonthSheetRenderer: Sendable {
             let w = try width(value,size:g.dayFontSize,family:faces.day)
             guard w+2*g.padding <= box.width+1e-6 else { throw GraphicsError.textDoesNotFit }
             let x = p.numberPlacement == .center ? box.x+(box.width-w)/2 : box.x+g.padding
-            let color = emphasizedWeekdays.contains(month.weekdays[index%7]) ? theme.warm : theme.ink
+            let holiday = marks.holidays[date]
+            let color = holiday != nil || emphasizedWeekdays.contains(month.weekdays[index%7]) ? theme.warm : theme.ink
             elements.append(text(value,x:x,baseline:dayBaseline(box),size:g.dayFontSize,family:faces.day,
-                                 color:color,role:.dayNumber,anchor:date))
+                                 color:color,role:.dayNumber,anchor:date,
+                                 label:holiday.map { "\(number). \(month.monthName): " + $0.joined(separator:", ") }))
+            if let row = marks.marks[date] {
+                // Distinct shapes, not only colours: dot, diamond, cross (as TG05).
+                let r = 0.2*g.u, step = 2*r+0.25*g.u
+                let cy = dayBaseline(box)+0.25*g.u+g.markReserve/2
+                let x0 = p.numberPlacement == .center ? box.x+box.width/2-Double(row.count-1)*step/2 : box.x+g.padding+r
+                guard Double(row.count)*2*r+Double(row.count-1)*0.25*g.u <= box.width else { throw GraphicsError.annotationOverflow }
+                for (i,mark) in row.enumerated() {
+                    let cx = x0+Double(i)*step
+                    func pt(_ dx: Double,_ dy: Double) -> Point { Point(x:cx+dx,y:cy+dy) }
+                    let t = r*0.38
+                    let (role,shape): (ComponentRole,Primitive) = switch mark {
+                    case .accent: (.annotationDot,.circle(x:cx,y:cy,radius:r,fill:theme.accent))
+                    case .warm: (.annotationGlyph,.polygon([pt(0,-r*1.15),pt(r*1.15,0),pt(0,r*1.15),pt(-r*1.15,0)],fill:theme.warm))
+                    case .secondary: (.annotationGlyph,.polygon([pt(-t,-r),pt(t,-r),pt(t,-t),pt(r,-t),pt(r,t),pt(t,t),pt(t,r),
+                                                                 pt(-t,r),pt(-t,t),pt(-r,t),pt(-r,-t),pt(-t,-t)],fill:theme.secondary))
+                    }
+                    elements.append(SceneElement(role:role,anchor:date,primitive:shape,accessibilityLabel:mark.rawValue))
+                }
+            }
+        }
+        // Holiday names below the grid: "6 Heilige Drei Könige", wrapped at the block width.
+        if let legend = g.legend {
+            let entries = marks.legendEntries(in:month).map { ($0.day,$0.text) }
+            var lines: [[(CivilDate,String)]] = [[]]
+            var widthUsed = 0.0
+            // A space run alone has no outline to measure: the gap is 1.6 × the legend cap height.
+            let gapWidth = 1.6*legend.capHeight
+            for entry in entries {
+                let w = try width(entry.1,size:legend.fontSize,family:faces.weekNumber)
+                guard w <= legend.width else { throw GraphicsError.textDoesNotFit }
+                if !lines[lines.count-1].isEmpty, widthUsed+gapWidth+w > legend.width {
+                    lines.append([]); widthUsed = 0
+                }
+                widthUsed += (lines[lines.count-1].isEmpty ? 0 : gapWidth)+w
+                lines[lines.count-1].append(entry)
+            }
+            guard lines.count <= legend.lines else { throw GraphicsError.textDoesNotFit }
+            for (n,line) in lines.enumerated() {
+                var x = legend.x
+                let baseline = legend.top+legend.capHeight+Double(n)*legend.lineHeight
+                for (date,value) in line {
+                    elements.append(text(value,x:x,baseline:baseline,size:legend.fontSize,family:faces.weekNumber,
+                                         color:theme.muted,role:.contentBody,anchor:date))
+                    x += try width(value,size:legend.fontSize,family:faces.weekNumber)+gapWidth
+                }
+            }
         }
         return TemporalScene(size:g.size,title:"\(month.monthName) \(month.year)",elements:elements)
     }

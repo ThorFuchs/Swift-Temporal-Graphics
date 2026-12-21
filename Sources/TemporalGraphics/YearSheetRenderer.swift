@@ -29,7 +29,7 @@ public struct YearSheetRenderer: Sendable {
 
     /// - Parameter artwork: month number (1–12) → artwork for that tile's image zone.
     public func scene(_ layout: YearSheetLayout,theme name: ThemeName,emphasizedWeekdays: Set<Weekday> = [.sunday],
-                      artwork: [Int: SheetArtwork] = [:]) throws -> TemporalScene {
+                      artwork: [Int: SheetArtwork] = [:],marks: SheetMarks = SheetMarks()) throws -> TemporalScene {
         let theme = try tokens.theme(name)
         let g = layout.geometry
         let months = MonthSheetRenderer(tokens:tokens,measurer:measurer)
@@ -46,7 +46,13 @@ public struct YearSheetRenderer: Sendable {
             if let art = artwork[tile.layout.month.monthNumber] {
                 if deco.band != nil { slots[.band] = art } else if deco.side != nil { slots[.side] = art }
             }
-            let scene = try months.scene(tile.layout,theme:name,emphasizedWeekdays:emphasizedWeekdays,artwork:slots)
+            // Each tile takes the marks of its own days.
+            let days = Set(tile.layout.month.projection.cells.compactMap { cell -> CivilDate? in
+                if case let .day(d) = cell { return d }; return nil
+            })
+            let own = SheetMarks(holidays:marks.holidays.filter { days.contains($0.key) },
+                                 marks:marks.marks.filter { days.contains($0.key) })
+            let scene = try months.scene(tile.layout,theme:name,emphasizedWeekdays:emphasizedWeekdays,artwork:slots,marks:own)
             for element in scene.elements where element.role != .surface {
                 elements.append(SceneElement(role:element.role == .periodTitle ? .facetTitle : element.role,
                                              anchor:element.anchor,

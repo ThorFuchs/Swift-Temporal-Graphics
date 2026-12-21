@@ -7,6 +7,7 @@ import TemporalFoundation
 import TemporalDesign
 import TemporalGraphics
 import TemporalSVG
+import TemporalCalendarPresets
 
 private enum SpecimenError: Error { case arguments, platform, nonemptyOutput, illustration(String) }
 private struct Entry: Codable {
@@ -200,14 +201,14 @@ struct SheetSpecimenMain {
         var yearEntries: [YearEntry] = []
         func emitYear(_ id: String,year: Int = 2027,preset: YearSheetPreset,medium: SheetMedium = .screen,
                       width: Double,height: Double,mode: YearSheetMode = .sheet,theme: ThemeName = .editorial,
-                      pdf: Bool = false,edition: String? = nil) throws {
+                      pdf: Bool = false,edition: String? = nil,marks: SheetMarks = SheetMarks()) throws {
             let months = try YearSheetRenderer.months(year:year,bridge:CalendarBridge(localeIdentifier:"de_DE",displayFirstWeekday:.monday))
             let layout = try years.layout(months:months,preset:preset,medium:medium,size:Size(width:width,height:height),mode:mode)
             var art: [Int: SheetArtwork] = [:]
             if let edition, let root = illustrations {
                 for m in 1...12 { art[m] = try Self.artwork(root,slug:edition,month:m) }
             }
-            let scene = try years.scene(layout,theme:theme,artwork:art)
+            let scene = try years.scene(layout,theme:theme,artwork:art,marks:marks)
             try fonts.renderOutlined(scene).write(to:svg.appendingPathComponent(id+".svg"),atomically:true,encoding:.utf8)
             if pdf { try fonts.renderPDF(scene).write(to:directory.appendingPathComponent(id+".pdf"),options:.atomic) }
             let mediumName: String
@@ -236,9 +237,46 @@ struct SheetSpecimenMain {
         try emitYear("year-scroll-390-side-2to3",preset:single,width:390,height:0,mode:.scroll)
         try emitYear("year-midnight-band-3to1",preset:YearSheetPreset.screen.decorated(D(band:D.Band(ratio:3))),
                      width:1200,height:700,theme:.midnight,edition:"polar-lights")
+        // Step 3: holidays (Observance R2, rule projections admitted) and marks.
+        let observances = try CalendarPresetSeries.bundled(edition:.r2)
+        func holidays(_ preset: String,_ first: (Int,Int,Int),_ last: (Int,Int,Int),language: String = "de") throws -> [CivilDate: [String]] {
+            func day(_ v: (Int,Int,Int)) throws -> CivilDate { try CivilDate(calendarSystem:.gregorianISO,granule:.day(year:v.0,month:v.1,day:v.2)) }
+            let events = try observances.events(presetID:preset,in:CivilDateRange(first:day(first),last:day(last)),
+                                                admission:.includeRuleProjections)
+            let note = SheetMarks.substituteNote(language:language)
+            return Dictionary(grouping:events,by:{ $0.event.day }).mapValues { list in
+                list.map { $0.event.occurrence == .substitute ? "\($0.event.label) \(note)" : $0.event.label }
+            }
+        }
+        func markedMonth(_ id: String,month: Int,preset: SheetPreset,medium: SheetMedium,width: Double,height: Double,
+                         holidayPreset: String,locale: String,marks extra: [CivilDate: [AnnotationMark]],
+                         theme: ThemeName = .editorial,artwork: SheetArtwork? = nil) throws {
+            let bridge = CalendarBridge(localeIdentifier:locale,displayFirstWeekday:.monday)
+            let sheet = try SheetMonth(month:CivilDate(calendarSystem:.gregorianISO,granule:.month(year:2027,month:month)),bridge:bridge)
+            let last = try bridge.days(in:sheet.projection.month).count
+            let marks = SheetMarks(holidays:try holidays(holidayPreset,(2027,month,1),(2027,month,last),
+                                                         language:String(locale.prefix(2))),marks:extra)
+            let reserved = preset.reserving(marks:!extra.isEmpty,legend:marks.legendEntries(in:sheet).map(\.text))
+            let layout = try renderer.layout(month:sheet,preset:reserved,medium:medium,size:Size(width:width,height:height))
+            let scene = try renderer.scene(layout,theme:theme,artwork:artwork.map { [.band:$0] } ?? [:],marks:marks)
+            try fonts.renderOutlined(scene).write(to:svg.appendingPathComponent(id+".svg"),atomically:true,encoding:.utf8)
+            print("MARKS \(id) u=\(layout.geometry.u) stage=\(layout.report.stage) holidays=\(marks.holidays.count)")
+        }
+        func d(_ m: Int,_ day: Int) throws -> CivilDate { try CivilDate(calendarSystem:.gregorianISO,granule:.day(year:2027,month:m,day:day)) }
+        try markedMonth("marks-wall-a4-may-de",month:5,preset:SheetPreset.wallPrint.decorated(D(band:D.Band(ratio:3))),
+                        medium:.print(viewingDistance:1.5),width:595.28,height:841.89,holidayPreset:"de-national",locale:"de_DE",
+                        marks:[try d(5,12):[.accent],try d(5,20):[.accent,.warm],try d(5,27):[.secondary]],
+                        artwork:illustrations.map { try? Self.artwork($0,slug:"botanical-watercolor",month:5) } ?? nil)
+        try markedMonth("marks-compact-dec-gb",month:12,preset:.compact,medium:.screen,width:420,height:520,
+                        holidayPreset:"gb-england-wales",locale:"en_GB",marks:[:])
+        try markedMonth("marks-compact-may-fr",month:5,preset:.compact,medium:.screen,width:420,height:560,
+                        holidayPreset:"fr-national",locale:"fr_FR",marks:[try d(5,14):[.accent,.warm,.secondary]],theme:.botanical)
+        try emitYear("year-a3-holidays-de-by",preset:YearSheetPreset.print.decorated(D(band:D.Band(ratio:4))),medium:near,
+                     width:841.89,height:1190.55,edition:"botanical-watercolor",
+                     marks:SheetMarks(holidays:try holidays("de-by-statewide",(2027,1,1),(2027,12,31))))
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted,.sortedKeys,.withoutEscapingSlashes]
-        try encoder.encode(Manifest(revision:"TG10b",entries:entries,years:yearEntries)).write(to:directory.appendingPathComponent("manifest.json"),options:.atomic)
+        try encoder.encode(Manifest(revision:"TG10-marks",entries:entries,years:yearEntries)).write(to:directory.appendingPathComponent("manifest.json"),options:.atomic)
         print("SHEET_SPECIMENS=\(entries.count) YEAR_SPECIMENS=\(yearEntries.count)")
     }
     #endif

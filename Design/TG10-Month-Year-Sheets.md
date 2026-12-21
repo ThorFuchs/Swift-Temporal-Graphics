@@ -72,6 +72,26 @@ issue 6). Open: a frame around the whole year sheet, weekday reserve for mixed
 visibility (§8.3), neutral 14 % tone for a missing image instead of the
 placeholder.
 
+**Marks and holidays (implemented, build plan step 3).** E1 left the marker
+reserve open (§12); this is our own rule set. `SheetMarks` carries holidays
+(observed day → names) and marks (day → 1–3 `AnnotationMark`s).
+- Holidays draw the day number in the emphasis colour (like Sunday) with
+  "6. Mai: Christi Himmelfahrt" as accessible name. Month sheets list the
+  names below the reference grid ("6 Christi Himmelfahrt", 0.62 u, muted,
+  line height 1.75 × cap, gap 1.0 u, wrapped at the block width) in
+  `SheetPreset.legendLines` reserved lines (`SheetMarks.legendLines(in:)`
+  reserves one line per two names). Year tiles colour the numbers only.
+- Marks need `markReserve` (0.75 u, `preset.reserving(marks: true)`): the
+  cell height need grows by the reserve, the number and the mark row are
+  centred as one stack, and marks are distinct shapes (dot, diamond, cross,
+  0.4 u) as in TG05. Marks without a reserve, outside the month or more than
+  three per day are refused.
+- Both reserves enter the solver, so the report and the column choice of a
+  year view see them.
+Holiday data comes from Observance R2 (2024–2028, 15 presets); the
+specimens and the `temporal` language admit rule projections. Specimens
+`marks-*` (de May with band, gb December with substitute days, fr May) and `year-a3-holidays-de-by`.
+
 **TG10c — decoration zones (implemented, placeholders).** `SheetDecoration`
 on `SheetPreset` (`preset.decorated(_:)`): band top or between (ratio chain
 3:1 → 4:1 → 5:1 → 7:1, max share 50 %, print 42 %), side image left or right
