@@ -1,0 +1,12 @@
+{
+  "profile": "calendar.sheet-year",
+  "period": "2027",
+  "locale": "de_DE",
+  "theme": "editorial",
+  "size": { "width": 841.89, "height": 1190.55 },
+  "sheet": {
+    "preset": "year-print",
+    "medium": { "print": 0.75 },
+    "decoration": { "band": { "ratio": "4:1" } }
+  }
+}

@@ -6,10 +6,11 @@ import TemporalGraphics
 @testable import TemporalDiagrams
 
 /// Deterministic metrics fixture only, as in TemporalGraphicsTests. Not a real font.
-private struct FixtureMetrics: TextMeasurer {
+private struct FixtureMetrics: TextMeasurer, CapHeightMeasuring {
     func measure(_ text: String, style: TextStyle) -> TextMetrics {
         TextMetrics(width: Double(text.count) * style.size * 0.52, ascent: style.size * 0.78, descent: style.size * 0.22)
     }
+    func capHeightPerEm(fontFamily: String) -> Double { 0.728 }
 }
 
 final class TemporalDiagramEngineTests: XCTestCase {
@@ -208,7 +209,7 @@ final class TemporalDiagramEngineTests: XCTestCase {
             .deletingLastPathComponent().appendingPathComponent("Examples/Temporal")
         let names = try FileManager.default.contentsOfDirectory(atPath: directory.path)
             .filter { $0.hasSuffix(".temporal.json") }.sorted()
-        XCTAssertEqual(names.count, 6)
+        XCTAssertEqual(names.count, 8)
         for name in names {
             let source = try String(contentsOf: directory.appendingPathComponent(name), encoding: .utf8)
             let spec = try TemporalDiagramSpec(json: source)
@@ -226,6 +227,66 @@ final class TemporalDiagramEngineTests: XCTestCase {
             }
             #endif
         }
+    }
+
+    // MARK: TG10 sheets
+
+    func testSheetMonthWithBandAndHighlight() throws {
+        let source = #"""
+        {"profile": "calendar.sheet-month", "period": "2027-03", "locale": "de_DE",
+         "sheet": {"decoration": {"band": {"ratio": "3:1"}}}, "highlight": {"days": ["2027-03-20"]}}
+        """#
+        let spec = try TemporalDiagramSpec(json: source)
+        XCTAssertEqual(spec.sheet?.monthPreset.id, "month-compact")
+        XCTAssertEqual(spec.sheet?.monthPreset.decoration.band?.ratio, 3)
+        XCTAssertEqual(spec.sheet?.emphasizedWeekdays, [.sunday])
+        let drawn = try scene(source)
+        XCTAssertEqual(drawn.size.width, 420)
+        XCTAssertEqual(roles(drawn, .imageZone), 1)
+        XCTAssertEqual(roles(drawn, .highlightSingle), 1)
+        XCTAssertEqual(roles(drawn, .dayNumber), 31)
+    }
+
+    func testSheetYearOnSheetAndScroll() throws {
+        let print = try scene(#"""
+        {"profile": "calendar.sheet-year", "period": "2027", "locale": "de_DE",
+         "sheet": {"preset": "year-print", "decoration": {"band": {"ratio": 4}}}}
+        """#)
+        XCTAssertEqual(print.size.width, 841.89)
+        XCTAssertEqual(print.size.height, 1190.55)
+        XCTAssertEqual(roles(print, .facetTitle), 12)
+        XCTAssertEqual(roles(print, .dayNumber), 365)
+        let scroll = try scene(#"""
+        {"profile": "calendar.sheet-year", "period": "2028", "size": {"width": 375, "height": 600},
+         "sheet": {"layout": "scroll", "columns": [1, 2]}}
+        """#)
+        XCTAssertEqual(scroll.size.width, 375)
+        XCTAssertNotEqual(scroll.size.height, 600)
+        XCTAssertEqual(roles(scroll, .dayNumber), 366)
+    }
+
+    func testSheetRejectionsNamePointers() {
+        func message(_ source: String) -> String? {
+            guard case .parse(let diagnostic)? = diagnostic(source) else { return nil }
+            return diagnostic.message
+        }
+        XCTAssertEqual(message(#"{"profile": "calendar.month-grid", "period": "2026-12", "sheet": {}}"#),
+                       "only calendar.sheet-month and calendar.sheet-year have sheet options at /sheet")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"colour": 1}}"#),
+                       "unknown key at /sheet/colour")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"decoration": {"band": {"ratio": "2:1"}}}}"#),
+                       "the ratio must be one of 3:1, 4:1, 5:1, 7:1 at /sheet/decoration/band/ratio")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"layout": "scroll"}}"#),
+                       "only calendar.sheet-year has a layout at /sheet/layout")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-year", "period": "2027-01"}"#),
+                       "expected a year such as 2027 at /period")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-year", "period": "2027", "highlight": {"days": []}}"#),
+                       "calendar.sheet-year carries no highlight yet at /highlight")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "content": {}}"#),
+                       "calendar.sheet-month carries highlight only; marks and folio entries come later at /content")
+        // Refusal: the document admits no compensation and the sheet is small.
+        let refused = message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "size": {"width": 200, "height": 200}, "sheet": {"fitting": "refuse"}}"#)
+        XCTAssertTrue(refused?.hasPrefix("the sheet does not fit at a legible size; it needs compensation stage 1") == true, refused ?? "nil")
     }
 
     // MARK: Drawing

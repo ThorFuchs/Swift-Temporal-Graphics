@@ -9,7 +9,8 @@ import TemporalGraphics
 /// A parsed `*.temporal.json` document: one native calendar profile with its period, presentation
 /// and content, ready to project and lay out.
 ///
-/// The document names one of the ten admitted geometry profiles of TG04–TG08 and nothing else:
+/// The document names one of the ten geometry profiles of TG04–TG08 or one of the two TG10
+/// sheet profiles, and nothing else:
 ///
 /// ```json
 /// {
@@ -36,6 +37,13 @@ public struct TemporalDiagramSpec: Sendable {
         case dayFolio = "calendar.day-folio"
         case weekStrip = "calendar.week-strip"
         case weekGrid = "calendar.week-grid"
+        /// TG10 month sheet on one base unit u, with image zones (``TemporalSheetOptions``).
+        case sheetMonth = "calendar.sheet-month"
+        /// TG10 year view: twelve month tiles on one u, column choice by the sheet's shape.
+        case sheetYear = "calendar.sheet-year"
+
+        /// Whether the profile is a TG10 sheet with a `sheet` object.
+        public var isSheet: Bool { self == .sheetMonth || self == .sheetYear }
     }
 
     /// The period, already checked against the profile.
@@ -43,6 +51,8 @@ public struct TemporalDiagramSpec: Sendable {
         case month(CivilDate)
         case facet(MonthFacetPeriod)
         case dayWeek(DayWeekContext)
+        /// A Gregorian year of twelve months (`calendar.sheet-year`).
+        case year(Int)
     }
 
     /// What the cells carry. At most one mode per document.
@@ -69,6 +79,8 @@ public struct TemporalDiagramSpec: Sendable {
     public let content: Content
     /// The explicit size, or nil for the request's chart size or the profile default.
     public let size: Size?
+    /// The TG10 sheet options of `calendar.sheet-month` and `calendar.sheet-year`, else nil.
+    public let sheet: TemporalSheetOptions?
 
     /// The theme for `appearance` when the document sets none: editorial on light, midnight on dark.
     public func theme(for appearance: DiagramAppearance) -> ThemeName {
@@ -77,7 +89,7 @@ public struct TemporalDiagramSpec: Sendable {
 
     /// The keys a document may hold.
     static let keys: Set<String> = ["$schema", "description", "profile", "period", "locale", "firstWeekday", "theme",
-                                    "mutedWeekdays", "orientation", "size", "highlight", "annotations", "content"]
+                                    "mutedWeekdays", "orientation", "size", "highlight", "annotations", "content", "sheet"]
 
     /// Parses a document.
     /// - Throws: ``TemporalSpecError`` with the JSON pointer of the offending value.
@@ -164,9 +176,28 @@ public struct TemporalDiagramSpec: Sendable {
 
         period = try Self.period(object.required("period", at: ""), profile: profile)
 
+        if let value = object["sheet"] {
+            guard profile.isSheet else {
+                throw TemporalSpecError("only calendar.sheet-month and calendar.sheet-year have sheet options", at: "/sheet")
+            }
+            sheet = try TemporalSheetOptions(value, year: profile == .sheetYear)
+        } else {
+            sheet = profile.isSheet ? .standard : nil
+        }
+        if profile.isSheet, object["mutedWeekdays"] != nil {
+            throw TemporalSpecError("sheets emphasise weekdays with sheet.emphasizedWeekdays", at: "/mutedWeekdays")
+        }
+
         let modes = ["highlight", "annotations", "content"].filter { object[$0] != nil }
         guard modes.count <= 1 else {
             throw TemporalSpecError("highlight, annotations and content exclude each other", at: "/" + modes[1])
+        }
+        if profile == .sheetYear, let mode = modes.first {
+            throw TemporalSpecError("calendar.sheet-year carries no \(mode) yet", at: "/" + mode)
+        }
+        if profile == .sheetMonth, let mode = modes.first, mode != "highlight" {
+            throw TemporalSpecError("calendar.sheet-month carries highlight only; marks and folio entries come later",
+                                    at: "/" + mode)
         }
         if let value = object["highlight"] {
             content = try Self.highlight(value)
@@ -188,8 +219,13 @@ public struct TemporalDiagramSpec: Sendable {
     private static func period(_ value: JSONValue, profile: Profile) throws(TemporalSpecError) -> Period {
         let at = "/period"
         switch profile {
-        case .monthGrid, .monthFolio:
+        case .monthGrid, .monthFolio, .sheetMonth:
             return .month(try month(value.string(at: at), at: at))
+        case .sheetYear:
+            guard let year = Self.integer(Substring(try value.string(at: at)), digits: 4), (1600...9999).contains(year) else {
+                throw TemporalSpecError("expected a year such as 2027", at: at)
+            }
+            return .year(year)
         case .multiMonth:
             let range = try value.object(at: at)
             try only(["first", "last"], in: range, at: at)
@@ -353,7 +389,7 @@ public struct TemporalDiagramSpec: Sendable {
 
     // MARK: Values
 
-    private static func weekday(_ value: JSONValue, at pointer: String) throws(TemporalSpecError) -> Weekday {
+    static func weekday(_ value: JSONValue, at pointer: String) throws(TemporalSpecError) -> Weekday {
         let names: [String: Weekday] = ["sunday": .sunday, "monday": .monday, "tuesday": .tuesday, "wednesday": .wednesday,
                                         "thursday": .thursday, "friday": .friday, "saturday": .saturday]
         guard let weekday = names[try value.string(at: pointer)] else {
@@ -393,7 +429,7 @@ public struct TemporalDiagramSpec: Sendable {
         }
     }
 
-    private static func only(_ keys: Set<String>, in object: [String: JSONValue], at pointer: String) throws(TemporalSpecError) {
+    static func only(_ keys: Set<String>, in object: [String: JSONValue], at pointer: String) throws(TemporalSpecError) {
         for key in object.keys.sorted() where !keys.contains(key) {
             throw TemporalSpecError("unknown key", at: pointer + "/" + escape(key))
         }

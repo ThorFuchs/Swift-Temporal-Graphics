@@ -5,6 +5,11 @@ merged (see `.github/workflows/release.yml`).
 
 ## Unreleased
 
+- TG10 in the `temporal` language: profiles `calendar.sheet-month` and
+  `calendar.sheet-year` with a `sheet` object (preset, medium, fitting,
+  year layout and columns, emphasized weekdays, decoration zones); refusals
+  name the needed stage and the deficit. Examples `sheet-month` and
+  `sheet-year`. The engine admits Source Sans 3 next to the pinned Noto faces.
 - TG10b: year views: `YearSheetLayout` (one u for twelve tiles, shared title
   size, all titles abbreviated or none, column choice over 1/2/3/4/6 for
   sheets and scrolling screens, `YearSheetReport` with every candidate),
