@@ -27,6 +27,8 @@ extension DiagramLanguage {
 /// - The size comes from the document's `size`, else from `DiagramRequest/chartSize`, else from
 ///   the profile's reviewed specimen size (``defaultSize(for:)``).
 /// - Without a `theme`, light requests draw `editorial` and dark requests `midnight`.
+/// - TG10 sheets (`calendar.sheet-month`, `calendar.sheet-year`) draw with Source Sans 3 from the
+///   Swift-Fonts catalogue and need a measurer with cap heights (`SheetTextMeasurer`).
 /// - Everything is drawn natively, off the main actor, with the pinned Noto faces of the TG05 font
 ///   lock: no WebKit, JavaScript, network or installed fonts. Text becomes glyph outlines in both
 ///   the SVG and the PDF, so the artwork looks the same everywhere.
@@ -120,6 +122,16 @@ public final class TemporalDiagramEngine: DiagramEngine {
         case .dayFolio: Size(width: 960, height: 420)
         case .weekStrip: spec.orientation == .vertical ? Size(width: 650, height: 1350) : Size(width: 1100, height: 420)
         case .weekGrid: Size(width: 1240, height: 470)
+        case .sheetMonth:
+            switch (spec.sheet?.monthPreset.id, spec.sheet?.medium) {
+            case ("wall-print", _): Size(width: 595.28, height: 841.89)
+            case ("month-generous", _): Size(width: 720, height: 480)
+            default: Size(width: 420, height: spec.sheet?.monthPreset.decoration.isEmpty == false ? 560 : 440)
+            }
+        case .sheetYear:
+            if spec.sheet?.layout == .scroll { Size(width: 375, height: 0) }
+            else if case .print = spec.sheet?.medium { Size(width: 841.89, height: 1190.55) }
+            else { Size(width: 900, height: 1200) }
         }
     }
 
@@ -148,7 +160,12 @@ public final class TemporalDiagramEngine: DiagramEngine {
         let theme = spec.theme(for: request.appearance)
         let requested = spec.size ?? request.chartSize.map { Size(width: $0.width, height: $0.height) }
         do {
+            if let sheet = spec.sheet {
+                return try sheetScene(spec, sheet, tokens: tokens, theme: theme, requested: requested, measurer: measurer)
+            }
             switch spec.period {
+            case .year:
+                throw TemporalSpecError("a year period belongs to calendar.sheet-year", at: "/period")
             case .month(let month):
                 let projection = try MonthProjection(month: month, bridge: spec.presentation.bridge,
                                                      mutedWeekdays: spec.mutedWeekdays)
@@ -194,13 +211,63 @@ public final class TemporalDiagramEngine: DiagramEngine {
                     projection: projection, profile: profile, mode: mode, theme: theme,
                     size: requested ?? defaultSize(for: spec), orientation: spec.orientation)
             }
+        } catch let error as DiagramError {
+            throw error
         } catch let error as TemporalSpecError {
             throw .parse(DiagramDiagnostic(message: error.description))
+        } catch let SheetLayoutError.doesNotFit(report) {
+            throw .parse(DiagramDiagnostic(message: message(for: report)))
+        } catch SheetLayoutError.invalidRequest {
+            throw .parse(DiagramDiagnostic(message: "the sheet size or preset is not admitted"))
         } catch let error as GraphicsError {
             throw .parse(DiagramDiagnostic(message: message(for: error)))
         } catch {
             throw .parse(DiagramDiagnostic(message: "the calendar cannot be drawn: \(error)"))
         }
+    }
+
+    /// A TG10 month sheet or year view: one base unit u, compensation as the document admits.
+    nonisolated static func sheetScene(_ spec: TemporalDiagramSpec, _ sheet: TemporalSheetOptions, tokens: DesignTokens,
+                                       theme: ThemeName, requested: Size?, measurer: any TextMeasurer) throws -> TemporalScene {
+        guard let measurer = measurer as? any SheetTextMeasurer else {
+            throw DiagramError.engine("sheet profiles need a measurer with cap heights")
+        }
+        let bridge = spec.presentation.bridge
+        var size = requested ?? defaultSize(for: spec)
+        switch spec.period {
+        case .month(let month):
+            let renderer = MonthSheetRenderer(tokens: tokens, measurer: measurer)
+            let layout = try renderer.layout(month: try SheetMonth(month: month, bridge: bridge), preset: sheet.monthPreset,
+                                             medium: sheet.medium, size: size, fitting: sheet.fitting)
+            let mode: MonthContentMode
+            if case let .highlight(days, ranges) = spec.content { mode = .highlight(days: days, ranges: ranges) } else { mode = .structure }
+            return try renderer.scene(layout, mode: mode, theme: theme, emphasizedWeekdays: sheet.emphasizedWeekdays)
+        case .year(let year):
+            if sheet.layout == .scroll { size = Size(width: size.width, height: 0) }
+            let renderer = YearSheetRenderer(tokens: tokens, measurer: measurer)
+            let layout = try renderer.layout(months: try YearSheetRenderer.months(year: year, bridge: bridge),
+                                             preset: sheet.yearPreset, medium: sheet.medium, size: size,
+                                             mode: sheet.layout, fitting: sheet.fitting)
+            return try renderer.scene(layout, theme: theme, emphasizedWeekdays: sheet.emphasizedWeekdays)
+        default:
+            throw TemporalSpecError("the period does not fit \(spec.profile.rawValue)", at: "/period")
+        }
+    }
+
+    /// Why a sheet did not fit, with the stage it would need and what to change.
+    nonisolated static func message(for report: SheetLayoutReport) -> String {
+        var parts = ["the sheet does not fit at a legible size"]
+        if report.stage <= 4 {
+            parts.append("it needs compensation stage \(report.stage), which the fitting policy does not admit")
+        } else {
+            parts.append("even stage 4 stays below the minimum size")
+        }
+        if let binding = report.binding, let deficit = report.deficit[binding] {
+            parts.append("the \(binding.rawValue) is short by \(Int(deficit.rounded(.up))) pt")
+        }
+        if let suggestion = report.suggestion { parts.append("try the preset \(suggestion) or a larger size") }
+        else { parts.append("try a larger size or fewer image zones") }
+        return parts.joined(separator: "; ")
     }
 
     /// Why a calendar did not lay out, in words a document author can act on.
@@ -232,7 +299,8 @@ public final class TemporalDiagramEngine: DiagramEngine {
     #if canImport(CoreText) && canImport(CryptoKit)
     /// The pinned TG05 faces, loaded and verified once.
     nonisolated static let fonts: Result<PinnedCoreTextFonts, DiagramError> = {
-        do { return .success(try PinnedCoreTextFonts.bundled()) } catch { return .failure(.engine("loading the pinned fonts: \(error)")) }
+        let sheetFaces = SheetTypefaces.standard(for: .screen).all.union(SheetTypefaces.standard(for: .print(viewingDistance: 1)).all)
+        do { return .success(try PinnedCoreTextFonts.bundled(catalogFaces: sheetFaces)) } catch { return .failure(.engine("loading the pinned fonts: \(error)")) }
     }()
     #else
     nonisolated static let fonts: Result<Void, DiagramError> = .failure(.engine("temporal calendars need CoreText to draw"))

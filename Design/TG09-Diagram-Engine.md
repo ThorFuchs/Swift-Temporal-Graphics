@@ -26,7 +26,7 @@ rejected with their JSON pointer, so a typo never draws another calendar silentl
 
 | Key | Required | Value |
 |---|---|---|
-| `profile` | yes | one of the ten profiles below |
+| `profile` | yes | one of the twelve profiles below |
 | `period` | yes | depends on the profile, see below |
 | `locale` | no | `en_US` (default), `en_GB`, `de_DE`, `fr_FR` (the TG07 locale candidates) |
 | `firstWeekday` | no | `monday` … `sunday`; default from the locale |
@@ -37,6 +37,7 @@ rejected with their JSON pointer, so a typo never draws another calendar silentl
 | `highlight` | no | `{"days": ["YYYY-MM-DD", …], "ranges": [["first", "last"], …]}` |
 | `annotations` | no | `{"YYYY-MM-DD": ["accent" \| "warm" \| "secondary", …]}`, 1 to 3 marks |
 | `content` | no | `{"YYYY-MM-DD": ["line", …]}`; month folio and week grid 1–2 lines, day folio 1–3 |
+| `sheet` | no | TG10 sheet options; `calendar.sheet-month` and `calendar.sheet-year` only (see below) |
 
 `highlight`, `annotations` and `content` exclude each other (the TG05 content modes).
 Every date must lie inside the drawn calendar.
@@ -50,11 +51,37 @@ Every date must lie inside the drawn calendar.
 | `calendar.year` | `"2026"` or a fiscal period |
 | `calendar.day-card`, `calendar.day-folio` | `"2026-12-16"` |
 | `calendar.week-strip`, `calendar.week-grid` | ISO week `"2026-W51"`, or display week `{"weekContaining": "2026-12-16"}` |
+| `calendar.sheet-month` | `"2027-03"` |
+| `calendar.sheet-year` | `"2027"` |
 
 A fiscal period (TG08) is `{"startMonth": 4, "fiscalYear": 2027, "naming": "endYear"}`;
 `fiscalYear` is the label year under `naming` (`endYear` by default, or `startYear`).
 
 Examples: [`Examples/Temporal`](../Examples/Temporal).
+
+### TG10 sheets
+
+`calendar.sheet-month` and `calendar.sheet-year` draw the design system of
+[TG10](TG10-Month-Year-Sheets.md): one base unit u (cap height of the day number), Source Sans 3
+from Swift-Fonts, compensation stages 1–4 by default, image zones with placeholders in the
+month's tone. Every key of `sheet` is optional:
+
+| Key | Value |
+|---|---|
+| `preset` | month: `month-compact` (default), `month-generous`, `wall-print`; year: `year-screen` (default), `year-print` |
+| `medium` | `"screen"` (default) or `{"print": metres}` (0.2–10); print presets default to 1.5 m (wall) and 0.75 m (year) |
+| `fitting` | `"standard"` (stages 1–4, default), `"refuse"`, or `{"maxStage": 0…4}` |
+| `layout` | year only: `"sheet"` (default; width and height given) or `"scroll"` (height follows from the tiles) |
+| `columns` | year only: admitted column counts, distinct values of 1, 2, 3, 4, 6 |
+| `emphasizedWeekdays` | weekdays whose numbers are drawn warm; default `["sunday"]` (replaces `mutedWeekdays`) |
+| `decoration` | `{"band": {"ratio": "3:1"…"7:1", "anchor": "top"\|"between", "density": "dense"\|"airy"}, "side": {"ratio": "1:1"\|"3:4"\|"2:3", "edge": "left"\|"right"}, "marker": {"edge": …}, "frame": {"style": "line"\|"band", "corners": ["tl", "tr", "bl", "br"]}}` |
+
+A month sheet admits `highlight`; a year view carries structure only for now. A sheet that does
+not fit at a legible size within the admitted stages is a parse error that names the stage it
+would need, the binding axis and its deficit, and the next preset where there is one. Month
+artwork is supplied by hosts through `MonthSheetRenderer` / `YearSheetRenderer`, never by the
+document. Default sizes: month sheet 420 × 440 (with image zones 420 × 560), generous 720 × 480,
+wall print A4; year view 900 × 1200, year print A3 portrait, scroll 375 wide.
 
 ## Size
 
