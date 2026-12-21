@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import DiagramKit
 import Foundation
+import TemporalCalendarPresets
 import TemporalCore
 import TemporalDesign
 import TemporalFoundation
@@ -234,23 +235,61 @@ public final class TemporalDiagramEngine: DiagramEngine {
         }
         let bridge = spec.presentation.bridge
         var size = requested ?? defaultSize(for: spec)
+        var marks = SheetMarks()
+        if case let .annotation(values) = spec.content { marks.marks = values }
         switch spec.period {
         case .month(let month):
+            let sheetMonth = try SheetMonth(month: month, bridge: bridge)
+            if let preset = sheet.holidays { marks.holidays = try holidays(preset, period: month) }
             let renderer = MonthSheetRenderer(tokens: tokens, measurer: measurer)
-            let layout = try renderer.layout(month: try SheetMonth(month: month, bridge: bridge), preset: sheet.monthPreset,
-                                             medium: sheet.medium, size: size, fitting: sheet.fitting)
+            let preset = sheet.monthPreset.reserving(marks: !marks.marks.isEmpty,
+                                                     legendLines: sheet.holidayNames ? marks.legendLines(in: sheetMonth) : 0)
+            let layout = try renderer.layout(month: sheetMonth, preset: preset, medium: sheet.medium, size: size,
+                                             fitting: sheet.fitting)
             let mode: MonthContentMode
             if case let .highlight(days, ranges) = spec.content { mode = .highlight(days: days, ranges: ranges) } else { mode = .structure }
-            return try renderer.scene(layout, mode: mode, theme: theme, emphasizedWeekdays: sheet.emphasizedWeekdays)
+            return try renderer.scene(layout, mode: mode, theme: theme, emphasizedWeekdays: sheet.emphasizedWeekdays, marks: marks)
         case .year(let year):
             if sheet.layout == .scroll { size = Size(width: size.width, height: 0) }
+            if let preset = sheet.holidays {
+                marks.holidays = try holidays(preset, period: CivilDate(calendarSystem: .gregorianISO, granule: .year(year)))
+            }
             let renderer = YearSheetRenderer(tokens: tokens, measurer: measurer)
             let layout = try renderer.layout(months: try YearSheetRenderer.months(year: year, bridge: bridge),
                                              preset: sheet.yearPreset, medium: sheet.medium, size: size,
                                              mode: sheet.layout, fitting: sheet.fitting)
-            return try renderer.scene(layout, theme: theme, emphasizedWeekdays: sheet.emphasizedWeekdays)
+            return try renderer.scene(layout, theme: theme, emphasizedWeekdays: sheet.emphasizedWeekdays, marks: marks)
         default:
             throw TemporalSpecError("the period does not fit \(spec.profile.rawValue)", at: "/period")
+        }
+    }
+
+    /// The bundled Observance R2 edition, loaded once.
+    nonisolated static let observances: Result<CalendarPresetSeries, DiagramError> = {
+        do { return .success(try CalendarPresetSeries.bundled(edition: .r2)) }
+        catch { return .failure(.engine("loading the holiday presets: \(error)")) }
+    }()
+
+    /// Holidays of `preset` in a month or year period, by observed day. Rule projections
+    /// (German, French and other statutory rules) are admitted; the source travels in the preset.
+    nonisolated static func holidays(_ preset: String, period: CivilDate) throws -> [CivilDate: [String]] {
+        let series = try observances.get()
+        let range: CivilDateRange
+        switch period.granule {
+        case let .month(y, m):
+            let last = try CalendarBridge(localeIdentifier: "en_US", displayFirstWeekday: .monday).days(in: period).last!
+            range = try CivilDateRange(first: CivilDate(calendarSystem: .gregorianISO, granule: .day(year: y, month: m, day: 1)), last: last)
+        case let .year(y):
+            range = try CivilDateRange(first: CivilDate(calendarSystem: .gregorianISO, granule: .day(year: y, month: 1, day: 1)),
+                                       last: CivilDate(calendarSystem: .gregorianISO, granule: .day(year: y, month: 12, day: 31)))
+        default: throw TemporalSpecError("holidays need a month or a year", at: "/sheet/holidays")
+        }
+        do {
+            let events = try series.events(presetID: preset, in: range, admission: .includeRuleProjections)
+            return Dictionary(grouping: events, by: { $0.event.day }).mapValues { $0.map(\.event.label) }
+        } catch CalendarPresetError.outsideCoverage {
+            throw TemporalSpecError("the holiday presets cover \(series.years.lowerBound) to \(series.years.upperBound)",
+                                    at: "/sheet/holidays")
         }
     }
 

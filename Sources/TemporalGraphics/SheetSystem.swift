@@ -1,5 +1,6 @@
 import Foundation
 import TemporalFoundation
+import TemporalCore
 
 // TG10 — design system for month and year sheets (draft E1, 2026-12-18).
 //
@@ -153,6 +154,19 @@ public struct SheetPreset: Equatable, Sendable {
     public var fallback: String?
     /// Image and decoration zones (§9). Empty by default.
     public var decoration = SheetDecoration()
+    /// Extra cell height in u below the day number for a row of marks (0 = none).
+    public var markReserve = 0.0
+    /// Lines reserved below the grid for the names of holidays (0 = none).
+    public var legendLines = 0
+
+    /// The same preset with room for marks in every cell and `legendLines`
+    /// lines of holiday names below the grid.
+    public func reserving(marks: Bool,legendLines: Int = 0) -> SheetPreset {
+        var copy = self
+        copy.markReserve = marks ? 0.75 : 0
+        copy.legendLines = max(0,legendLines)
+        return copy
+    }
 
     /// The same preset with the given decoration zones.
     public func decorated(_ decoration: SheetDecoration) -> SheetPreset {
@@ -200,6 +214,29 @@ public struct SheetPreset: Equatable, Sendable {
 
 
 /// Stage-3 sub-steps: reserved areas that give way before the font does.
+/// Marks and holidays on a sheet (step 3 of the TG10 plan; E1 §12 left them open).
+/// Holidays draw their day number in the emphasis colour with the holiday name
+/// as accessible name, and list the names below the grid where the preset
+/// reserves legend lines. Marks need `markReserve` in the preset.
+public struct SheetMarks: Sendable {
+    /// Observed day → holiday names (one day can carry two).
+    public var holidays: [CivilDate: [String]]
+    /// Day → up to three marks, drawn as distinct shapes below the number.
+    public var marks: [CivilDate: [AnnotationMark]]
+    public init(holidays: [CivilDate: [String]] = [:],marks: [CivilDate: [AnnotationMark]] = [:]) {
+        self.holidays = holidays; self.marks = marks
+    }
+    public var isEmpty: Bool { holidays.isEmpty && marks.isEmpty }
+    /// Legend lines a month needs at two names per line.
+    public func legendLines(in month: SheetMonth) -> Int {
+        let days = Set(month.projection.cells.compactMap { cell -> CivilDate? in
+            if case let .day(d) = cell { return d }; return nil
+        })
+        let names = holidays.filter { days.contains($0.key) }.values.reduce(0) { $0 + $1.count }
+        return (names+1)/2
+    }
+}
+
 public enum SheetReservedArea: String, Sendable, CaseIterable {
     /// 3a: shorter weekday forms.
     case weekdays

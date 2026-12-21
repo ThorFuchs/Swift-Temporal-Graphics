@@ -74,9 +74,11 @@ month's tone. Every key of `sheet` is optional:
 | `layout` | year only: `"sheet"` (default; width and height given) or `"scroll"` (height follows from the tiles) |
 | `columns` | year only: admitted column counts, distinct values of 1, 2, 3, 4, 6 |
 | `emphasizedWeekdays` | weekdays whose numbers are drawn warm; default `["sunday"]` (replaces `mutedWeekdays`) |
+| `holidays` | a holiday preset of Observance R2 (2024–2028): `de-national`, `de-by-statewide`, `gb-england-wales`, `gb-scotland`, `gb-northern-ireland`, `fr-national`, `us-federal-regular`, `at-national`, `ch-federal-only`, `ch-zh-cantonwide`, `it-national`, `se-national`, `no-national`, `dk-national`, `fi-national`; rule projections are admitted |
+| `holidayNames` | month sheets: list the names below the grid (default `true`) |
 | `decoration` | `{"band": {"ratio": "3:1"…"7:1", "anchor": "top"\|"between", "density": "dense"\|"airy"}, "side": {"ratio": "1:1"\|"3:4"\|"2:3", "edge": "left"\|"right"}, "marker": {"edge": …}, "frame": {"style": "line"\|"band", "corners": ["tl", "tr", "bl", "br"]}}` |
 
-A month sheet admits `highlight`; a year view carries structure only for now. A sheet that does
+A month sheet admits `highlight` or `annotations` (1–3 marks per day; the cells reserve a mark row); a year view takes holidays only. A sheet that does
 not fit at a legible size within the admitted stages is a parse error that names the stage it
 would need, the binding axis and its deficit, and the next preset where there is one. Month
 artwork is supplied by hosts through `MonthSheetRenderer` / `YearSheetRenderer`, never by the

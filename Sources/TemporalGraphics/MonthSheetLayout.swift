@@ -116,6 +116,14 @@ public struct MonthSheetGeometry: Equatable, Sendable {
     public let frame: Frame?
     /// Title centred between two top corner zones.
     public let titleCentred: Bool
+    /// Lines for holiday names below the reference grid, block-wide.
+    public struct Legend: Equatable, Sendable {
+        public let x, top, width, capHeight, fontSize, lineHeight: Double
+        public let lines: Int
+    }
+    public let legend: Legend?
+    /// Cell height reserved below the day number for marks.
+    public let markReserve: Double
 
     public func cell(row: Int,column: Int) -> Rect {
         Rect(x:gridX+Double(column)*(cellWidth+gapX),y:gridY+Double(row)*(cellHeight+gapY),
@@ -151,6 +159,10 @@ struct SheetDemand {
     var bandRatio: Double?
     var imageGap, sideWidth, sideHeight, sideGap, markerWidth, markerGap: Double
     var fitsBand: Bool
+    // Holiday legend below the grid.
+    var legendCap = 0.0, legendGap = 0.0, legendLineHeight = 0.0
+    var legendHeight: Double { legendGap+legendLineHeight*Double(legendLines) }
+    var legendLines = 0
 }
 
 struct MonthSheetSolver {
@@ -234,11 +246,14 @@ struct MonthSheetSolver {
         let weekGap = p.showsWeekNumbers ? p.weekNumberGap*u : 0
 
         let horizontal = weekColumn+weekGap+6*gx+sideWidth+sideGap+markerWidth+markerGap
-        let vertical = bandTop+titleCap+aT+bandBetween+weekdayBand+Double(rows-1)*gy
+        let legendCap = max(p.weekdayCap*u,legibility.weekdayFloor)
+        let legendLineHeight = 1.75*legendCap, legendGap = p.legendLines > 0 ? 1.0*u : 0
+        let legendHeight = legendGap+legendLineHeight*Double(p.legendLines)
+        let vertical = bandTop+titleCap+aT+bandBetween+weekdayBand+Double(rows-1)*gy+legendHeight
         let wcAv = (W-horizontal)/7, hcAv = (H-vertical)/Double(rows)
 
         var wcNeed = max(kw*u,m.widestDay*u+2*pad)
-        let hcNeed = max(kh*u,u+2*pad)
+        let hcNeed = max(kh*u+p.markReserve*u,u+2*pad+p.markReserve*u)
         var form: WeekdaySymbolForm?
         if p.showsWeekdays, !p.weekdayForms.isEmpty {
             let forms = c.reserved.contains(.weekdays) ? p.weekdayForms : [p.weekdayForms[0]]
@@ -255,7 +270,7 @@ struct MonthSheetSolver {
             abbreviated = true; titleWidth = m.titleAbbreviated*titleCap
         }
         let fw = wcAv >= wcNeed-1e-9, fh = hcAv >= hcNeed-1e-9, ft = titleWidth <= titleAvailable+1e-9
-        return SheetDemand(fits:fw && fh && ft && fitsBand && W > 0 && H > 0,fitsWidth:fw,fitsHeight:fh,fitsTitle:ft,
+        var result = SheetDemand(fits:fw && fh && ft && fitsBand && W > 0 && H > 0,fitsWidth:fw,fitsHeight:fh,fitsTitle:ft,
                            cellWidthAvailable:wcAv,cellHeightAvailable:hcAv,cellWidthNeed:wcNeed,cellHeightNeed:hcNeed,
                            titleWidth:titleWidth,titleAvailable:titleAvailable,rows:rows,margin:margin,
                            gapX:gx,gapY:gy,titleGap:aT,padding:pad,titleCap:titleCap,weekdayForm:form,
@@ -266,6 +281,9 @@ struct MonthSheetSolver {
                            contentWidth:W,contentHeight:H,bandRatio:bandRatio,imageGap:aB,
                            sideWidth:sideWidth,sideHeight:sideHeight,sideGap:sideGap,
                            markerWidth:markerWidth,markerGap:markerGap,fitsBand:fitsBand)
+        result.legendCap = legendCap; result.legendGap = legendGap
+        result.legendLineHeight = legendLineHeight; result.legendLines = p.legendLines
+        return result
     }
 
     /// Largest u that satisfies every condition (bisection; demand grows with u).
@@ -433,19 +451,24 @@ struct MonthSheetSolver {
         let reference = Double(rows)*hc+Double(rows-1)*gy
         let used = Double(drawn)*hc+Double(drawn-1)*gy
         // The frame hugs the block on all sides (draft E1); remaining height stays below it.
+        let legend: MonthSheetGeometry.Legend? = d.legendLines > 0 ? .init(
+            x:x0,top:y+reference+d.legendGap,width:blockWidth,capHeight:d.legendCap,
+            fontSize:m.size(m.faces.weekNumber,cap:d.legendCap),lineHeight:d.legendLineHeight,lines:d.legendLines) : nil
+        let blockBottom = y+reference+d.legendHeight
         let frame: MonthSheetGeometry.Frame? = deco.frame.map { fr in
-            .init(rect:Rect(x:left,y:top,width:outerWidth,height:y+reference+d.inset+d.bottomExtra-top),
+            .init(rect:Rect(x:left,y:top,width:outerWidth,height:blockBottom+d.inset+d.bottomExtra-top),
                   style:fr.style,width:d.frameWidth,cornerSize:d.cornerSize,corners:fr.corners.sorted())
         }
         let marker = markerX.map { Rect(x:$0,y:blockTop,width:d.markerWidth,height:y+reference-blockTop) }
         let geometry = MonthSheetGeometry(
             size:size,u:u,faces:m.faces,dayFontSize:m.size(m.faces.day,cap:u),padding:d.padding,
-            margins:(left,top,left,size.height-y-reference-d.inset-d.bottomExtra),
+            margins:(left,top,left,size.height-blockBottom-d.inset-d.bottomExtra),
             title:title,weekdays:weekdays,weekColumn:week,
             gridX:x0+d.weekColumn+d.weekGap,gridY:y,cellWidth:wc,cellHeight:hc,gapX:gx,gapY:gy,
             referenceRows:rows,drawnRows:drawn,
-            freeBelowGrid:size.height-y-used-top-d.inset-d.bottomExtra,
-            band:band,side:side,marker:marker,frame:frame,titleCentred:centred)
+            freeBelowGrid:size.height-y-used-d.legendHeight-top-d.inset-d.bottomExtra,
+            band:band,side:side,marker:marker,frame:frame,titleCentred:centred,legend:legend,
+            markReserve:p.markReserve*u)
         let report = SheetLayoutReport(status:status,stage:c.stage,reserved:c.reserved,u:u,uStar:uStar,trace:trace,
                                        binding:nil,deficit:[:],suggestion:nil,weekdayForm:d.weekdayForm,
                                        titleAbbreviated:d.abbreviated)

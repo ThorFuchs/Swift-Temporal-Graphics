@@ -139,3 +139,66 @@ final class YearSheetTests: XCTestCase {
         try out("year-midnight-band",YearSheetPreset.screen.decorated(D(band:D.Band(ratio:3))),1200,700,theme:.midnight)
     }
 }
+
+final class SheetMarksTests: XCTestCase {
+    private let measurer = YearFixtureMetrics()
+    private func day(_ y: Int,_ m: Int,_ d: Int) -> CivilDate {
+        try! CivilDate(calendarSystem:.gregorianISO,granule:.day(year:y,month:m,day:d))
+    }
+    private func may() throws -> SheetMonth {
+        try SheetMonth(month:CivilDate(calendarSystem:.gregorianISO,granule:.month(year:2027,month:5)),
+                       bridge:CalendarBridge(localeIdentifier:"de_DE",displayFirstWeekday:.monday))
+    }
+    private var holidays: SheetMarks {
+        SheetMarks(holidays:[day(2027,5,1):["Tag der Arbeit"],day(2027,5,6):["Christi Himmelfahrt"],
+                             day(2027,5,17):["Pfingstmontag"]],
+                   marks:[day(2027,5,12):[.accent],day(2027,5,20):[.accent,.warm,.secondary]])
+    }
+
+    func testReserveAndLegendShapeTheLayout() throws {
+        let month = try may(), marks = holidays
+        let plain = try MonthSheetLayout(month:month,preset:.compact,medium:.screen,size:Size(width:420,height:520),measurer:measurer)
+        let preset = SheetPreset.compact.reserving(marks:true,legendLines:marks.legendLines(in:month))
+        XCTAssertEqual(marks.legendLines(in:month),2)
+        let marked = try MonthSheetLayout(month:month,preset:preset,medium:.screen,size:Size(width:420,height:520),measurer:measurer)
+        let g = marked.geometry
+        XCTAssertEqual(g.markReserve,0.75*g.u,accuracy:1e-9)
+        XCTAssertGreaterThanOrEqual(g.cellHeight,g.u+2*g.padding+g.markReserve-1e-9)
+        let legend = try XCTUnwrap(g.legend)
+        XCTAssertEqual(legend.lines,2)
+        let gridBottom = g.gridY+Double(g.referenceRows)*g.cellHeight+Double(g.referenceRows-1)*g.gapY
+        XCTAssertGreaterThan(legend.top,gridBottom)
+        XCTAssertLessThanOrEqual(legend.top+2*legend.lineHeight,520+1e-9)
+        XCTAssertLessThanOrEqual(g.u,plain.geometry.u+1e-9)
+    }
+
+    func testHolidaysAndMarksInTheScene() throws {
+        let renderer = MonthSheetRenderer(tokens:try DesignTokens.atlas(),measurer:measurer)
+        let month = try may(), marks = holidays
+        let preset = SheetPreset.compact.reserving(marks:true,legendLines:marks.legendLines(in:month))
+        let layout = try renderer.layout(month:month,preset:preset,medium:.screen,size:Size(width:420,height:540))
+        let scene = try renderer.scene(layout,theme:.editorial,marks:marks)
+        let theme = try DesignTokens.atlas().theme(.editorial)
+        let first = scene.elements.first { $0.role == .dayNumber && $0.anchor == day(2027,5,1) }!
+        guard case let .text(_,_,_,style) = first.primitive else { return XCTFail() }
+        XCTAssertEqual(style.color,theme.warm)
+        XCTAssertEqual(first.accessibilityLabel,"1. Mai: Tag der Arbeit")
+        XCTAssertEqual(scene.elements.filter { $0.role == .annotationDot }.count,2)
+        XCTAssertEqual(scene.elements.filter { $0.role == .annotationGlyph }.count,2)
+        let legend = scene.elements.filter { $0.role == .contentBody }
+        XCTAssertEqual(legend.count,3)
+        // Marks without a reserve, or outside the month, are refused.
+        let bare = try renderer.layout(month:month,preset:.compact,medium:.screen,size:Size(width:420,height:540))
+        XCTAssertThrowsError(try renderer.scene(bare,theme:.editorial,marks:SheetMarks(marks:[day(2027,5,3):[.accent]])))
+        XCTAssertThrowsError(try renderer.scene(layout,theme:.editorial,marks:SheetMarks(marks:[day(2027,6,3):[.accent]])))
+        if let dir = ProcessInfo.processInfo.environment["TG10B_PREVIEW"] {
+            try FileManager.default.createDirectory(atPath:dir,withIntermediateDirectories:true)
+            try SVGExporter.render(scene).write(toFile:dir+"/marks-may.svg",atomically:true,encoding:.utf8)
+            let year = YearSheetRenderer(tokens:try DesignTokens.atlas(),measurer:measurer)
+            let months = try YearSheetRenderer.months(year:2027,bridge:CalendarBridge(localeIdentifier:"de_DE",displayFirstWeekday:.monday))
+            var yp = YearSheetPreset.print.decorated(SheetDecoration(band:.init(ratio:4))); yp.tile = yp.tile.reserving(marks:true)
+            let yl = try year.layout(months:months,preset:yp,medium:.print(viewingDistance:0.75),size:Size(width:841.89,height:1190.55))
+            try SVGExporter.render(try year.scene(yl,theme:.editorial,marks:marks)).write(toFile:dir+"/marks-year.svg",atomically:true,encoding:.utf8)
+        }
+    }
+}

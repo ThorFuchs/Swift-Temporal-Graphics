@@ -195,9 +195,9 @@ public struct TemporalDiagramSpec: Sendable {
         if profile == .sheetYear, let mode = modes.first {
             throw TemporalSpecError("calendar.sheet-year carries no \(mode) yet", at: "/" + mode)
         }
-        if profile == .sheetMonth, let mode = modes.first, mode != "highlight" {
-            throw TemporalSpecError("calendar.sheet-month carries highlight only; marks and folio entries come later",
-                                    at: "/" + mode)
+        if profile == .sheetMonth, modes.first == "content" {
+            throw TemporalSpecError("calendar.sheet-month carries highlight or annotations; folio entries come later",
+                                    at: "/content")
         }
         if let value = object["highlight"] {
             content = try Self.highlight(value)

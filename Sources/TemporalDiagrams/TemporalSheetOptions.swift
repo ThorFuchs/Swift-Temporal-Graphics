@@ -30,20 +30,30 @@ public struct TemporalSheetOptions: Sendable {
     /// Year views: a fixed sheet or a scrolling page whose height follows from the tiles.
     public let layout: YearSheetMode
     public let emphasizedWeekdays: Set<Weekday>
+    /// Holiday preset of the Observance R2 edition (2024–2028), such as `de-national`, or nil.
+    public let holidays: String?
+    /// Month sheets: list the holiday names below the grid.
+    public let holidayNames: Bool
 
-    static let keys: Set<String> = ["preset", "medium", "fitting", "layout", "columns", "emphasizedWeekdays", "decoration"]
+    static let keys: Set<String> = ["preset", "medium", "fitting", "layout", "columns", "emphasizedWeekdays", "decoration",
+                                    "holidays", "holidayNames"]
+    /// Holiday presets of the bundled Observance R2 edition.
+    public static let holidayPresets = ["de-national", "de-by-statewide", "gb-england-wales", "gb-scotland", "gb-northern-ireland",
+                                        "fr-national", "us-federal-regular", "at-national", "ch-federal-only", "ch-zh-cantonwide",
+                                        "it-national", "se-national", "no-national", "dk-national", "fi-national"]
     static let monthPresets: [String: SheetPreset] = ["month-compact": .compact, "month-generous": .generous,
                                                       "wall-print": .wallPrint]
     static let yearPresets: [String: YearSheetPreset] = ["year-screen": .screen, "year-print": .print]
 
     /// The defaults: compact month or screen year, screen medium, standard compensation.
     static let standard = Self(monthPreset: .compact, yearPreset: .screen, medium: .screen, fitting: .standard, layout: .sheet,
-                               emphasizedWeekdays: [.sunday])
+                               emphasizedWeekdays: [.sunday], holidays: nil, holidayNames: true)
 
     init(monthPreset: SheetPreset, yearPreset: YearSheetPreset, medium: SheetMedium, fitting: SheetFitting,
-         layout: YearSheetMode, emphasizedWeekdays: Set<Weekday>) {
+         layout: YearSheetMode, emphasizedWeekdays: Set<Weekday>, holidays: String?, holidayNames: Bool) {
         self.monthPreset = monthPreset; self.yearPreset = yearPreset; self.medium = medium
         self.fitting = fitting; self.layout = layout; self.emphasizedWeekdays = emphasizedWeekdays
+        self.holidays = holidays; self.holidayNames = holidayNames
     }
 
     init(_ value: JSONValue, year: Bool) throws(TemporalSpecError) {
@@ -133,8 +143,23 @@ public struct TemporalSheetOptions: Sendable {
             month = month.decorated(decoration)
             yearPreset = yearPreset.decorated(decoration)
         }
+        var holidays: String?
+        if let value = object["holidays"] {
+            let name = try value.string(at: at + "/holidays")
+            guard Self.holidayPresets.contains(name) else {
+                throw TemporalSpecError("unknown holiday preset \(name); expected one of "
+                                        + Self.holidayPresets.joined(separator: ", "), at: at + "/holidays")
+            }
+            holidays = name
+        }
+        var names = true
+        if let value = object["holidayNames"] {
+            guard case .bool(let flag) = value else { throw TemporalSpecError("expected true or false", at: at + "/holidayNames") }
+            guard !year else { throw TemporalSpecError("year views list no holiday names yet", at: at + "/holidayNames") }
+            names = flag
+        }
         self.init(monthPreset: month, yearPreset: yearPreset, medium: medium, fitting: fitting, layout: layout,
-                  emphasizedWeekdays: emphasized)
+                  emphasizedWeekdays: emphasized, holidays: holidays, holidayNames: names)
     }
 
     private static func decoration(_ value: JSONValue, at: String) throws(TemporalSpecError) -> SheetDecoration {
