@@ -173,7 +173,8 @@ plan step 4).**
   band's ratio (dropped when the crop cuts more than a tenth of it), sets
   name over year (year at 0.55 of the cap, 2.05 caps tall), centred, at most
   the ideal title size and at least its minimum, with 8 % side room. The
-  title row is then free for the grid. It is taken only when it costs no
+  title row is then free for the grid. The full name comes first; the
+  abbreviation only once stage 3b admits it. It is taken only when it costs no
   compensation stage against the row title and keeps u at u_ideal or the
   row's u; otherwise the title stays in its row. `report.titleInArtwork`
   says which. Top bands only.
@@ -184,7 +185,7 @@ plan step 4).**
   them (`QUALIFY`).
 - Folio entries (E1 §12 leaves k_w/k_h open; our rule): `SheetPreset.
   reserving(entries:)` for top-left presets (generous, wall print), 1–2 lines
-  a day at 0.55 u (week-number floor), pitch 1.5 cap, 0.45 u below number and
+  a day at 0.62 u (week-number floor), pitch 1.5 cap, 0.45 u below number and
   marks. The solver measures the widest line into the cell width and the
   lines into the cell height, so a long entry compensates or refuses and is
   never clipped. Centred presets, the list and more lines than reserved are

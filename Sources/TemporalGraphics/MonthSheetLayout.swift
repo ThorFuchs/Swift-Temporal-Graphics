@@ -222,6 +222,7 @@ struct SheetDemand {
     var legendLines = 0
     /// Title over the band artwork: cap height in pt, or nil when it keeps its row.
     var overlayCap: Double?
+    var overlayAbbreviated = false
     var folioCap = 0.0
 }
 
@@ -311,8 +312,8 @@ struct MonthSheetSolver {
         let horizontal = weekColumn+weekGap+6*gx+sideWidth+sideGap+markerWidth+markerGap
         let wcAv = (W-horizontal)/7
 
-        // Folio entries: below number and marks, cap 0.55 u (floor as the week numbers), pitch 1.5 cap.
-        let folioCap = p.folioLines > 0 ? max(0.55*u,legibility.weekNumberFloor) : 0
+        // Folio entries: below number and marks, cap 0.62 u (floor as the week numbers), pitch 1.5 cap.
+        let folioCap = p.folioLines > 0 ? max(0.62*u,legibility.weekNumberFloor) : 0
         let folioBlock = p.folioLines > 0 ? 0.45*u+Double(p.folioLines)*1.5*folioCap : 0
         var wcNeed = max(kw*u,m.widestDay*u+2*pad,m.folio*folioCap+2*pad)
         let hcNeed = max(kh*u+p.markReserve*u,u+2*pad+p.markReserve*u+folioBlock)
@@ -344,14 +345,17 @@ struct MonthSheetSolver {
         let legendHeight = legendGap+legendLineHeight*Double(legendLines)
         // Title over the artwork (opt-in): two centred lines in the calm area, at most the
         // ideal title size, at least the minimum; the title row is then free.
-        var overlayCap: Double?
+        var overlayCap: Double?, overlayAbbreviated = false
         if overlay != .off, let band = deco.band, band.anchor == .top, let area = band.titleArea, let r = bandRatio,
            let zone = area.zoneRect(ratio:r) {
             let safeW = zone.width*W, safeH = zone.height*(W/r)
-            let name = c.reserved.contains(.title) ? m.nameAbbreviatedOnly : m.nameOnly
+            // The full name first; the abbreviation only once stage 3b admits it.
             let year = p.titleShowsYear ? m.yearOnly*0.55 : 0, lines = p.titleShowsYear ? 2.05 : 1.0
-            let cap = min(p.titleCap.ideal*u,0.92*safeW/max(name,year),0.9*safeH/lines)
-            if cap >= p.titleCap.minimum*u-1e-9 { overlayCap = cap }
+            for (name,abbreviated) in [(m.nameOnly,false),(m.nameAbbreviatedOnly,true)]
+            where !abbreviated || c.reserved.contains(.title) {
+                let cap = min(p.titleCap.ideal*u,0.92*safeW/max(name,year),0.9*safeH/lines)
+                if cap >= p.titleCap.minimum*u-1e-9 { overlayCap = cap; overlayAbbreviated = abbreviated; break }
+            }
         }
         let titleRow = overlayCap == nil ? titleCap+aT : 0
         let vertical = bandTop+titleRow+bandBetween+weekdayBand+Double(rows-1)*gy+legendHeight
@@ -376,7 +380,7 @@ struct MonthSheetSolver {
                            markerWidth:markerWidth,markerGap:markerGap,fitsBand:fitsBand)
         result.legendCap = legendCap; result.legendGap = legendGap
         result.legendLineHeight = legendLineHeight; result.legendLines = legendLines
-        result.overlayCap = overlayCap
+        result.overlayCap = overlayCap; result.overlayAbbreviated = overlayAbbreviated
         result.folioCap = folioCap
         return result
     }
@@ -557,7 +561,7 @@ struct MonthSheetSolver {
             // Name over year, both centred in the calm area; the year at 0.55 of the cap.
             let rect = Rect(x:zone.rect.x+unit.x*zone.rect.width,y:zone.rect.y+unit.y*zone.rect.height,
                             width:unit.width*zone.rect.width,height:unit.height*zone.rect.height)
-            let abbreviated = c.reserved.contains(.title)
+            let abbreviated = d.overlayAbbreviated
             let name = abbreviated ? m.nameAbbreviatedOnly : m.nameOnly
             // The band hugs the block, so it can be a little narrower than planned.
             let year = p.titleShowsYear ? m.yearOnly*0.55 : 0, lines = p.titleShowsYear ? 2.05 : 1.0
