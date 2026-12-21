@@ -136,6 +136,6 @@ final class YearSheetTests: XCTestCase {
         try out("year-scroll-375",.screen,375,0,mode:.scroll)
         var single = YearSheetPreset.screen.decorated(D(side:D.Side(ratio:2.0/3))); single.columns = [1]
         try out("year-scroll-390-side",single,390,0,mode:.scroll)
-        try out("year-midnight-band",YearSheetPreset.screen.decorated(D(band:D.Band(ratio:3))),1200,900,theme:.midnight)
+        try out("year-midnight-band",YearSheetPreset.screen.decorated(D(band:D.Band(ratio:3))),1200,700,theme:.midnight)
     }
 }

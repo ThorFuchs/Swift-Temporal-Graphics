@@ -235,7 +235,7 @@ struct SheetSpecimenMain {
         var single = YearSheetPreset.screen.decorated(D(side:D.Side(ratio:2.0/3))); single.columns = [1]
         try emitYear("year-scroll-390-side-2to3",preset:single,width:390,height:0,mode:.scroll)
         try emitYear("year-midnight-band-3to1",preset:YearSheetPreset.screen.decorated(D(band:D.Band(ratio:3))),
-                     width:1200,height:900,theme:.midnight,edition:"polar-lights")
+                     width:1200,height:700,theme:.midnight,edition:"polar-lights")
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted,.sortedKeys,.withoutEscapingSlashes]
         try encoder.encode(Manifest(revision:"TG10b",entries:entries,years:yearEntries)).write(to:directory.appendingPathComponent("manifest.json"),options:.atomic)

@@ -244,19 +244,35 @@ struct YearSheetSolver {
         // Column choice (§10.2). Sheet: among the counts that reach u_ideal with
         // the admitted stages, the largest u* without compensation; otherwise the
         // largest compensated u*. Scroll: the most columns that reach u_ideal.
-        // Ties within 1 % go to more columns.
-        func best(_ list: [YearColumnCandidate],by value: (YearColumnCandidate) -> Double) -> YearColumnCandidate {
+        // Ties within 1 %: on a sheet the count that leaves the least height
+        // unused, then more columns.
+        func tied(_ list: [YearColumnCandidate],by value: (YearColumnCandidate) -> Double) -> [YearColumnCandidate] {
             let top = list.map(value).max() ?? 0
-            return list.filter { value($0) >= top*0.99 }.max { $0.columns < $1.columns }!
+            return list.filter { value($0) >= top*0.99 }
         }
         let reaching = candidates.filter { $0.uStarCompensated >= ideal }
-        let chosen: YearColumnCandidate
+        let shortlist: [YearColumnCandidate]
         switch (mode,reaching.isEmpty) {
-        case (_,true): chosen = best(candidates,by:\.uStarCompensated)
-        case (.sheet,false): chosen = best(reaching,by:\.uStar)
-        case (.scroll,false): chosen = reaching.max { $0.columns < $1.columns }!
+        case (_,true): shortlist = tied(candidates,by:\.uStarCompensated)
+        case (.sheet,false): shortlist = tied(reaching,by:\.uStar)
+        case (.scroll,false): shortlist = [reaching.max { $0.columns < $1.columns }!]
         }
-        let columns = chosen.columns
+        guard mode == .sheet, shortlist.count > 1 else {
+            return try run(columns:shortlist.max { $0.columns < $1.columns }!.columns,steps:steps,maxStage:maxStage,candidates:candidates)
+        }
+        var results: [(columns: Int,unused: Double,result: (Placed,YearSheetReport))] = []
+        for candidate in shortlist.sorted(by:{ $0.columns > $1.columns }) {
+            let r = try run(columns:candidate.columns,steps:steps,maxStage:maxStage,candidates:candidates)
+            let bottom = r.0.tiles.map { $0.rect.y+$0.rect.height }.max() ?? 0
+            results.append((candidate.columns,size.height-bottom,r))
+        }
+        let least = results.map(\.unused).min()!
+        return results.first { $0.unused <= least+0.02*size.height }!.result
+    }
+
+    private func run(columns: Int,steps: [(String,SheetCompression)],maxStage: Int,
+                     candidates: [YearColumnCandidate]) throws -> (Placed,YearSheetReport) {
+        let ideal = legibility.uIdeal
         var trace: [SheetLayoutReport.Step] = []
         // Screen scroll: u_ideal is the target, more only makes the page longer.
         let ceiling = mode == .scroll ? ideal : legibility.uMax

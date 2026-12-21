@@ -50,7 +50,8 @@ Column choice over {1,2,3,4,6} (§10.2), every candidate in the report with
 u* without and with compensation:
 - sheet (W and H given): among the counts that reach u_ideal with the
   admitted stages, the largest u* without compensation; otherwise the largest
-  compensated u*. Ties within 1 % go to more columns.
+  compensated u*. Ties within 1 % go to the count that leaves the least
+  height unused (within 2 % of H), then to more columns.
 - scroll (height free): the most columns that reach u_ideal; u = u_ideal and
   the height follows from the natural tile height.
 On a sheet the remaining height widens the row gaps up to 3 G; the rest stays
@@ -61,7 +62,8 @@ with side images alternates the side from tile to tile. Tile titles are
 
 Results with the fixture metrics: 600 × 800 → 3 × 4 at u 9.45 (draft: 9.45);
 A3 portrait, 4:1 bands, print at 0.75 m → 3 × 4 at u_ideal 12.2 (stage 2);
-A3 landscape, 3:1 bands → 6 × 2 at u 11.2 (stage 4, reduced); tablet
+A3 landscape, 3:1 bands → 4 × 3 at u 11.1 (stage 4, reduced; 6 × 2 reaches
+11.2 but leaves a third of the height empty); tablet
 1024 × 1366 with 1:1 side images → 2 × 6 (u_max 11); 375 scroll → 2 × 6;
 390 scroll with 2:3 side images → 1 × 12. Specimens `year-*` (A3 also PDF),
 with Swift-Illustrations editions where the 3:1 headers fit; 1:1 and 2:3 side
