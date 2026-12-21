@@ -79,20 +79,6 @@ jobs:
           name: TG05-Native-Visual-Candidate
           path: ${{ runner.temp }}/tg05-native/
           if-no-files-found: error
-      - name: Diagnose month-facet specimen hang (temporary)
-        if: runner.os == 'macOS'
-        run: |
-          swift build -c release --product temporal-facet-specimens
-          bin="$(swift build -c release --show-bin-path)/temporal-facet-specimens"
-          "$bin" "$RUNNER_TEMP/tg06-diag" & pid=$!
-          sleep 25
-          if kill -0 $pid 2>/dev/null; then
-            ps -o rss,etime,command -p $pid
-            sample $pid 3 -file "$RUNNER_TEMP/facet-sample.txt" >/dev/null 2>&1 || true
-            grep -v "^ *$" "$RUNNER_TEMP/facet-sample.txt" | head -120
-            kill -9 $pid
-          fi
-          wait $pid || true
       - name: Native month-facet specimens and independent geometry qualification
         id: facets
         if: runner.os == 'macOS'

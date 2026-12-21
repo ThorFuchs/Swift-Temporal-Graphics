@@ -24,10 +24,18 @@ public struct PinnedCoreTextFonts: TextMeasurer {
         let schemaVersion: Int
         let faces: [String:Face]
     }
+    /// One CGFont per verified face, created once. Re-creating it per call
+    /// gives every CTFont a new identity, and the attribute-dictionary cache
+    /// of NSAttributedString then grows without bound (4 GB in TG06 specimens).
+    private final class GraphicsFont: @unchecked Sendable {
+        let font: CGFont
+        init(_ font: CGFont) { self.font = font }
+    }
     private struct Face: Sendable {
         let name: String
         let data: Data
         let hash: String
+        let graphics: GraphicsFont
     }
     private struct Shape {
         let metrics: TextMetrics
@@ -61,7 +69,7 @@ public struct PinnedCoreTextFonts: TextMeasurer {
             guard data.count == item.bytes, hash == item.sha256 else { throw FontQualificationError.hashMismatch }
             guard let source = CGDataProvider(data:data as CFData), let font = CGFont(source),
                   let actual = font.postScriptName, actual as String == name else { throw FontQualificationError.invalidFont }
-            return Face(name:name,data:data,hash:hash)
+            return Face(name:name,data:data,hash:hash,graphics:GraphicsFont(font))
         }
         var astro: Face?
         if includeAstronomySymbols {
@@ -75,7 +83,7 @@ public struct PinnedCoreTextFonts: TextMeasurer {
             guard hash == expected,data.count == item.bytes else { throw FontQualificationError.hashMismatch }
             guard let source = CGDataProvider(data:data as CFData),let font = CGFont(source),
                   let name = font.postScriptName,name as String == item.postScriptName else { throw FontQualificationError.invalidFont }
-            astro = Face(name:item.postScriptName,data:data,hash:hash)
+            astro = Face(name:item.postScriptName,data:data,hash:hash,graphics:GraphicsFont(font))
         }
         var result = try Self(sans:load("sans","NotoSans-Regular"),serif:load("serif","NotoSerif-Regular"),astronomy:astro)
         if !catalogFaces.isEmpty {
@@ -89,7 +97,7 @@ public struct PinnedCoreTextFonts: TextMeasurer {
                 guard let source = CGDataProvider(data:data as CFData),let font = CGFont(source),
                       let name = font.postScriptName,name as String == face.postScriptName
                 else { throw FontQualificationError.invalidFont }
-                result.catalog[id] = Face(name:face.postScriptName,data:data,hash:face.sha256)
+                result.catalog[id] = Face(name:face.postScriptName,data:data,hash:face.sha256,graphics:GraphicsFont(font))
             }
         }
         return result
@@ -111,9 +119,7 @@ public struct PinnedCoreTextFonts: TextMeasurer {
               !text.isEmpty,text.utf8.count <= 4_096,
               !text.unicodeScalars.contains(where:{$0.value < 32 || (0x7f...0x9f).contains($0.value)})
         else { throw FontQualificationError.invalidMetrics }
-        guard let source = CGDataProvider(data:face.data as CFData),let graphicsFont = CGFont(source)
-        else { throw FontQualificationError.invalidFont }
-        let font = CTFontCreateWithGraphicsFont(graphicsFont,CGFloat(style.size),nil,nil)
+        let font = CTFontCreateWithGraphicsFont(face.graphics.font,CGFloat(style.size),nil,nil)
         let string = NSAttributedString(string:text,attributes:[NSAttributedString.Key(kCTFontAttributeName as String):font])
         let line = CTLineCreateWithAttributedString(string as CFAttributedString)
         let path = CGMutablePath()
@@ -176,10 +182,9 @@ public struct PinnedCoreTextFonts: TextMeasurer {
     private func shapeAstronomy(_ text: String,style: TextStyle) throws -> Shape {
         guard let face=astronomy, style.size.isFinite,style.size>0,style.size<=1_000,
               text.utf16.count==1,var code=text.utf16.first,
-              [0x25CB,0x25CF,0x25D0,0x25D1].contains(Int(code)) || (0x2648...0x2653).contains(Int(code)),
-              let source=CGDataProvider(data:face.data as CFData),let graphics=CGFont(source)
+              [0x25CB,0x25CF,0x25D0,0x25D1].contains(Int(code)) || (0x2648...0x2653).contains(Int(code))
         else { throw FontQualificationError.unadmittedGlyphRun }
-        let font=CTFontCreateWithGraphicsFont(graphics,CGFloat(style.size),nil,nil)
+        let font=CTFontCreateWithGraphicsFont(face.graphics.font,CGFloat(style.size),nil,nil)
         var glyph: CGGlyph=0
         guard CTFontGetGlyphsForCharacters(font,&code,&glyph,1),glyph != 0,
               let path=CTFontCreatePathForGlyph(font,glyph,nil),!path.isEmpty
@@ -196,7 +201,7 @@ public struct PinnedCoreTextFonts: TextMeasurer {
     }
 
     public func measure(_ text: String,style: TextStyle) throws -> TextMetrics {
-        try shape(text,style:style).metrics
+        try autoreleasepool { try shape(text,style:style).metrics }
     }
 
     private func pathData(_ path: CGPath) throws -> String {
@@ -301,9 +306,7 @@ extension PinnedCoreTextFonts: CapHeightMeasuring {
             guard let admitted = catalog[fontFamily] else { throw FontQualificationError.unsupportedStack }
             face = admitted
         }
-        guard let source = CGDataProvider(data:face.data as CFData),let graphicsFont = CGFont(source)
-        else { throw FontQualificationError.invalidFont }
-        let font = CTFontCreateWithGraphicsFont(graphicsFont,1000,nil,nil)
+        let font = CTFontCreateWithGraphicsFont(face.graphics.font,1000,nil,nil)
         let value = Double(CTFontGetCapHeight(font))/1000
         guard value.isFinite, value > 0 else { throw FontQualificationError.invalidMetrics }
         return value
