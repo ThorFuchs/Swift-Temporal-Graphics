@@ -3,6 +3,8 @@ import TemporalFoundation
 import TemporalDesign
 
 /// TG10 month sheet: one solved geometry, drawn as admitted scene components.
+/// Decoration zones (band, side image, marker, frame, corners) are drawn as
+/// placeholders anchored to the month (TG10c).
 /// Modes: structure and highlight. Annotation and content wait for the
 /// marker reserve and the measured folio entries (open in draft E1, §12).
 public struct MonthSheetRenderer: Sendable {
@@ -49,6 +51,12 @@ public struct MonthSheetRenderer: Sendable {
         }
         var elements = [SceneElement(role:.surface,primitive:.rect(Rect(x:0,y:0,width:g.size.width,height:g.size.height),
                                                                     fill:theme.paper,stroke:nil,strokeWidth:0,radius:0))]
+        // Decoration zones (§9): placeholders until month artwork takes the slots.
+        if !p.decoration.isEmpty {
+            guard let paper = SheetColor(hex:theme.paper) else { throw GraphicsError.invalidText }
+            elements += try SheetDecorationPainter(geometry:g,month:month,paper:paper,muted:theme.muted,
+                                                   labelFace:faces.weekNumber,measurer:measurer).background()
+        }
         // Title: month name in ink, year lighter, left on the content block.
         let name = g.title.abbreviated ? month.monthAbbreviation : month.monthName
         elements.append(text(name,x:g.title.x,baseline:g.title.baseline,size:g.title.fontSize,family:faces.title,

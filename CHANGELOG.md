@@ -5,6 +5,12 @@ merged (see `.github/workflows/release.yml`).
 
 ## Unreleased
 
+- TG10c: decoration zones for month sheets with month-artwork placeholders:
+  `SheetDecoration` (band top/between, side image, marker strip, frame line or
+  band, corner zones), stage 3c `SheetReservedArea.decoration`, zone geometry
+  in `MonthSheetGeometry`, scene roles `image-zone`, `image-placeholder`,
+  `marker-strip`, `sheet-frame`, `corner-ornament`; 11 `deco-*` specimens.
+  Undecorated sheets are unchanged.
 - TG10a: month sheets on one base unit u (cap height of the day number):
   `SheetMonth`, `SheetPreset`, `SheetLegibility`, `MonthSheetLayout` with
   compensation stages 0–4 and `SheetLayoutReport`, `MonthSheetRenderer`,

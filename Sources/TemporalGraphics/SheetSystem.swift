@@ -151,6 +151,13 @@ public struct SheetPreset: Equatable, Sendable {
     public var rows: SheetRowMode
     /// Next preset of the fallback chain, suggested on a bottleneck.
     public var fallback: String?
+    /// Image and decoration zones (§9). Empty by default.
+    public var decoration = SheetDecoration()
+
+    /// The same preset with the given decoration zones.
+    public func decorated(_ decoration: SheetDecoration) -> SheetPreset {
+        var copy = self; copy.decoration = decoration; return copy
+    }
 
     public static let compact = SheetPreset(
         id:"month-compact",role:.month,numberPlacement:.center,
@@ -194,7 +201,12 @@ public struct SheetPreset: Equatable, Sendable {
 
 /// Stage-3 sub-steps: reserved areas that give way before the font does.
 public enum SheetReservedArea: String, Sendable, CaseIterable {
-    case weekdays, title
+    /// 3a: shorter weekday forms.
+    case weekdays
+    /// 3b: smaller title, then the abbreviated month name.
+    case title
+    /// 3c: flatter band ratio, narrower side image. Only with decoration.
+    case decoration
 }
 
 /// Which condition binds u.
@@ -236,4 +248,116 @@ public enum SheetLayoutError: Error, Equatable, Sendable {
     /// The request needs more than the fitting policy admits. The report says
     /// which stage would be needed, the binding axis and the deficit.
     case doesNotFit(SheetLayoutReport)
+}
+
+
+// MARK: - Decoration zones (§9)
+
+/// How busy a placeholder or motif may be: dense at the edges, or airy with a quiet middle.
+public enum SheetImageDensity: String, Sendable { case dense, airy }
+
+public enum SheetEdge: String, Sendable { case left, right }
+
+public enum SheetCorner: String, Sendable, CaseIterable, Comparable {
+    case topLeft = "tl", topRight = "tr", bottomLeft = "bl", bottomRight = "br"
+    public static func < (a: Self,b: Self) -> Bool {
+        allCases.firstIndex(of:a)! < allCases.firstIndex(of:b)!
+    }
+    var isTop: Bool { self == .topLeft || self == .topRight }
+    var isLeft: Bool { self == .topLeft || self == .bottomLeft }
+}
+
+/// Image zones and frame of a month sheet. Lengths are factors of u unless
+/// marked pt. Zones are slots for month artwork: the renderer draws a
+/// placeholder until an image is supplied (draft E1, §9).
+public struct SheetDecoration: Equatable, Sendable {
+    /// Full-width image band, width : height = ratio.
+    public struct Band: Equatable, Sendable {
+        public enum Anchor: String, Sendable {
+            /// Above the title, across the content width.
+            case top
+            /// Between title and grid, across the block width.
+            case between
+        }
+        public var ratio: Double
+        public var anchor: Anchor
+        /// Flatter ratios admitted in stage 3c, in order.
+        public var ratios: [Double]
+        /// Largest share of the inner height; print sheets cap it at 0.42.
+        public var maxShare: Double
+        public var density: SheetImageDensity
+        public init(ratio: Double = 3,anchor: Anchor = .top,ratios: [Double] = [3,4,5,7],
+                    maxShare: Double = 0.5,density: SheetImageDensity = .dense) {
+            self.ratio = ratio; self.anchor = anchor; self.ratios = ratios
+            self.maxShare = maxShare; self.density = density
+        }
+    }
+    /// Side image beside the block, width : height = ratio (1, 3/4, 2/3).
+    public struct Side: Equatable, Sendable {
+        public var ratio: Double
+        public var edge: SheetEdge
+        /// Share of the content width; stage 3c drops to `minShare`.
+        public var maxShare, minShare: Double
+        public var gap: Double
+        public var density: SheetImageDensity
+        public init(ratio: Double = 1,edge: SheetEdge = .left,maxShare: Double = 0.40,minShare: Double = 0.22,
+                    gap: Double = 1.6,density: SheetImageDensity = .dense) {
+            self.ratio = ratio; self.edge = edge; self.maxShare = maxShare; self.minShare = minShare
+            self.gap = gap; self.density = density
+        }
+    }
+    /// Narrow colour strip along the block (0.6–0.7 u).
+    public struct Marker: Equatable, Sendable {
+        public var width: Double
+        public var edge: SheetEdge
+        public var gap: Double
+        public init(width: Double = 0.7,edge: SheetEdge = .left,gap: Double = 0.9) {
+            self.width = width; self.edge = edge; self.gap = gap
+        }
+    }
+    public struct Frame: Equatable, Sendable {
+        public enum Style: String, Sendable {
+            /// Rule of 0.10 u, at least 0.75 pt.
+            case line
+            /// Painted border of 0.9 u.
+            case band
+        }
+        public var style: Style
+        public var lineWidth: Double
+        public var lineFloor: Double
+        public var bandWidth: Double
+        /// Inner clearance c between frame and content.
+        public var clearance: Double
+        public var corners: Set<SheetCorner>
+        /// Edge length q of a corner zone.
+        public var cornerSize: Double
+        /// The ornament sits centred on the corner and grows inwards by q/2.
+        public var growsIn: Bool
+        /// Distance between title and a corner zone.
+        public var titleClearance: Double
+        public init(style: Style = .line,lineWidth: Double = 0.10,lineFloor: Double = 0.75,bandWidth: Double = 0.9,
+                    clearance: Double = 1.5,corners: Set<SheetCorner> = [],cornerSize: Double = 4.2,
+                    growsIn: Bool = true,titleClearance: Double = 0.6) {
+            self.style = style; self.lineWidth = lineWidth; self.lineFloor = lineFloor; self.bandWidth = bandWidth
+            self.clearance = clearance; self.corners = corners; self.cornerSize = cornerSize
+            self.growsIn = growsIn; self.titleClearance = titleClearance
+        }
+        /// Both top corners: the title is centred between them.
+        public var centresTitle: Bool { corners.contains(.topLeft) && corners.contains(.topRight) }
+    }
+    public var band: Band?
+    public var side: Side?
+    public var marker: Marker?
+    public var frame: Frame?
+    /// Gap between an image zone and the block.
+    public var imageGap: SheetToken
+
+    public init(band: Band? = nil,side: Side? = nil,marker: Marker? = nil,frame: Frame? = nil,
+                imageGap: SheetToken = SheetToken(1.6,1.0)) {
+        self.band = band; self.side = side; self.marker = marker; self.frame = frame; self.imageGap = imageGap
+    }
+
+    public var isEmpty: Bool { band == nil && side == nil && marker == nil && frame == nil }
+    /// Zones that stage 3c can give way: band ratio and side share.
+    var isCompressible: Bool { band != nil || side != nil }
 }

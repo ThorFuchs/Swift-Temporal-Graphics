@@ -18,11 +18,17 @@ public struct SheetMonth: Sendable {
     public let year: String
     public let weekNumberHeading: String
     let weekAccessibleFormat: String
+    /// Month number 1–12, for the artwork slot and its placeholder colour.
+    public let monthNumber: Int
+    /// Accessible name of the month artwork slot, e.g. "Monatsgrafik".
+    public let artworkName: String
+    /// Visible word on a placeholder, e.g. "Platzhalter".
+    public let placeholderWord: String
 
     public var rows: Int { projection.rows }
 
     public init(month: CivilDate,bridge: CalendarBridge) throws {
-        guard case let .month(y,_) = month.granule else { throw GraphicsError.invalidAnchor }
+        guard case let .month(y,mo) = month.granule else { throw GraphicsError.invalidAnchor }
         let projection = try MonthProjection(month:month,bridge:bridge)
         var labels: [WeekdaySymbolForm: [String]] = [:]
         for form in WeekdaySymbolForm.allCases {
@@ -52,6 +58,8 @@ public struct SheetMonth: Sendable {
         year = String(y)
         weekNumberHeading = words.heading
         weekAccessibleFormat = words.accessible
+        monthNumber = mo
+        (artworkName,placeholderWord) = Self.artworkWords[language] ?? ("Month artwork","Placeholder")
     }
 
     /// Displayed week number of a row (number only; the week year is in the
@@ -65,6 +73,12 @@ public struct SheetMonth: Sendable {
         return weekAccessibleFormat.replacingOccurrences(of:"{w}",with:String(w))
             .replacingOccurrences(of:"{y}",with:String(y))
     }
+    static let artworkWords: [String: (String,String)] = [
+        "de": ("Monatsgrafik","Platzhalter"),
+        "en": ("Month artwork","Placeholder"),
+        "fr": ("Illustration du mois","Espace réservé"),
+        "pl": ("Grafika miesiąca","Symbol zastępczy"),
+    ]
     static let weekWords: [String: (heading: String, accessible: String)] = [
         "de": ("KW","Kalenderwoche {w} des Jahres {y}"),
         "en": ("Wk","Week {w} of {y}"),

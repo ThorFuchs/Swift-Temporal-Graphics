@@ -1,6 +1,6 @@
 # TG10 — Design system for month and year sheets
 
-Status: workstream. Wave TG10a implemented, TG10b–TG10d planned.
+Status: workstream. Waves TG10a and TG10c (placeholders) implemented, TG10b and TG10d planned.
 
 Source: draft E1, `Design/TG10/Gestaltungssystem-Monat-Jahr-E1.md`
 (18 Dec 2026, German). The draft's Python prototype and previews are the
@@ -15,6 +15,7 @@ reference; numbers here cite its sections (§).
 | Year columns (TG06 ≤ 3) | TG06 stays unchanged. TG10b adds year views with the column choice of §10.2 as new profiles. |
 | Week-number column | Admitted as a preset option for TG10 month sheets (Thursday rule, §8.2). |
 | Marker reserve vs. typographic cell demand | TG10a sheets admit structure and highlight only. Annotation needs the marker reserve as an extra term of the cell demand (TG10c). |
+| Month artwork (TG10c) | **Placeholders first** (Thorsten, 21 Dec 2026): every image zone is drawn as a labelled placeholder in its target ratio; the real month graphics are loaded later into the same slots. |
 | Fonts | The standard sans of the shared font catalogue (Swift-Fonts, selector `sans.source`): **Source Sans 3**, static faces (Thorsten, 21 Dec 2026: no Noto for TG10). Roles per §6.1 via `SheetTypefaces`: day Medium (screen) / Regular (print), weekday and title SemiBold, week number and title year Regular. `PinnedCoreTextFonts.bundled(catalogFaces:)` admits catalogue faces byte-verified by `FontCatalog.verify`. No tnum yet: the cell demand uses the measured widest day number 1–31 (§6.3). Variable families (Inter, Montserrat from `FontPackSans`) need axis support first. Cap height comes from the provider (`CapHeightMeasuring`). |
 
 ## Waves
@@ -42,11 +43,33 @@ tile gap G ≥ 3·max(g_x, g_y), year title, column choice over {1,2,3,4,6}
 (sheet: largest u*; scroll: most columns reaching u_ideal), weekday reserve
 for mixed visibility (§8.3), 1 × 12 with alternating side image.
 
-**TG10c — decoration zones.** Band top / between (3:1 → 4:1 → 5:1 → 7:1 in
-stage 3c, max share), side image (40 % → 22 %), marker strip, frame line or
-painted band, corner zones with grow-in, title zone ending before a corner.
-Labelled placeholders in target ratio; image admission rules (§9.3) as
-report warnings. Marker reserve for annotation mode.
+**TG10c — decoration zones (implemented, placeholders).** `SheetDecoration`
+on `SheetPreset` (`preset.decorated(_:)`): band top or between (ratio chain
+3:1 → 4:1 → 5:1 → 7:1, max share 50 %, print 42 %), side image left or right
+(1:1, 3:4, 2:3; 40 % of the content width, 22 % in stage 3c, gap 1.6 u),
+marker strip (0.7 u, gap 0.9 u), frame as line (0.10 u, ≥ 0.75 pt) or painted
+band (0.9 u) with inner clearance 1.5 u, corner zones q = 4.2 u with grow-in;
+the title zone ends 0.6 u before a top corner, two top corners centre the
+title, bottom corners add q/2 + 0.3 u below the grid. Stage 3c
+(`SheetReservedArea.decoration`, only for presets with band or side image)
+flattens the band until it takes ≤ 85 % of its share and narrows the side
+image; it is in the report and its trace. The frame hugs the block, as in the
+draft prototype. `MonthSheetGeometry` exposes `band`, `side`, `marker`,
+`frame` and `titleCentred`.
+
+Rendering: each image zone is one `image-zone` element anchored to the month
+(`data-month` in SVG) with the accessible name „Monatsgrafik Dezember 2026
+(Platzhalter 3:1)“ (de/en/fr/pl). Placeholders use the prototype's month hue
+(12 colours), tinted towards the theme paper (so dark themes stay dark),
+deterministic soft motifs (dense: mass at the sides; airy: quiet middle), a
+thin outline and a visible label chip. Marker strip, frame band and corner
+ornaments (paper disc, three quarter arcs) use the same hue. Specimens: 11
+`deco-*` cases incl. the A3 wall print with the 3:1 band (also PDF).
+
+Open in TG10c: an image primitive in `TemporalScene` and the artwork API
+(load real month graphics into the slots, crop to the zone ratio, safe area),
+image admission rules (§9.3) as report warnings, missing image in year views
+(neutral tone 14 %), marker reserve for annotation mode.
 
 **TG10d — flexible formats, print and JSON.** Flexible mode (min/ideal/max
 per axis; width only, height only, §3.4), v-align optical/center, optical

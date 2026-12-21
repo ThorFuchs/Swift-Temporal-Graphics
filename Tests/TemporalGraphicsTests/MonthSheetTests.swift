@@ -3,6 +3,7 @@ import TemporalCore
 import TemporalFoundation
 import TemporalDesign
 import TemporalGraphics
+import TemporalSVG
 
 /// Deterministic metrics fixture, proportioned like a grotesque (cap 0.728 em,
 /// tabular figures 0.62 em). Not a real font; real fonts are measured on Apple.
@@ -186,5 +187,108 @@ final class MonthSheetTests: XCTestCase {
               case let .text(_,_,dayBaseline,_) = numbers[3].primitive else { return XCTFail() }
         XCTAssertEqual(weekBaseline,dayBaseline,accuracy:1e-9)
         XCTAssertThrowsError(try renderer.scene(layout,mode:.content([:]),theme:.modernist))
+    }
+
+    // MARK: TG10c decoration zones
+
+    private typealias D = SheetDecoration
+
+    func testTopBandSitsAboveTitleAndKeepsItsRatio() throws {
+        let layout = try solve(month(2026,12),420,520,preset:SheetPreset.compact.decorated(D(band:D.Band(ratio:4))))
+        let g = layout.geometry
+        let band = try XCTUnwrap(g.band)
+        XCTAssertEqual(layout.report.status,.ok)
+        XCTAssertEqual(band.ratio,4)
+        XCTAssertEqual(band.rect.width/band.rect.height,4,accuracy:1e-9)
+        XCTAssertLessThan(band.rect.y+band.rect.height,g.title.baseline-g.title.capHeight)
+        XCTAssertLessThan(g.title.baseline,g.gridY)
+        XCTAssertEqual(band.rect.x,g.title.x,accuracy:1e-9)
+        XCTAssertNil(g.side); XCTAssertNil(g.marker); XCTAssertNil(g.frame)
+    }
+
+    func testPrintBandStaysWithinFortyTwoPercent() throws {
+        let preset = SheetPreset.wallPrint.decorated(D(band:D.Band(ratio:3)))
+        let layout = try solve(month(2026,12),841.89,1190.55,preset:preset,medium:.print(viewingDistance:1.5))
+        let band = try XCTUnwrap(layout.geometry.band)
+        XCTAssertEqual(layout.report.u,24.5,accuracy:0.05)
+        XCTAssertLessThanOrEqual(band.rect.height,0.42*(1190.55-2*28.35))
+        XCTAssertFalse(layout.report.reserved.contains(.decoration))
+    }
+
+    func testStageThreeCFlattensTheBandAndIsReported() throws {
+        let preset = SheetPreset.compact.decorated(D(band:D.Band(ratio:3)))
+        let layout = try solve(month(2026,2),520,330,preset:preset)
+        XCTAssertTrue(layout.report.reserved.contains(.decoration))
+        XCTAssertGreaterThan(try XCTUnwrap(layout.geometry.band).ratio,3)
+        XCTAssertTrue(layout.report.trace.contains { $0.stage.hasSuffix("+decoration") })
+        // Without decoration the stage-3 trace has no decoration step.
+        let plain = try solve(month(2026,2),300,230)
+        XCTAssertFalse(plain.report.trace.contains { $0.stage.contains("decoration") })
+        XCTAssertThrowsError(try solve(month(2026,2),520,330,preset:preset,fitting:.refuse)) { error in
+            guard case let SheetLayoutError.doesNotFit(report) = error else { return XCTFail() }
+            XCTAssertEqual(report.status,.bottleneck)
+        }
+    }
+
+    func testSideImageAndMarkerStayBesideTheBlock() throws {
+        let side = try solve(month(2026,4),620,400,preset:SheetPreset.compact.decorated(D(side:D.Side(ratio:2.0/3,edge:.right))))
+        let g = side.geometry, zone = try XCTUnwrap(g.side)
+        XCTAssertEqual(zone.rect.width/zone.rect.height,2.0/3,accuracy:1e-9)
+        XCTAssertGreaterThanOrEqual(zone.rect.x,g.gridX+7*g.cellWidth+6*g.gapX+1.6*g.u-1e-6)
+        XCTAssertLessThanOrEqual(zone.rect.x+zone.rect.width,620-g.margins.left+1e-6)
+        let marked = try solve(month(2026,3),390,360,preset:SheetPreset.compact.decorated(D(marker:D.Marker())))
+        let m = marked.geometry, strip = try XCTUnwrap(m.marker)
+        XCTAssertEqual(strip.width,0.7*m.u,accuracy:1e-9)
+        XCTAssertEqual(strip.y,m.title.baseline-m.title.capHeight,accuracy:1e-9)
+        XCTAssertEqual(strip.y+strip.height,m.gridY+Double(m.referenceRows)*m.cellHeight+Double(m.referenceRows-1)*m.gapY,accuracy:1e-9)
+        XCTAssertLessThan(strip.x+strip.width,m.weekColumn!.x)
+    }
+
+    func testFourCornersCentreTheTitleAndClearTheCorners() throws {
+        let preset = SheetPreset.compact.decorated(D(frame:D.Frame(corners:Set(SheetCorner.allCases))))
+        let g = try solve(month(2026,10),460,500,preset:preset).geometry
+        let frame = try XCTUnwrap(g.frame)
+        XCTAssertTrue(g.titleCentred)
+        XCTAssertEqual(frame.corners,[.topLeft,.topRight,.bottomLeft,.bottomRight])
+        let q = frame.cornerSize, reach = q/2+0.6*g.u
+        XCTAssertGreaterThanOrEqual(g.title.x,frame.centre(of:.topLeft).x+reach-1e-6)
+        XCTAssertLessThanOrEqual(g.title.x+g.title.width,frame.centre(of:.topRight).x-reach+1e-6)
+        let gridBottom = g.gridY+Double(g.referenceRows)*g.cellHeight+Double(g.referenceRows-1)*g.gapY
+        XCTAssertLessThanOrEqual(gridBottom+q/2,frame.centre(of:.bottomLeft).y+1e-6)
+        XCTAssertGreaterThanOrEqual(g.margins.left,q/2)
+        // One top-right corner keeps the title left.
+        let one = try solve(month(2026,10),460,500,preset:SheetPreset.compact.decorated(D(frame:D.Frame(corners:[.topRight])))).geometry
+        XCTAssertFalse(one.titleCentred)
+    }
+
+    func testPlaceholdersAreMonthSlotsAndDeterministic() throws {
+        let renderer = MonthSheetRenderer(tokens:try DesignTokens.atlas(),measurer:measurer)
+        let preset = SheetPreset.compact.decorated(D(band:D.Band(ratio:3),side:nil,marker:D.Marker(),
+                                                     frame:D.Frame(style:.band,corners:[.bottomRight])))
+        let layout = try renderer.layout(month:month(2026,12),preset:preset,medium:.screen,size:Size(width:460,height:600))
+        let scene = try renderer.scene(layout,theme:.modernist)
+        let zones = scene.elements.filter { $0.role == .imageZone }
+        XCTAssertEqual(zones.count,1)
+        XCTAssertEqual(zones[0].accessibilityLabel,"Monatsgrafik Dezember 2026 (Platzhalter 3:1)")
+        XCTAssertEqual(zones[0].anchor?.granule,.month(year:2026,month:12))
+        XCTAssertFalse(scene.elements.filter { $0.role == .markerStrip }.isEmpty)
+        XCTAssertFalse(scene.elements.filter { $0.role == .cornerOrnament }.isEmpty)
+        XCTAssertEqual(SVGExporter.render(scene),SVGExporter.render(try renderer.scene(layout,theme:.modernist)))
+        // Placeholders stay inside their zone.
+        guard case let .rect(r,_,_,_,_) = zones[0].primitive else { return XCTFail() }
+        for e in scene.elements where e.role == .imagePlaceholder {
+            if case let .polygon(points,_) = e.primitive {
+                XCTAssertTrue(points.allSatisfy { $0.x >= r.x-0.01 && $0.x <= r.x+r.width+0.01 && $0.y >= r.y-0.01 && $0.y <= r.y+r.height+0.01 })
+            }
+        }
+        // English slot name and a side ratio label.
+        let en = try renderer.layout(month:month(2026,4,locale:"en_GB"),preset:SheetPreset.compact.decorated(D(side:D.Side(ratio:2.0/3))),
+                                     medium:.screen,size:Size(width:620,height:400))
+        let label = try renderer.scene(en,theme:.modernist).elements.first { $0.role == .imageZone }?.accessibilityLabel
+        XCTAssertEqual(label,"Month artwork April 2026 (Placeholder 2:3)")
+        // Undecorated sheets draw no zones.
+        let plain = try renderer.scene(try renderer.layout(month:month(2026,12),preset:.compact,medium:.screen,
+                                                           size:Size(width:360,height:360)),theme:.modernist)
+        XCTAssertTrue(plain.elements.allSatisfy { ![.imageZone,.imagePlaceholder,.markerStrip,.sheetFrame,.cornerOrnament].contains($0.role) })
     }
 }
