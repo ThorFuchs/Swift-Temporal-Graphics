@@ -66,9 +66,21 @@ thin outline and a visible label chip. Marker strip, frame band and corner
 ornaments (paper disc, three quarter arcs) use the same hue. Specimens: 11
 `deco-*` cases incl. the A3 wall print with the 3:1 band (also PDF).
 
-Open in TG10c: an image primitive in `TemporalScene` and the artwork API
-(load real month graphics into the slots, crop to the zone ratio, safe area),
-image admission rules (§9.3) as report warnings, missing image in year views
+Month artwork: `SheetArtwork` (JPEG or PNG bytes, pixel size and type read
+from the header, focal point, editorial title, source identity) passed to
+`MonthSheetRenderer.scene(…, artwork: [.band: art])` replaces the placeholder
+of that zone. The scene carries it as `Primitive.image` with a cover crop around
+the focal point; SVG embeds it as a data URI in a nested viewport, the PDF
+draws it with CoreGraphics. A crop that would discard more than 45 % of the
+picture (recomposition limit) throws `GraphicsError.artworkDoesNotFit`, so a
+3:1 banner fills a 3:1 or 4:1 band but never a 1:1 side image. The engine does
+not depend on an illustration library: hosts resolve the picture. The
+specimens read Swift-Illustrations (16 seasonal editions, 3:1 headers) from a
+checkout with `--illustrations DIR`, verify each delivery file against the
+catalog's SHA-256, and render nine `art-*` cases; CI pins the checkout.
+
+Open in TG10c: safe areas from the illustration catalog (title over artwork,
+opt-in only), §9.3 admission rules as report warnings, missing image in year views
 (neutral tone 14 %), marker reserve for annotation mode.
 
 **TG10d — flexible formats, print and JSON.** Flexible mode (min/ideal/max

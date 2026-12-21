@@ -2,6 +2,7 @@
 import Foundation
 import CoreGraphics
 import CoreText
+import ImageIO
 import CryptoKit
 import Fonts
 import TemporalGraphics
@@ -272,6 +273,20 @@ public struct PinnedCoreTextFonts: TextMeasurer {
                 for point in points.dropFirst() { context.addLine(to:CGPoint(x:point.x,y:point.y)) }
                 context.closePath()
                 context.setFillColor(try color(fill)); context.fillPath()
+            case let .image(r,image):
+                let c = image.crop
+                guard let source = CGImageSourceCreateWithData(image.data as CFData,nil),
+                      let full = CGImageSourceCreateImageAtIndex(source,0,nil),
+                      full.width == image.pixelWidth, full.height == image.pixelHeight,
+                      let cropped = full.cropping(to:CGRect(x:c.x,y:c.y,width:c.width,height:c.height))
+                else { throw FontQualificationError.invalidMetrics }
+                // The page is flipped to run downward; images draw upward, so flip locally.
+                context.saveGState()
+                context.translateBy(x:r.x,y:r.y+r.height)
+                context.scaleBy(x:1,y:-1)
+                context.interpolationQuality = .high
+                context.draw(cropped,in:CGRect(x:0,y:0,width:r.width,height:r.height))
+                context.restoreGState()
             }
         }
         context.endPDFPage()

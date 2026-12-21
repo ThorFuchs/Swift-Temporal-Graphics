@@ -212,6 +212,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
         case .annotationOverflow: "a day carries more marks than fit"
         case .textDoesNotFit: "a label or line does not fit its cell"
         case .invalidText: "a line is empty, too long or has control characters"
+        case .artworkDoesNotFit: "an image is not JPEG or PNG, or its zone would crop away too much of it"
         }
     }
 

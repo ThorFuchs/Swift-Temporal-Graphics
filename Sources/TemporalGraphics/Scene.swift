@@ -1,3 +1,4 @@
+import Foundation
 import TemporalCore
 
 public struct Size: Equatable, Sendable {
@@ -47,11 +48,26 @@ public enum ComponentRole: String, Sendable {
     case imageZone = "image-zone", imagePlaceholder = "image-placeholder", markerStrip = "marker-strip"
     case sheetFrame = "sheet-frame", cornerOrnament = "corner-ornament"
 }
+/// Raster artwork embedded in a scene (JPEG or PNG, size read from the header).
+/// Only the `crop` part of the picture, in pixels from the top left, fills the
+/// element's rectangle. Exporters embed the bytes; nothing is fetched.
+public struct SceneImage: Equatable, Sendable {
+    public enum MediaType: String, Sendable { case jpeg = "image/jpeg", png = "image/png" }
+    public let data: Data
+    public let mediaType: MediaType
+    public let pixelWidth, pixelHeight: Int
+    public let crop: Rect
+    init(data: Data,mediaType: MediaType,pixelWidth: Int,pixelHeight: Int,crop: Rect) {
+        self.data = data; self.mediaType = mediaType; self.pixelWidth = pixelWidth
+        self.pixelHeight = pixelHeight; self.crop = crop
+    }
+}
 public enum Primitive: Sendable {
     case rect(Rect,fill: String?,stroke: String?,strokeWidth: Double,radius: Double)
     case text(String,x: Double,baseline: Double,style: TextStyle)
     case circle(x: Double,y: Double,radius: Double,fill: String)
     case polygon([Point],fill: String)
+    case image(Rect,SceneImage)
 }
 public struct SceneElement: Sendable {
     public let role: ComponentRole

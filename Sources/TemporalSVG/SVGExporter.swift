@@ -1,3 +1,4 @@
+import Foundation
 import TemporalGraphics
 import TemporalCore
 
@@ -67,6 +68,10 @@ public enum SVGExporter {
             case let .polygon(points,fill):
                 let coordinates = points.map { "\($0.x),\($0.y)" }.joined(separator:" ")
                 lines.append("<polygon \(tag) points=\"\(coordinates)\" fill=\"\(escape(fill))\"/>")
+            case let .image(r,image):
+                // Nested viewport: the crop fills the rectangle. The bytes are embedded, never linked.
+                let c = image.crop
+                lines.append("<svg \(tag) x=\"\(r.x)\" y=\"\(r.y)\" width=\"\(r.width)\" height=\"\(r.height)\" viewBox=\"\(c.x) \(c.y) \(c.width) \(c.height)\" preserveAspectRatio=\"none\"><image width=\"\(image.pixelWidth)\" height=\"\(image.pixelHeight)\" href=\"data:\(image.mediaType.rawValue);base64,\(image.data.base64EncodedString())\"/></svg>")
             }
         }
         lines.append("</svg>")

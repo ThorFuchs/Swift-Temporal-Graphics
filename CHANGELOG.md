@@ -5,6 +5,10 @@ merged (see `.github/workflows/release.yml`).
 
 ## Unreleased
 
+- TG10c: month artwork in the image zones: `SheetArtwork` (JPEG/PNG header
+  check, focal-point cover crop, 45 % recomposition limit), `Primitive.image`
+  in SVG and PDF, `GraphicsError.artworkDoesNotFit`, specimens with
+  Swift-Illustrations editions (`--illustrations DIR`).
 - TG10c: decoration zones for month sheets with month-artwork placeholders:
   `SheetDecoration` (band top/between, side image, marker strip, frame line or
   band, corner zones), stage 3c `SheetReservedArea.decoration`, zone geometry

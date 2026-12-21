@@ -3,6 +3,8 @@ import TemporalFoundation
 
 public enum GraphicsError: Error, Equatable, Sendable {
     case invalidViewport, unsupportedMode, invalidAnchor, annotationOverflow, textDoesNotFit, invalidText
+    /// Artwork is not JPEG/PNG, or a zone would crop away more than the admitted share (§9.3).
+    case artworkDoesNotFit
 }
 
 public enum MonthProfile: String, Sendable {

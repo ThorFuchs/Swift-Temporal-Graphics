@@ -14,6 +14,8 @@ struct SheetDecorationPainter {
     let muted: String
     let labelFace: String
     let measurer: any TextMeasurer
+    /// Supplied month artwork per zone; a zone without artwork shows its placeholder.
+    var artwork: [MonthSheetGeometry.ImageZone.Kind: SheetArtwork] = [:]
 
     /// Placeholder hue per month, January to December.
     static let palette: [SheetColor] = [
@@ -50,6 +52,11 @@ struct SheetDecorationPainter {
     func image(_ zone: MonthSheetGeometry.ImageZone) throws -> [SceneElement] {
         let r = zone.rect, base = tint(0.86), anchor = month.projection.month
         let ratio = Self.ratioLabel(zone.ratio)
+        if let art = artwork[zone.kind] {
+            let name = "\(month.artworkName) \(month.monthName) \(month.year)"
+            return [SceneElement(role:.imageZone,anchor:anchor,primitive:.image(r,try art.image(for:zone.ratio)),
+                                 accessibilityLabel:art.title.map { name+": "+$0 } ?? name)]
+        }
         var out = [SceneElement(role:.imageZone,anchor:anchor,primitive:.rect(r,fill:base.hex,stroke:nil,strokeWidth:0,radius:0),
                                 accessibilityLabel:"\(month.artworkName) \(month.monthName) \(month.year) (\(month.placeholderWord) \(ratio))")]
         var rng = SheetRandom(seed:UInt64(month.monthNumber*1000+(zone.kind == .band ? 1 : 2)+Int((zone.ratio*10).rounded())))
