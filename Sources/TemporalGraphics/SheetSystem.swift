@@ -156,6 +156,9 @@ public struct SheetPreset: Equatable, Sendable {
     public var decoration = SheetDecoration()
     /// Extra cell height in u below the day number for a row of marks (0 = none).
     public var markReserve = 0.0
+    /// Vertical position of the block when height remains (§3.5): top (default),
+    /// optical (40 : 60 above : below) or centre.
+    public var verticalAlignment = SheetVerticalAlignment.top
     /// Entries listed below the grid, such as holiday names ("6 Christi
     /// Himmelfahrt"). The solver measures them and reserves the lines they
     /// wrap to at the narrowest block width it can place.
@@ -255,6 +258,17 @@ public enum SheetReservedArea: String, Sendable, CaseIterable {
 }
 
 /// Which condition binds u.
+/// Where the content block sits when the sheet is taller than it needs (§3.5).
+public enum SheetVerticalAlignment: String, Sendable {
+    /// Anchored at the top; the rest below is a named free zone (notes, image).
+    case top
+    /// 40 % of the rest above, 60 % below: the optical centre.
+    case optical
+    case center
+
+    var share: Double { switch self { case .top: 0; case .optical: 0.4; case .center: 0.5 } }
+}
+
 public enum SheetBinding: String, Sendable, Hashable { case width, height, title }
 
 public enum SheetStatus: String, Sendable {

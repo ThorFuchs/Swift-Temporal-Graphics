@@ -285,6 +285,27 @@ final class TemporalDiagramEngineTests: XCTestCase {
         XCTAssertEqual(year.elements.filter { $0.role == .dayNumber && $0.accessibilityLabel != nil }.count, 12)
     }
 
+    func testSheetListFallbackAndExtent() throws {
+        // The list directly, and the list as the end of the fallback chain.
+        let list = try scene(#"""
+        {"profile": "calendar.sheet-month", "period": "2026-12", "size": {"width": 160, "height": 640},
+         "sheet": {"preset": "month-list", "holidays": "de-national"}}
+        """#)
+        XCTAssertEqual(roles(list, .dayNumber), 31)
+        XCTAssertEqual(roles(list, .weekdayLabel), 31)
+        let chained = try scene(#"""
+        {"profile": "calendar.sheet-month", "period": "2026-12", "size": {"width": 148, "height": 160},
+         "sheet": {"fallback": "chain"}}
+        """#)
+        XCTAssertEqual(roles(chained, .weekdayLabel), 31)
+        // Width only: the height follows from the content.
+        let flexible = try scene(#"""
+        {"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"extent": {"width": 375}, "verticalAlign": "optical"}}
+        """#)
+        XCTAssertEqual(flexible.size.width, 375)
+        XCTAssertLessThan(flexible.size.height, 375)
+    }
+
     func testSheetRejectionsNamePointers() {
         func message(_ source: String) -> String? {
             guard case .parse(let diagnostic)? = diagnostic(source) else { return nil }
@@ -304,6 +325,16 @@ final class TemporalDiagramEngineTests: XCTestCase {
                        "calendar.sheet-year carries no highlight yet at /highlight")
         XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "content": {}}"#),
                        "calendar.sheet-month carries highlight or annotations; folio entries come later at /content")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "size": {"width": 148, "height": 160}}"#)?
+                        .hasSuffix("try the preset month-list, a larger size or \"fallback\": \"chain\" at /sheet"), true)
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"extent": {"width": "content"}}}"#),
+                       "at most one axis follows the content at /sheet/extent")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"extent": {"width": [400, 300, 500]}}}"#),
+                       "an extent is 1 to 20000 pt with minimum ≤ ideal ≤ maximum at /sheet/extent/width")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-year", "period": "2027", "sheet": {"fallback": "chain"}}"#),
+                       "only calendar.sheet-month has a fallback at /sheet/fallback")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"verticalAlign": "middle"}}"#),
+                       "verticalAlign must be top, optical or center at /sheet/verticalAlign")
         XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"holidays": "de"}}"#)?
                         .hasPrefix("unknown holiday preset de; expected one of de-national"), true)
         XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2030-05", "sheet": {"holidays": "de-national"}}"#),

@@ -274,9 +274,57 @@ struct SheetSpecimenMain {
         try emitYear("year-a3-holidays-de-by",preset:YearSheetPreset.print.decorated(D(band:D.Band(ratio:4))),medium:near,
                      width:841.89,height:1190.55,edition:"botanical-watercolor",
                      marks:SheetMarks(holidays:try holidays("de-by-statewide",(2027,1,1),(2027,12,31))))
+        // Step 4: the month list (end of the fallback chain), vertical alignment, flexible extents.
+        let lists = MonthListRenderer(tokens:try DesignTokens.atlas(),measurer:fonts)
+        func write(_ id: String,_ scene: TemporalScene,_ note: String) throws {
+            try fonts.renderOutlined(scene).write(to:svg.appendingPathComponent(id+".svg"),atomically:true,encoding:.utf8)
+            print("STEP4 \(id) \(Int(scene.size.width))x\(Int(scene.size.height)) \(note)")
+        }
+        func sheetMonth(_ year: Int,_ month: Int,locale: String = "de_DE") throws -> SheetMonth {
+            try SheetMonth(month:CivilDate(calendarSystem:.gregorianISO,granule:.month(year:year,month:month)),
+                           bridge:CalendarBridge(localeIdentifier:locale,displayFirstWeekday:.monday))
+        }
+        do {
+            // The bottleneck of draft E1: compact refuses at 164 × 172 pt, the chain ends in the list.
+            let dec = try sheetMonth(2026,12)
+            if case let .list(layout,bottleneck) = try MonthSheetLayout.resolve(
+                month:dec,preset:.compact,medium:.screen,size:Size(width:164,height:172),measurer:fonts) {
+                try write("list-bottleneck-164",try lists.scene(layout,theme:.modernist),
+                          "columns=\(layout.geometry.columns) u=\(layout.geometry.u) stage=\(layout.report.stage) after=\(bottleneck.suggestion ?? "-")")
+            }
+            // A strip calendar with holidays and marks.
+            let may = try sheetMonth(2027,5)
+            var strip = MonthListPreset.standard
+            strip.markReserve = true
+            let stripLayout = try MonthListLayout(month:may,preset:strip,medium:.screen,size:Size(width:260,height:980),measurer:fonts)
+            let mayMarks = SheetMarks(holidays:try holidays("de-national",(2027,5,1),(2027,5,31)),
+                                      marks:[try d(5,12):[.accent],try d(5,20):[.accent,.warm],try d(5,27):[.secondary]])
+            try write("list-strip-may-de",try lists.scene(stripLayout,theme:.botanical,marks:mayMarks),
+                      "columns=\(stripLayout.geometry.columns) u=\(stripLayout.geometry.u)")
+            // Flexible: width only, the height follows (phone 375 pt with a 4:1 band and artwork).
+            let jan = try sheetMonth(2027,1)
+            let band4 = SheetPreset.compact.decorated(D(band:D.Band(ratio:4)))
+            let phone = try MonthSheetLayout(month:jan,preset:band4,medium:.screen,width:.fixed(375),height:.content,measurer:fonts)
+            let alpine = illustrations.map { try? Self.artwork($0,slug:"alpine-reverie",month:1) } ?? nil
+            try write("flex-width-375-band",try renderer.scene(phone,theme:.editorial,artwork:alpine.map { [.band:$0] } ?? [:]),
+                      "u=\(phone.geometry.u) stage=\(phone.report.stage)")
+            // Flexible: ranges; the ideal 300 × 300 needs stage 2, the height grows instead.
+            let grown = try MonthSheetLayout(month:jan,preset:band4,medium:.screen,width:.range(minimum:280,ideal:300,maximum:480),
+                                             height:.range(minimum:260,ideal:300,maximum:600),measurer:fonts)
+            try write("flex-range-grow",try renderer.scene(grown,theme:.editorial,artwork:alpine.map { [.band:$0] } ?? [:]),
+                      "u=\(grown.geometry.u) stage=\(grown.report.stage)")
+            // Vertical alignment: the same tall sheet at top and optical.
+            var optical = SheetPreset.compact
+            optical.verticalAlignment = .optical
+            let feb = try sheetMonth(2027,2)
+            for (name,preset) in [("valign-top-360x560",SheetPreset.compact),("valign-optical-360x560",optical)] {
+                let layout = try renderer.layout(month:feb,preset:preset,medium:.screen,size:Size(width:360,height:560))
+                try write(name,try renderer.scene(layout,theme:.modernist),"gridY=\(layout.geometry.gridY)")
+            }
+        }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted,.sortedKeys,.withoutEscapingSlashes]
-        try encoder.encode(Manifest(revision:"TG10-marks",entries:entries,years:yearEntries)).write(to:directory.appendingPathComponent("manifest.json"),options:.atomic)
+        try encoder.encode(Manifest(revision:"TG10-step4",entries:entries,years:yearEntries)).write(to:directory.appendingPathComponent("manifest.json"),options:.atomic)
         print("SHEET_SPECIMENS=\(entries.count) YEAR_SPECIMENS=\(yearEntries.count)")
     }
     #endif

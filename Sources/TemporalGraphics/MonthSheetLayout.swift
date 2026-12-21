@@ -147,6 +147,30 @@ public struct MonthSheetGeometry: Equatable, Sendable {
     }
 }
 
+extension MonthSheetGeometry {
+    /// The same placement moved down by `dy` (vertical alignment).
+    func shifted(_ dy: Double) -> MonthSheetGeometry {
+        func r(_ x: Rect) -> Rect { Rect(x:x.x,y:x.y+dy,width:x.width,height:x.height) }
+        func zone(_ z: ImageZone?) -> ImageZone? { z.map { ImageZone(kind:$0.kind,rect:r($0.rect),ratio:$0.ratio,density:$0.density) } }
+        let t = title
+        return MonthSheetGeometry(
+            size:size,u:u,faces:faces,dayFontSize:dayFontSize,padding:padding,
+            margins:(margins.left,margins.top+dy,margins.right,margins.bottom-dy),
+            title:Title(x:t.x,baseline:t.baseline+dy,capHeight:t.capHeight,fontSize:t.fontSize,yearFontSize:t.yearFontSize,
+                        width:t.width,yearOffset:t.yearOffset,abbreviated:t.abbreviated),
+            weekdays:weekdays.map { Labels(top:$0.top+dy,baseline:$0.baseline+dy,capHeight:$0.capHeight,fontSize:$0.fontSize,
+                                           headingFontSize:$0.headingFontSize,form:$0.form) },
+            weekColumn:weekColumn,gridX:gridX,gridY:gridY+dy,cellWidth:cellWidth,cellHeight:cellHeight,gapX:gapX,gapY:gapY,
+            referenceRows:referenceRows,drawnRows:drawnRows,freeBelowGrid:freeBelowGrid-dy,
+            band:zone(band),side:zone(side),marker:marker.map(r),
+            frame:frame.map { Frame(rect:r($0.rect),style:$0.style,width:$0.width,cornerSize:$0.cornerSize,corners:$0.corners) },
+            titleCentred:titleCentred,
+            legend:legend.map { Legend(x:$0.x,top:$0.top+dy,width:$0.width,capHeight:$0.capHeight,fontSize:$0.fontSize,
+                                       lineHeight:$0.lineHeight,lines:$0.lines) },
+            markReserve:markReserve)
+    }
+}
+
 /// Demand of one month at base unit u in a sheet W × H (§3.1–3.2).
 struct SheetDemand {
     var fits: Bool
@@ -498,7 +522,10 @@ struct MonthSheetSolver {
         let report = SheetLayoutReport(status:status,stage:c.stage,reserved:c.reserved,u:u,uStar:uStar,trace:trace,
                                        binding:nil,deficit:[:],suggestion:nil,weekdayForm:d.weekdayForm,
                                        titleAbbreviated:d.abbreviated)
-        return (geometry,report)
+        // Vertical alignment (§3.5): the rest below the bottom margin moves above in the preset's share.
+        let rest = geometry.margins.bottom-d.margin
+        guard p.verticalAlignment != .top, rest > 1e-6 else { return (geometry,report) }
+        return (geometry.shifted(rest*p.verticalAlignment.share),report)
     }
 }
 
@@ -524,5 +551,112 @@ public struct MonthSheetLayout: Sendable {
 
     init(geometry: MonthSheetGeometry,report: SheetLayoutReport,month: SheetMonth,preset: SheetPreset) {
         self.geometry = geometry; self.report = report; self.month = month; self.preset = preset
+    }
+}
+
+/// One axis of a flexible sheet (§3.4).
+public enum SheetExtent: Equatable, Sendable {
+    case fixed(Double)
+    /// The axis may move between minimum and maximum; it starts at the ideal.
+    case range(minimum: Double,ideal: Double,maximum: Double)
+    /// The axis follows from the other one and the ideal cell ratio.
+    case content
+
+    var ideal: Double? {
+        switch self { case let .fixed(v): v; case let .range(_,v,_): v; case .content: nil }
+    }
+    var bounds: ClosedRange<Double>? {
+        switch self {
+        case let .fixed(v): v...v
+        case let .range(lo,_,hi): lo...hi
+        case .content: nil
+        }
+    }
+    public var isValid: Bool {
+        switch self {
+        case let .fixed(v): v.isFinite && v > 0 && v <= 20_000
+        case let .range(lo,i,hi): [lo,i,hi].allSatisfy { $0.isFinite && $0 > 0 && $0 <= 20_000 } && lo <= i && i <= hi
+        case .content: true
+        }
+    }
+}
+
+extension MonthSheetLayout {
+    /// Flexible mode (§3.4). Width only: the height follows from u(W) at the
+    /// ideal cell height. Height only: the width follows likewise. Ranges on
+    /// both axes start at the ideal; a shortfall grows the binding axis up to
+    /// its maximum until u_ideal holds without compensation, then the other
+    /// axis; a surplus (u at u_max) shrinks each axis towards its minimum onto
+    /// the content. The final size is in `geometry.size`.
+    public init(month: SheetMonth,preset: SheetPreset,medium: SheetMedium,width: SheetExtent,height: SheetExtent,
+                fitting: SheetFitting = .standard,faces: SheetTypefaces? = nil,measurer: any SheetTextMeasurer) throws {
+        guard width.isValid, height.isValid, width != .content || height != .content
+        else { throw SheetLayoutError.invalidRequest }
+        let legibility = try SheetLegibility.of(medium,role:preset.role)
+        let metrics = try SheetTypeMetrics(month:month,preset:preset,faces:faces ?? .standard(for:medium),measurer:measurer)
+        let print: Bool
+        if case .print = medium { print = true } else { print = false }
+        func solver(_ w: Double,_ h: Double) -> MonthSheetSolver {
+            MonthSheetSolver(preset:preset,legibility:legibility,metrics:metrics,month:month,size:Size(width:w,height:h),
+                             bandShareCap:print ? 0.42 : 1)
+        }
+        func attempt(_ w: Double,_ h: Double) -> SheetLayoutReport? { try? solver(w,h).solve(fitting:fitting).1 }
+        func good(_ r: SheetLayoutReport?) -> Bool { r.map { $0.stage == 0 && $0.u >= legibility.uIdeal-1e-6 } ?? false }
+        /// Smallest x in lo…hi with pred(x), given pred(hi) (monotone), to 0.01 pt.
+        func minimal(_ lo: Double,_ hi: Double,_ pred: (Double) -> Bool) -> Double {
+            var lo = lo, hi = hi
+            if pred(lo) { return lo }
+            while hi-lo > 0.01 {
+                let mid = (lo+hi)/2
+                if pred(mid) { hi = mid } else { lo = mid }
+            }
+            return (hi*100).rounded(.up)/100
+        }
+        let open = 20_000.0
+        var w = width.ideal ?? open, h = height.ideal ?? open
+        if width == .content || height == .content {
+            // The given axis first: grow a range until u_ideal holds without compensation.
+            let isWidth = height == .content
+            let given = isWidth ? width : height
+            if case let .range(_,ideal,maximum) = given, !good(isWidth ? attempt(ideal,open) : attempt(open,ideal)) {
+                let pred: (Double) -> Bool = { good(isWidth ? attempt($0,open) : attempt(open,$0)) }
+                let x = pred(maximum) ? minimal(ideal,maximum,pred) : maximum
+                if isWidth { w = x } else { h = x }
+            }
+            // The open axis: the smallest extent that keeps the stage and u of the open sheet.
+            guard let reference = attempt(w,h) else {
+                (geometry,report) = try solver(w,h).solve(fitting:fitting)
+                self.month = month; self.preset = preset
+                return
+            }
+            let keeps: (Double) -> Bool = { x in
+                guard let r = isWidth ? attempt(w,x) : attempt(x,h) else { return false }
+                return r.stage <= reference.stage && r.u >= reference.u*(1-1e-4)
+            }
+            if isWidth { h = minimal(1,open,keeps) } else { w = minimal(1,open,keeps) }
+        } else {
+            let first = attempt(w,h)
+            if first?.status == .surplus {
+                // Surplus: each axis shrinks onto the content, never below its minimum.
+                if let b = width.bounds, b.lowerBound < w { w = minimal(b.lowerBound,w) { attempt($0,h)?.status == .surplus } }
+                if let b = height.bounds, b.lowerBound < h { h = minimal(b.lowerBound,h) { attempt(w,$0)?.status == .surplus } }
+            } else if !good(first) {
+                // Shortfall: the binding axis grows first (title counts as width).
+                var binding = SheetBinding.width
+                do { _ = try solver(w,h).solve(fitting:.refuse) }
+                catch let SheetLayoutError.doesNotFit(r) { binding = r.binding ?? .width }
+                let order = binding == .height ? [false,true] : [true,false]
+                for isWidth in order where !good(attempt(w,h)) {
+                    guard let b = (isWidth ? width : height).bounds else { continue }
+                    let current = isWidth ? w : h
+                    guard b.upperBound > current else { continue }
+                    let pred: (Double) -> Bool = { good(isWidth ? attempt($0,h) : attempt(w,$0)) }
+                    let x = pred(b.upperBound) ? minimal(current,b.upperBound,pred) : b.upperBound
+                    if isWidth { w = x } else { h = x }
+                }
+            }
+        }
+        (geometry,report) = try solver(w,h).solve(fitting:fitting)
+        self.month = month; self.preset = preset
     }
 }

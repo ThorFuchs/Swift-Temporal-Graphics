@@ -136,22 +136,12 @@ public struct MonthSheetRenderer: Sendable {
                                  color:color,role:.dayNumber,anchor:date,
                                  label:holiday.map { "\(number). \(month.monthName): " + $0.joined(separator:", ") }))
             if let row = marks.marks[date] {
-                // Distinct shapes, not only colours: dot, diamond, cross (as TG05).
                 let r = 0.2*g.u, step = 2*r+0.25*g.u
                 let cy = dayBaseline(box)+0.25*g.u+g.markReserve/2
                 let x0 = p.numberPlacement == .center ? box.x+box.width/2-Double(row.count-1)*step/2 : box.x+g.padding+r
                 guard Double(row.count)*2*r+Double(row.count-1)*0.25*g.u <= box.width else { throw GraphicsError.annotationOverflow }
                 for (i,mark) in row.enumerated() {
-                    let cx = x0+Double(i)*step
-                    func pt(_ dx: Double,_ dy: Double) -> Point { Point(x:cx+dx,y:cy+dy) }
-                    let t = r*0.38
-                    let (role,shape): (ComponentRole,Primitive) = switch mark {
-                    case .accent: (.annotationDot,.circle(x:cx,y:cy,radius:r,fill:theme.accent))
-                    case .warm: (.annotationGlyph,.polygon([pt(0,-r*1.15),pt(r*1.15,0),pt(0,r*1.15),pt(-r*1.15,0)],fill:theme.warm))
-                    case .secondary: (.annotationGlyph,.polygon([pt(-t,-r),pt(t,-r),pt(t,-t),pt(r,-t),pt(r,t),pt(t,t),pt(t,r),
-                                                                 pt(-t,r),pt(-t,t),pt(-r,t),pt(-r,-t),pt(-t,-t)],fill:theme.secondary))
-                    }
-                    elements.append(SceneElement(role:role,anchor:date,primitive:shape,accessibilityLabel:mark.rawValue))
+                    elements.append(SheetMarkGlyph.element(mark,date:date,cx:x0+Double(i)*step,cy:cy,r:r,theme:theme))
                 }
             }
         }
