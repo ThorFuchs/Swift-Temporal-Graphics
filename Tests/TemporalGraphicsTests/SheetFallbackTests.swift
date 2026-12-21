@@ -148,7 +148,14 @@ final class SheetFallbackTests: XCTestCase {
                                          height:.range(minimum:260,ideal:300,maximum:600),measurer:measurer)
         XCTAssertEqual(grown.report.stage,0)
         XCTAssertGreaterThanOrEqual(grown.geometry.u,ideal-1e-6)
-        XCTAssertGreaterThan(grown.geometry.size.height,300)
+        XCTAssertGreaterThan(grown.geometry.size.height*grown.geometry.size.width,300*300)
+        // No axis keeps more than it needs: one point less on either costs u_ideal or a stage.
+        for (dw,dh) in [(1.0,0.0),(0.0,1.0)] where (dw > 0 && grown.geometry.size.width > 300) || (dh > 0 && grown.geometry.size.height > 300) {
+            let less = try? MonthSheetLayout(month:dec,preset:band,medium:.screen,
+                                             size:Size(width:grown.geometry.size.width-dw,height:grown.geometry.size.height-dh),
+                                             measurer:measurer)
+            XCTAssertTrue(less == nil || less!.report.stage > 0 || less!.geometry.u < ideal-1e-6)
+        }
         // Ranges with a surplus: the format shrinks onto the content, not below the minimum.
         let shrunk = try MonthSheetLayout(month:dec,preset:.compact,medium:.screen,
                                           width:.range(minimum:300,ideal:600,maximum:600),

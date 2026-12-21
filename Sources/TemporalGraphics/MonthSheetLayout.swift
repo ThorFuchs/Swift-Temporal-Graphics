@@ -749,6 +749,11 @@ extension MonthSheetLayout {
                     let x = pred(b.upperBound) ? minimal(current,b.upperBound,pred) : b.upperBound
                     if isWidth { w = x } else { h = x }
                 }
+                // An axis that went to its maximum in vain gives back what the other axis made unnecessary.
+                if good(attempt(w,h)) {
+                    if let i = width.ideal, w > i { w = minimal(i,w) { good(attempt($0,h)) } }
+                    if let b = height.bounds, let i = height.ideal, h > i, b.upperBound >= h { h = minimal(i,h) { good(attempt(w,$0)) } }
+                }
             }
         }
         (geometry,report) = try solver(w,h).solve(fitting:fitting)
