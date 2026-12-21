@@ -111,8 +111,13 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           set -euo pipefail
-          swift run -c release temporal-sheet-specimens "$RUNNER_TEMP/tg10-native"
-          swift run -c release temporal-sheet-specimens "$RUNNER_TEMP/tg10-replay"
+          # Month artwork: Swift-Illustrations at a pinned commit (catalog digests are verified on load).
+          ILLUSTRATIONS="$RUNNER_TEMP/swift-illustrations"
+          git init -q "$ILLUSTRATIONS"
+          git -C "$ILLUSTRATIONS" fetch -q --depth 1 https://github.com/ThorFuchs/Swift-Illustrations.git 586e72509ab91c9f98660d589a4e22d6a9a8c318
+          git -C "$ILLUSTRATIONS" checkout -q FETCH_HEAD
+          swift run -c release temporal-sheet-specimens "$RUNNER_TEMP/tg10-native" --illustrations "$ILLUSTRATIONS"
+          swift run -c release temporal-sheet-specimens "$RUNNER_TEMP/tg10-replay" --illustrations "$ILLUSTRATIONS"
           # PDFs carry their creation date; SVGs and the manifest must replay byte for byte.
           diff -r --exclude="*.pdf" "$RUNNER_TEMP/tg10-native" "$RUNNER_TEMP/tg10-replay"
           cat "$RUNNER_TEMP/tg10-native/manifest.json"

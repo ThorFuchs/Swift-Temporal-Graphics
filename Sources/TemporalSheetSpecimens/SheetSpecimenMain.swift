@@ -1,11 +1,14 @@
 import Foundation
+#if os(macOS)
+import CryptoKit
+#endif
 import TemporalCore
 import TemporalFoundation
 import TemporalDesign
 import TemporalGraphics
 import TemporalSVG
 
-private enum SpecimenError: Error { case arguments, platform, nonemptyOutput }
+private enum SpecimenError: Error { case arguments, platform, nonemptyOutput, illustration(String) }
 private struct Entry: Codable {
     let id, preset, medium, locale, firstWeekday, theme, status: String
     let year, month, stage: Int
@@ -19,6 +22,8 @@ private struct Entry: Codable {
     /// Placed band ratio (TG10c), after any stage-3c flattening.
     let bandRatio: Double?
     let zones: [String]
+    /// Supplied month artwork (TG10c): source identity, or nil for a placeholder.
+    let artwork: String?
 }
 private struct Manifest: Codable { let revision: String; let entries: [Entry] }
 
@@ -28,15 +33,44 @@ private struct Manifest: Codable { let revision: String; let entries: [Entry] }
 struct SheetSpecimenMain {
     static func main() throws {
         #if os(macOS)
-        guard CommandLine.arguments.count == 2 else { throw SpecimenError.arguments }
-        try run(directory:URL(fileURLWithPath:CommandLine.arguments[1],isDirectory:true))
+        let args = Array(CommandLine.arguments.dropFirst())
+        guard args.count == 1 || (args.count == 3 && args[1] == "--illustrations") else { throw SpecimenError.arguments }
+        try run(directory:URL(fileURLWithPath:args[0],isDirectory:true),
+                illustrations:args.count == 3 ? URL(fileURLWithPath:args[2],isDirectory:true) : nil)
         #else
         throw SpecimenError.platform
         #endif
     }
 
     #if os(macOS)
-    private static func run(directory: URL) throws {
+    /// Reads one motif of a Swift-Illustrations checkout: catalog entry, delivery
+    /// bytes verified against the catalog's SHA-256, focal point and German title.
+    private static func artwork(_ root: URL,slug: String,month: Int) throws -> SheetArtwork {
+        func json(_ url: URL) throws -> [String: Any] {
+            guard let value = try JSONSerialization.jsonObject(with:Data(contentsOf:url)) as? [String: Any]
+            else { throw SpecimenError.illustration(url.lastPathComponent) }
+            return value
+        }
+        let editions = try json(root.appendingPathComponent("Tools/editions.json"))["editions"] as? [[String: Any]] ?? []
+        guard let target = editions.first(where:{ $0["slug"] as? String == slug })?["target"] as? String
+        else { throw SpecimenError.illustration(slug) }
+        let catalog = try json(root.appendingPathComponent("Sources/IllustrationCatalog/Catalog/\(slug)-1.0.0.json"))
+        guard let motif = (catalog["motifs"] as? [[String: Any]])?.first(where:{ $0["ordinal"] as? Int == month }),
+              let id = motif["id"] as? String,
+              let variant = (motif["variants"] as? [[String: Any]])?.first,
+              let file = (variant["files"] as? [[String: Any]])?.first(where:{ $0["role"] as? String == "delivery" }),
+              let path = file["path"] as? String, let digest = file["sha256"] as? String
+        else { throw SpecimenError.illustration("\(slug) \(month)") }
+        let data = try Data(contentsOf:root.appendingPathComponent("Sources/\(target)/Media/\(path)"))
+        guard SHA256.hash(data:data).map({ String(format:"%02x",$0) }).joined() == digest
+        else { throw SpecimenError.illustration("digest \(slug) \(month)") }
+        let focal = (variant["placement"] as? [String: Any])?["focalPoint"] as? [String: Double]
+        let title = (motif["titles"] as? [String: String])?["de"]
+        return try SheetArtwork(data:data,focalPoint:Point(x:focal?["x"] ?? 0.5,y:focal?["y"] ?? 0.5),title:title,
+                                identity:"\(id)@\(catalog["edition"].map { "\($0)" } ?? "")#\(digest.prefix(12))")
+    }
+
+    private static func run(directory: URL,illustrations: URL?) throws {
         let fm = FileManager.default
         if fm.fileExists(atPath:directory.path),
            !(try fm.contentsOfDirectory(atPath:directory.path)).isEmpty { throw SpecimenError.nonemptyOutput }
@@ -47,7 +81,7 @@ struct SheetSpecimenMain {
         var entries: [Entry] = []
         func emit(_ id: String,year: Int,month: Int,preset: SheetPreset,medium: SheetMedium = .screen,
                   width: Double,height: Double,locale: String = "de_DE",first: Weekday = .monday,
-                  theme: ThemeName = .modernist,pdf: Bool = false) throws {
+                  theme: ThemeName = .modernist,pdf: Bool = false,artwork: SheetArtwork? = nil) throws {
             let bridge = CalendarBridge(localeIdentifier:locale,displayFirstWeekday:first)
             let sheet = try SheetMonth(month:CivilDate(calendarSystem:.gregorianISO,granule:.month(year:year,month:month)),bridge:bridge)
             let mediumName: String
@@ -70,11 +104,11 @@ struct SheetSpecimenMain {
                       weekdayForm:r.weekdayForm?.rawValue,titleAbbreviated:r.titleAbbreviated,suggestion:r.suggestion,
                       deficit:Dictionary(uniqueKeysWithValues:r.deficit.map { ($0.key.rawValue,$0.value) }),
                       cellWidth:g?.cellWidth,cellHeight:g?.cellHeight,bandRatio:g?.band?.ratio,
-                      zones:g.map(zoneNames) ?? [])
+                      zones:g.map(zoneNames) ?? [],artwork:artwork?.identity)
             }
             do {
                 let layout = try renderer.layout(month:sheet,preset:preset,medium:medium,size:Size(width:width,height:height))
-                let scene = try renderer.scene(layout,theme:theme)
+                let scene = try renderer.scene(layout,theme:theme,artwork:artwork.map { [.band:$0] } ?? [:])
                 try fonts.renderOutlined(scene).write(to:svg.appendingPathComponent(id+".svg"),atomically:true,encoding:.utf8)
                 if pdf { try fonts.renderPDF(scene).write(to:directory.appendingPathComponent(id+".pdf"),options:.atomic) }
                 entries.append(entry(layout.report,layout.geometry))
@@ -125,6 +159,32 @@ struct SheetSpecimenMain {
                  preset:SheetPreset.compact.decorated(D(band:D.Band(ratio:4),frame:D.Frame(style:.band))),width:460,height:600)
         try emit("deco-midnight-band",year:2026,month:12,preset:SheetPreset.compact.decorated(D(band:D.Band(ratio:3))),
                  width:400,height:500,theme:.midnight)
+        // Month artwork from Swift-Illustrations (3:1 seasonal headers) in the band slot.
+        if let root = illustrations {
+            let band3 = D(band:D.Band(ratio:3))
+            try emit("art-wall-a3-dec-botanical",year:2026,month:12,preset:SheetPreset.wallPrint.decorated(band3),
+                     medium:.print(viewingDistance:1.5),width:841.89,height:1190.55,theme:.editorial,pdf:true,
+                     artwork:Self.artwork(root,slug:"botanical-watercolor",month:12))
+            try emit("art-wall-a4-oct-apple-tree",year:2026,month:10,preset:SheetPreset.wallPrint.decorated(band3),
+                     medium:.print(viewingDistance:1.5),width:595.28,height:841.89,theme:.editorial,
+                     artwork:Self.artwork(root,slug:"old-apple-tree",month:10))
+            try emit("art-compact-jan-alpine",year:2026,month:1,preset:SheetPreset.compact.decorated(band3),
+                     width:420,height:520,artwork:Self.artwork(root,slug:"alpine-reverie",month:1))
+            try emit("art-compact-apr-wildlife",year:2026,month:4,preset:SheetPreset.compact.decorated(band3),
+                     width:420,height:520,artwork:Self.artwork(root,slug:"gentle-wildlife",month:4))
+            try emit("art-compact-jul-mediterranean-frame",year:2026,month:7,
+                     preset:SheetPreset.compact.decorated(D(band:D.Band(ratio:3),frame:D.Frame(corners:[.bottomLeft,.bottomRight]))),
+                     width:460,height:620,artwork:Self.artwork(root,slug:"mediterranean-light",month:7))
+            try emit("art-compact-mar-fuji-between",year:2026,month:3,
+                     preset:SheetPreset.compact.decorated(D(band:D.Band(ratio:3,anchor:.between))),width:420,height:600,
+                     artwork:Self.artwork(root,slug:"twelve-faces-of-fuji",month:3))
+            try emit("art-compact-feb-harvest-4to1",year:2026,month:2,preset:SheetPreset.compact.decorated(band3),
+                     width:520,height:330,artwork:Self.artwork(root,slug:"seasonal-harvest",month:2))
+            try emit("art-midnight-dec-polar",year:2026,month:12,preset:SheetPreset.compact.decorated(band3),
+                     width:400,height:500,theme:.midnight,artwork:Self.artwork(root,slug:"polar-lights",month:12))
+            try emit("art-generous-sep-woodland",year:2026,month:9,preset:SheetPreset.generous.decorated(band3),
+                     width:960,height:640,theme:.editorial,artwork:Self.artwork(root,slug:"woodland-whispers",month:9))
+        }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted,.sortedKeys,.withoutEscapingSlashes]
         try encoder.encode(Manifest(revision:"TG10c",entries:entries)).write(to:directory.appendingPathComponent("manifest.json"),options:.atomic)

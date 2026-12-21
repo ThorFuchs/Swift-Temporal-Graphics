@@ -291,4 +291,63 @@ final class MonthSheetTests: XCTestCase {
                                                            size:Size(width:360,height:360)),theme:.modernist)
         XCTAssertTrue(plain.elements.allSatisfy { ![.imageZone,.imagePlaceholder,.markerStrip,.sheetFrame,.cornerOrnament].contains($0.role) })
     }
+
+    // MARK: TG10c month artwork
+
+    /// PNG signature and IHDR only: enough for the header reader, never decoded here.
+    private func pngHeader(_ w: Int,_ h: Int) -> Data {
+        func be32(_ v: Int) -> [UInt8] { [UInt8(v >> 24 & 0xff),UInt8(v >> 16 & 0xff),UInt8(v >> 8 & 0xff),UInt8(v & 0xff)] }
+        var bytes: [UInt8] = [0x89,0x50,0x4E,0x47,0x0D,0x0A,0x1A,0x0A]
+        bytes += be32(13); bytes += [0x49,0x48,0x44,0x52]
+        bytes += be32(w); bytes += be32(h); bytes += [8,2,0,0,0]
+        return Data(bytes)
+    }
+    /// SOI, an APP0 segment, then SOF0 with height 724 and width 2172.
+    private let jpegHeader = Data([0xFF,0xD8,0xFF,0xE0,0x00,0x04,0x4A,0x46,
+                                   0xFF,0xC0,0x00,0x11,0x08,0x02,0xD4,0x08,0x7C,0x03,0x01,0x22,0x00])
+
+    func testArtworkReadsItsHeaderAndCropsAroundTheFocalPoint() throws {
+        let jpeg = try SheetArtwork(data:jpegHeader)
+        XCTAssertEqual(jpeg.mediaType,.jpeg)
+        XCTAssertEqual([jpeg.pixelWidth,jpeg.pixelHeight],[2172,724])
+        XCTAssertEqual(try jpeg.crop(for:3),Rect(x:0,y:0,width:2172,height:724))
+        // 4:1 zone: full width, height cut around the focal point.
+        let low = try SheetArtwork(data:jpegHeader,focalPoint:Point(x:0.5,y:1))
+        XCTAssertEqual(try low.crop(for:4),Rect(x:0,y:724-543,width:2172,height:543))
+        // 2:1 zone from the left edge of the picture.
+        let left = try SheetArtwork(data:jpegHeader,focalPoint:Point(x:0,y:0.5))
+        XCTAssertEqual(try left.crop(for:2).x,0)
+        XCTAssertEqual(try left.crop(for:2).width,1448,accuracy:1e-9)
+        // A 3:1 banner in a 1:1 side zone would lose two thirds: refused, not stretched.
+        XCTAssertEqual(jpeg.recompositionLoss(for:1),2.0/3,accuracy:1e-12)
+        XCTAssertThrowsError(try jpeg.crop(for:1))
+        XCTAssertThrowsError(try SheetArtwork(data:Data("GIF89a".utf8)))
+        XCTAssertThrowsError(try SheetArtwork(data:jpegHeader,focalPoint:Point(x:1.5,y:0)))
+        let png = try SheetArtwork(data:pngHeader(600,200))
+        XCTAssertEqual(png.mediaType,.png); XCTAssertEqual(png.aspectRatio,3)
+    }
+
+    func testArtworkTakesTheSlotInsteadOfThePlaceholder() throws {
+        let renderer = MonthSheetRenderer(tokens:try DesignTokens.atlas(),measurer:measurer)
+        let layout = try renderer.layout(month:month(2026,12),preset:SheetPreset.compact.decorated(D(band:D.Band(ratio:3))),
+                                         medium:.screen,size:Size(width:420,height:520))
+        let art = try SheetArtwork(data:pngHeader(600,200),title:"Immergrüner Winter",identity:"motif.12")
+        let scene = try renderer.scene(layout,theme:.modernist,artwork:[.band:art])
+        XCTAssertTrue(scene.elements.allSatisfy { $0.role != .imagePlaceholder })
+        let zones = scene.elements.filter { $0.role == .imageZone }
+        XCTAssertEqual(zones.count,1)
+        XCTAssertEqual(zones[0].accessibilityLabel,"Monatsgrafik Dezember 2026: Immergrüner Winter")
+        guard case let .image(rect,image) = zones[0].primitive else { return XCTFail() }
+        XCTAssertEqual(rect,layout.geometry.band?.rect)
+        XCTAssertEqual(image.crop,Rect(x:0,y:0,width:600,height:200))
+        let svg = SVGExporter.render(scene)
+        XCTAssertTrue(svg.contains("viewBox=\"0.0 0.0 600.0 200.0\" preserveAspectRatio=\"none\"><image width=\"600\" height=\"200\" href=\"data:image/png;base64,"))
+        XCTAssertTrue(svg.contains("data-role=\"image-zone\" data-month=\"2026-12\""))
+        // A side zone of 1:1 refuses the 3:1 banner.
+        let side = try renderer.layout(month:month(2026,12),preset:SheetPreset.compact.decorated(D(side:D.Side(ratio:1))),
+                                       medium:.screen,size:Size(width:620,height:400))
+        XCTAssertThrowsError(try renderer.scene(side,theme:.modernist,artwork:[.side:art])) { error in
+            XCTAssertEqual(error as? GraphicsError,.artworkDoesNotFit)
+        }
+    }
 }

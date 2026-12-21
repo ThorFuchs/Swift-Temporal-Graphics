@@ -4,7 +4,8 @@ import TemporalDesign
 
 /// TG10 month sheet: one solved geometry, drawn as admitted scene components.
 /// Decoration zones (band, side image, marker, frame, corners) are drawn as
-/// placeholders anchored to the month (TG10c).
+/// placeholders anchored to the month (TG10c), or with supplied month
+/// artwork (`SheetArtwork`, cover crop around its focal point).
 /// Modes: structure and highlight. Annotation and content wait for the
 /// marker reserve and the measured folio entries (open in draft E1, §12).
 public struct MonthSheetRenderer: Sendable {
@@ -21,7 +22,8 @@ public struct MonthSheetRenderer: Sendable {
     }
 
     public func scene(_ layout: MonthSheetLayout,mode: MonthContentMode = .structure,theme name: ThemeName,
-                      emphasizedWeekdays: Set<Weekday> = [.sunday]) throws -> TemporalScene {
+                      emphasizedWeekdays: Set<Weekday> = [.sunday],
+                      artwork: [MonthSheetGeometry.ImageZone.Kind: SheetArtwork] = [:]) throws -> TemporalScene {
         let theme = try tokens.theme(name), f = tokens.foundation
         let g = layout.geometry, month = layout.month, p = layout.preset, faces = g.faces
         let projection = month.projection
@@ -55,7 +57,8 @@ public struct MonthSheetRenderer: Sendable {
         if !p.decoration.isEmpty {
             guard let paper = SheetColor(hex:theme.paper) else { throw GraphicsError.invalidText }
             elements += try SheetDecorationPainter(geometry:g,month:month,paper:paper,muted:theme.muted,
-                                                   labelFace:faces.weekNumber,measurer:measurer).background()
+                                                   labelFace:faces.weekNumber,measurer:measurer,
+                                                   artwork:artwork).background()
         }
         // Title: month name in ink, year lighter, left on the content block.
         let name = g.title.abbreviated ? month.monthAbbreviation : month.monthName
