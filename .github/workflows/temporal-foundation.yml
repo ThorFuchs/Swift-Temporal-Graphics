@@ -113,7 +113,8 @@ jobs:
           set -euo pipefail
           swift run -c release temporal-sheet-specimens "$RUNNER_TEMP/tg10-native"
           swift run -c release temporal-sheet-specimens "$RUNNER_TEMP/tg10-replay"
-          diff -r "$RUNNER_TEMP/tg10-native" "$RUNNER_TEMP/tg10-replay"
+          # PDFs carry their creation date; SVGs and the manifest must replay byte for byte.
+          diff -r --exclude="*.pdf" "$RUNNER_TEMP/tg10-native" "$RUNNER_TEMP/tg10-replay"
           cat "$RUNNER_TEMP/tg10-native/manifest.json"
           cd "$RUNNER_TEMP/tg10-native"
           mkdir PNG
