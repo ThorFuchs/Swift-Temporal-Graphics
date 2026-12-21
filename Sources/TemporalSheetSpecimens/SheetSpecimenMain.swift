@@ -25,7 +25,17 @@ private struct Entry: Codable {
     /// Supplied month artwork (TG10c): source identity, or nil for a placeholder.
     let artwork: String?
 }
-private struct Manifest: Codable { let revision: String; let entries: [Entry] }
+/// TG10b year view: column choice, shared u and the compensation applied.
+private struct YearEntry: Codable {
+    let id, preset, medium, mode, theme, status: String
+    let year, columns, stage: Int
+    let width, height, u: Double
+    let candidates: [String: Double]
+    let zones: [String]
+    /// Edition slug of the month artwork, or nil for placeholders.
+    let artwork: String?
+}
+private struct Manifest: Codable { let revision: String; let entries: [Entry]; let years: [YearEntry] }
 
 /// TG10a month-sheet specimens: SVG (text as outlines), the A3 print sample
 /// as PDF, and a manifest with every layout report, refusals included.
@@ -185,10 +195,51 @@ struct SheetSpecimenMain {
             try emit("art-generous-sep-woodland",year:2026,month:9,preset:SheetPreset.generous.decorated(band3),
                      width:960,height:640,theme:.editorial,artwork:Self.artwork(root,slug:"woodland-whispers",month:9))
         }
+        // TG10b: year views, one u for twelve tiles (§7.2, §10).
+        let years = YearSheetRenderer(tokens:try DesignTokens.atlas(),measurer:fonts)
+        var yearEntries: [YearEntry] = []
+        func emitYear(_ id: String,year: Int = 2027,preset: YearSheetPreset,medium: SheetMedium = .screen,
+                      width: Double,height: Double,mode: YearSheetMode = .sheet,theme: ThemeName = .editorial,
+                      pdf: Bool = false,edition: String? = nil) throws {
+            let months = try YearSheetRenderer.months(year:year,bridge:CalendarBridge(localeIdentifier:"de_DE",displayFirstWeekday:.monday))
+            let layout = try years.layout(months:months,preset:preset,medium:medium,size:Size(width:width,height:height),mode:mode)
+            var art: [Int: SheetArtwork] = [:]
+            if let edition, let root = illustrations {
+                for m in 1...12 { art[m] = try Self.artwork(root,slug:edition,month:m) }
+            }
+            let scene = try years.scene(layout,theme:theme,artwork:art)
+            try fonts.renderOutlined(scene).write(to:svg.appendingPathComponent(id+".svg"),atomically:true,encoding:.utf8)
+            if pdf { try fonts.renderPDF(scene).write(to:directory.appendingPathComponent(id+".pdf"),options:.atomic) }
+            let mediumName: String
+            switch medium { case .screen: mediumName = "screen"; case let .print(d): mediumName = "print-\(d)m" }
+            let d = preset.tile.decoration
+            var zones: [String] = []
+            if let band = layout.geometry.tiles[0].layout.geometry.band { zones.append("band@\(band.ratio)") }
+            if let side = d.side { zones.append("side@\(side.ratio)") }
+            let r = layout.report
+            yearEntries.append(YearEntry(id:id,preset:preset.id,medium:mediumName,mode:r.mode.rawValue,theme:theme.rawValue,
+                                         status:r.tile.status.rawValue,year:year,columns:r.columns,stage:r.tile.stage,
+                                         width:width,height:layout.geometry.size.height,u:layout.geometry.u,
+                                         candidates:Dictionary(uniqueKeysWithValues:r.candidates.map { ("\($0.columns)",$0.uStarCompensated) }),
+                                         zones:zones,artwork:art.isEmpty ? nil : edition))
+        }
+        let near = SheetMedium.print(viewingDistance:0.75)
+        try emitYear("year-plain-600x800",preset:.screen,width:600,height:800,theme:.modernist)
+        try emitYear("year-a3-band-4to1",preset:YearSheetPreset.print.decorated(D(band:D.Band(ratio:4))),medium:near,
+                     width:841.89,height:1190.55,pdf:true,edition:"botanical-watercolor")
+        try emitYear("year-a3-landscape-band-3to1",preset:YearSheetPreset.print.decorated(D(band:D.Band(ratio:3))),medium:near,
+                     width:1190.55,height:841.89,edition:"alpine-reverie")
+        try emitYear("year-tablet-side-1to1",preset:YearSheetPreset.screen.decorated(D(side:D.Side(ratio:1))),
+                     width:1024,height:1366)
+        try emitYear("year-scroll-375",preset:.screen,width:375,height:0,mode:.scroll,theme:.modernist)
+        var single = YearSheetPreset.screen.decorated(D(side:D.Side(ratio:2.0/3))); single.columns = [1]
+        try emitYear("year-scroll-390-side-2to3",preset:single,width:390,height:0,mode:.scroll)
+        try emitYear("year-midnight-band-3to1",preset:YearSheetPreset.screen.decorated(D(band:D.Band(ratio:3))),
+                     width:1200,height:900,theme:.midnight,edition:"polar-lights")
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted,.sortedKeys,.withoutEscapingSlashes]
-        try encoder.encode(Manifest(revision:"TG10c",entries:entries)).write(to:directory.appendingPathComponent("manifest.json"),options:.atomic)
-        print("SHEET_SPECIMENS=\(entries.count)")
+        try encoder.encode(Manifest(revision:"TG10b",entries:entries,years:yearEntries)).write(to:directory.appendingPathComponent("manifest.json"),options:.atomic)
+        print("SHEET_SPECIMENS=\(entries.count) YEAR_SPECIMENS=\(yearEntries.count)")
     }
     #endif
 }
