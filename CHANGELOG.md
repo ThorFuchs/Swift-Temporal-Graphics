@@ -1,0 +1,39 @@
+# Changelog
+
+Releases are tagged from `VERSION` when a pull request that changes it is
+merged (see `.github/workflows/release.yml`).
+
+## Unreleased
+
+- Doc comments for the remaining public members of `TemporalDiagrams`
+  (`TemporalDiagramSpec`, `TemporalSpecError`, `TemporalDiagramEngine.init`).
+  No behaviour change.
+
+## 0.1.0 (2026-12-20)
+
+First release. Engine version `temporal-graphics-0.1.0`.
+
+### Added
+
+- TG04 + TG05 (#1, #2): native temporal foundation, tokenized rendering,
+  locked Noto fonts and visual qualification.
+- TG06 (#3): typed month facets (multi-month, quarter, half-year, year).
+- TG07 (#4): day and week profiles with bounded Gregorian locale presentation.
+- TG08 R0 (#5): Gregorian fiscal periods.
+- Astronomy R0–R2 (#6–#10): offline astronomical events, convention registry,
+  Unicode glyph identities, a static 50-year catalogue, solar ingresses and
+  calendar track and agenda candidates.
+- Observance R0–R2 (#11, #16, #17, #19): optional holiday presets with
+  explicit provenance, a five-year offline edition and an international
+  frozen edition.
+- Historical R0/R1A (#14, #15): editorial content extraction and the first
+  content bank week (design data).
+- TG09 (#20, #21): `TemporalDiagrams` registers the language `temporal`
+  (`*.temporal.json`, ten profiles) with Swift-DiagramKit; documented in
+  [Design/TG09-Diagram-Engine.md](Design/TG09-Diagram-Engine.md).
+
+### Known limits
+
+- Drawing needs CoreText (Apple platforms); on Linux the package builds and
+  `render` reports `DiagramError.engine`.
+- `DiagramRequest.style` is not applied yet.
