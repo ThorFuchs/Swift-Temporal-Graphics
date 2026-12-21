@@ -164,6 +164,35 @@ step 4).** E1 sketches the list only as the end of the fallback chain
 Specimens `list-bottleneck-164`, `list-strip-may-de`, `flex-width-375-band`,
 `flex-range-grow`, `valign-top-360x560`, `valign-optical-360x560`.
 
+**Title over artwork, image admission, folio entries (implemented, build
+plan step 4).**
+- Title in the picture is opt-in: `SheetDecoration.Band.titleArea` from
+  `SheetArtwork.titleArea`, whose `SheetSafeArea` comes from the
+  illustration catalog (`placement.safeAreas`, role `title`, with the
+  proofed ink). The solver maps the calm area through the cover crop of the
+  band's ratio (dropped when the crop cuts more than a tenth of it), sets
+  name over year (year at 0.55 of the cap, 2.05 caps tall), centred, at most
+  the ideal title size and at least its minimum, with 8 % side room. The
+  title row is then free for the grid. It is taken only when it costs no
+  compensation stage against the row title and keeps u at u_ideal or the
+  row's u; otherwise the title stays in its row. `report.titleInArtwork`
+  says which. Top bands only.
+- Image admission (§9.3) as findings: `MonthSheetLayout.qualify(artwork:
+  medium:screenScale:)` returns `SheetArtworkWarning`s: print below 200 ppi
+  in the zone, screen below `screenScale` picture pixels per point, and
+  crops of 15–45 % (beyond 45 % is refused as before). The specimens print
+  them (`QUALIFY`).
+- Folio entries (E1 §12 leaves k_w/k_h open; our rule): `SheetPreset.
+  reserving(entries:)` for top-left presets (generous, wall print), 1–2 lines
+  a day at 0.55 u (week-number floor), pitch 1.5 cap, 0.45 u below number and
+  marks. The solver measures the widest line into the cell width and the
+  lines into the cell height, so a long entry compensates or refuses and is
+  never clipped. Centred presets, the list and more lines than reserved are
+  refused. In the `temporal` language: `content` on `calendar.sheet-month`
+  with `month-generous` or `wall-print`.
+Specimens `title-wall-a3-dec-botanical` (also PDF), `title-compact-jan-alpine`,
+`title-generous-mar-fuji`, `folio-generous-mar-de`.
+
 **TG10d — flexible formats, print and JSON.** Flexible mode (min/ideal/max
 per axis; width only, height only, §3.4), v-align optical/center, optical
 margin alignment of titles (needs ink side bearings from the provider),

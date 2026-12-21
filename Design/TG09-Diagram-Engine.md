@@ -81,7 +81,7 @@ month's tone. Every key of `sheet` is optional:
 | `extent` | month only, replaces `size`: `{"width": …, "height": …}`, each a number, `[minimum, ideal, maximum]` or `"content"` (missing = content; at most one axis follows the content) |
 | `decoration` | `{"band": {"ratio": "3:1"…"7:1", "anchor": "top"\|"between", "density": "dense"\|"airy"}, "side": {"ratio": "1:1"\|"3:4"\|"2:3", "edge": "left"\|"right"}, "marker": {"edge": …}, "frame": {"style": "line"\|"band", "corners": ["tl", "tr", "bl", "br"]}}` |
 
-A month sheet admits `highlight` or `annotations` (1–3 marks per day; the cells reserve a mark row); a year view takes holidays only. A sheet that does
+A month sheet admits `highlight`, `annotations` (1–3 marks per day; the cells reserve a mark row) or, with `month-generous` or `wall-print`, `content` (folio entries, 1–2 lines a day, measured into the cells); a year view takes holidays only. A sheet that does
 not fit at a legible size within the admitted stages is a parse error that names the stage it
 would need, the binding axis and its deficit, and the next preset where there is one. Month
 artwork is supplied by hosts through `MonthSheetRenderer` / `YearSheetRenderer`, never by the

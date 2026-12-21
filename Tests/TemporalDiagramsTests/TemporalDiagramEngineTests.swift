@@ -306,6 +306,15 @@ final class TemporalDiagramEngineTests: XCTestCase {
         XCTAssertLessThan(flexible.size.height, 375)
     }
 
+    func testSheetFolioEntries() throws {
+        let folio = try scene(#"""
+        {"profile": "calendar.sheet-month", "period": "2027-03", "size": {"width": 900, "height": 640},
+         "sheet": {"preset": "month-generous"},
+         "content": {"2027-03-04": ["Zahnarzt 9:30"], "2027-03-19": ["Abgabe Bericht", "Team 14 Uhr"]}}
+        """#)
+        XCTAssertEqual(roles(folio, .contentBody), 3)
+    }
+
     func testSheetRejectionsNamePointers() {
         func message(_ source: String) -> String? {
             guard case .parse(let diagnostic)? = diagnostic(source) else { return nil }
@@ -323,8 +332,8 @@ final class TemporalDiagramEngineTests: XCTestCase {
                        "expected a year such as 2027 at /period")
         XCTAssertEqual(message(#"{"profile": "calendar.sheet-year", "period": "2027", "highlight": {"days": []}}"#),
                        "calendar.sheet-year carries no highlight yet at /highlight")
-        XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "content": {}}"#),
-                       "calendar.sheet-month carries highlight or annotations; folio entries come later at /content")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "content": {"2026-12-03": ["Zahnarzt"]}}"#),
+                       "folio entries need the preset month-generous or wall-print at /content")
         XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "size": {"width": 148, "height": 160}}"#)?
                         .hasSuffix("try the preset month-list, a larger size or \"fallback\": \"chain\" at /sheet"), true)
         XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"extent": {"width": "content"}}}"#),

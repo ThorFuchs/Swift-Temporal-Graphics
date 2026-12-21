@@ -75,10 +75,19 @@ struct SheetSpecimenMain {
         let data = try Data(contentsOf:root.appendingPathComponent("Sources/\(target)/Media/\(path)"))
         guard SHA256.hash(data:data).map({ String(format:"%02x",$0) }).joined() == digest
         else { throw SpecimenError.illustration("digest \(slug) \(month)") }
-        let focal = (variant["placement"] as? [String: Any])?["focalPoint"] as? [String: Double]
+        let placement = variant["placement"] as? [String: Any]
+        let focal = placement?["focalPoint"] as? [String: Double]
         let title = (motif["titles"] as? [String: String])?["de"]
+        // The calm area for a title over the picture, with its proofed ink (catalog role "title").
+        var safe: SheetSafeArea?
+        if let area = (placement?["safeAreas"] as? [[String: Any]])?.first(where:{ $0["role"] as? String == "title" }),
+           let rect = area["rect"] as? [String: Double], let ink = area["proofInk"] as? String,
+           let x = rect["x"], let y = rect["y"], let w = rect["width"], let h = rect["height"] {
+            safe = try SheetSafeArea(rect:Rect(x:x,y:y,width:w,height:h),ink:ink)
+        }
         return try SheetArtwork(data:data,focalPoint:Point(x:focal?["x"] ?? 0.5,y:focal?["y"] ?? 0.5),title:title,
-                                identity:"\(id)@\(catalog["edition"].map { "\($0)" } ?? "")#\(digest.prefix(12))")
+                                identity:"\(id)@\(catalog["edition"].map { "\($0)" } ?? "")#\(digest.prefix(12))",
+                                titleSafeArea:safe)
     }
 
     private static func run(directory: URL,illustrations: URL?) throws {
@@ -120,6 +129,10 @@ struct SheetSpecimenMain {
             do {
                 let layout = try renderer.layout(month:sheet,preset:preset,medium:medium,size:Size(width:width,height:height))
                 let scene = try renderer.scene(layout,theme:theme,artwork:artwork.map { [.band:$0] } ?? [:])
+                if let artwork {
+                    let warnings = try layout.qualify(artwork:[.band:artwork],medium:medium)
+                    print("QUALIFY \(id) \(warnings.isEmpty ? "ok" : warnings.map { "\($0)" }.joined(separator:"; ")) titleInArtwork=\(layout.report.titleInArtwork)")
+                }
                 try fonts.renderOutlined(scene).write(to:svg.appendingPathComponent(id+".svg"),atomically:true,encoding:.utf8)
                 if pdf { try fonts.renderPDF(scene).write(to:directory.appendingPathComponent(id+".pdf"),options:.atomic) }
                 entries.append(entry(layout.report,layout.geometry))
@@ -195,6 +208,19 @@ struct SheetSpecimenMain {
                      width:400,height:500,theme:.midnight,artwork:Self.artwork(root,slug:"polar-lights",month:12))
             try emit("art-generous-sep-woodland",year:2026,month:9,preset:SheetPreset.generous.decorated(band3),
                      width:960,height:640,theme:.editorial,artwork:Self.artwork(root,slug:"woodland-whispers",month:9))
+            // Step 4: the title in the calm area of the picture (opt-in), name over year in the proofed ink.
+            func titled(_ art: SheetArtwork,ratio: Double = 3) -> SheetDecoration {
+                var band = D.Band(ratio:ratio); band.titleArea = art.titleArea; return D(band:band)
+            }
+            let botanical = try Self.artwork(root,slug:"botanical-watercolor",month:12)
+            try emit("title-wall-a3-dec-botanical",year:2026,month:12,preset:SheetPreset.wallPrint.decorated(titled(botanical)),
+                     medium:.print(viewingDistance:1.5),width:841.89,height:1190.55,theme:.editorial,pdf:true,artwork:botanical)
+            let alpine = try Self.artwork(root,slug:"alpine-reverie",month:1)
+            try emit("title-compact-jan-alpine",year:2027,month:1,preset:SheetPreset.compact.decorated(titled(alpine)),
+                     width:420,height:520,theme:.editorial,artwork:alpine)
+            let fuji = try Self.artwork(root,slug:"twelve-faces-of-fuji",month:3)
+            try emit("title-generous-mar-fuji",year:2027,month:3,preset:SheetPreset.generous.decorated(titled(fuji)),
+                     width:900,height:640,theme:.editorial,artwork:fuji)
         }
         // TG10b: year views, one u for twelve tiles (§7.2, §10).
         let years = YearSheetRenderer(tokens:try DesignTokens.atlas(),measurer:fonts)
@@ -313,6 +339,14 @@ struct SheetSpecimenMain {
                                              height:.range(minimum:260,ideal:300,maximum:600),measurer:fonts)
             try write("flex-range-grow",try renderer.scene(grown,theme:.editorial,artwork:alpine.map { [.band:$0] } ?? [:]),
                       "u=\(grown.geometry.u) stage=\(grown.report.stage)")
+            // Folio entries measured in the cells (generous, March 2027, with holidays).
+            let mar = try sheetMonth(2027,3)
+            let notes: [CivilDate: [String]] = [try d(3,4):["Zahnarzt 9:30"],try d(3,10):["Elternabend"],
+                                                try d(3,19):["Abgabe Bericht","Team 14 Uhr"],try d(3,26):["Flug nach Lissabon"]]
+            let folio = try renderer.layout(month:mar,preset:SheetPreset.generous.reserving(entries:notes),medium:.screen,
+                                            size:Size(width:900,height:640))
+            try write("folio-generous-mar-de",try renderer.scene(folio,theme:.editorial,entries:notes),
+                      "u=\(folio.geometry.u) stage=\(folio.report.stage)")
             // Vertical alignment: the same tall sheet at top and optical.
             var optical = SheetPreset.compact
             optical.verticalAlignment = .optical

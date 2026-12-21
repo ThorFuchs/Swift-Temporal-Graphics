@@ -160,4 +160,102 @@ final class SheetFallbackTests: XCTestCase {
         XCTAssertThrowsError(try MonthSheetLayout(month:dec,preset:.compact,medium:.screen,width:.content,height:.content,
                                                   measurer:measurer))
     }
+
+    private func png(_ w: Int,_ h: Int) -> Data {
+        func be32(_ v: Int) -> [UInt8] { [UInt8(v >> 24 & 0xff),UInt8(v >> 16 & 0xff),UInt8(v >> 8 & 0xff),UInt8(v & 0xff)] }
+        var bytes: [UInt8] = [0x89,0x50,0x4E,0x47,0x0D,0x0A,0x1A,0x0A]
+        bytes += be32(13); bytes += [0x49,0x48,0x44,0x52]
+        bytes += be32(w); bytes += be32(h); bytes += [8,2,0,0,0]
+        return Data(bytes)
+    }
+
+    func testTitleOverArtworkUsesTheCalmArea() throws {
+        let dec = try month(2026,12)
+        let calm = try SheetSafeArea(rect:Rect(x:0.30,y:0.2,width:0.40,height:0.6),ink:"#282D25")
+        let art = try SheetArtwork(data:png(2172,724),titleSafeArea:calm)
+        var band = SheetDecoration.Band(ratio:3)
+        let plain = try MonthSheetLayout(month:dec,preset:SheetPreset.compact.decorated(SheetDecoration(band:band)),
+                                         medium:.screen,size:Size(width:420,height:520),measurer:measurer)
+        band.titleArea = art.titleArea
+        let over = try MonthSheetLayout(month:dec,preset:SheetPreset.compact.decorated(SheetDecoration(band:band)),
+                                        medium:.screen,size:Size(width:420,height:520),measurer:measurer)
+        XCTAssertTrue(over.report.titleInArtwork)
+        XCTAssertFalse(plain.report.titleInArtwork)
+        let o = try XCTUnwrap(over.geometry.title.overlay)
+        let zone = try XCTUnwrap(over.geometry.band).rect
+        // Inside the calm area of the band, centred, and the row is given to the grid.
+        XCTAssertGreaterThanOrEqual(o.area.x,zone.x); XCTAssertLessThanOrEqual(o.area.x+o.area.width,zone.x+zone.width+1e-6)
+        XCTAssertEqual(o.area.x+o.area.width/2,zone.x+zone.width/2,accuracy:1)
+        XCTAssertGreaterThan(o.nameBaseline,o.area.y); XCTAssertLessThan(o.yearBaseline,o.area.y+o.area.height)
+        XCTAssertLessThan(over.geometry.gridY,plain.geometry.gridY)
+        XCTAssertGreaterThanOrEqual(over.geometry.u,try SheetLegibility.of(.screen,role:.month).uIdeal)
+        XCTAssertEqual(over.report.stage,plain.report.stage)
+        let scene = try MonthSheetRenderer(tokens:try DesignTokens.atlas(),measurer:measurer)
+            .scene(over,theme:.editorial,artwork:[.band:art])
+        let titles = scene.elements.filter { $0.role == .periodTitle }
+        XCTAssertEqual(titles.count,2)
+        XCTAssertTrue(titles.allSatisfy {
+            if case let .text(_,_,_,style) = $0.primitive { return style.color == "#282D25" }; return false
+        })
+        // A calm area too small for the minimum title: the title keeps its row.
+        let tiny = try SheetArtwork(data:png(2172,724),titleSafeArea:try SheetSafeArea(rect:Rect(x:0.45,y:0.4,width:0.08,height:0.2),ink:"#000000"))
+        band.titleArea = tiny.titleArea
+        let kept = try MonthSheetLayout(month:dec,preset:SheetPreset.compact.decorated(SheetDecoration(band:band)),
+                                        medium:.screen,size:Size(width:420,height:520),measurer:measurer)
+        XCTAssertFalse(kept.report.titleInArtwork)
+        XCTAssertNil(kept.geometry.title.overlay)
+        XCTAssertThrowsError(try SheetSafeArea(rect:Rect(x:0.8,y:0,width:0.4,height:1),ink:"#000000"))
+    }
+
+    func testArtworkQualificationFollowsAdmissionRules() throws {
+        let dec = try month(2026,12)
+        let art = try SheetArtwork(data:png(2172,724))
+        let a3 = try MonthSheetLayout(month:dec,preset:SheetPreset.wallPrint.decorated(SheetDecoration(band:.init(ratio:3))),
+                                      medium:.print(viewingDistance:1.5),size:Size(width:841.89,height:1190.55),measurer:measurer)
+        let band = try XCTUnwrap(a3.geometry.band)
+        let ppi = 2172/(band.rect.width/72)
+        let warnings = try a3.qualify(artwork:[.band:art],medium:.print(viewingDistance:1.5))
+        XCTAssertEqual(warnings.isEmpty,ppi >= 200)
+        // A small picture on a print sheet, and a 3:1 picture in a 4:1 band.
+        let small = try SheetArtwork(data:png(900,300))
+        XCTAssertTrue(try a3.qualify(artwork:[.band:small],medium:.print(viewingDistance:1.5)).contains {
+            if case .lowPrintResolution(.band,_) = $0 { return true }; return false
+        })
+        let four = try MonthSheetLayout(month:dec,preset:SheetPreset.compact.decorated(SheetDecoration(band:.init(ratio:4))),
+                                        medium:.screen,size:Size(width:420,height:520),measurer:measurer)
+        let screen = try four.qualify(artwork:[.band:art],medium:.screen)
+        XCTAssertTrue(screen.contains { if case let .recomposed(.band,loss) = $0 { return abs(loss-0.25) < 1e-9 }; return false })
+        XCTAssertFalse(screen.contains { if case .upscaledOnScreen = $0 { return true }; return false })
+        XCTAssertTrue(try four.qualify(artwork:[.band:small],medium:.screen,screenScale:3).contains {
+            if case .upscaledOnScreen = $0 { return true }; return false
+        })
+    }
+
+    func testFolioEntriesAreMeasuredInTheCells() throws {
+        let mar = try month(2027,3)
+        let day = { (d: Int) in try! CivilDate(calendarSystem:.gregorianISO,granule:.day(year:2027,month:3,day:d)) }
+        let entries = [day(4):["Zahnarzt 9:30"],day(19):["Abgabe Bericht","Team 14 Uhr"]]
+        let plain = try MonthSheetLayout(month:mar,preset:.generous,medium:.screen,size:Size(width:900,height:640),measurer:measurer)
+        let folio = try MonthSheetLayout(month:mar,preset:SheetPreset.generous.reserving(entries:entries),medium:.screen,
+                                         size:Size(width:900,height:640),measurer:measurer)
+        let f = try XCTUnwrap(folio.geometry.folio)
+        XCTAssertEqual(f.lines,2)
+        XCTAssertNil(plain.geometry.folio)
+        // Both lines end inside the cell.
+        XCTAssertLessThanOrEqual(f.firstBaseline+f.lineHeight,folio.geometry.cellHeight)
+        let renderer = MonthSheetRenderer(tokens:try DesignTokens.atlas(),measurer:measurer)
+        let scene = try renderer.scene(folio,theme:.editorial,entries:entries)
+        XCTAssertEqual(scene.elements.filter { $0.role == .contentBody }.count,3)
+        // Without the reserve, on a centred preset, or with three lines: refused.
+        XCTAssertThrowsError(try renderer.scene(plain,theme:.editorial,entries:entries))
+        XCTAssertThrowsError(try renderer.scene(folio,theme:.editorial,entries:[day(5):["a","b","c"]]))
+        let compact = try MonthSheetLayout(month:mar,preset:SheetPreset.compact.reserving(entries:entries),medium:.screen,
+                                           size:Size(width:900,height:900),measurer:measurer)
+        XCTAssertThrowsError(try renderer.scene(compact,theme:.editorial,entries:entries))
+        // A long line widens the cell need: the narrow sheet compensates or refuses, never clips.
+        let long = [day(4):["Sehr lange Besprechung mit allen Abteilungsleitungen"]]
+        let narrow = try? MonthSheetLayout(month:mar,preset:SheetPreset.generous.reserving(entries:long),medium:.screen,
+                                           size:Size(width:600,height:480),measurer:measurer)
+        if let narrow { XCTAssertNoThrow(try renderer.scene(narrow,theme:.editorial,entries:long)) }
+    }
 }

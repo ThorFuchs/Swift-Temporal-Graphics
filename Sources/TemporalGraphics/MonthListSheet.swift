@@ -331,11 +331,15 @@ extension MonthSheetLayout {
                     else { throw SheetLayoutError.doesNotFit(first!) }
                     return .list(layout,bottleneck:first!)
                 }
+                // Folio entries have no place in a compact sheet or the list: the chain ends here.
+                guard current.folioLines == 0 || SheetPreset.named(next)?.numberPlacement == .topLeft
+                else { throw SheetLayoutError.doesNotFit(first!) }
                 guard let named = SheetPreset.named(next), named.id != current.id else { throw SheetLayoutError.doesNotFit(first!) }
                 // The next preset keeps the decoration, the marks and the legend of the request.
                 var successor = named.decorated(current.decoration)
                 successor.markReserve = current.markReserve
                 successor.legendEntries = current.legendEntries
+                successor.verticalAlignment = current.verticalAlignment
                 current = successor
             }
         }

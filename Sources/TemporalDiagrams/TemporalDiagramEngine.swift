@@ -243,8 +243,16 @@ public final class TemporalDiagramEngine: DiagramEngine {
             let sheetMonth = try SheetMonth(month: month, bridge: bridge)
             if let preset = sheet.holidays { marks.holidays = try holidays(preset, period: month, language: language) }
             let renderer = MonthSheetRenderer(tokens: tokens, measurer: measurer)
-            let preset = sheet.monthPreset.reserving(marks: !marks.marks.isEmpty,
+            var preset = sheet.monthPreset.reserving(marks: !marks.marks.isEmpty,
                                                      legend: sheet.holidayNames ? marks.legendEntries(in: sheetMonth).map(\.text) : [])
+            var entries: [CivilDate: [String]] = [:]
+            if case let .content(lines) = spec.content {
+                guard preset.numberPlacement == .topLeft, !sheet.list else {
+                    throw TemporalSpecError("folio entries need the preset month-generous or wall-print", at: "/content")
+                }
+                entries = lines
+                preset = preset.reserving(entries: lines)
+            }
             var listPreset = MonthListPreset.standard
             listPreset.markReserve = !marks.marks.isEmpty
             func list(_ layout: MonthListLayout) throws -> TemporalScene {
@@ -274,7 +282,8 @@ public final class TemporalDiagramEngine: DiagramEngine {
             }
             let mode: MonthContentMode
             if case let .highlight(days, ranges) = spec.content { mode = .highlight(days: days, ranges: ranges) } else { mode = .structure }
-            return try renderer.scene(layout, mode: mode, theme: theme, emphasizedWeekdays: sheet.emphasizedWeekdays, marks: marks)
+            return try renderer.scene(layout, mode: mode, theme: theme, emphasizedWeekdays: sheet.emphasizedWeekdays, marks: marks,
+                                      entries: entries)
         case .year(let year):
             if sheet.layout == .scroll { size = Size(width: size.width, height: 0) }
             if let preset = sheet.holidays {

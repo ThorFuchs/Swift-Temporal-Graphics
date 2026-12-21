@@ -173,6 +173,20 @@ public struct SheetPreset: Equatable, Sendable {
         return copy
     }
 
+    /// Folio entries (§12, our rule set): lines below the day number of a
+    /// top-left preset, measured by the solver. `folioLines` is the most lines
+    /// any day carries (0 = none), `folioTexts` every line, for the widest.
+    public var folioLines = 0
+    public var folioTexts: [String] = []
+
+    /// The same preset with room for these folio entries (1–2 lines a day).
+    public func reserving(entries: [CivilDate: [String]]) -> SheetPreset {
+        var copy = self
+        copy.folioLines = entries.values.map(\.count).max() ?? 0
+        copy.folioTexts = entries.values.flatMap { $0 }
+        return copy
+    }
+
     /// The same preset with the given decoration zones.
     public func decorated(_ decoration: SheetDecoration) -> SheetPreset {
         var copy = self; copy.decoration = decoration; return copy
@@ -300,6 +314,8 @@ public struct SheetLayoutReport: Equatable, Sendable {
     public let suggestion: String?
     public let weekdayForm: WeekdaySymbolForm?
     public let titleAbbreviated: Bool
+    /// The title stands in the calm area of the band artwork (opt-in).
+    public var titleInArtwork = false
 }
 
 public enum SheetLayoutError: Error, Equatable, Sendable {
@@ -343,6 +359,10 @@ public struct SheetDecoration: Equatable, Sendable {
         /// Flatter ratios admitted in stage 3c, in order.
         public var ratios: [Double]
         /// Largest share of the inner height; print sheets cap it at 0.42.
+        /// Opt-in: the month title stands in the artwork's calm area (from
+        /// `SheetArtwork.titleArea`) when it fits there at least at the title's
+        /// minimum size; otherwise it keeps its row. Top bands only.
+        public var titleArea: SheetTitleArea?
         public var maxShare: Double
         public var density: SheetImageDensity
         public init(ratio: Double = 3,anchor: Anchor = .top,ratios: [Double] = [3,4,5,7],

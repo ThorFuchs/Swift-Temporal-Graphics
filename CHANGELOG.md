@@ -16,6 +16,10 @@ merged (see `.github/workflows/release.yml`).
   center), flexible extents (`SheetExtent`: fixed, range, content). In the
   `temporal` language: preset `month-list`, `sheet.fallback`,
   `sheet.verticalAlign`, `sheet.extent`.
+- TG10 title over artwork (opt-in, `Band.titleArea` from the catalog's safe
+  area and proofed ink), image admission findings (`qualify`: print below
+  200 ppi, screen upscaling, crops of 15–45 %), folio entries on top-left
+  presets (`reserving(entries:)`, `content` on `calendar.sheet-month`).
 
 ## 0.2.0 — 2026-12-21
 

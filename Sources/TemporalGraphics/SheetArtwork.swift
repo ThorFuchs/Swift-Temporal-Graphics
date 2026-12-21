@@ -22,12 +22,24 @@ public struct SheetArtwork: Equatable, Sendable {
     /// Largest share of the picture a zone may crop away (draft E1: recomposition limit 45 %).
     public static let maximumLoss = 0.45
 
-    public init(data: Data,focalPoint: Point = Point(x:0.5,y:0.5),title: String? = nil,identity: String? = nil) throws {
+    /// Calm area for a title over the picture, from the illustration catalog
+    /// (`placement.safeAreas`, role `title`), with the ink proofed against it.
+    public let titleSafeArea: SheetSafeArea?
+
+    public init(data: Data,focalPoint: Point = Point(x:0.5,y:0.5),title: String? = nil,identity: String? = nil,
+                titleSafeArea: SheetSafeArea? = nil) throws {
         guard let header = Self.header(data), header.width > 0, header.height > 0,
               (0...1).contains(focalPoint.x), (0...1).contains(focalPoint.y)
         else { throw GraphicsError.artworkDoesNotFit }
         self.data = data; mediaType = header.type; pixelWidth = header.width; pixelHeight = header.height
         self.focalPoint = focalPoint; self.title = title; self.identity = identity
+        self.titleSafeArea = titleSafeArea
+    }
+
+    /// Opt-in title over this picture in a band (draft E1 §6.5/§9): hand it to
+    /// `SheetDecoration.Band.titleArea`. Nil without a catalogued safe area.
+    public var titleArea: SheetTitleArea? {
+        titleSafeArea.map { SheetTitleArea(safeArea:$0,pixelWidth:pixelWidth,pixelHeight:pixelHeight,focalPoint:focalPoint) }
     }
 
     public var aspectRatio: Double { Double(pixelWidth)/Double(pixelHeight) }
@@ -41,14 +53,24 @@ public struct SheetArtwork: Equatable, Sendable {
     public func crop(for ratio: Double) throws -> Rect {
         guard ratio.isFinite, ratio > 0, recompositionLoss(for:ratio) <= Self.maximumLoss+1e-9
         else { throw GraphicsError.artworkDoesNotFit }
-        let w = Double(pixelWidth), h = Double(pixelHeight)
-        if abs(ratio-aspectRatio) <= 1e-9*aspectRatio { return Rect(x:0,y:0,width:w,height:h) }
-        if ratio < aspectRatio {
+        return Self.cover(width:Double(pixelWidth),height:Double(pixelHeight),focalPoint:focalPoint,ratio:ratio)
+    }
+
+    static func cover(width w: Double,height h: Double,focalPoint: Point,ratio: Double) -> Rect {
+        let aspect = w/h
+        if abs(ratio-aspect) <= 1e-9*aspect { return Rect(x:0,y:0,width:w,height:h) }
+        if ratio < aspect {
             let cw = h*ratio
             return Rect(x:min(max(focalPoint.x*w-cw/2,0),w-cw),y:0,width:cw,height:h)
         }
         let ch = w/ratio
         return Rect(x:0,y:min(max(focalPoint.y*h-ch/2,0),h-ch),width:w,height:ch)
+    }
+
+    /// Effective resolution of the picture in a zone of `points` width, in pixels per inch (§9.3).
+    public func effectiveResolution(zoneWidth points: Double,ratio: Double) throws -> Double {
+        guard points > 0 else { throw GraphicsError.artworkDoesNotFit }
+        return try crop(for:ratio).width/(points/72)
     }
 
     func image(for ratio: Double) throws -> SceneImage {
@@ -78,5 +100,77 @@ public struct SheetArtwork: Equatable, Sendable {
             i += 2+length
         }
         return nil
+    }
+}
+
+/// A rectangle of a picture in 0…1 coordinates (top left origin) with the ink
+/// proofed against it, e.g. „#282D25“ on a light calm area.
+public struct SheetSafeArea: Equatable, Sendable {
+    public let rect: Rect
+    public let ink: String
+    public init(rect: Rect,ink: String) throws {
+        guard rect.x >= 0, rect.y >= 0, rect.width > 0, rect.height > 0,
+              rect.x+rect.width <= 1+1e-9, rect.y+rect.height <= 1+1e-9,
+              SheetColor(hex:ink) != nil
+        else { throw GraphicsError.invalidText }
+        self.rect = rect; self.ink = ink
+    }
+}
+
+/// Where a title may stand over band artwork, independent of the picture bytes:
+/// the solver maps the safe area through the cover crop of the band's ratio.
+public struct SheetTitleArea: Equatable, Sendable {
+    public let safeArea: SheetSafeArea
+    public let pixelWidth, pixelHeight: Int
+    public let focalPoint: Point
+
+    /// The safe area in 0…1 coordinates of a zone of `ratio`, or nil when the
+    /// crop cuts more than a tenth of it away.
+    func zoneRect(ratio: Double) -> Rect? {
+        let w = Double(pixelWidth), h = Double(pixelHeight)
+        let crop = SheetArtwork.cover(width:w,height:h,focalPoint:focalPoint,ratio:ratio)
+        let a = safeArea.rect
+        let x0 = max(a.x*w,crop.x), x1 = min((a.x+a.width)*w,crop.x+crop.width)
+        let y0 = max(a.y*h,crop.y), y1 = min((a.y+a.height)*h,crop.y+crop.height)
+        guard x1 > x0, y1 > y0, (x1-x0)*(y1-y0) >= 0.9*a.width*w*a.height*h else { return nil }
+        return Rect(x:(x0-crop.x)/crop.width,y:(y0-crop.y)/crop.height,width:(x1-x0)/crop.width,height:(y1-y0)/crop.height)
+    }
+}
+
+/// A finding of the image admission rules (draft E1 §9.3) for supplied artwork.
+public enum SheetArtworkWarning: Equatable, Sendable {
+    /// Print: fewer than 200 pixels per inch in the zone (the picture would be enlarged).
+    case lowPrintResolution(zone: MonthSheetGeometry.ImageZone.Kind,pixelsPerInch: Double)
+    /// Screen: fewer picture pixels than device pixels in the zone.
+    case upscaledOnScreen(zone: MonthSheetGeometry.ImageZone.Kind,pixelsPerPoint: Double,scale: Double)
+    /// The crop discards 15 % to 45 % of the picture: admitted only with a set focal point.
+    case recomposed(zone: MonthSheetGeometry.ImageZone.Kind,loss: Double)
+}
+
+extension MonthSheetLayout {
+    /// Lowest admitted print resolution (§9.3).
+    public static let minimumPrintResolution = 200.0
+
+    /// Check supplied artwork against the zones of this layout (§9.3): print
+    /// resolution, screen upscaling at `screenScale` device pixels per point,
+    /// and crops beyond 15 %. Crops beyond 45 % are already refused.
+    public func qualify(artwork: [MonthSheetGeometry.ImageZone.Kind: SheetArtwork],medium: SheetMedium,
+                        screenScale: Double = 2) throws -> [SheetArtworkWarning] {
+        var warnings: [SheetArtworkWarning] = []
+        for zone in [geometry.band,geometry.side].compactMap({ $0 }) {
+            guard let art = artwork[zone.kind] else { continue }
+            let crop = try art.crop(for:zone.ratio)
+            switch medium {
+            case .print:
+                let ppi = crop.width/(zone.rect.width/72)
+                if ppi < Self.minimumPrintResolution { warnings.append(.lowPrintResolution(zone:zone.kind,pixelsPerInch:ppi)) }
+            case .screen:
+                let ppp = crop.width/zone.rect.width
+                if ppp < screenScale { warnings.append(.upscaledOnScreen(zone:zone.kind,pixelsPerPoint:ppp,scale:screenScale)) }
+            }
+            let loss = art.recompositionLoss(for:zone.ratio)
+            if loss >= 0.15 { warnings.append(.recomposed(zone:zone.kind,loss:loss)) }
+        }
+        return warnings
     }
 }
