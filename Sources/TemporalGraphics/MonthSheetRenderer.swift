@@ -157,12 +157,7 @@ public struct MonthSheetRenderer: Sendable {
         }
         // Holiday names below the grid: "6 Heilige Drei Könige", wrapped at the block width.
         if let legend = g.legend {
-            var entries: [(CivilDate,String)] = []
-            for cell in projection.cells {
-                guard case let .day(date) = cell, case let .day(_,_,number) = date.granule,
-                      let names = marks.holidays[date] else { continue }
-                for name in names { entries.append((date,"\(number) \(name)")) }
-            }
+            let entries = marks.legendEntries(in:month).map { ($0.day,$0.text) }
             var lines: [[(CivilDate,String)]] = [[]]
             var widthUsed = 0.0
             // A space run alone has no outline to measure: the gap is 1.6 × the legend cap height.

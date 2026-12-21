@@ -244,7 +244,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
             if let preset = sheet.holidays { marks.holidays = try holidays(preset, period: month, language: language) }
             let renderer = MonthSheetRenderer(tokens: tokens, measurer: measurer)
             let preset = sheet.monthPreset.reserving(marks: !marks.marks.isEmpty,
-                                                     legendLines: sheet.holidayNames ? marks.legendLines(in: sheetMonth) : 0)
+                                                     legend: sheet.holidayNames ? marks.legendEntries(in: sheetMonth).map(\.text) : [])
             let layout = try renderer.layout(month: sheetMonth, preset: preset, medium: sheet.medium, size: size,
                                              fitting: sheet.fitting)
             let mode: MonthContentMode

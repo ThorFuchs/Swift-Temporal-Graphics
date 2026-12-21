@@ -10,6 +10,8 @@ struct SheetTypeMetrics: Sendable {
     let weekday: [WeekdaySymbolForm: Double]
     let weekColumn: Double
     let title: Double, titleAbbreviated: Double
+    /// Legend entries, advance per pt of cap height.
+    let legend: [Double]
     let titleNameLead: Double, titleAbbreviatedLead: Double
 
     static let reference = 100.0
@@ -46,6 +48,10 @@ struct SheetTypeMetrics: Sendable {
         }
         (title,titleNameLead) = try measureTitle(month.monthName)
         (titleAbbreviated,titleAbbreviatedLead) = try measureTitle(month.monthAbbreviation)
+        legend = try preset.legendEntries.map { entry in
+            guard !entry.isEmpty, entry.count <= 120 else { throw GraphicsError.invalidText }
+            return try width(entry,faces.weekNumber)
+        }
     }
 
     /// Font size that gives `face` the cap height `cap`.
@@ -246,11 +252,7 @@ struct MonthSheetSolver {
         let weekGap = p.showsWeekNumbers ? p.weekNumberGap*u : 0
 
         let horizontal = weekColumn+weekGap+6*gx+sideWidth+sideGap+markerWidth+markerGap
-        let legendCap = max(p.weekdayCap*u,legibility.weekdayFloor)
-        let legendLineHeight = 1.75*legendCap, legendGap = p.legendLines > 0 ? 1.0*u : 0
-        let legendHeight = legendGap+legendLineHeight*Double(p.legendLines)
-        let vertical = bandTop+titleCap+aT+bandBetween+weekdayBand+Double(rows-1)*gy+legendHeight
-        let wcAv = (W-horizontal)/7, hcAv = (H-vertical)/Double(rows)
+        let wcAv = (W-horizontal)/7
 
         var wcNeed = max(kw*u,m.widestDay*u+2*pad)
         let hcNeed = max(kh*u+p.markReserve*u,u+2*pad+p.markReserve*u)
@@ -264,13 +266,31 @@ struct MonthSheetSolver {
                 }
             }
         }
+        // Legend: wrapped at the narrowest block the placement can produce (cells at their need).
+        let legendCap = max(p.weekdayCap*u,legibility.weekdayFloor)
+        let legendLineHeight = 1.75*legendCap
+        var legendLines = 0, fitsLegend = true
+        if !m.legend.isEmpty {
+            let width = 7*wcNeed+6*gx+weekColumn+weekGap, gap = 1.6*legendCap
+            var used = 0.0
+            legendLines = 1
+            for entry in m.legend.map({ $0*legendCap }) {
+                if entry > width { fitsLegend = false }
+                if used > 0, used+gap+entry > width { legendLines += 1; used = 0 }
+                used += (used > 0 ? gap : 0)+entry
+            }
+        }
+        let legendGap = legendLines > 0 ? 1.0*u : 0
+        let legendHeight = legendGap+legendLineHeight*Double(legendLines)
+        let vertical = bandTop+titleCap+aT+bandBetween+weekdayBand+Double(rows-1)*gy+legendHeight
+        let hcAv = (H-vertical)/Double(rows)
         let titleAvailable = 7*wcAv+6*gx+weekColumn+weekGap-titleInsetLeft-titleInsetRight
         var titleWidth = m.title*titleCap, abbreviated = false
         if c.abbreviatesTitle || (titleWidth > titleAvailable && c.reserved.contains(.title)) {
             abbreviated = true; titleWidth = m.titleAbbreviated*titleCap
         }
         let fw = wcAv >= wcNeed-1e-9, fh = hcAv >= hcNeed-1e-9, ft = titleWidth <= titleAvailable+1e-9
-        var result = SheetDemand(fits:fw && fh && ft && fitsBand && W > 0 && H > 0,fitsWidth:fw,fitsHeight:fh,fitsTitle:ft,
+        var result = SheetDemand(fits:fw && fh && ft && fitsBand && fitsLegend && W > 0 && H > 0,fitsWidth:fw,fitsHeight:fh,fitsTitle:ft,
                            cellWidthAvailable:wcAv,cellHeightAvailable:hcAv,cellWidthNeed:wcNeed,cellHeightNeed:hcNeed,
                            titleWidth:titleWidth,titleAvailable:titleAvailable,rows:rows,margin:margin,
                            gapX:gx,gapY:gy,titleGap:aT,padding:pad,titleCap:titleCap,weekdayForm:form,
@@ -282,14 +302,20 @@ struct MonthSheetSolver {
                            sideWidth:sideWidth,sideHeight:sideHeight,sideGap:sideGap,
                            markerWidth:markerWidth,markerGap:markerGap,fitsBand:fitsBand)
         result.legendCap = legendCap; result.legendGap = legendGap
-        result.legendLineHeight = legendLineHeight; result.legendLines = p.legendLines
+        result.legendLineHeight = legendLineHeight; result.legendLines = legendLines
         return result
     }
 
     /// Largest u that satisfies every condition (bisection; demand grows with u).
     func uStar(_ c: SheetCompression,ceiling: Double? = nil) -> Double {
         var lo = 0.2, hi = (ceiling ?? legibility.uMax)*1.0001
-        guard demand(u:lo,c).fits else { return 0 }
+        // Floors (legibility minimum of labels and legend) can keep the
+        // smallest u from fitting: then find the first u that fits on a grid.
+        if !demand(u:lo,c).fits {
+            guard let first = (1...64).lazy.map({ lo+(hi-lo)*Double($0)/64 }).first(where:{ demand(u:$0,c).fits })
+            else { return 0 }
+            lo = first
+        }
         if demand(u:hi,c).fits { return hi }
         for _ in 0..<48 {
             let mid = (lo+hi)/2

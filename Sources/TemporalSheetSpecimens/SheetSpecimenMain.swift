@@ -256,7 +256,7 @@ struct SheetSpecimenMain {
             let last = try bridge.days(in:sheet.projection.month).count
             let marks = SheetMarks(holidays:try holidays(holidayPreset,(2027,month,1),(2027,month,last),
                                                          language:String(locale.prefix(2))),marks:extra)
-            let reserved = preset.reserving(marks:!extra.isEmpty,legendLines:marks.legendLines(in:sheet))
+            let reserved = preset.reserving(marks:!extra.isEmpty,legend:marks.legendEntries(in:sheet).map(\.text))
             let layout = try renderer.layout(month:sheet,preset:reserved,medium:medium,size:Size(width:width,height:height))
             let scene = try renderer.scene(layout,theme:theme,artwork:artwork.map { [.band:$0] } ?? [:],marks:marks)
             try fonts.renderOutlined(scene).write(to:svg.appendingPathComponent(id+".svg"),atomically:true,encoding:.utf8)

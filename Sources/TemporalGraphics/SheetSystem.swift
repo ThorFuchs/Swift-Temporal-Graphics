@@ -156,15 +156,17 @@ public struct SheetPreset: Equatable, Sendable {
     public var decoration = SheetDecoration()
     /// Extra cell height in u below the day number for a row of marks (0 = none).
     public var markReserve = 0.0
-    /// Lines reserved below the grid for the names of holidays (0 = none).
-    public var legendLines = 0
+    /// Entries listed below the grid, such as holiday names ("6 Christi
+    /// Himmelfahrt"). The solver measures them and reserves the lines they
+    /// wrap to at the narrowest block width it can place.
+    public var legendEntries: [String] = []
 
-    /// The same preset with room for marks in every cell and `legendLines`
-    /// lines of holiday names below the grid.
-    public func reserving(marks: Bool,legendLines: Int = 0) -> SheetPreset {
+    /// The same preset with room for marks in every cell and the legend entries
+    /// (`SheetMarks.legendEntries(in:)`) below the grid.
+    public func reserving(marks: Bool,legend: [String] = []) -> SheetPreset {
         var copy = self
         copy.markReserve = marks ? 0.75 : 0
-        copy.legendLines = max(0,legendLines)
+        copy.legendEntries = legend
         return copy
     }
 
@@ -233,13 +235,13 @@ public struct SheetMarks: Sendable {
         ["de": "(Ersatztag)", "en": "(substitute day)", "fr": "(jour de remplacement)", "pl": "(dzień zastępczy)"][language]
             ?? "(substitute day)"
     }
-    /// Legend lines a month needs at two names per line.
-    public func legendLines(in month: SheetMonth) -> Int {
-        let days = Set(month.projection.cells.compactMap { cell -> CivilDate? in
-            if case let .day(d) = cell { return d }; return nil
-        })
-        let names = holidays.filter { days.contains($0.key) }.values.reduce(0) { $0 + $1.count }
-        return (names+1)/2
+    /// The holiday entries of `month` in day order: "6 Christi Himmelfahrt".
+    public func legendEntries(in month: SheetMonth) -> [(day: CivilDate,text: String)] {
+        month.projection.cells.flatMap { cell -> [(day: CivilDate,text: String)] in
+            guard case let .day(date) = cell, case let .day(_,_,number) = date.granule,
+                  let names = holidays[date] else { return [] }
+            return names.map { (date,"\(number) \($0)") }
+        }
     }
 }
 

@@ -158,8 +158,8 @@ final class SheetMarksTests: XCTestCase {
     func testReserveAndLegendShapeTheLayout() throws {
         let month = try may(), marks = holidays
         let plain = try MonthSheetLayout(month:month,preset:.compact,medium:.screen,size:Size(width:420,height:520),measurer:measurer)
-        let preset = SheetPreset.compact.reserving(marks:true,legendLines:marks.legendLines(in:month))
-        XCTAssertEqual(marks.legendLines(in:month),2)
+        let preset = SheetPreset.compact.reserving(marks:true,legend:marks.legendEntries(in:month).map(\.text))
+        XCTAssertEqual(marks.legendEntries(in:month).map(\.text),["1 Tag der Arbeit","6 Christi Himmelfahrt","17 Pfingstmontag"])
         let marked = try MonthSheetLayout(month:month,preset:preset,medium:.screen,size:Size(width:420,height:520),measurer:measurer)
         let g = marked.geometry
         XCTAssertEqual(g.markReserve,0.75*g.u,accuracy:1e-9)
@@ -175,7 +175,7 @@ final class SheetMarksTests: XCTestCase {
     func testHolidaysAndMarksInTheScene() throws {
         let renderer = MonthSheetRenderer(tokens:try DesignTokens.atlas(),measurer:measurer)
         let month = try may(), marks = holidays
-        let preset = SheetPreset.compact.reserving(marks:true,legendLines:marks.legendLines(in:month))
+        let preset = SheetPreset.compact.reserving(marks:true,legend:marks.legendEntries(in:month).map(\.text))
         let layout = try renderer.layout(month:month,preset:preset,medium:.screen,size:Size(width:420,height:540))
         let scene = try renderer.scene(layout,theme:.editorial,marks:marks)
         let theme = try DesignTokens.atlas().theme(.editorial)
