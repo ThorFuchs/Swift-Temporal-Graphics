@@ -163,10 +163,10 @@ public struct MonthSheetRenderer: Sendable {
                       let names = marks.holidays[date] else { continue }
                 for name in names { entries.append((date,"\(number) \(name)")) }
             }
-            let gap = "   "
             var lines: [[(CivilDate,String)]] = [[]]
             var widthUsed = 0.0
-            let gapWidth = try width(gap,size:legend.fontSize,family:faces.weekNumber)
+            // A space run alone has no outline to measure: the gap is 1.6 × the legend cap height.
+            let gapWidth = 1.6*legend.capHeight
             for entry in entries {
                 let w = try width(entry.1,size:legend.fontSize,family:faces.weekNumber)
                 guard w <= legend.width else { throw GraphicsError.textDoesNotFit }
