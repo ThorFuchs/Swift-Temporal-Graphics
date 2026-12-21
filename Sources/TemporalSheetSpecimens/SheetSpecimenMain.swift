@@ -239,11 +239,14 @@ struct SheetSpecimenMain {
                      width:1200,height:700,theme:.midnight,edition:"polar-lights")
         // Step 3: holidays (Observance R2, rule projections admitted) and marks.
         let observances = try CalendarPresetSeries.bundled(edition:.r2)
-        func holidays(_ preset: String,_ first: (Int,Int,Int),_ last: (Int,Int,Int)) throws -> [CivilDate: [String]] {
+        func holidays(_ preset: String,_ first: (Int,Int,Int),_ last: (Int,Int,Int),language: String = "de") throws -> [CivilDate: [String]] {
             func day(_ v: (Int,Int,Int)) throws -> CivilDate { try CivilDate(calendarSystem:.gregorianISO,granule:.day(year:v.0,month:v.1,day:v.2)) }
             let events = try observances.events(presetID:preset,in:CivilDateRange(first:day(first),last:day(last)),
                                                 admission:.includeRuleProjections)
-            return Dictionary(grouping:events,by:{ $0.event.day }).mapValues { $0.map(\.event.label) }
+            let note = SheetMarks.substituteNote(language:language)
+            return Dictionary(grouping:events,by:{ $0.event.day }).mapValues { list in
+                list.map { $0.event.occurrence == .substitute ? "\($0.event.label) \(note)" : $0.event.label }
+            }
         }
         func markedMonth(_ id: String,month: Int,preset: SheetPreset,medium: SheetMedium,width: Double,height: Double,
                          holidayPreset: String,locale: String,marks extra: [CivilDate: [AnnotationMark]],
@@ -251,7 +254,8 @@ struct SheetSpecimenMain {
             let bridge = CalendarBridge(localeIdentifier:locale,displayFirstWeekday:.monday)
             let sheet = try SheetMonth(month:CivilDate(calendarSystem:.gregorianISO,granule:.month(year:2027,month:month)),bridge:bridge)
             let last = try bridge.days(in:sheet.projection.month).count
-            let marks = SheetMarks(holidays:try holidays(holidayPreset,(2027,month,1),(2027,month,last)),marks:extra)
+            let marks = SheetMarks(holidays:try holidays(holidayPreset,(2027,month,1),(2027,month,last),
+                                                         language:String(locale.prefix(2))),marks:extra)
             let reserved = preset.reserving(marks:!extra.isEmpty,legendLines:marks.legendLines(in:sheet))
             let layout = try renderer.layout(month:sheet,preset:reserved,medium:medium,size:Size(width:width,height:height))
             let scene = try renderer.scene(layout,theme:theme,artwork:artwork.map { [.band:$0] } ?? [:],marks:marks)
@@ -265,8 +269,8 @@ struct SheetSpecimenMain {
                         artwork:illustrations.map { try? Self.artwork($0,slug:"botanical-watercolor",month:5) } ?? nil)
         try markedMonth("marks-compact-dec-gb",month:12,preset:.compact,medium:.screen,width:420,height:520,
                         holidayPreset:"gb-england-wales",locale:"en_GB",marks:[:])
-        try markedMonth("marks-compact-apr-fr",month:4,preset:.compact,medium:.screen,width:420,height:560,
-                        holidayPreset:"fr-national",locale:"fr_FR",marks:[try d(4,14):[.accent,.warm,.secondary]],theme:.botanical)
+        try markedMonth("marks-compact-may-fr",month:5,preset:.compact,medium:.screen,width:420,height:560,
+                        holidayPreset:"fr-national",locale:"fr_FR",marks:[try d(5,14):[.accent,.warm,.secondary]],theme:.botanical)
         try emitYear("year-a3-holidays-de-by",preset:YearSheetPreset.print.decorated(D(band:D.Band(ratio:4))),medium:near,
                      width:841.89,height:1190.55,edition:"botanical-watercolor",
                      marks:SheetMarks(holidays:try holidays("de-by-statewide",(2027,1,1),(2027,12,31))))

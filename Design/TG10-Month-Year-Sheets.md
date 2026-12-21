@@ -90,7 +90,7 @@ reserve open (§12); this is our own rule set. `SheetMarks` carries holidays
   year view see them.
 Holiday data comes from Observance R2 (2024–2028, 15 presets); the
 specimens and the `temporal` language admit rule projections. Specimens
-`marks-*` (de May with band, gb December, fr April) and `year-a3-holidays-de-by`.
+`marks-*` (de May with band, gb December with substitute days, fr May) and `year-a3-holidays-de-by`.
 
 **TG10c — decoration zones (implemented, placeholders).** `SheetDecoration`
 on `SheetPreset` (`preset.decorated(_:)`): band top or between (ratio chain

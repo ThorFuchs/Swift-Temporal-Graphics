@@ -227,6 +227,12 @@ public struct SheetMarks: Sendable {
         self.holidays = holidays; self.marks = marks
     }
     public var isEmpty: Bool { holidays.isEmpty && marks.isEmpty }
+    /// "(substitute day)" in the sheet language, appended to the name of a
+    /// holiday observed on a substitute day (such as Christmas on a Monday).
+    public static func substituteNote(language: String) -> String {
+        ["de": "(Ersatztag)", "en": "(substitute day)", "fr": "(jour de remplacement)", "pl": "(dzień zastępczy)"][language]
+            ?? "(substitute day)"
+    }
     /// Legend lines a month needs at two names per line.
     public func legendLines(in month: SheetMonth) -> Int {
         let days = Set(month.projection.cells.compactMap { cell -> CivilDate? in

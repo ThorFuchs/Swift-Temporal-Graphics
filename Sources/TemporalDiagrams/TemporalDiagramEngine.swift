@@ -235,12 +235,13 @@ public final class TemporalDiagramEngine: DiagramEngine {
         }
         let bridge = spec.presentation.bridge
         var size = requested ?? defaultSize(for: spec)
+        let language = String(bridge.localeIdentifier.prefix(2))
         var marks = SheetMarks()
         if case let .annotation(values) = spec.content { marks.marks = values }
         switch spec.period {
         case .month(let month):
             let sheetMonth = try SheetMonth(month: month, bridge: bridge)
-            if let preset = sheet.holidays { marks.holidays = try holidays(preset, period: month) }
+            if let preset = sheet.holidays { marks.holidays = try holidays(preset, period: month, language: language) }
             let renderer = MonthSheetRenderer(tokens: tokens, measurer: measurer)
             let preset = sheet.monthPreset.reserving(marks: !marks.marks.isEmpty,
                                                      legendLines: sheet.holidayNames ? marks.legendLines(in: sheetMonth) : 0)
@@ -252,7 +253,8 @@ public final class TemporalDiagramEngine: DiagramEngine {
         case .year(let year):
             if sheet.layout == .scroll { size = Size(width: size.width, height: 0) }
             if let preset = sheet.holidays {
-                marks.holidays = try holidays(preset, period: CivilDate(calendarSystem: .gregorianISO, granule: .year(year)))
+                marks.holidays = try holidays(preset, period: CivilDate(calendarSystem: .gregorianISO, granule: .year(year)),
+                                              language: language)
             }
             let renderer = YearSheetRenderer(tokens: tokens, measurer: measurer)
             let layout = try renderer.layout(months: try YearSheetRenderer.months(year: year, bridge: bridge),
@@ -272,7 +274,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
 
     /// Holidays of `preset` in a month or year period, by observed day. Rule projections
     /// (German, French and other statutory rules) are admitted; the source travels in the preset.
-    nonisolated static func holidays(_ preset: String, period: CivilDate) throws -> [CivilDate: [String]] {
+    nonisolated static func holidays(_ preset: String, period: CivilDate, language: String) throws -> [CivilDate: [String]] {
         let series = try observances.get()
         let range: CivilDateRange
         switch period.granule {
@@ -286,7 +288,10 @@ public final class TemporalDiagramEngine: DiagramEngine {
         }
         do {
             let events = try series.events(presetID: preset, in: range, admission: .includeRuleProjections)
-            return Dictionary(grouping: events, by: { $0.event.day }).mapValues { $0.map(\.event.label) }
+            let note = SheetMarks.substituteNote(language: language)
+            return Dictionary(grouping: events, by: { $0.event.day }).mapValues { list in
+                list.map { $0.event.occurrence == .substitute ? "\($0.event.label) \(note)" : $0.event.label }
+            }
         } catch CalendarPresetError.outsideCoverage {
             throw TemporalSpecError("the holiday presets cover \(series.years.lowerBound) to \(series.years.upperBound)",
                                     at: "/sheet/holidays")
