@@ -17,6 +17,27 @@ public protocol CapHeightMeasuring: Sendable {
 /// Measured text metrics plus cap heights: what a sheet layout needs.
 public typealias SheetTextMeasurer = TextMeasurer & CapHeightMeasuring
 
+/// Faces of the sheet roles, by Swift-Fonts face ID (`<family>/<weight>`).
+/// The default is the standard sans of the font catalogue, Source Sans 3
+/// (selector `sans.source`): day numbers Medium on screen, Regular in print;
+/// weekday labels and the title SemiBold; week numbers and the title year
+/// Regular (§6.1). Any runtime face of the catalogue can be swapped in.
+public struct SheetTypefaces: Equatable, Sendable {
+    public var day, weekday, weekdayWide, weekNumber, weekHeading, title, titleYear: String
+    public init(day: String,weekday: String,weekdayWide: String,weekNumber: String,weekHeading: String,
+                title: String,titleYear: String) {
+        self.day = day; self.weekday = weekday; self.weekdayWide = weekdayWide; self.weekNumber = weekNumber
+        self.weekHeading = weekHeading; self.title = title; self.titleYear = titleYear
+    }
+    public static func standard(for medium: SheetMedium) -> Self {
+        let screen = medium == .screen
+        return Self(day:screen ? "source-sans-3/medium" : "source-sans-3/regular",weekday:"source-sans-3/semibold",
+                    weekdayWide:"source-sans-3/medium",weekNumber:"source-sans-3/regular",
+                    weekHeading:"source-sans-3/semibold",title:"source-sans-3/semibold",titleYear:"source-sans-3/regular")
+    }
+    public var all: Set<String> { [day,weekday,weekdayWide,weekNumber,weekHeading,title,titleYear] }
+}
+
 /// A value with an ideal, a minimum and (optionally) a maximum, in u.
 public struct SheetToken: Equatable, Sendable {
     public let ideal, minimum, maximum: Double

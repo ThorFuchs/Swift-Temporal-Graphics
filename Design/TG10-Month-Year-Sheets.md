@@ -15,7 +15,7 @@ reference; numbers here cite its sections (§).
 | Year columns (TG06 ≤ 3) | TG06 stays unchanged. TG10b adds year views with the column choice of §10.2 as new profiles. |
 | Week-number column | Admitted as a preset option for TG10 month sheets (Thursday rule, §8.2). |
 | Marker reserve vs. typographic cell demand | TG10a sheets admit structure and highlight only. Annotation needs the marker reserve as an extra term of the cell demand (TG10c). |
-| Fonts | The pinned Noto Sans / Noto Serif Regular faces. No weights or tnum yet: the cell demand uses the measured widest day number 1–31 (§6.3, "without tnum"). Cap height comes from the provider (`CapHeightMeasuring`). |
+| Fonts | The standard sans of the shared font catalogue (Swift-Fonts, selector `sans.source`): **Source Sans 3**, static faces (Thorsten, 21 Dec 2026: no Noto for TG10). Roles per §6.1 via `SheetTypefaces`: day Medium (screen) / Regular (print), weekday and title SemiBold, week number and title year Regular. `PinnedCoreTextFonts.bundled(catalogFaces:)` admits catalogue faces byte-verified by `FontCatalog.verify`. No tnum yet: the cell demand uses the measured widest day number 1–31 (§6.3). Variable families (Inter, Montserrat from `FontPackSans`) need axis support first. Cap height comes from the provider (`CapHeightMeasuring`). |
 
 ## Waves
 

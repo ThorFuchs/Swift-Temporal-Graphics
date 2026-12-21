@@ -3,6 +3,7 @@ import Foundation
 import CoreGraphics
 import CoreText
 import CryptoKit
+import Fonts
 import TemporalGraphics
 
 public enum FontQualificationError: Error, Equatable, Sendable {
@@ -35,13 +36,18 @@ public struct PinnedCoreTextFonts: TextMeasurer {
     }
     private let sans,serif: Face
     private let astronomy: Face?
+    /// Static faces from the shared Swift-Fonts catalogue, keyed by face ID
+    /// (`source-sans-3/semibold`). Byte-verified against the catalogue on load.
+    private var catalog: [String: Face] = [:]
     private struct AstroLock: Decodable {
         let schemaVersion,bytes: Int
         let file,postScriptName,sha256: String
         let scalars: [String]
     }
 
-    public static func bundled(includeAstronomySymbols: Bool = false) throws -> Self {
+    /// `catalogFaces`: face IDs of static runtime faces in the Swift-Fonts
+    /// catalogue to admit next to the pinned Noto faces (TG10 sheets).
+    public static func bundled(includeAstronomySymbols: Bool = false,catalogFaces: Set<String> = []) throws -> Self {
         guard let directory = Bundle.module.url(forResource:"Fonts",withExtension:nil)
         else { throw FontQualificationError.missingResource }
         let lock = try JSONDecoder().decode(Lock.self,from:Data(contentsOf:directory.appendingPathComponent("font-lock.json")))
@@ -71,7 +77,22 @@ public struct PinnedCoreTextFonts: TextMeasurer {
                   let name = font.postScriptName,name as String == item.postScriptName else { throw FontQualificationError.invalidFont }
             astro = Face(name:item.postScriptName,data:data,hash:hash)
         }
-        return try Self(sans:load("sans","NotoSans-Regular"),serif:load("serif","NotoSerif-Regular"),astronomy:astro)
+        var result = try Self(sans:load("sans","NotoSans-Regular"),serif:load("serif","NotoSerif-Regular"),astronomy:astro)
+        if !catalogFaces.isEmpty {
+            let fonts = try FontCatalog.bundled()
+            for id in catalogFaces.sorted() {
+                guard let family = id.split(separator:"/").first,
+                      case let .runtime(runtime,_) = fonts.lookup(.familyID(FontFamilyID(String(family)))),
+                      let face = runtime.face(FontFaceID(id)),face.faceIndex == 0,face.variationAxes.isEmpty
+                else { throw FontQualificationError.unsupportedStack }
+                let data = try fonts.verify(face)
+                guard let source = CGDataProvider(data:data as CFData),let font = CGFont(source),
+                      let name = font.postScriptName,name as String == face.postScriptName
+                else { throw FontQualificationError.invalidFont }
+                result.catalog[id] = Face(name:face.postScriptName,data:data,hash:face.sha256)
+            }
+        }
+        return result
     }
 
     private func shape(_ text: String,style: TextStyle) throws -> Shape {
@@ -82,7 +103,9 @@ public struct PinnedCoreTextFonts: TextMeasurer {
         switch style.fontFamily {
         case "Noto Sans, Arial, sans-serif": face = sans
         case "Noto Serif, Georgia, serif": face = serif
-        default: throw FontQualificationError.unsupportedStack
+        default:
+            guard let admitted = catalog[style.fontFamily] else { throw FontQualificationError.unsupportedStack }
+            face = admitted
         }
         guard style.size.isFinite, style.size > 0, style.size <= 1_000,
               !text.isEmpty,text.utf8.count <= 4_096,
@@ -107,10 +130,16 @@ public struct PinnedCoreTextFonts: TextMeasurer {
             else { throw FontQualificationError.unadmittedGlyphRun }
             // Same-name system fonts cannot silently substitute different outline,
             // cmap or metric tables. F0 is TrueType and these tables are required.
-            for tag in [0x676c7966,0x6c6f6361,0x636d6170,0x686d7478,0x68656164] as [CTFontTableTag] {
-                guard let a = CTFontCopyTable(actual,tag,[]), let b = CTFontCopyTable(font,tag,[]), CFEqual(a,b)
-                else { throw FontQualificationError.unadmittedGlyphRun }
+            // TrueType (glyf/loca) or CFF outlines; cmap, hmtx and head always.
+            var outlines = false
+            for tag in [0x676c7966,0x6c6f6361,0x43464620,0x43464632,0x636d6170,0x686d7478,0x68656164] as [CTFontTableTag] {
+                let a = CTFontCopyTable(actual,tag,[]), b = CTFontCopyTable(font,tag,[])
+                let required = [0x636d6170,0x686d7478,0x68656164].contains(tag)
+                if a == nil, b == nil, !required { continue }
+                guard let a, let b, CFEqual(a,b) else { throw FontQualificationError.unadmittedGlyphRun }
+                if [0x676c7966,0x43464620,0x43464632].contains(tag) { outlines = true }
             }
+            guard outlines else { throw FontQualificationError.unadmittedGlyphRun }
             let count = CTRunGetGlyphCount(run)
             var glyphs = Array(repeating:CGGlyph(0),count:count)
             var positions = Array(repeating:CGPoint.zero,count:count)
@@ -268,7 +297,9 @@ extension PinnedCoreTextFonts: CapHeightMeasuring {
         switch fontFamily {
         case "Noto Sans, Arial, sans-serif": face = sans
         case "Noto Serif, Georgia, serif": face = serif
-        default: throw FontQualificationError.unsupportedStack
+        default:
+            guard let admitted = catalog[fontFamily] else { throw FontQualificationError.unsupportedStack }
+            face = admitted
         }
         guard let source = CGDataProvider(data:face.data as CFData),let graphicsFont = CGFont(source)
         else { throw FontQualificationError.invalidFont }

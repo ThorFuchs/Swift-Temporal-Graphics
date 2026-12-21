@@ -13,15 +13,15 @@ public struct MonthSheetRenderer: Sendable {
     }
 
     public func layout(month: SheetMonth,preset: SheetPreset,medium: SheetMedium,size: Size,
-                       fitting: SheetFitting = .standard,theme name: ThemeName) throws -> MonthSheetLayout {
+                       fitting: SheetFitting = .standard,faces: SheetTypefaces? = nil) throws -> MonthSheetLayout {
         try MonthSheetLayout(month:month,preset:preset,medium:medium,size:size,fitting:fitting,
-                             theme:try tokens.theme(name),measurer:measurer)
+                             faces:faces,measurer:measurer)
     }
 
     public func scene(_ layout: MonthSheetLayout,mode: MonthContentMode = .structure,theme name: ThemeName,
                       emphasizedWeekdays: Set<Weekday> = [.sunday]) throws -> TemporalScene {
         let theme = try tokens.theme(name), f = tokens.foundation
-        let g = layout.geometry, month = layout.month, p = layout.preset
+        let g = layout.geometry, month = layout.month, p = layout.preset, faces = g.faces
         let projection = month.projection
         let days = Set(projection.cells.compactMap { cell -> CivilDate? in
             if case let .day(d) = cell { return d }; return nil
@@ -51,19 +51,20 @@ public struct MonthSheetRenderer: Sendable {
                                                                     fill:theme.paper,stroke:nil,strokeWidth:0,radius:0))]
         // Title: month name in ink, year lighter, left on the content block.
         let name = g.title.abbreviated ? month.monthAbbreviation : month.monthName
-        elements.append(text(name,x:g.title.x,baseline:g.title.baseline,size:g.title.fontSize,family:theme.fontDisplay,
+        elements.append(text(name,x:g.title.x,baseline:g.title.baseline,size:g.title.fontSize,family:faces.title,
                              color:theme.ink,role:.periodTitle,label:"\(month.monthName) \(month.year)"))
         if p.titleShowsYear {
-            elements.append(text(month.year,x:g.title.x+g.title.yearOffset,baseline:g.title.baseline,size:g.title.fontSize,
-                                 family:theme.fontDisplay,color:theme.muted,role:.periodTitle))
+            elements.append(text(month.year,x:g.title.x+g.title.yearOffset,baseline:g.title.baseline,size:g.title.yearFontSize,
+                                 family:faces.titleYear,color:theme.muted,role:.periodTitle))
         }
         // Weekday column heads; every form keeps the full name as accessible name.
         if let wd = g.weekdays, let labels = month.weekdayLabels[wd.form] {
+            let face = wd.form == .wide ? faces.weekdayWide : faces.weekday
             for (i,label) in labels.enumerated() {
                 let cell = g.cell(row:0,column:i)
-                let w = try width(label,size:wd.fontSize,family:theme.fontText)
+                let w = try width(label,size:wd.fontSize,family:face)
                 let x = p.numberPlacement == .center ? cell.x+(cell.width-w)/2 : cell.x+g.padding
-                elements.append(text(label,x:x,baseline:wd.baseline,size:wd.fontSize,family:theme.fontText,
+                elements.append(text(label,x:x,baseline:wd.baseline,size:wd.fontSize,family:face,
                                      color:theme.muted,role:.weekdayLabel,label:month.weekdayNames[i]))
             }
         }
@@ -73,15 +74,15 @@ public struct MonthSheetRenderer: Sendable {
         }
         if let wk = g.weekColumn {
             if let wd = g.weekdays {
-                let w = try width(month.weekNumberHeading,size:wk.fontSize,family:theme.fontText)
-                elements.append(text(month.weekNumberHeading,x:wk.x+wk.width-w,baseline:wd.baseline,size:wk.fontSize,
-                                     family:theme.fontText,color:theme.muted,role:.weekIdentity))
+                let w = try width(month.weekNumberHeading,size:wd.headingFontSize,family:faces.weekHeading)
+                elements.append(text(month.weekNumberHeading,x:wk.x+wk.width-w,baseline:wd.baseline,size:wd.headingFontSize,
+                                     family:faces.weekHeading,color:theme.muted,role:.weekIdentity))
             }
             for row in 0..<month.rows {
                 let value = String(month.weekNumber(row:row))
-                let w = try width(value,size:wk.fontSize,family:theme.fontText)
+                let w = try width(value,size:wk.fontSize,family:faces.weekNumber)
                 elements.append(text(value,x:wk.x+wk.width-w,baseline:dayBaseline(g.cell(row:row,column:0)),
-                                     size:wk.fontSize,family:theme.fontText,color:theme.muted,role:.weekIdentity,
+                                     size:wk.fontSize,family:faces.weekNumber,color:theme.muted,role:.weekIdentity,
                                      anchor:month.weekNumbers[row],label:month.weekAccessibleName(row:row)))
             }
         }
@@ -107,11 +108,11 @@ public struct MonthSheetRenderer: Sendable {
                     fill:nil,stroke:theme.accent,strokeWidth:f.stroke.normal,radius:f.radius.small)))
             }
             let value = String(number)
-            let w = try width(value,size:g.dayFontSize,family:theme.fontText)
+            let w = try width(value,size:g.dayFontSize,family:faces.day)
             guard w+2*g.padding <= box.width+1e-6 else { throw GraphicsError.textDoesNotFit }
             let x = p.numberPlacement == .center ? box.x+(box.width-w)/2 : box.x+g.padding
             let color = emphasizedWeekdays.contains(month.weekdays[index%7]) ? theme.warm : theme.ink
-            elements.append(text(value,x:x,baseline:dayBaseline(box),size:g.dayFontSize,family:theme.fontText,
+            elements.append(text(value,x:x,baseline:dayBaseline(box),size:g.dayFontSize,family:faces.day,
                                  color:color,role:.dayNumber,anchor:date))
         }
         return TemporalScene(size:g.size,title:"\(month.monthName) \(month.year)",elements:elements)

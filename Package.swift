@@ -24,6 +24,8 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.2.0"),
+        // Standard sans (Source Sans 3) for TG10 sheets, from the shared font catalogue.
+        .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.0"),
     ],
     targets: [
         .target(name: "TemporalCore"),
@@ -35,7 +37,7 @@ let package = Package(
         .target(name: "TemporalGraphics", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign",
                                                          .product(name: "DiagramKit", package: "Swift-DiagramKit")]),
         .target(name: "TemporalAstroGraphics", dependencies: ["TemporalCore", "TemporalAstronomy", "TemporalFoundation", "TemporalDesign", "TemporalGraphics"]),
-        .target(name: "TemporalSVG", dependencies: ["TemporalGraphics", "TemporalCore"], resources: [.copy("Fonts")]),
+        .target(name: "TemporalSVG", dependencies: ["TemporalGraphics", "TemporalCore", .product(name: "Fonts", package: "Swift-Fonts")], resources: [.copy("Fonts")]),
         .target(name: "TemporalDiagrams", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG",
                                                          .product(name: "DiagramKit", package: "Swift-DiagramKit")]),
         .executableTarget(name: "TemporalSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),

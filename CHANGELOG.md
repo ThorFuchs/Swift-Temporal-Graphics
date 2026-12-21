@@ -11,6 +11,8 @@ merged (see `.github/workflows/release.yml`).
   week-number column (Thursday rule), row modes, `temporal-sheet-specimens`.
   `CalendarBridge.weekdaySymbols(form:)`, `monthName(_:abbreviated:)`,
   `CapHeightMeasuring` for `PinnedCoreTextFonts` and `CoreTextMeasurer`.
+  Sheets draw with Source Sans 3 from Swift-Fonts (`SheetTypefaces`,
+  `PinnedCoreTextFonts.bundled(catalogFaces:)`); direct dependency on Swift-Fonts 0.3.
   Existing profiles unchanged. See `Design/TG10-Month-Year-Sheets.md`.
 - Doc comments for the remaining public members of `TemporalDiagrams`
   (`TemporalDiagramSpec`, `TemporalSpecError`, `TemporalDiagramEngine.init`).

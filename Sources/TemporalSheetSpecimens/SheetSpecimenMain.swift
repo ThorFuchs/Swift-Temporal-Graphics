@@ -39,7 +39,7 @@ struct SheetSpecimenMain {
            !(try fm.contentsOfDirectory(atPath:directory.path)).isEmpty { throw SpecimenError.nonemptyOutput }
         let svg = directory.appendingPathComponent("SVG",isDirectory:true)
         try fm.createDirectory(at:svg,withIntermediateDirectories:true)
-        let fonts = try PinnedCoreTextFonts.bundled()
+        let fonts = try PinnedCoreTextFonts.bundled(catalogFaces:SheetTypefaces.standard(for:.screen).all.union(SheetTypefaces.standard(for:.print(viewingDistance:1.5)).all))
         let renderer = MonthSheetRenderer(tokens:try DesignTokens.atlas(),measurer:fonts)
         var entries: [Entry] = []
         func emit(_ id: String,year: Int,month: Int,preset: SheetPreset,medium: SheetMedium = .screen,
@@ -58,7 +58,7 @@ struct SheetSpecimenMain {
                       cellWidth:g?.cellWidth,cellHeight:g?.cellHeight)
             }
             do {
-                let layout = try renderer.layout(month:sheet,preset:preset,medium:medium,size:Size(width:width,height:height),theme:theme)
+                let layout = try renderer.layout(month:sheet,preset:preset,medium:medium,size:Size(width:width,height:height))
                 let scene = try renderer.scene(layout,theme:theme)
                 try fonts.renderOutlined(scene).write(to:svg.appendingPathComponent(id+".svg"),atomically:true,encoding:.utf8)
                 if pdf { try fonts.renderPDF(scene).write(to:directory.appendingPathComponent(id+".pdf"),options:.atomic) }

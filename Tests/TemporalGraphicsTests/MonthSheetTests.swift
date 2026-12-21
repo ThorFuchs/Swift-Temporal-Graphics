@@ -25,7 +25,7 @@ final class MonthSheetTests: XCTestCase {
     private func solve(_ month: SheetMonth,_ w: Double,_ h: Double,preset: SheetPreset = .compact,
                        medium: SheetMedium = .screen,fitting: SheetFitting = .compensate(maxStage:4)) throws -> MonthSheetLayout {
         try MonthSheetLayout(month:month,preset:preset,medium:medium,size:Size(width:w,height:h),fitting:fitting,
-                             theme:DesignTokens.atlas().theme(.modernist),measurer:measurer)
+                             measurer:measurer)
     }
     private func weeks(_ m: SheetMonth) -> [Int] { (0..<m.rows).map(m.weekNumber(row:)) }
 
@@ -167,7 +167,7 @@ final class MonthSheetTests: XCTestCase {
         let renderer = MonthSheetRenderer(tokens:try DesignTokens.atlas(),measurer:measurer)
         let m = try month(2021,1)
         let layout = try renderer.layout(month:m,preset:.compact,medium:.screen,size:Size(width:360,height:400),
-                                         fitting:.compensate(maxStage:4),theme:.modernist)
+                                         fitting:.compensate(maxStage:4))
         let day = try CivilDate(calendarSystem:.gregorianISO,granule:.day(year:2021,month:1,day:12))
         let scene = try renderer.scene(layout,mode:.highlight(days:[day],ranges:[]),theme:.modernist)
         let numbers = scene.elements.filter { $0.role == .dayNumber }

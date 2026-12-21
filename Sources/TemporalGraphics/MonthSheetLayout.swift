@@ -1,10 +1,11 @@
 import TemporalFoundation
-import TemporalDesign
 
-/// Advance widths per em (font size 1 pt), measured once with the provider.
+/// Advance widths per unit of cap height, measured once with the provider.
 /// Widths scale linearly with the size, so the solver works on numbers only.
 struct SheetTypeMetrics: Sendable {
-    let textCap, displayCap: Double
+    /// Cap height per em of each face, keyed by face ID.
+    let capPerEm: [String: Double]
+    let faces: SheetTypefaces
     let widestDay: Double
     let weekday: [WeekdaySymbolForm: Double]
     let weekColumn: Double
@@ -13,31 +14,42 @@ struct SheetTypeMetrics: Sendable {
 
     static let reference = 100.0
 
-    init(month: SheetMonth,preset: SheetPreset,theme: DesignTokens.Theme,measurer: any SheetTextMeasurer) throws {
-        let r = Self.reference
-        func width(_ s: String,_ family: String) throws -> Double {
-            let m = try measurer.measure(s,style:TextStyle(fontFamily:family,size:r,color:"#000000"))
-            guard m.width.isFinite, m.width > 0 else { throw GraphicsError.invalidText }
-            return m.width/r
+    init(month: SheetMonth,preset: SheetPreset,faces: SheetTypefaces,measurer: any SheetTextMeasurer) throws {
+        var caps: [String: Double] = [:]
+        for face in faces.all {
+            let c = try measurer.capHeightPerEm(fontFamily:face)
+            guard c.isFinite, c > 0.2, c < 1.5 else { throw GraphicsError.invalidText }
+            caps[face] = c
         }
-        let text = theme.fontText, display = theme.fontDisplay
-        textCap = try measurer.capHeightPerEm(fontFamily:text)
-        displayCap = try measurer.capHeightPerEm(fontFamily:display)
-        guard [textCap,displayCap].allSatisfy({ $0.isFinite && $0 > 0.2 && $0 < 1.5 }) else { throw GraphicsError.invalidText }
-        widestDay = try (1...31).map { try width(String($0),text) }.max()!
+        let r = Self.reference
+        /// Advance of `s` in `face` per pt of cap height.
+        func width(_ s: String,_ face: String) throws -> Double {
+            let m = try measurer.measure(s,style:TextStyle(fontFamily:face,size:r,color:"#000000"))
+            guard m.width.isFinite, m.width > 0 else { throw GraphicsError.invalidText }
+            return m.width/r/caps[face]!
+        }
+        capPerEm = caps
+        self.faces = faces
+        widestDay = try (1...31).map { try width(String($0),faces.day) }.max()!
         var wd: [WeekdaySymbolForm: Double] = [:]
-        for (form,labels) in month.weekdayLabels { wd[form] = try labels.map { try width($0,text) }.max()! }
+        for (form,labels) in month.weekdayLabels {
+            let face = form == .wide ? faces.weekdayWide : faces.weekday
+            wd[form] = try labels.map { try width($0,face) }.max()!
+        }
         weekday = wd
         weekColumn = preset.showsWeekNumbers
-            ? try max(width("53",text),width(month.weekNumberHeading,text)) : 0
+            ? try max(width("53",faces.weekNumber),width(month.weekNumberHeading,faces.weekHeading)) : 0
         func measureTitle(_ name: String) throws -> (Double,Double) {
-            guard preset.titleShowsYear else { return (try width(name,display),0) }
-            let lead = try width(name+" ",display)
-            return (lead+(try width(month.year,display)),lead)
+            guard preset.titleShowsYear else { return (try width(name,faces.title),0) }
+            let lead = try width(name+" ",faces.title)
+            return (lead+(try width(month.year,faces.titleYear)),lead)
         }
         (title,titleNameLead) = try measureTitle(month.monthName)
         (titleAbbreviated,titleAbbreviatedLead) = try measureTitle(month.monthAbbreviation)
     }
+
+    /// Font size that gives `face` the cap height `cap`.
+    func size(_ face: String,cap: Double) -> Double { cap/capPerEm[face]! }
 }
 
 /// Compression state: t1 spacing, t2 cell padding, stage-3 reserved areas.
@@ -50,11 +62,11 @@ struct SheetCompression: Equatable {
 /// Placed geometry of a month sheet. All values in pt, origin top left.
 public struct MonthSheetGeometry: Equatable, Sendable {
     public struct Title: Equatable, Sendable {
-        public let x, baseline, capHeight, fontSize, width, yearOffset: Double
+        public let x, baseline, capHeight, fontSize, yearFontSize, width, yearOffset: Double
         public let abbreviated: Bool
     }
     public struct Labels: Equatable, Sendable {
-        public let top, baseline, capHeight, fontSize: Double
+        public let top, baseline, capHeight, fontSize, headingFontSize: Double
         public let form: WeekdaySymbolForm
     }
     public struct WeekColumn: Equatable, Sendable {
@@ -62,6 +74,7 @@ public struct MonthSheetGeometry: Equatable, Sendable {
     }
     public let size: Size
     public let u: Double
+    public let faces: SheetTypefaces
     public let dayFontSize: Double
     public let padding: Double
     public let margins: (left: Double, top: Double, right: Double, bottom: Double)
@@ -124,32 +137,29 @@ struct MonthSheetSolver {
         let weekdayCap = max(p.weekdayCap*u,legibility.weekdayFloor)
         let weekdayBand = p.showsWeekdays ? weekdayCap+2*p.weekdayPadding*u+p.weekdayGap*u : 0
         let weekCap = max(p.weekNumberCap*u,legibility.weekNumberFloor)
-        let weekColumn = p.showsWeekNumbers ? m.weekColumn*weekCap/m.textCap : 0
+        let weekColumn = p.showsWeekNumbers ? m.weekColumn*weekCap : 0
         let weekGap = p.showsWeekNumbers ? p.weekNumberGap*u : 0
 
         let horizontal = weekColumn+weekGap+6*gx
         let vertical = titleCap+aT+weekdayBand+Double(rows-1)*gy
         let wcAv = (W-horizontal)/7, hcAv = (H-vertical)/Double(rows)
 
-        let dayFont = u/m.textCap
-        var wcNeed = max(kw*u,m.widestDay*dayFont+2*pad)
+        var wcNeed = max(kw*u,m.widestDay*u+2*pad)
         let hcNeed = max(kh*u,u+2*pad)
         var form: WeekdaySymbolForm?
         if p.showsWeekdays, !p.weekdayForms.isEmpty {
             let forms = c.reserved.contains(.weekdays) ? p.weekdayForms : [p.weekdayForms[0]]
-            let font = weekdayCap/m.textCap
             for f in forms {
-                let w = (m.weekday[f] ?? .infinity)*font
+                let w = (m.weekday[f] ?? .infinity)*weekdayCap
                 if w+0.3*u <= max(wcAv,wcNeed) || f == forms.last {
                     form = f; wcNeed = max(wcNeed,w+0.3*u); break
                 }
             }
         }
-        let titleFont = titleCap/m.displayCap
         let titleAvailable = 7*wcAv+6*gx+weekColumn+weekGap
-        var titleWidth = m.title*titleFont, abbreviated = false
+        var titleWidth = m.title*titleCap, abbreviated = false
         if titleWidth > titleAvailable, c.reserved.contains(.title) {
-            abbreviated = true; titleWidth = m.titleAbbreviated*titleFont
+            abbreviated = true; titleWidth = m.titleAbbreviated*titleCap
         }
         let fw = wcAv >= wcNeed-1e-9, fh = hcAv >= hcNeed-1e-9, ft = titleWidth <= titleAvailable+1e-9
         return SheetDemand(fits:fw && fh && ft && W > 0 && H > 0,fitsWidth:fw,fitsHeight:fh,fitsTitle:ft,
@@ -273,24 +283,25 @@ struct MonthSheetSolver {
         let left = d.margin+restX/2, top = d.margin
         let x0 = left
         var y = top
-        let titleFont = d.titleCap/m.displayCap
         let title = MonthSheetGeometry.Title(
-            x:x0,baseline:y+d.titleCap,capHeight:d.titleCap,fontSize:titleFont,width:d.titleWidth,
-            yearOffset:(d.abbreviated ? m.titleAbbreviatedLead : m.titleNameLead)*titleFont,abbreviated:d.abbreviated)
+            x:x0,baseline:y+d.titleCap,capHeight:d.titleCap,fontSize:m.size(m.faces.title,cap:d.titleCap),
+            yearFontSize:m.size(m.faces.titleYear,cap:d.titleCap),width:d.titleWidth,
+            yearOffset:(d.abbreviated ? m.titleAbbreviatedLead : m.titleNameLead)*d.titleCap,abbreviated:d.abbreviated)
         y += d.titleCap+d.titleGap
         var weekdays: MonthSheetGeometry.Labels?
         if p.showsWeekdays, let form = d.weekdayForm {
             weekdays = .init(top:y,baseline:y+p.weekdayPadding*u+d.weekdayCap,capHeight:d.weekdayCap,
-                             fontSize:d.weekdayCap/m.textCap,form:form)
+                             fontSize:m.size(form == .wide ? m.faces.weekdayWide : m.faces.weekday,cap:d.weekdayCap),
+                             headingFontSize:m.size(m.faces.weekHeading,cap:d.weekCap),form:form)
             y += d.weekdayBand
         }
         let week: MonthSheetGeometry.WeekColumn? = p.showsWeekNumbers
-            ? .init(x:x0,width:d.weekColumn,capHeight:d.weekCap,fontSize:d.weekCap/m.textCap) : nil
+            ? .init(x:x0,width:d.weekColumn,capHeight:d.weekCap,fontSize:m.size(m.faces.weekNumber,cap:d.weekCap)) : nil
         let drawn = p.rows == .fixed6 ? 6 : month.rows
         let reference = Double(rows)*hc+Double(rows-1)*gy
         let used = Double(drawn)*hc+Double(drawn-1)*gy
         let geometry = MonthSheetGeometry(
-            size:size,u:u,dayFontSize:u/m.textCap,padding:d.padding,
+            size:size,u:u,faces:m.faces,dayFontSize:m.size(m.faces.day,cap:u),padding:d.padding,
             margins:(left,top,size.width-left-(d.weekColumn+d.weekGap+7*wc+6*gx),size.height-y-reference),
             title:title,weekdays:weekdays,weekColumn:week,
             gridX:x0+d.weekColumn+d.weekGap,gridY:y,cellWidth:wc,cellHeight:hc,gapX:gx,gapY:gy,
@@ -311,9 +322,9 @@ public struct MonthSheetLayout: Sendable {
     public let preset: SheetPreset
 
     public init(month: SheetMonth,preset: SheetPreset,medium: SheetMedium,size: Size,
-                fitting: SheetFitting = .standard,theme: DesignTokens.Theme,measurer: any SheetTextMeasurer) throws {
+                fitting: SheetFitting = .standard,faces: SheetTypefaces? = nil,measurer: any SheetTextMeasurer) throws {
         let legibility = try SheetLegibility.of(medium,role:preset.role)
-        let metrics = try SheetTypeMetrics(month:month,preset:preset,theme:theme,measurer:measurer)
+        let metrics = try SheetTypeMetrics(month:month,preset:preset,faces:faces ?? .standard(for:medium),measurer:measurer)
         let solver = MonthSheetSolver(preset:preset,legibility:legibility,metrics:metrics,month:month,size:size)
         (geometry,report) = try solver.solve(fitting:fitting)
         self.month = month; self.preset = preset

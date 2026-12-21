@@ -17,6 +17,9 @@ jobs:
         with:
           persist-credentials: false
       - run: swift --version
+      - name: HarfBuzz and FreeType for Swift-Typography on Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q libharfbuzz-dev libfreetype-dev pkg-config
       - run: swift test
       - run: swift test -c release
       - run: python3 Qualification/ObservanceR1/verify.py
