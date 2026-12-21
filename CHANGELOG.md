@@ -5,6 +5,8 @@ merged (see `.github/workflows/release.yml`).
 
 ## Unreleased
 
+## 0.2.0 — 2026-12-21
+
 - TG10 in the `temporal` language: profiles `calendar.sheet-month` and
   `calendar.sheet-year` with a `sheet` object (preset, medium, fitting,
   year layout and columns, emphasized weekdays, decoration zones); refusals
