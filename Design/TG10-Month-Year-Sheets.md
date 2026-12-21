@@ -78,9 +78,10 @@ reserve open (§12); this is our own rule set. `SheetMarks` carries holidays
 - Holidays draw the day number in the emphasis colour (like Sunday) with
   "6. Mai: Christi Himmelfahrt" as accessible name. Month sheets list the
   names below the reference grid ("6 Christi Himmelfahrt", 0.62 u, muted,
-  line height 1.75 × cap, gap 1.0 u, wrapped at the block width) in
-  `SheetPreset.legendLines` reserved lines (`SheetMarks.legendLines(in:)`
-  reserves one line per two names). Year tiles colour the numbers only.
+  line height 1.75 × cap, gap 1.0 u, wrapped at the block width). The solver
+  measures the entries (`SheetPreset.legendEntries`, from
+  `SheetMarks.legendEntries(in:)`) and reserves the lines they wrap to at the
+  narrowest block it can place. Year tiles colour the numbers only.
 - Marks need `markReserve` (0.75 u, `preset.reserving(marks: true)`): the
   cell height need grows by the reserve, the number and the mark row are
   centred as one stack, and marks are distinct shapes (dot, diamond, cross,
@@ -131,6 +132,67 @@ catalog's SHA-256, and render nine `art-*` cases; CI pins the checkout.
 Open in TG10c: safe areas from the illustration catalog (title over artwork,
 opt-in only), §9.3 admission rules as report warnings, missing image in year views
 (neutral tone 14 %), marker reserve for annotation mode.
+
+**Month list, vertical alignment, flexible mode (implemented, build plan
+step 4).** E1 sketches the list only as the end of the fallback chain
+(§3.6, §5); the rules here are ours.
+- `MonthListLayout` / `MonthListRenderer`: one line per day, „12 MI“, the
+  number right-aligned in the widest number, the short weekday at 0.62 u
+  (floor as the weekday labels), pitch 1.9 u (min 1.5), 0.7 u extra and a
+  hairline before each week, 1–6 balanced columns, title 1.6 u (min 1.2,
+  then the CLDR abbreviation). Column choice: the fewest columns that reach
+  u_ideal at stage 0 (a list reads down; a strip becomes one column);
+  otherwise the largest u within 1 %, then the lowest stage, then fewer
+  columns. Holidays draw warm, their names stand inline where the column has
+  room (always in the accessible name); marks need `markReserve`.
+- `MonthSheetLayout.resolve(…)` follows the suggestions (generous → compact →
+  `month-list`) and returns `.list(layout, bottleneck:)` with the first
+  report. It is the caller's explicit choice; the plain initializer still
+  refuses (Thorsten's rule: stage 5 is never silent). When even the list does
+  not fit, the first report is thrown.
+- `SheetPreset.verticalAlignment`: `top` (default; the rest below is the free
+  zone), `optical` (40 % above, 60 % below) or `center`. With `natural6` the
+  missing rows stay inside the block, so series still align.
+- Flexible mode (§3.4): `MonthSheetLayout(…, width: SheetExtent, height:
+  SheetExtent)` with `.fixed`, `.range(minimum:ideal:maximum:)` and
+  `.content`. One axis given: it grows within its range until u_ideal holds
+  at stage 0; the other axis is the smallest extent that keeps the stage and
+  u of the open sheet (the ideal cell height). Two ranges: a shortfall grows
+  the binding axis (from the refusal report; title counts as width) up to
+  its maximum, then the other; a surplus shrinks width, then height, towards
+  the minimum while u stays at u_max.
+Specimens `list-bottleneck-164`, `list-strip-may-de`, `flex-width-375-band`,
+`flex-range-grow`, `valign-top-360x560`, `valign-optical-360x560`.
+
+**Title over artwork, image admission, folio entries (implemented, build
+plan step 4).**
+- Title in the picture is opt-in: `SheetDecoration.Band.titleArea` from
+  `SheetArtwork.titleArea`, whose `SheetSafeArea` comes from the
+  illustration catalog (`placement.safeAreas`, role `title`, with the
+  proofed ink). The solver maps the calm area through the cover crop of the
+  band's ratio (dropped when the crop cuts more than a tenth of it), sets
+  name over year (year at 0.55 of the cap, 2.05 caps tall), centred, at most
+  the ideal title size and at least its minimum, with 8 % side room. The
+  title row is then free for the grid. The full name comes first; the
+  abbreviation only once stage 3b admits it. It is taken only when it costs no
+  compensation stage against the row title and keeps u at u_ideal or the
+  row's u; otherwise the title stays in its row. `report.titleInArtwork`
+  says which. Top bands only.
+- Image admission (§9.3) as findings: `MonthSheetLayout.qualify(artwork:
+  medium:screenScale:)` returns `SheetArtworkWarning`s: print below 200 ppi
+  in the zone, screen below `screenScale` picture pixels per point, and
+  crops of 15–45 % (beyond 45 % is refused as before). The specimens print
+  them (`QUALIFY`).
+- Folio entries (E1 §12 leaves k_w/k_h open; our rule): `SheetPreset.
+  reserving(entries:)` for top-left presets (generous, wall print), 1–2 lines
+  a day at 0.62 u (week-number floor), pitch 1.5 cap, 0.45 u below number and
+  marks. The solver measures the widest line into the cell width and the
+  lines into the cell height, so a long entry compensates or refuses and is
+  never clipped. Centred presets, the list and more lines than reserved are
+  refused. In the `temporal` language: `content` on `calendar.sheet-month`
+  with `month-generous` or `wall-print`.
+Specimens `title-wall-a3-dec-botanical` (also PDF), `title-compact-jan-alpine`,
+`title-generous-mar-fuji`, `folio-generous-mar-de`.
 
 **TG10d — flexible formats, print and JSON.** Flexible mode (min/ideal/max
 per axis; width only, height only, §3.4), v-align optical/center, optical

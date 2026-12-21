@@ -156,6 +156,9 @@ public struct SheetPreset: Equatable, Sendable {
     public var decoration = SheetDecoration()
     /// Extra cell height in u below the day number for a row of marks (0 = none).
     public var markReserve = 0.0
+    /// Vertical position of the block when height remains (§3.5): top (default),
+    /// optical (40 : 60 above : below) or centre.
+    public var verticalAlignment = SheetVerticalAlignment.top
     /// Entries listed below the grid, such as holiday names ("6 Christi
     /// Himmelfahrt"). The solver measures them and reserves the lines they
     /// wrap to at the narrowest block width it can place.
@@ -167,6 +170,20 @@ public struct SheetPreset: Equatable, Sendable {
         var copy = self
         copy.markReserve = marks ? 0.75 : 0
         copy.legendEntries = legend
+        return copy
+    }
+
+    /// Folio entries (§12, our rule set): lines below the day number of a
+    /// top-left preset, measured by the solver. `folioLines` is the most lines
+    /// any day carries (0 = none), `folioTexts` every line, for the widest.
+    public var folioLines = 0
+    public var folioTexts: [String] = []
+
+    /// The same preset with room for these folio entries (1–2 lines a day).
+    public func reserving(entries: [CivilDate: [String]]) -> SheetPreset {
+        var copy = self
+        copy.folioLines = entries.values.map(\.count).max() ?? 0
+        copy.folioTexts = entries.values.flatMap { $0 }
         return copy
     }
 
@@ -255,6 +272,17 @@ public enum SheetReservedArea: String, Sendable, CaseIterable {
 }
 
 /// Which condition binds u.
+/// Where the content block sits when the sheet is taller than it needs (§3.5).
+public enum SheetVerticalAlignment: String, Sendable {
+    /// Anchored at the top; the rest below is a named free zone (notes, image).
+    case top
+    /// 40 % of the rest above, 60 % below: the optical centre.
+    case optical
+    case center
+
+    var share: Double { switch self { case .top: 0; case .optical: 0.4; case .center: 0.5 } }
+}
+
 public enum SheetBinding: String, Sendable, Hashable { case width, height, title }
 
 public enum SheetStatus: String, Sendable {
@@ -286,6 +314,8 @@ public struct SheetLayoutReport: Equatable, Sendable {
     public let suggestion: String?
     public let weekdayForm: WeekdaySymbolForm?
     public let titleAbbreviated: Bool
+    /// The title stands in the calm area of the band artwork (opt-in).
+    public var titleInArtwork = false
 }
 
 public enum SheetLayoutError: Error, Equatable, Sendable {
@@ -329,6 +359,10 @@ public struct SheetDecoration: Equatable, Sendable {
         /// Flatter ratios admitted in stage 3c, in order.
         public var ratios: [Double]
         /// Largest share of the inner height; print sheets cap it at 0.42.
+        /// Opt-in: the month title stands in the artwork's calm area (from
+        /// `SheetArtwork.titleArea`) when it fits there at least at the title's
+        /// minimum size; otherwise it keeps its row. Top bands only.
+        public var titleArea: SheetTitleArea?
         public var maxShare: Double
         public var density: SheetImageDensity
         public init(ratio: Double = 3,anchor: Anchor = .top,ratios: [Double] = [3,4,5,7],

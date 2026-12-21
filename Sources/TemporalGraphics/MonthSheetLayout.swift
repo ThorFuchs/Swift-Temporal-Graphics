@@ -12,7 +12,11 @@ struct SheetTypeMetrics: Sendable {
     let title: Double, titleAbbreviated: Double
     /// Legend entries, advance per pt of cap height.
     let legend: [Double]
+    /// Widest folio line, advance per pt of cap height (0 = none).
+    let folio: Double
     let titleNameLead: Double, titleAbbreviatedLead: Double
+    /// Month name and year alone (title over artwork: two lines).
+    let nameOnly: Double, nameAbbreviatedOnly: Double, yearOnly: Double
 
     static let reference = 100.0
 
@@ -48,6 +52,11 @@ struct SheetTypeMetrics: Sendable {
         }
         (title,titleNameLead) = try measureTitle(month.monthName)
         (titleAbbreviated,titleAbbreviatedLead) = try measureTitle(month.monthAbbreviation)
+        guard preset.folioTexts.allSatisfy({ !$0.isEmpty && $0.count <= 80 && !$0.contains("\n") }) else { throw GraphicsError.invalidText }
+        folio = try preset.folioTexts.map { try width($0,faces.weekNumber) }.max() ?? 0
+        nameOnly = try width(month.monthName,faces.title)
+        nameAbbreviatedOnly = try width(month.monthAbbreviation,faces.title)
+        yearOnly = try width(month.year,faces.titleYear)
         legend = try preset.legendEntries.map { entry in
             guard !entry.isEmpty, entry.count <= 120 else { throw GraphicsError.invalidText }
             return try width(entry,faces.weekNumber)
@@ -72,6 +81,14 @@ public struct MonthSheetGeometry: Equatable, Sendable {
     public struct Title: Equatable, Sendable {
         public let x, baseline, capHeight, fontSize, yearFontSize, width, yearOffset: Double
         public let abbreviated: Bool
+        /// Title over the band artwork: name and year on two centred lines.
+        public var overlay: Overlay? = nil
+    }
+    public struct Overlay: Equatable, Sendable {
+        /// The calm area of the artwork in sheet coordinates.
+        public let area: Rect
+        public let nameX, nameBaseline, nameFontSize, yearX, yearBaseline, yearFontSize, capHeight: Double
+        public let ink: String
     }
     public struct Labels: Equatable, Sendable {
         public let top, baseline, capHeight, fontSize, headingFontSize: Double
@@ -130,6 +147,13 @@ public struct MonthSheetGeometry: Equatable, Sendable {
     public let legend: Legend?
     /// Cell height reserved below the day number for marks.
     public let markReserve: Double
+    /// Folio entry lines below the number (and marks), or nil without entries.
+    public struct Folio: Equatable, Sendable {
+        /// First baseline below the cell top; further lines follow at `lineHeight`.
+        public let firstBaseline, capHeight, fontSize, lineHeight: Double
+        public let lines: Int
+    }
+    public var folio: Folio? = nil
 
     public func cell(row: Int,column: Int) -> Rect {
         Rect(x:gridX+Double(column)*(cellWidth+gapX),y:gridY+Double(row)*(cellHeight+gapY),
@@ -144,6 +168,33 @@ public struct MonthSheetGeometry: Equatable, Sendable {
             && a.gapX == b.gapX && a.gapY == b.gapY && a.drawnRows == b.drawnRows
             && a.margins == b.margins && a.band == b.band && a.side == b.side
             && a.marker == b.marker && a.frame == b.frame
+    }
+}
+
+extension MonthSheetGeometry {
+    /// The same placement moved down by `dy` (vertical alignment).
+    func shifted(_ dy: Double) -> MonthSheetGeometry {
+        func r(_ x: Rect) -> Rect { Rect(x:x.x,y:x.y+dy,width:x.width,height:x.height) }
+        func zone(_ z: ImageZone?) -> ImageZone? { z.map { ImageZone(kind:$0.kind,rect:r($0.rect),ratio:$0.ratio,density:$0.density) } }
+        let t = title
+        return MonthSheetGeometry(
+            size:size,u:u,faces:faces,dayFontSize:dayFontSize,padding:padding,
+            margins:(margins.left,margins.top+dy,margins.right,margins.bottom-dy),
+            title:Title(x:t.x,baseline:t.baseline+dy,capHeight:t.capHeight,fontSize:t.fontSize,yearFontSize:t.yearFontSize,
+                        width:t.width,yearOffset:t.yearOffset,abbreviated:t.abbreviated,
+                        overlay:t.overlay.map { o in Overlay(area:r(o.area),nameX:o.nameX,nameBaseline:o.nameBaseline+dy,
+                            nameFontSize:o.nameFontSize,yearX:o.yearX,yearBaseline:o.yearBaseline+dy,yearFontSize:o.yearFontSize,
+                            capHeight:o.capHeight,ink:o.ink) }),
+            weekdays:weekdays.map { Labels(top:$0.top+dy,baseline:$0.baseline+dy,capHeight:$0.capHeight,fontSize:$0.fontSize,
+                                           headingFontSize:$0.headingFontSize,form:$0.form) },
+            weekColumn:weekColumn,gridX:gridX,gridY:gridY+dy,cellWidth:cellWidth,cellHeight:cellHeight,gapX:gapX,gapY:gapY,
+            referenceRows:referenceRows,drawnRows:drawnRows,freeBelowGrid:freeBelowGrid-dy,
+            band:zone(band),side:zone(side),marker:marker.map(r),
+            frame:frame.map { Frame(rect:r($0.rect),style:$0.style,width:$0.width,cornerSize:$0.cornerSize,corners:$0.corners) },
+            titleCentred:titleCentred,
+            legend:legend.map { Legend(x:$0.x,top:$0.top+dy,width:$0.width,capHeight:$0.capHeight,fontSize:$0.fontSize,
+                                       lineHeight:$0.lineHeight,lines:$0.lines) },
+            markReserve:markReserve,folio:folio)
     }
 }
 
@@ -169,6 +220,10 @@ struct SheetDemand {
     var legendCap = 0.0, legendGap = 0.0, legendLineHeight = 0.0
     var legendHeight: Double { legendGap+legendLineHeight*Double(legendLines) }
     var legendLines = 0
+    /// Title over the band artwork: cap height in pt, or nil when it keeps its row.
+    var overlayCap: Double?
+    var overlayAbbreviated = false
+    var folioCap = 0.0
 }
 
 struct MonthSheetSolver {
@@ -179,6 +234,9 @@ struct MonthSheetSolver {
     let size: Size
     /// Largest band share of the inner height on this medium (print: 0.42).
     let bandShareCap: Double
+    /// Title over the band artwork: required, off, or wherever it fits.
+    enum Overlay { case auto, required, off }
+    var overlay = Overlay.auto
 
     var referenceRows: Int { preset.rows == .fill ? month.rows : 6 }
 
@@ -254,8 +312,11 @@ struct MonthSheetSolver {
         let horizontal = weekColumn+weekGap+6*gx+sideWidth+sideGap+markerWidth+markerGap
         let wcAv = (W-horizontal)/7
 
-        var wcNeed = max(kw*u,m.widestDay*u+2*pad)
-        let hcNeed = max(kh*u+p.markReserve*u,u+2*pad+p.markReserve*u)
+        // Folio entries: below number and marks, cap 0.62 u (floor as the week numbers), pitch 1.5 cap.
+        let folioCap = p.folioLines > 0 ? max(0.62*u,legibility.weekNumberFloor) : 0
+        let folioBlock = p.folioLines > 0 ? 0.45*u+Double(p.folioLines)*1.5*folioCap : 0
+        var wcNeed = max(kw*u,m.widestDay*u+2*pad,m.folio*folioCap+2*pad)
+        let hcNeed = max(kh*u+p.markReserve*u,u+2*pad+p.markReserve*u+folioBlock)
         var form: WeekdaySymbolForm?
         if p.showsWeekdays, !p.weekdayForms.isEmpty {
             let forms = c.reserved.contains(.weekdays) ? p.weekdayForms : [p.weekdayForms[0]]
@@ -282,14 +343,30 @@ struct MonthSheetSolver {
         }
         let legendGap = legendLines > 0 ? 1.0*u : 0
         let legendHeight = legendGap+legendLineHeight*Double(legendLines)
-        let vertical = bandTop+titleCap+aT+bandBetween+weekdayBand+Double(rows-1)*gy+legendHeight
+        // Title over the artwork (opt-in): two centred lines in the calm area, at most the
+        // ideal title size, at least the minimum; the title row is then free.
+        var overlayCap: Double?, overlayAbbreviated = false
+        if overlay != .off, let band = deco.band, band.anchor == .top, let area = band.titleArea, let r = bandRatio,
+           let zone = area.zoneRect(ratio:r) {
+            let safeW = zone.width*W, safeH = zone.height*(W/r)
+            // The full name first; the abbreviation only once stage 3b admits it.
+            let year = p.titleShowsYear ? m.yearOnly*0.55 : 0, lines = p.titleShowsYear ? 2.05 : 1.0
+            for (name,abbreviated) in [(m.nameOnly,false),(m.nameAbbreviatedOnly,true)]
+            where !abbreviated || c.reserved.contains(.title) {
+                let cap = min(p.titleCap.ideal*u,0.92*safeW/max(name,year),0.9*safeH/lines)
+                if cap >= p.titleCap.minimum*u-1e-9 { overlayCap = cap; overlayAbbreviated = abbreviated; break }
+            }
+        }
+        let titleRow = overlayCap == nil ? titleCap+aT : 0
+        let vertical = bandTop+titleRow+bandBetween+weekdayBand+Double(rows-1)*gy+legendHeight
         let hcAv = (H-vertical)/Double(rows)
         let titleAvailable = 7*wcAv+6*gx+weekColumn+weekGap-titleInsetLeft-titleInsetRight
         var titleWidth = m.title*titleCap, abbreviated = false
         if c.abbreviatesTitle || (titleWidth > titleAvailable && c.reserved.contains(.title)) {
             abbreviated = true; titleWidth = m.titleAbbreviated*titleCap
         }
-        let fw = wcAv >= wcNeed-1e-9, fh = hcAv >= hcNeed-1e-9, ft = titleWidth <= titleAvailable+1e-9
+        let fw = wcAv >= wcNeed-1e-9, fh = hcAv >= hcNeed-1e-9
+        let ft = overlay == .required ? overlayCap != nil : overlayCap != nil || titleWidth <= titleAvailable+1e-9
         var result = SheetDemand(fits:fw && fh && ft && fitsBand && fitsLegend && W > 0 && H > 0,fitsWidth:fw,fitsHeight:fh,fitsTitle:ft,
                            cellWidthAvailable:wcAv,cellHeightAvailable:hcAv,cellWidthNeed:wcNeed,cellHeightNeed:hcNeed,
                            titleWidth:titleWidth,titleAvailable:titleAvailable,rows:rows,margin:margin,
@@ -303,6 +380,8 @@ struct MonthSheetSolver {
                            markerWidth:markerWidth,markerGap:markerGap,fitsBand:fitsBand)
         result.legendCap = legendCap; result.legendGap = legendGap
         result.legendLineHeight = legendLineHeight; result.legendLines = legendLines
+        result.overlayCap = overlayCap; result.overlayAbbreviated = overlayAbbreviated
+        result.folioCap = folioCap
         return result
     }
 
@@ -336,6 +415,25 @@ struct MonthSheetSolver {
     }
 
     func solve(fitting: SheetFitting) throws -> (MonthSheetGeometry,SheetLayoutReport) {
+        // Title over the artwork (opt-in): taken when it costs no compensation stage
+        // against the title in its row; otherwise the row title stands.
+        guard overlay == .auto, preset.decoration.band?.titleArea != nil, preset.decoration.band?.anchor == .top
+        else { return try solveOnce(fitting:fitting) }
+        var plain = self, over = self
+        plain.overlay = .off; over.overlay = .required
+        let row: (MonthSheetGeometry,SheetLayoutReport)
+        do { row = try plain.solveOnce(fitting:fitting) }
+        catch {
+            if let art = try? over.solveOnce(fitting:fitting) { return art }
+            throw error
+        }
+        guard let art = try? over.solveOnce(fitting:fitting), art.1.stage <= row.1.stage,
+              art.0.u >= min(row.0.u,legibility.uIdeal)-1e-6
+        else { return row }
+        return art
+    }
+
+    func solveOnce(fitting: SheetFitting) throws -> (MonthSheetGeometry,SheetLayoutReport) {
         guard [size.width,size.height].allSatisfy({ $0.isFinite && $0 > 0 && $0 <= 100_000 })
         else { throw SheetLayoutError.invalidRequest }
         let ideal = legibility.uIdeal, maxStage = fitting.maxStage
@@ -455,11 +553,32 @@ struct MonthSheetSolver {
         let centred = deco.frame?.centresTitle == true && d.titleInsetLeft > 0
         let titleX = centred ? x0+d.titleInsetLeft+(blockWidth-d.titleInsetLeft-d.titleInsetRight-d.titleWidth)/2
                              : x0+d.titleInsetLeft
-        let title = MonthSheetGeometry.Title(
+        var title = MonthSheetGeometry.Title(
             x:titleX,baseline:y+d.titleCap,capHeight:d.titleCap,fontSize:m.size(m.faces.title,cap:d.titleCap),
             yearFontSize:m.size(m.faces.titleYear,cap:d.titleCap),width:d.titleWidth,
             yearOffset:(d.abbreviated ? m.titleAbbreviatedLead : m.titleNameLead)*d.titleCap,abbreviated:d.abbreviated)
-        y += d.titleCap+d.titleGap
+        if let planned = d.overlayCap, let zone = band, let area = deco.band?.titleArea, let unit = area.zoneRect(ratio:zone.ratio) {
+            // Name over year, both centred in the calm area; the year at 0.55 of the cap.
+            let rect = Rect(x:zone.rect.x+unit.x*zone.rect.width,y:zone.rect.y+unit.y*zone.rect.height,
+                            width:unit.width*zone.rect.width,height:unit.height*zone.rect.height)
+            let abbreviated = d.overlayAbbreviated
+            let name = abbreviated ? m.nameAbbreviatedOnly : m.nameOnly
+            // The band hugs the block, so it can be a little narrower than planned.
+            let year = p.titleShowsYear ? m.yearOnly*0.55 : 0, lines = p.titleShowsYear ? 2.05 : 1.0
+            let cap = min(planned,0.92*rect.width/max(name,year),0.9*rect.height/lines)
+            let nameWidth = name*cap, yearCap = 0.55*cap
+            let yearWidth = m.yearOnly*yearCap
+            let top = rect.y+(rect.height-lines*cap)/2
+            title = MonthSheetGeometry.Title(
+                x:rect.x+(rect.width-nameWidth)/2,baseline:top+cap,capHeight:cap,fontSize:m.size(m.faces.title,cap:cap),
+                yearFontSize:m.size(m.faces.titleYear,cap:yearCap),width:nameWidth,yearOffset:0,abbreviated:abbreviated,
+                overlay:.init(area:rect,nameX:rect.x+(rect.width-nameWidth)/2,nameBaseline:top+cap,
+                              nameFontSize:m.size(m.faces.title,cap:cap),yearX:rect.x+(rect.width-yearWidth)/2,
+                              yearBaseline:top+2.05*cap,yearFontSize:m.size(m.faces.titleYear,cap:yearCap),capHeight:cap,
+                              ink:area.safeArea.ink))
+        } else {
+            y += d.titleCap+d.titleGap
+        }
         if let b = deco.band, b.anchor == .between, let r = d.bandRatio {
             band = .init(kind:.band,rect:Rect(x:x0,y:y,width:blockWidth,height:blockWidth/r),ratio:r,density:b.density)
             y += blockWidth/r+d.imageGap
@@ -494,11 +613,18 @@ struct MonthSheetSolver {
             referenceRows:rows,drawnRows:drawn,
             freeBelowGrid:size.height-y-used-d.legendHeight-top-d.inset-d.bottomExtra,
             band:band,side:side,marker:marker,frame:frame,titleCentred:centred,legend:legend,
-            markReserve:p.markReserve*u)
-        let report = SheetLayoutReport(status:status,stage:c.stage,reserved:c.reserved,u:u,uStar:uStar,trace:trace,
+            markReserve:p.markReserve*u,
+            folio:p.folioLines > 0 ? .init(firstBaseline:d.padding+u+p.markReserve*u+0.45*u+d.folioCap*1.25,
+                                           capHeight:d.folioCap,fontSize:m.size(m.faces.weekNumber,cap:d.folioCap),
+                                           lineHeight:1.5*d.folioCap,lines:p.folioLines) : nil)
+        var report = SheetLayoutReport(status:status,stage:c.stage,reserved:c.reserved,u:u,uStar:uStar,trace:trace,
                                        binding:nil,deficit:[:],suggestion:nil,weekdayForm:d.weekdayForm,
-                                       titleAbbreviated:d.abbreviated)
-        return (geometry,report)
+                                       titleAbbreviated:title.abbreviated)
+        report.titleInArtwork = title.overlay != nil
+        // Vertical alignment (§3.5): the rest below the bottom margin moves above in the preset's share.
+        let rest = geometry.margins.bottom-d.margin
+        guard p.verticalAlignment != .top, rest > 1e-6 else { return (geometry,report) }
+        return (geometry.shifted(rest*p.verticalAlignment.share),report)
     }
 }
 
@@ -524,5 +650,117 @@ public struct MonthSheetLayout: Sendable {
 
     init(geometry: MonthSheetGeometry,report: SheetLayoutReport,month: SheetMonth,preset: SheetPreset) {
         self.geometry = geometry; self.report = report; self.month = month; self.preset = preset
+    }
+}
+
+/// One axis of a flexible sheet (§3.4).
+public enum SheetExtent: Equatable, Sendable {
+    case fixed(Double)
+    /// The axis may move between minimum and maximum; it starts at the ideal.
+    case range(minimum: Double,ideal: Double,maximum: Double)
+    /// The axis follows from the other one and the ideal cell ratio.
+    case content
+
+    var ideal: Double? {
+        switch self { case let .fixed(v): v; case let .range(_,v,_): v; case .content: nil }
+    }
+    var bounds: ClosedRange<Double>? {
+        switch self {
+        case let .fixed(v): v...v
+        case let .range(lo,_,hi): lo...hi
+        case .content: nil
+        }
+    }
+    public var isValid: Bool {
+        switch self {
+        case let .fixed(v): v.isFinite && v > 0 && v <= 20_000
+        case let .range(lo,i,hi): [lo,i,hi].allSatisfy { $0.isFinite && $0 > 0 && $0 <= 20_000 } && lo <= i && i <= hi
+        case .content: true
+        }
+    }
+}
+
+extension MonthSheetLayout {
+    /// Flexible mode (§3.4). Width only: the height follows from u(W) at the
+    /// ideal cell height. Height only: the width follows likewise. Ranges on
+    /// both axes start at the ideal; a shortfall grows the binding axis up to
+    /// its maximum until u_ideal holds without compensation, then the other
+    /// axis; a surplus (u at u_max) shrinks each axis towards its minimum onto
+    /// the content. The final size is in `geometry.size`.
+    public init(month: SheetMonth,preset: SheetPreset,medium: SheetMedium,width: SheetExtent,height: SheetExtent,
+                fitting: SheetFitting = .standard,faces: SheetTypefaces? = nil,measurer: any SheetTextMeasurer) throws {
+        guard width.isValid, height.isValid, width != .content || height != .content
+        else { throw SheetLayoutError.invalidRequest }
+        let legibility = try SheetLegibility.of(medium,role:preset.role)
+        let metrics = try SheetTypeMetrics(month:month,preset:preset,faces:faces ?? .standard(for:medium),measurer:measurer)
+        let print: Bool
+        if case .print = medium { print = true } else { print = false }
+        func solver(_ w: Double,_ h: Double) -> MonthSheetSolver {
+            MonthSheetSolver(preset:preset,legibility:legibility,metrics:metrics,month:month,size:Size(width:w,height:h),
+                             bandShareCap:print ? 0.42 : 1)
+        }
+        func attempt(_ w: Double,_ h: Double) -> SheetLayoutReport? { try? solver(w,h).solve(fitting:fitting).1 }
+        func good(_ r: SheetLayoutReport?) -> Bool { r.map { $0.stage == 0 && $0.u >= legibility.uIdeal-1e-6 } ?? false }
+        /// Smallest x in lo…hi with pred(x), given pred(hi) (monotone), to 0.01 pt.
+        func minimal(_ lo: Double,_ hi: Double,_ pred: (Double) -> Bool) -> Double {
+            var lo = lo, hi = hi
+            if pred(lo) { return lo }
+            while hi-lo > 0.01 {
+                let mid = (lo+hi)/2
+                if pred(mid) { hi = mid } else { lo = mid }
+            }
+            return (hi*100).rounded(.up)/100
+        }
+        let open = 20_000.0
+        var w = width.ideal ?? open, h = height.ideal ?? open
+        if width == .content || height == .content {
+            // The given axis first: grow a range until u_ideal holds without compensation.
+            let isWidth = height == .content
+            let given = isWidth ? width : height
+            if case let .range(_,ideal,maximum) = given, !good(isWidth ? attempt(ideal,open) : attempt(open,ideal)) {
+                let pred: (Double) -> Bool = { good(isWidth ? attempt($0,open) : attempt(open,$0)) }
+                let x = pred(maximum) ? minimal(ideal,maximum,pred) : maximum
+                if isWidth { w = x } else { h = x }
+            }
+            // The open axis: the smallest extent that keeps the stage and u of the open sheet.
+            guard let reference = attempt(w,h) else {
+                (geometry,report) = try solver(w,h).solve(fitting:fitting)
+                self.month = month; self.preset = preset
+                return
+            }
+            let keeps: (Double) -> Bool = { x in
+                guard let r = isWidth ? attempt(w,x) : attempt(x,h) else { return false }
+                return r.stage <= reference.stage && r.u >= reference.u*(1-1e-4)
+            }
+            if isWidth { h = minimal(1,open,keeps) } else { w = minimal(1,open,keeps) }
+        } else {
+            let first = attempt(w,h)
+            if first?.status == .surplus {
+                // Surplus: each axis shrinks onto the content, never below its minimum.
+                if let b = width.bounds, b.lowerBound < w { w = minimal(b.lowerBound,w) { attempt($0,h)?.status == .surplus } }
+                if let b = height.bounds, b.lowerBound < h { h = minimal(b.lowerBound,h) { attempt(w,$0)?.status == .surplus } }
+            } else if !good(first) {
+                // Shortfall: the binding axis grows first (title counts as width).
+                var binding = SheetBinding.width
+                do { _ = try solver(w,h).solve(fitting:.refuse) }
+                catch let SheetLayoutError.doesNotFit(r) { binding = r.binding ?? .width }
+                let order = binding == .height ? [false,true] : [true,false]
+                for isWidth in order where !good(attempt(w,h)) {
+                    guard let b = (isWidth ? width : height).bounds else { continue }
+                    let current = isWidth ? w : h
+                    guard b.upperBound > current else { continue }
+                    let pred: (Double) -> Bool = { good(isWidth ? attempt($0,h) : attempt(w,$0)) }
+                    let x = pred(b.upperBound) ? minimal(current,b.upperBound,pred) : b.upperBound
+                    if isWidth { w = x } else { h = x }
+                }
+                // An axis that went to its maximum in vain gives back what the other axis made unnecessary.
+                if good(attempt(w,h)) {
+                    if let i = width.ideal, w > i { w = minimal(i,w) { good(attempt($0,h)) } }
+                    if let b = height.bounds, let i = height.ideal, h > i, b.upperBound >= h { h = minimal(i,h) { good(attempt(w,$0)) } }
+                }
+            }
+        }
+        (geometry,report) = try solver(w,h).solve(fitting:fitting)
+        self.month = month; self.preset = preset
     }
 }

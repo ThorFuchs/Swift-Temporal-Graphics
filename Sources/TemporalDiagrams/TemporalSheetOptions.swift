@@ -34,9 +34,15 @@ public struct TemporalSheetOptions: Sendable {
     public let holidays: String?
     /// Month sheets: list the holiday names below the grid.
     public let holidayNames: Bool
+    /// Month: draw the month list (preset `month-list`) instead of a sheet.
+    public let list: Bool
+    /// Month: follow the fallback chain (generous → compact → list) instead of refusing.
+    public let followsFallback: Bool
+    /// Month: flexible extents (§3.4) instead of the document size.
+    public let extent: (width: SheetExtent, height: SheetExtent)?
 
     static let keys: Set<String> = ["preset", "medium", "fitting", "layout", "columns", "emphasizedWeekdays", "decoration",
-                                    "holidays", "holidayNames"]
+                                    "holidays", "holidayNames", "fallback", "verticalAlign", "extent"]
     /// Holiday presets of the bundled Observance R2 edition.
     public static let holidayPresets = ["de-national", "de-by-statewide", "gb-england-wales", "gb-scotland", "gb-northern-ireland",
                                         "fr-national", "us-federal-regular", "at-national", "ch-federal-only", "ch-zh-cantonwide",
@@ -47,13 +53,16 @@ public struct TemporalSheetOptions: Sendable {
 
     /// The defaults: compact month or screen year, screen medium, standard compensation.
     static let standard = Self(monthPreset: .compact, yearPreset: .screen, medium: .screen, fitting: .standard, layout: .sheet,
-                               emphasizedWeekdays: [.sunday], holidays: nil, holidayNames: true)
+                               emphasizedWeekdays: [.sunday], holidays: nil, holidayNames: true,
+                               list: false, followsFallback: false, extent: nil)
 
     init(monthPreset: SheetPreset, yearPreset: YearSheetPreset, medium: SheetMedium, fitting: SheetFitting,
-         layout: YearSheetMode, emphasizedWeekdays: Set<Weekday>, holidays: String?, holidayNames: Bool) {
+         layout: YearSheetMode, emphasizedWeekdays: Set<Weekday>, holidays: String?, holidayNames: Bool,
+         list: Bool, followsFallback: Bool, extent: (width: SheetExtent, height: SheetExtent)?) {
         self.monthPreset = monthPreset; self.yearPreset = yearPreset; self.medium = medium
         self.fitting = fitting; self.layout = layout; self.emphasizedWeekdays = emphasizedWeekdays
         self.holidays = holidays; self.holidayNames = holidayNames
+        self.list = list; self.followsFallback = followsFallback; self.extent = extent
     }
 
     init(_ value: JSONValue, year: Bool) throws(TemporalSpecError) {
@@ -61,7 +70,7 @@ public struct TemporalSheetOptions: Sendable {
         let object = try value.object(at: at)
         try TemporalDiagramSpec.only(Self.keys, in: object, at: at)
         var month = SheetPreset.compact, yearPreset = YearSheetPreset.screen
-        var printPreset = false
+        var printPreset = false, list = false
         if let value = object["preset"] {
             let name = try value.string(at: at + "/preset")
             if year {
@@ -69,9 +78,11 @@ public struct TemporalSheetOptions: Sendable {
                     throw TemporalSpecError("unknown year preset \(name); expected year-screen or year-print", at: at + "/preset")
                 }
                 yearPreset = preset; printPreset = name == "year-print"
+            } else if name == "month-list" {
+                list = true
             } else {
                 guard let preset = Self.monthPresets[name] else {
-                    throw TemporalSpecError("unknown month preset \(name); expected month-compact, month-generous or wall-print",
+                    throw TemporalSpecError("unknown month preset \(name); expected month-compact, month-generous, wall-print or month-list",
                                             at: at + "/preset")
                 }
                 month = preset; printPreset = name == "wall-print"
@@ -158,8 +169,61 @@ public struct TemporalSheetOptions: Sendable {
             guard !year else { throw TemporalSpecError("year views list no holiday names yet", at: at + "/holidayNames") }
             names = flag
         }
+        var follows = false
+        if let value = object["fallback"] {
+            guard !year else { throw TemporalSpecError("only calendar.sheet-month has a fallback", at: at + "/fallback") }
+            switch try value.string(at: at + "/fallback") {
+            case "none": follows = false
+            case "chain": follows = true
+            default: throw TemporalSpecError("fallback must be none or chain", at: at + "/fallback")
+            }
+        }
+        if let value = object["verticalAlign"] {
+            guard !year else { throw TemporalSpecError("only calendar.sheet-month has a vertical alignment", at: at + "/verticalAlign") }
+            guard let alignment = SheetVerticalAlignment(rawValue: try value.string(at: at + "/verticalAlign")) else {
+                throw TemporalSpecError("verticalAlign must be top, optical or center", at: at + "/verticalAlign")
+            }
+            month.verticalAlignment = alignment
+        }
+        var extent: (width: SheetExtent, height: SheetExtent)?
+        if let value = object["extent"] {
+            let p = at + "/extent"
+            guard !year else { throw TemporalSpecError("only calendar.sheet-month has an extent", at: p) }
+            guard !list else { throw TemporalSpecError("the month list takes the document size", at: p) }
+            let axes = try value.object(at: p)
+            try TemporalDiagramSpec.only(["width", "height"], in: axes, at: p)
+            let width = try Self.extent(axes["width"], at: p + "/width")
+            let height = try Self.extent(axes["height"], at: p + "/height")
+            guard width != .content || height != .content else {
+                throw TemporalSpecError("at most one axis follows the content", at: p)
+            }
+            extent = (width, height)
+        }
         self.init(monthPreset: month, yearPreset: yearPreset, medium: medium, fitting: fitting, layout: layout,
-                  emphasizedWeekdays: emphasized, holidays: holidays, holidayNames: names)
+                  emphasizedWeekdays: emphasized, holidays: holidays, holidayNames: names,
+                  list: list, followsFallback: follows, extent: extent)
+    }
+
+    /// An axis: a number (fixed), `[minimum, ideal, maximum]` or `"content"`; missing = content.
+    private static func extent(_ value: JSONValue?, at: String) throws(TemporalSpecError) -> SheetExtent {
+        guard let value else { return .content }
+        if case .string(let name) = value {
+            guard name == "content" else { throw TemporalSpecError("expected a number, [min, ideal, max] or content", at: at) }
+            return .content
+        }
+        let extent: SheetExtent
+        if case .array(let items) = value {
+            guard items.count == 3 else { throw TemporalSpecError("expected [minimum, ideal, maximum]", at: at) }
+            var v: [Double] = []
+            for (i, item) in items.enumerated() { v.append(try item.number(at: at + "/\(i)")) }
+            extent = .range(minimum: v[0], ideal: v[1], maximum: v[2])
+        } else {
+            extent = .fixed(try value.number(at: at))
+        }
+        guard extent.isValid else {
+            throw TemporalSpecError("an extent is 1 to 20000 pt with minimum ≤ ideal ≤ maximum", at: at)
+        }
+        return extent
     }
 
     private static func decoration(_ value: JSONValue, at: String) throws(TemporalSpecError) -> SheetDecoration {

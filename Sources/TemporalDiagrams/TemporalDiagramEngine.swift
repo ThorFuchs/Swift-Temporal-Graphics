@@ -243,13 +243,47 @@ public final class TemporalDiagramEngine: DiagramEngine {
             let sheetMonth = try SheetMonth(month: month, bridge: bridge)
             if let preset = sheet.holidays { marks.holidays = try holidays(preset, period: month, language: language) }
             let renderer = MonthSheetRenderer(tokens: tokens, measurer: measurer)
-            let preset = sheet.monthPreset.reserving(marks: !marks.marks.isEmpty,
+            var preset = sheet.monthPreset.reserving(marks: !marks.marks.isEmpty,
                                                      legend: sheet.holidayNames ? marks.legendEntries(in: sheetMonth).map(\.text) : [])
-            let layout = try renderer.layout(month: sheetMonth, preset: preset, medium: sheet.medium, size: size,
+            var entries: [CivilDate: [String]] = [:]
+            if case let .content(lines) = spec.content {
+                guard preset.numberPlacement == .topLeft, !sheet.list else {
+                    throw TemporalSpecError("folio entries need the preset month-generous or wall-print", at: "/content")
+                }
+                entries = lines
+                preset = preset.reserving(entries: lines)
+            }
+            var listPreset = MonthListPreset.standard
+            listPreset.markReserve = !marks.marks.isEmpty
+            func list(_ layout: MonthListLayout) throws -> TemporalScene {
+                if case .highlight = spec.content {
+                    throw TemporalSpecError("the month list draws no highlight", at: "/highlight")
+                }
+                return try MonthListRenderer(tokens: tokens, measurer: measurer)
+                    .scene(layout, theme: theme, emphasizedWeekdays: sheet.emphasizedWeekdays, marks: marks)
+            }
+            if sheet.list {
+                return try list(MonthListLayout(month: sheetMonth, preset: listPreset, medium: sheet.medium, size: size,
+                                                fitting: sheet.fitting, measurer: measurer))
+            }
+            let layout: MonthSheetLayout
+            if let extent = sheet.extent {
+                layout = try MonthSheetLayout(month: sheetMonth, preset: preset, medium: sheet.medium, width: extent.width,
+                                              height: extent.height, fitting: sheet.fitting, measurer: measurer)
+            } else if sheet.followsFallback {
+                switch try MonthSheetLayout.resolve(month: sheetMonth, preset: preset, medium: sheet.medium, size: size,
+                                                    fitting: sheet.fitting, list: listPreset, measurer: measurer) {
+                case .sheet(let solved): layout = solved
+                case .list(let solved, _): return try list(solved)
+                }
+            } else {
+                layout = try renderer.layout(month: sheetMonth, preset: preset, medium: sheet.medium, size: size,
                                              fitting: sheet.fitting)
+            }
             let mode: MonthContentMode
             if case let .highlight(days, ranges) = spec.content { mode = .highlight(days: days, ranges: ranges) } else { mode = .structure }
-            return try renderer.scene(layout, mode: mode, theme: theme, emphasizedWeekdays: sheet.emphasizedWeekdays, marks: marks)
+            return try renderer.scene(layout, mode: mode, theme: theme, emphasizedWeekdays: sheet.emphasizedWeekdays, marks: marks,
+                                      entries: entries)
         case .year(let year):
             if sheet.layout == .scroll { size = Size(width: size.width, height: 0) }
             if let preset = sheet.holidays {
@@ -309,7 +343,9 @@ public final class TemporalDiagramEngine: DiagramEngine {
         if let binding = report.binding, let deficit = report.deficit[binding] {
             parts.append("the \(binding.rawValue) is short by \(Int(deficit.rounded(.up))) pt")
         }
-        if let suggestion = report.suggestion { parts.append("try the preset \(suggestion) or a larger size") }
+        if let suggestion = report.suggestion {
+            parts.append("try the preset \(suggestion), a larger size or \"fallback\": \"chain\" at /sheet")
+        }
         else { parts.append("try a larger size or fewer image zones") }
         return parts.joined(separator: "; ")
     }

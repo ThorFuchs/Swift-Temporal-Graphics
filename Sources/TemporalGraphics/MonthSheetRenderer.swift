@@ -6,8 +6,8 @@ import TemporalDesign
 /// Decoration zones (band, side image, marker, frame, corners) are drawn as
 /// placeholders anchored to the month (TG10c), or with supplied month
 /// artwork (`SheetArtwork`, cover crop around its focal point).
-/// Modes: structure and highlight. Annotation and content wait for the
-/// marker reserve and the measured folio entries (open in draft E1, §12).
+/// Modes: structure and highlight; marks and holidays through `SheetMarks`,
+/// folio entries through `entries` on a top-left preset with a reserve.
 public struct MonthSheetRenderer: Sendable {
     public let tokens: DesignTokens
     public let measurer: any SheetTextMeasurer
@@ -24,7 +24,8 @@ public struct MonthSheetRenderer: Sendable {
     public func scene(_ layout: MonthSheetLayout,mode: MonthContentMode = .structure,theme name: ThemeName,
                       emphasizedWeekdays: Set<Weekday> = [.sunday],
                       artwork: [MonthSheetGeometry.ImageZone.Kind: SheetArtwork] = [:],
-                      marks: SheetMarks = SheetMarks()) throws -> TemporalScene {
+                      marks: SheetMarks = SheetMarks(),
+                      entries: [CivilDate: [String]] = [:]) throws -> TemporalScene {
         let theme = try tokens.theme(name), f = tokens.foundation
         let g = layout.geometry, month = layout.month, p = layout.preset, faces = g.faces
         let projection = month.projection
@@ -50,6 +51,12 @@ public struct MonthSheetRenderer: Sendable {
         if !marks.marks.isEmpty, g.markReserve <= 0 { throw GraphicsError.unsupportedMode }
         guard marks.holidays.values.allSatisfy({ !$0.isEmpty && $0.allSatisfy { !$0.isEmpty && $0.count <= 80 } })
         else { throw GraphicsError.invalidText }
+        // Folio entries need the reserve of a top-left preset (`reserving(entries:)`).
+        if !entries.isEmpty {
+            guard let folio = g.folio, p.numberPlacement == .topLeft else { throw GraphicsError.unsupportedMode }
+            guard Set(entries.keys).isSubset(of:days) else { throw GraphicsError.invalidAnchor }
+            guard entries.values.allSatisfy({ (1...folio.lines).contains($0.count) }) else { throw GraphicsError.annotationOverflow }
+        }
         func text(_ value: String,x: Double,baseline: Double,size: Double,family: String,color: String,
                   role: ComponentRole,anchor: CivilDate? = nil,label: String? = nil) -> SceneElement {
             SceneElement(role:role,anchor:anchor,primitive:.text(value,x:x,baseline:baseline,
@@ -69,9 +76,17 @@ public struct MonthSheetRenderer: Sendable {
         }
         // Title: month name in ink, year lighter, left on the content block.
         let name = g.title.abbreviated ? month.monthAbbreviation : month.monthName
-        elements.append(text(name,x:g.title.x,baseline:g.title.baseline,size:g.title.fontSize,family:faces.title,
-                             color:theme.ink,role:.periodTitle,label:"\(month.monthName) \(month.year)"))
-        if p.titleShowsYear {
+        if let o = g.title.overlay {
+            // Title over the artwork: the catalogue's proofed ink, name over year.
+            elements.append(text(name,x:o.nameX,baseline:o.nameBaseline,size:o.nameFontSize,family:faces.title,
+                                 color:o.ink,role:.periodTitle,label:"\(month.monthName) \(month.year)"))
+            if p.titleShowsYear { elements.append(text(month.year,x:o.yearX,baseline:o.yearBaseline,size:o.yearFontSize,family:faces.titleYear,
+                                 color:o.ink,role:.periodTitle)) }
+        } else {
+            elements.append(text(name,x:g.title.x,baseline:g.title.baseline,size:g.title.fontSize,family:faces.title,
+                                 color:theme.ink,role:.periodTitle,label:"\(month.monthName) \(month.year)"))
+        }
+        if p.titleShowsYear, g.title.overlay == nil {
             elements.append(text(month.year,x:g.title.x+g.title.yearOffset,baseline:g.title.baseline,size:g.title.yearFontSize,
                                  family:faces.titleYear,color:theme.muted,role:.periodTitle))
         }
@@ -135,23 +150,21 @@ public struct MonthSheetRenderer: Sendable {
             elements.append(text(value,x:x,baseline:dayBaseline(box),size:g.dayFontSize,family:faces.day,
                                  color:color,role:.dayNumber,anchor:date,
                                  label:holiday.map { "\(number). \(month.monthName): " + $0.joined(separator:", ") }))
+            if let lines = entries[date], let folio = g.folio {
+                for (n,line) in lines.enumerated() {
+                    guard try width(line,size:folio.fontSize,family:faces.weekNumber)+2*g.padding <= box.width+1e-6
+                    else { throw GraphicsError.textDoesNotFit }
+                    elements.append(text(line,x:box.x+g.padding,baseline:box.y+folio.firstBaseline+Double(n)*folio.lineHeight,
+                                         size:folio.fontSize,family:faces.weekNumber,color:theme.ink,role:.contentBody,anchor:date))
+                }
+            }
             if let row = marks.marks[date] {
-                // Distinct shapes, not only colours: dot, diamond, cross (as TG05).
                 let r = 0.2*g.u, step = 2*r+0.25*g.u
                 let cy = dayBaseline(box)+0.25*g.u+g.markReserve/2
                 let x0 = p.numberPlacement == .center ? box.x+box.width/2-Double(row.count-1)*step/2 : box.x+g.padding+r
                 guard Double(row.count)*2*r+Double(row.count-1)*0.25*g.u <= box.width else { throw GraphicsError.annotationOverflow }
                 for (i,mark) in row.enumerated() {
-                    let cx = x0+Double(i)*step
-                    func pt(_ dx: Double,_ dy: Double) -> Point { Point(x:cx+dx,y:cy+dy) }
-                    let t = r*0.38
-                    let (role,shape): (ComponentRole,Primitive) = switch mark {
-                    case .accent: (.annotationDot,.circle(x:cx,y:cy,radius:r,fill:theme.accent))
-                    case .warm: (.annotationGlyph,.polygon([pt(0,-r*1.15),pt(r*1.15,0),pt(0,r*1.15),pt(-r*1.15,0)],fill:theme.warm))
-                    case .secondary: (.annotationGlyph,.polygon([pt(-t,-r),pt(t,-r),pt(t,-t),pt(r,-t),pt(r,t),pt(t,t),pt(t,r),
-                                                                 pt(-t,r),pt(-t,t),pt(-r,t),pt(-r,-t),pt(-t,-t)],fill:theme.secondary))
-                    }
-                    elements.append(SceneElement(role:role,anchor:date,primitive:shape,accessibilityLabel:mark.rawValue))
+                    elements.append(SheetMarkGlyph.element(mark,date:date,cx:x0+Double(i)*step,cy:cy,r:r,theme:theme))
                 }
             }
         }

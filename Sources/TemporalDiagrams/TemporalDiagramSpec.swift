@@ -195,17 +195,13 @@ public struct TemporalDiagramSpec: Sendable {
         if profile == .sheetYear, let mode = modes.first {
             throw TemporalSpecError("calendar.sheet-year carries no \(mode) yet", at: "/" + mode)
         }
-        if profile == .sheetMonth, modes.first == "content" {
-            throw TemporalSpecError("calendar.sheet-month carries highlight or annotations; folio entries come later",
-                                    at: "/content")
-        }
         if let value = object["highlight"] {
             content = try Self.highlight(value)
         } else if let value = object["annotations"] {
             content = try Self.annotations(value)
         } else if let value = object["content"] {
-            guard [.monthFolio, .dayFolio, .weekGrid].contains(profile) else {
-                throw TemporalSpecError("only calendar.month-folio, calendar.day-folio and calendar.week-grid carry content",
+            guard [.monthFolio, .dayFolio, .weekGrid, .sheetMonth].contains(profile) else {
+                throw TemporalSpecError("only calendar.month-folio, calendar.day-folio, calendar.week-grid and calendar.sheet-month carry content",
                                         at: "/content")
             }
             content = try Self.content(value, profile: profile)
