@@ -242,7 +242,7 @@ struct MonthSheetSolver {
 
     /// Stage-3 sub-steps that apply to this preset, in order.
     var stage3Areas: [SheetReservedArea] {
-        SheetReservedArea.allCases.filter { $0 != .decoration || preset.decoration.isCompressible }
+        SheetReservedArea.allCases.filter { $0 != .dayNumber && ($0 != .decoration || preset.decoration.isCompressible) }
     }
 
     func demand(u: Double,_ c: SheetCompression) -> SheetDemand {
@@ -699,8 +699,28 @@ extension MonthSheetLayout {
             MonthSheetSolver(preset:preset,legibility:legibility,metrics:metrics,month:month,size:Size(width:w,height:h),
                              bandShareCap:print ? 0.42 : 1)
         }
-        func attempt(_ w: Double,_ h: Double) -> SheetLayoutReport? { try? solver(w,h).solve(fitting:fitting).1 }
-        func good(_ r: SheetLayoutReport?) -> Bool { r.map { $0.stage == 0 && $0.u >= legibility.uIdeal-1e-6 } ?? false }
+        let (w,h) = SheetFlexibleExtent.size(width:width,height:height,uIdeal:legibility.uIdeal,
+            attempt:{ try? solver($0,$1).solve(fitting:fitting).1 },
+            binding:{ w,h in
+                do { _ = try solver(w,h).solve(fitting:.refuse) }
+                catch let SheetLayoutError.doesNotFit(r) { return r.binding ?? .width }
+                catch {}
+                return .width
+            })
+        (geometry,report) = try solver(w,h).solve(fitting:fitting)
+        self.month = month; self.preset = preset
+    }
+}
+
+/// Flexible extents (§3.4), shared by month, day and week sheets: the size a
+/// sheet takes for the given axes, from trial solves. `attempt` solves at a
+/// size with the request's fitting (nil on a refusal); `binding` names the
+/// axis that binds u at a size under `.refuse`.
+enum SheetFlexibleExtent {
+    static func size(width: SheetExtent,height: SheetExtent,uIdeal: Double,
+                     attempt: @escaping (Double,Double) -> SheetLayoutReport?,
+                     binding: (Double,Double) -> SheetBinding) -> (Double,Double) {
+        func good(_ r: SheetLayoutReport?) -> Bool { r.map { $0.stage == 0 && $0.u >= uIdeal-1e-6 } ?? false }
         /// Smallest x in lo…hi with pred(x), given pred(hi) (monotone), to 0.01 pt.
         func minimal(_ lo: Double,_ hi: Double,_ pred: (Double) -> Bool) -> Double {
             var lo = lo, hi = hi
@@ -723,11 +743,7 @@ extension MonthSheetLayout {
                 if isWidth { w = x } else { h = x }
             }
             // The open axis: the smallest extent that keeps the stage and u of the open sheet.
-            guard let reference = attempt(w,h) else {
-                (geometry,report) = try solver(w,h).solve(fitting:fitting)
-                self.month = month; self.preset = preset
-                return
-            }
+            guard let reference = attempt(w,h) else { return (w,h) }
             let keeps: (Double) -> Bool = { x in
                 guard let r = isWidth ? attempt(w,x) : attempt(x,h) else { return false }
                 return r.stage <= reference.stage && r.u >= reference.u*(1-1e-4)
@@ -741,9 +757,7 @@ extension MonthSheetLayout {
                 if let b = height.bounds, b.lowerBound < h { h = minimal(b.lowerBound,h) { attempt(w,$0)?.status == .surplus } }
             } else if !good(first) {
                 // Shortfall: the binding axis grows first (title counts as width).
-                var binding = SheetBinding.width
-                do { _ = try solver(w,h).solve(fitting:.refuse) }
-                catch let SheetLayoutError.doesNotFit(r) { binding = r.binding ?? .width }
+                let binding = binding(w,h)
                 let order = binding == .height ? [false,true] : [true,false]
                 for isWidth in order where !good(attempt(w,h)) {
                     guard let b = (isWidth ? width : height).bounds else { continue }
@@ -760,7 +774,6 @@ extension MonthSheetLayout {
                 }
             }
         }
-        (geometry,report) = try solver(w,h).solve(fitting:fitting)
-        self.month = month; self.preset = preset
+        return (w,h)
     }
 }

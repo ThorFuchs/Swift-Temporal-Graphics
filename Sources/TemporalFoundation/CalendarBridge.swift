@@ -212,11 +212,18 @@ extension CalendarBridge {
     /// The two inclusive civil days are formatted, not interpreted as an
     /// elapsed duration. DateIntervalFormatter supplies locale-specific grammar.
     public func dayRangeTitle(first: CivilDate,last: CivilDate) throws -> String {
+        try dayRangeTitle(first:first,last:last,template:"yMMMd")
+    }
+
+    /// The same range in a chosen CLDR skeleton: `yMMMMd` (full month name),
+    /// `yMMMd` (abbreviated) or `yMd` (numeric), for the title stages of a week sheet.
+    public func dayRangeTitle(first: CivilDate,last: CivilDate,template: String) throws -> String {
         guard !(try last.precedes(first)) else { throw TemporalValueError.reversedRange }
+        guard ["yMMMMd","yMMMd","yMd"].contains(template) else { throw CalendarBridgeError.unsupportedDate }
         let c = structural
         let f = DateIntervalFormatter()
         f.locale = Locale(identifier:localeIdentifier); f.calendar = c; f.timeZone = c.timeZone
-        f.dateTemplate = "yMMMd"
+        f.dateTemplate = template
         return f.string(from:try dayCarrier(first,in:c),to:try dayCarrier(last,in:c))
     }
 

@@ -215,7 +215,7 @@ struct YearSheetSolver {
     }
 
     var stage3Areas: [SheetReservedArea] {
-        SheetReservedArea.allCases.filter { $0 != .decoration || preset.tile.decoration.isCompressible }
+        SheetReservedArea.allCases.filter { $0 != .dayNumber && ($0 != .decoration || preset.tile.decoration.isCompressible) }
     }
 
     /// Admitted compression steps in order, with the trace label of each.

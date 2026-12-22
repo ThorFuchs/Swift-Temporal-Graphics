@@ -269,6 +269,8 @@ public enum SheetReservedArea: String, Sendable, CaseIterable {
     case title
     /// 3c: flatter band ratio, narrower side image. Only with decoration.
     case decoration
+    /// 3d (day and week sheets, TG11): the large day number of a card, 5 u → 3.2 u.
+    case dayNumber
 }
 
 /// Which condition binds u.

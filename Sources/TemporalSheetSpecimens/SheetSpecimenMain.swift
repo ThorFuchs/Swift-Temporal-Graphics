@@ -356,9 +356,107 @@ struct SheetSpecimenMain {
                 try write(name,try renderer.scene(layout,theme:.modernist),"gridY=\(layout.geometry.gridY)")
             }
         }
+        // Step 5 (TG11, draft E2): day card, day folio, week strip and week grid on the same u.
+        do {
+            let dayWeek = DayWeekSheetRenderer(tokens:try DesignTokens.atlas(),measurer:fonts)
+            let de = CalendarBridge(localeIdentifier:"de_DE",displayFirstWeekday:.monday)
+            func civil(_ y: Int,_ m: Int,_ d: Int) throws -> CivilDate {
+                try CivilDate(calendarSystem:.gregorianISO,granule:.day(year:y,month:m,day:d))
+            }
+            func art(_ slug: String,_ month: Int) -> SheetArtwork? {
+                illustrations.map { try? Self.artwork($0,slug:slug,month:month) } ?? nil
+            }
+            func emit5(_ id: String,_ sheet: SheetDayWeek,_ preset: DayWeekSheetPreset,medium: SheetMedium = .screen,
+                       width: SheetExtent,height: SheetExtent,content: DayWeekSheetContent = DayWeekSheetContent(),
+                       theme: ThemeName = .editorial,artwork: SheetArtwork? = nil,pdf: Bool = false,chain: Bool = false) throws {
+                let layout: DayWeekSheetLayout
+                var note = ""
+                if chain, case let .fixed(w) = width, case let .fixed(h) = height {
+                    let resolved = try DayWeekSheetLayout.resolve(sheet:sheet,preset:preset,medium:medium,size:Size(width:w,height:h),
+                                                                  content:content,measurer:fonts)
+                    layout = resolved.layout
+                    note = " after=\(resolved.bottleneck?.suggestion ?? "-")"
+                } else {
+                    layout = try DayWeekSheetLayout(sheet:sheet,preset:preset,medium:medium,width:width,height:height,
+                                                    content:content,measurer:fonts)
+                }
+                let scene = try dayWeek.scene(layout,theme:theme,artwork:artwork)
+                try fonts.renderOutlined(scene).write(to:svg.appendingPathComponent(id+".svg"),atomically:true,encoding:.utf8)
+                if pdf { try fonts.renderPDF(scene).write(to:directory.appendingPathComponent(id+".pdf"),options:.atomic) }
+                let r = layout.report
+                print("STEP5 \(id) \(Int(scene.size.width))x\(Int(scene.size.height)) \(layout.geometry.arrangement.rawValue) u=\(layout.geometry.u) stage=\(r.stage) reserved=\(r.reserved.map(\.rawValue).joined(separator:","))\(note)")
+            }
+            func band(_ ratio: Double) -> SheetDecoration { SheetDecoration(band:.init(ratio:ratio,ratios:[ratio])) }
+            let christmasEve = try SheetDayWeek(day:try civil(2026,12,24),bridge:de)
+            let eve = DayWeekSheetContent(holidays:[try civil(2026,12,24):["Heiligabend"]])
+            try emit5("day-card-360",christmasEve,.dayCard,width:.fixed(360),height:.fixed(360),content:eve)
+            try emit5("day-card-band-dec-botanical",christmasEve,DayWeekSheetPreset.dayCard.decorated(band(3)),
+                      width:.fixed(360),height:.fixed(500),content:eve,artwork:art("botanical-watercolor",12))
+            try emit5("day-card-widget-170",try SheetDayWeek(day:try civil(2027,1,7),bridge:de),.dayCard,
+                      width:.fixed(170),height:.fixed(170),theme:.modernist)
+            try emit5("day-card-side-1to1",try SheetDayWeek(day:try civil(2027,3,20),bridge:de),
+                      DayWeekSheetPreset.dayCard.decorated(SheetDecoration(side:.init(ratio:1))),
+                      width:.fixed(560),height:.fixed(300),theme:.botanical)
+            try emit5("day-card-midnight-fr",try SheetDayWeek(day:try civil(2027,7,14),
+                                                               bridge:CalendarBridge(localeIdentifier:"fr_FR",displayFirstWeekday:.monday)),
+                      .dayCard,width:.fixed(360),height:.fixed(360),
+                      content:DayWeekSheetContent(holidays:[try civil(2027,7,14):["Fête nationale"]]),theme:.midnight)
+            let monday = try civil(2026,12,21)
+            let agenda = DayWeekSheetContent(entries:[monday:[SheetEntry("Team-Runde",time:"9:00"),SheetEntry("Mittag mit Anna",time:"12:30"),
+                                                             SheetEntry("Zahnarzt",time:"16:15"),SheetEntry("Paket abholen")]])
+            let mondaySheet = try SheetDayWeek(day:monday,bridge:de)
+            try emit5("day-folio-720x360",mondaySheet,.dayFolio,width:.fixed(720),height:.fixed(360),content:agenda)
+            var stacked = DayWeekSheetPreset.dayFolio
+            stacked.arrangement = .stacked
+            try emit5("day-folio-375-stacked",mondaySheet,stacked,width:.fixed(375),height:.content,content:agenda)
+            try emit5("day-folio-a5-print",mondaySheet,.dayFolio,medium:.print(viewingDistance:0.5),
+                      width:.fixed(595.28),height:.fixed(419.53),content:agenda,pdf:true)
+            let christmas = try SheetDayWeek(weekContaining:try civil(2026,12,23),bridge:de)
+            let holidays = DayWeekSheetContent(holidays:[try civil(2026,12,24):["Heiligabend"],try civil(2026,12,25):["1. Weihnachtstag"],
+                                                         try civil(2026,12,26):["2. Weihnachtstag"]],
+                                               marks:[try civil(2026,12,22):[.accent],try civil(2026,12,27):[.warm,.secondary]])
+            var strip = DayWeekSheetPreset.weekStrip
+            strip.markReserve = true
+            try emit5("week-strip-720",christmas,strip,width:.fixed(720),height:.content,content:holidays)
+            try emit5("week-strip-band-dec",christmas,strip.decorated(band(5)),width:.fixed(720),height:.content,
+                      content:holidays,artwork:art("botanical-watercolor",12))
+            var vertical = DayWeekSheetPreset.weekStrip
+            vertical.arrangement = .vertical
+            try emit5("week-strip-375-vertical",christmas,vertical,width:.fixed(375),height:.content,
+                      content:DayWeekSheetContent(holidays:holidays.holidays,
+                                                  entries:[try civil(2026,12,21):[SheetEntry("Büro bis 13 Uhr")],
+                                                           try civil(2026,12,24):[SheetEntry("Bescherung",time:"18:00")]]))
+            try emit5("week-strip-sunday-us",try SheetDayWeek(weekContaining:try civil(2027,7,4),
+                                                               bridge:CalendarBridge(localeIdentifier:"en_US",displayFirstWeekday:.sunday)),
+                      .weekStrip,width:.fixed(720),height:.content,
+                      content:DayWeekSheetContent(holidays:[try civil(2027,7,4):["Independence Day"]],emphasizedWeekdays:[.sunday,.saturday]),
+                      theme:.modernist)
+            let w51 = try SheetDayWeek(weekContaining:try civil(2026,12,16),bridge:de)
+            let plans = DayWeekSheetContent(entries:[try civil(2026,12,14):[SheetEntry("Zahnarzt",time:"9:30")],
+                                                     try civil(2026,12,16):[SheetEntry("Abgabe Bericht")],
+                                                     try civil(2026,12,17):[SheetEntry("Elternabend",time:"19:00"),SheetEntry("Geschenke kaufen")],
+                                                     try civil(2026,12,19):[SheetEntry("Weihnachtsmarkt",time:"16:00")]])
+            try emit5("week-grid-1200-screen",w51,.weekGrid,width:.fixed(1200),height:.fixed(560),content:plans)
+            try emit5("week-grid-band-screen",w51,DayWeekSheetPreset.weekGrid.decorated(band(5)),width:.fixed(1200),height:.fixed(760),
+                      content:plans,artwork:art("botanical-watercolor",12))
+            try emit5("week-grid-a5-print",w51,.weekGrid,medium:.print(viewingDistance:0.5),width:.fixed(595.28),height:.fixed(419.53),
+                      content:plans,pdf:true)
+            try emit5("week-grid-a4-print-band-jan",try SheetDayWeek(weekContaining:try civil(2027,1,13),bridge:de),
+                      DayWeekSheetPreset.weekGrid.decorated(band(5)),medium:.print(viewingDistance:0.5),
+                      width:.fixed(841.89),height:.fixed(595.28),
+                      content:DayWeekSheetContent(entries:[try civil(2027,1,11):[SheetEntry("Jahresplanung",time:"10:00")],
+                                                           try civil(2027,1,15):[SheetEntry("Skiwochenende packen")]]),
+                      artwork:art("alpine-reverie",1),pdf:true)
+            // The turn of the year: 28 December to 3 January belongs to December by its Thursday.
+            try emit5("week-grid-turn-of-year",try SheetDayWeek(weekContaining:try civil(2026,12,30),bridge:de),
+                      DayWeekSheetPreset.weekGrid.decorated(band(5)),width:.fixed(1200),height:.fixed(760),
+                      content:DayWeekSheetContent(holidays:[try civil(2027,1,1):["Neujahr"]]),theme:.midnight,
+                      artwork:art("polar-lights",12))
+            try emit5("week-grid-chain-200",w51,.weekGrid,width:.fixed(200),height:.fixed(640),content:plans,chain:true)
+        }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted,.sortedKeys,.withoutEscapingSlashes]
-        try encoder.encode(Manifest(revision:"TG10-step4",entries:entries,years:yearEntries)).write(to:directory.appendingPathComponent("manifest.json"),options:.atomic)
+        try encoder.encode(Manifest(revision:"TG10-step5",entries:entries,years:yearEntries)).write(to:directory.appendingPathComponent("manifest.json"),options:.atomic)
         print("SHEET_SPECIMENS=\(entries.count) YEAR_SPECIMENS=\(yearEntries.count)")
     }
     #endif

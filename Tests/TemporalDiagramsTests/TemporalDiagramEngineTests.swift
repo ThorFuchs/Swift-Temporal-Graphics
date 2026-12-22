@@ -209,7 +209,7 @@ final class TemporalDiagramEngineTests: XCTestCase {
             .deletingLastPathComponent().appendingPathComponent("Examples/Temporal")
         let names = try FileManager.default.contentsOfDirectory(atPath: directory.path)
             .filter { $0.hasSuffix(".temporal.json") }.sorted()
-        XCTAssertEqual(names.count, 8)
+        XCTAssertEqual(names.count, 10)
         for name in names {
             let source = try String(contentsOf: directory.appendingPathComponent(name), encoding: .utf8)
             let spec = try TemporalDiagramSpec(json: source)
@@ -315,13 +315,41 @@ final class TemporalDiagramEngineTests: XCTestCase {
         XCTAssertEqual(roles(folio, .contentBody), 3)
     }
 
+    func testDayAndWeekSheets() throws {
+        let card = try scene(#"""
+        {"profile": "calendar.sheet-day", "period": "2026-12-24", "locale": "de_DE", "sheet": {"holidays": "de-national"}}
+        """#)
+        XCTAssertEqual(roles(card, .dayNumber), 1)
+        let folio = try scene(#"""
+        {"profile": "calendar.sheet-day", "period": "2026-12-21", "locale": "de_DE", "sheet": {"preset": "day-folio"},
+         "content": {"2026-12-21": ["9:00 Team-Runde", "Paket abholen"]}}
+        """#)
+        XCTAssertEqual(roles(folio, .contentBody), 3)
+        let grid = try scene(#"""
+        {"profile": "calendar.sheet-week", "period": "2026-W51", "locale": "de_DE", "sheet": {"medium": {"print": 0.5}},
+         "content": {"2026-12-17": ["19:00 Elternabend"]}}
+        """#)
+        XCTAssertEqual(roles(grid, .dayNumber), 7)
+        XCTAssertEqual(roles(grid, .weekIdentity), 1)
+        let strip = try scene(#"""
+        {"profile": "calendar.sheet-week", "period": {"weekContaining": "2026-12-23"}, "locale": "de_DE",
+         "sheet": {"preset": "week-strip", "arrangement": "horizontal", "holidays": "de-national"}}
+        """#)
+        XCTAssertEqual(roles(strip, .dayNumber), 7)
+        // A narrow grid follows the chain into the vertical strip on request.
+        let chained = try scene(#"""
+        {"profile": "calendar.sheet-week", "period": "2026-W51", "size": {"width": 200, "height": 600}, "sheet": {"fallback": "chain"}}
+        """#)
+        XCTAssertEqual(roles(chained, .dayNumber), 7)
+    }
+
     func testSheetRejectionsNamePointers() {
         func message(_ source: String) -> String? {
             guard case .parse(let diagnostic)? = diagnostic(source) else { return nil }
             return diagnostic.message
         }
         XCTAssertEqual(message(#"{"profile": "calendar.month-grid", "period": "2026-12", "sheet": {}}"#),
-                       "only calendar.sheet-month and calendar.sheet-year have sheet options at /sheet")
+                       "only sheet profiles have sheet options at /sheet")
         XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"colour": 1}}"#),
                        "unknown key at /sheet/colour")
         XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"decoration": {"band": {"ratio": "2:1"}}}}"#),
@@ -341,7 +369,17 @@ final class TemporalDiagramEngineTests: XCTestCase {
         XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"extent": {"width": [400, 300, 500]}}}"#),
                        "an extent is 1 to 20000 pt with minimum ≤ ideal ≤ maximum at /sheet/extent/width")
         XCTAssertEqual(message(#"{"profile": "calendar.sheet-year", "period": "2027", "sheet": {"fallback": "chain"}}"#),
-                       "only calendar.sheet-month has a fallback at /sheet/fallback")
+                       "only calendar.sheet-month and calendar.sheet-week have a fallback at /sheet/fallback")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-day", "period": "2026-12-24", "content": {"2026-12-24": ["x"]}}"#),
+                       "day entries need the preset day-folio at /content")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-week", "period": "2026-W51", "sheet": {"arrangement": "beside"}}"#),
+                       "arrangement of week-grid must be auto, 7x1, 4+3 at /sheet/arrangement")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-day", "period": "2026-12-24", "sheet": {"preset": "week-grid"}}"#),
+                       "unknown preset week-grid; expected day-card or day-folio at /sheet/preset")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-week", "period": "2026-W51", "sheet": {"preset": "week-strip", "decoration": {"side": {}}}}"#),
+                       "only the day card takes a side image at /sheet/decoration/side")
+        XCTAssertEqual(message(#"{"profile": "calendar.sheet-week", "period": "2026-W51", "size": {"width": 200, "height": 600}}"#)?
+                        .hasSuffix("try the preset week-strip, a larger size or \"fallback\": \"chain\" at /sheet"), true)
         XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"verticalAlign": "middle"}}"#),
                        "verticalAlign must be top, optical or center at /sheet/verticalAlign")
         XCTAssertEqual(message(#"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"holidays": "de"}}"#)?

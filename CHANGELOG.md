@@ -20,6 +20,13 @@ merged (see `.github/workflows/release.yml`).
   area and proofed ink), image admission findings (`qualify`: print below
   200 ppi, screen upscaling, crops of 15–45 %), folio entries on top-left
   presets (`reserving(entries:)`, `content` on `calendar.sheet-month`).
+- TG11 day and week sheets (draft E2): `SheetDayWeek` (days, week title in
+  three forms, ISO week by the Thursday rule, artwork month),
+  `DayWeekSheetLayout`/`DayWeekSheetRenderer` with day card, day folio,
+  week strip and week grid (7 × 1, 4 + 3 with notes field), measured entries
+  (`SheetEntry`), stage 3d (large day number), fallback grid → strip, flexible
+  extents. In the `temporal` language: `calendar.sheet-day`,
+  `calendar.sheet-week`, `sheet.arrangement`. `CalendarBridge.dayRangeTitle(first:last:template:)`.
 
 ## 0.2.0 — 2026-12-21
 
