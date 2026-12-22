@@ -129,10 +129,26 @@ public final class TemporalDiagramEngine: DiagramEngine {
             case ("month-generous", _): Size(width: 720, height: 480)
             default: Size(width: 420, height: spec.sheet?.monthPreset.decoration.isEmpty == false ? 560 : 440)
             }
+        case .sheetDay, .sheetWeek: dayWeekSize(spec)
         case .sheetYear:
             if spec.sheet?.layout == .scroll { Size(width: 375, height: 0) }
             else if case .print = spec.sheet?.medium { Size(width: 841.89, height: 1190.55) }
             else { Size(width: 900, height: 1200) }
+        }
+    }
+
+    /// Default sizes of the TG11 sheets: a 360 pt card, a 2:1 folio, a wide strip, a
+    /// desktop week grid or an A5 landscape planner in print.
+    nonisolated static func dayWeekSize(_ spec: TemporalDiagramSpec) -> Size {
+        let preset = spec.sheet?.dayWeekPreset ?? .dayCard
+        let band = preset.decoration.band.map { 1 + 1 / $0.ratio } ?? 1
+        var print = false
+        if case .print = spec.sheet?.medium { print = true }
+        switch preset.view {
+        case .dayCard: return Size(width: 360, height: (360 * band).rounded())
+        case .dayFolio: return preset.arrangement == .stacked ? Size(width: 375, height: 600) : Size(width: 720, height: 360)
+        case .weekStrip: return preset.arrangement == .vertical ? Size(width: 375, height: 720) : Size(width: 720, height: (220 * band).rounded())
+        case .weekGrid: return print ? Size(width: 595.28, height: 419.53) : Size(width: 1200, height: (560 * band).rounded())
         }
     }
 
@@ -295,6 +311,41 @@ public final class TemporalDiagramEngine: DiagramEngine {
                                              preset: sheet.yearPreset, medium: sheet.medium, size: size,
                                              mode: sheet.layout, fitting: sheet.fitting)
             return try renderer.scene(layout, theme: theme, emphasizedWeekdays: sheet.emphasizedWeekdays, marks: marks)
+        case .dayWeek(let context):
+            let days: SheetDayWeek = switch context {
+            case .day(let day): try SheetDayWeek(day: day, bridge: bridge)
+            case .isoWeek(let week): try SheetDayWeek(isoWeek: week, bridge: bridge)
+            case .displayWeek(let day): try SheetDayWeek(weekContaining: day, bridge: bridge)
+            }
+            var content = DayWeekSheetContent(marks: marks.marks, emphasizedWeekdays: sheet.emphasizedWeekdays)
+            if let preset = sheet.holidays {
+                var all: [CivilDate: [String]] = [:]
+                for month in Set(days.days.map { d -> CivilDate in
+                    guard case let .day(y, m, _) = d.date.granule else { return d.date }
+                    return try! CivilDate(calendarSystem: .gregorianISO, granule: .month(year: y, month: m))
+                }) {
+                    all.merge(try holidays(preset, period: month, language: language)) { a, _ in a }
+                }
+                let shown = Set(days.days.map(\.date))
+                content.holidays = all.filter { shown.contains($0.key) }
+            }
+            if case let .content(lines) = spec.content {
+                content.entries = lines.mapValues { $0.map(SheetEntry.parsing) }
+            }
+            var preset = sheet.dayWeekPreset
+            preset.markReserve = !marks.marks.isEmpty
+            let layout: DayWeekSheetLayout
+            if let extent = sheet.extent {
+                layout = try DayWeekSheetLayout(sheet: days, preset: preset, medium: sheet.medium, width: extent.width,
+                                                height: extent.height, content: content, fitting: sheet.fitting, measurer: measurer)
+            } else if sheet.followsFallback {
+                layout = try DayWeekSheetLayout.resolve(sheet: days, preset: preset, medium: sheet.medium, size: size,
+                                                        content: content, fitting: sheet.fitting, measurer: measurer).layout
+            } else {
+                layout = try DayWeekSheetLayout(sheet: days, preset: preset, medium: sheet.medium, size: size, content: content,
+                                                fitting: sheet.fitting, measurer: measurer)
+            }
+            return try DayWeekSheetRenderer(tokens: tokens, measurer: measurer).scene(layout, theme: theme)
         default:
             throw TemporalSpecError("the period does not fit \(spec.profile.rawValue)", at: "/period")
         }

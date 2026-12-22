@@ -1,0 +1,17 @@
+{
+  "profile": "calendar.sheet-week",
+  "period": "2026-W51",
+  "locale": "de_DE",
+  "theme": "editorial",
+  "size": { "width": 595.28, "height": 419.53 },
+  "sheet": {
+    "preset": "week-grid",
+    "medium": { "print": 0.5 },
+    "holidays": "de-national"
+  },
+  "content": {
+    "2026-12-14": ["9:30 Zahnarzt"],
+    "2026-12-17": ["19:00 Elternabend", "Geschenke kaufen"],
+    "2026-12-19": ["16:00 Weihnachtsmarkt"]
+  }
+}

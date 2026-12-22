@@ -8,7 +8,12 @@ import TemporalDesign
 /// its accessible name, so real month artwork can take the slot later.
 /// Placeholder motifs are deterministic per month, ratio and density.
 struct SheetDecorationPainter {
-    let geometry: MonthSheetGeometry
+    /// The month sheet whose frame, band, side and marker are drawn by `background()`.
+    /// Day and week sheets (TG11) only use `image(_:)` and leave it nil.
+    let geometry: MonthSheetGeometry?
+    let unit: Double
+    /// Size of the visible placeholder label.
+    let labelSize: Double
     let month: SheetMonth
     let paper: SheetColor
     let muted: String
@@ -16,6 +21,17 @@ struct SheetDecorationPainter {
     let measurer: any TextMeasurer
     /// Supplied month artwork per zone; a zone without artwork shows its placeholder.
     var artwork: [MonthSheetGeometry.ImageZone.Kind: SheetArtwork] = [:]
+
+    init(geometry: MonthSheetGeometry,month: SheetMonth,paper: SheetColor,muted: String,labelFace: String,
+         measurer: any TextMeasurer,artwork: [MonthSheetGeometry.ImageZone.Kind: SheetArtwork] = [:]) {
+        self.init(geometry:geometry,unit:geometry.u,labelSize:max(6,geometry.weekColumn?.fontSize ?? geometry.dayFontSize*0.56),
+                  month:month,paper:paper,muted:muted,labelFace:labelFace,measurer:measurer,artwork:artwork)
+    }
+    init(geometry: MonthSheetGeometry?,unit: Double,labelSize: Double,month: SheetMonth,paper: SheetColor,muted: String,
+         labelFace: String,measurer: any TextMeasurer,artwork: [MonthSheetGeometry.ImageZone.Kind: SheetArtwork] = [:]) {
+        self.geometry = geometry; self.unit = unit; self.labelSize = labelSize; self.month = month; self.paper = paper
+        self.muted = muted; self.labelFace = labelFace; self.measurer = measurer; self.artwork = artwork
+    }
 
     /// Placeholder hue per month, January to December.
     static let palette: [SheetColor] = [
@@ -31,6 +47,7 @@ struct SheetDecorationPainter {
     func background() throws -> [SceneElement] {
         var out: [SceneElement] = []
         let anchor = month.projection.month
+        guard let geometry else { return [] }
         if let fr = geometry.frame {
             switch fr.style {
             case .line:
@@ -95,12 +112,12 @@ struct SheetDecorationPainter {
         out.append(SceneElement(role:.imagePlaceholder,anchor:anchor,primitive:.rect(
             Rect(x:r.x+0.375,y:r.y+0.375,width:r.width-0.75,height:r.height-0.75),fill:nil,stroke:muted,strokeWidth:0.75,radius:0)))
         // Visible label on a paper chip, bottom left, when the zone has room for it.
-        let size = max(6,geometry.weekColumn?.fontSize ?? geometry.dayFontSize*0.56)
+        let size = labelSize
         let text = "\(month.placeholderWord) \(ratio)"
         let w = try measurer.measure(text,style:TextStyle(fontFamily:labelFace,size:size,color:muted)).width
         let pad = size*0.45, chipH = size*1.5
-        if w+2*pad+2*geometry.u*0.5 <= r.width, chipH+geometry.u <= r.height {
-            let x = r.x+geometry.u*0.5, y = r.y+r.height-geometry.u*0.5-chipH
+        if w+2*pad+2*unit*0.5 <= r.width, chipH+unit <= r.height {
+            let x = r.x+unit*0.5, y = r.y+r.height-unit*0.5-chipH
             out.append(SceneElement(role:.imagePlaceholder,anchor:anchor,primitive:.rect(
                 Rect(x:x,y:y,width:w+2*pad,height:chipH),fill:paper.hex,stroke:nil,strokeWidth:0,radius:chipH*0.2)))
             out.append(SceneElement(role:.imagePlaceholder,anchor:anchor,primitive:.text(

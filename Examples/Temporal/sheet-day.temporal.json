@@ -1,0 +1,12 @@
+{
+  "profile": "calendar.sheet-day",
+  "period": "2026-12-24",
+  "locale": "de_DE",
+  "theme": "editorial",
+  "size": { "width": 360, "height": 480 },
+  "sheet": {
+    "preset": "day-card",
+    "holidays": "de-national",
+    "decoration": { "band": { "ratio": "3:1" } }
+  }
+}

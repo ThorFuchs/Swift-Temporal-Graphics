@@ -41,9 +41,22 @@ public struct TemporalDiagramSpec: Sendable {
         case sheetMonth = "calendar.sheet-month"
         /// TG10 year view: twelve month tiles on one u, column choice by the sheet's shape.
         case sheetYear = "calendar.sheet-year"
+        /// TG11 day sheet: day card or day folio on the same u (draft E2).
+        case sheetDay = "calendar.sheet-day"
+        /// TG11 week sheet: week grid (7 × 1 or 4 + 3) or week strip.
+        case sheetWeek = "calendar.sheet-week"
 
-        /// Whether the profile is a TG10 sheet with a `sheet` object.
-        public var isSheet: Bool { self == .sheetMonth || self == .sheetYear }
+        /// Whether the profile is a TG10/TG11 sheet with a `sheet` object.
+        public var isSheet: Bool { [.sheetMonth, .sheetYear, .sheetDay, .sheetWeek].contains(self) }
+        var sheetKind: TemporalSheetOptions.Kind? {
+            switch self {
+            case .sheetMonth: .month
+            case .sheetYear: .year
+            case .sheetDay: .day
+            case .sheetWeek: .week
+            default: nil
+            }
+        }
     }
 
     /// The period, already checked against the profile.
@@ -178,11 +191,11 @@ public struct TemporalDiagramSpec: Sendable {
 
         if let value = object["sheet"] {
             guard profile.isSheet else {
-                throw TemporalSpecError("only calendar.sheet-month and calendar.sheet-year have sheet options", at: "/sheet")
+                throw TemporalSpecError("only sheet profiles have sheet options", at: "/sheet")
             }
-            sheet = try TemporalSheetOptions(value, year: profile == .sheetYear)
+            sheet = try TemporalSheetOptions(value, kind: profile.sheetKind!)
         } else {
-            sheet = profile.isSheet ? .standard : nil
+            sheet = profile.sheetKind.map { TemporalSheetOptions.standard($0) }
         }
         if profile.isSheet, object["mutedWeekdays"] != nil {
             throw TemporalSpecError("sheets emphasise weekdays with sheet.emphasizedWeekdays", at: "/mutedWeekdays")
@@ -195,14 +208,23 @@ public struct TemporalDiagramSpec: Sendable {
         if profile == .sheetYear, let mode = modes.first {
             throw TemporalSpecError("calendar.sheet-year carries no \(mode) yet", at: "/" + mode)
         }
+        if [.sheetDay, .sheetWeek].contains(profile), modes.first == "highlight" {
+            throw TemporalSpecError("day and week sheets carry no highlight", at: "/highlight")
+        }
         if let value = object["highlight"] {
             content = try Self.highlight(value)
         } else if let value = object["annotations"] {
             content = try Self.annotations(value)
         } else if let value = object["content"] {
-            guard [.monthFolio, .dayFolio, .weekGrid, .sheetMonth].contains(profile) else {
-                throw TemporalSpecError("only calendar.month-folio, calendar.day-folio, calendar.week-grid and calendar.sheet-month carry content",
+            guard [.monthFolio, .dayFolio, .weekGrid, .sheetMonth, .sheetDay, .sheetWeek].contains(profile) else {
+                throw TemporalSpecError("only calendar.month-folio, calendar.day-folio, calendar.week-grid and the month, day and week sheets carry content",
                                         at: "/content")
+            }
+            if profile == .sheetDay, sheet?.dayWeekPreset.view != .dayFolio {
+                throw TemporalSpecError("day entries need the preset day-folio", at: "/content")
+            }
+            if profile == .sheetWeek, sheet?.dayWeekPreset.arrangement == .horizontal {
+                throw TemporalSpecError("a horizontal week strip has no room for entries", at: "/content")
             }
             content = try Self.content(value, profile: profile)
         } else {
@@ -257,9 +279,9 @@ public struct TemporalDiagramSpec: Sendable {
                 }
                 return .facet(.year(try civil(at: at) { try CivilDate(calendarSystem: .gregorianISO, granule: .year(year)) }))
             }
-        case .dayCard, .dayFolio:
+        case .dayCard, .dayFolio, .sheetDay:
             return .dayWeek(.day(try day(value.string(at: at), at: at)))
-        case .weekStrip, .weekGrid:
+        case .weekStrip, .weekGrid, .sheetWeek:
             if case .object(let object) = value {
                 try only(["weekContaining"], in: object, at: at)
                 let containing = try object.required("weekContaining", at: at).string(at: at + "/weekContaining")
@@ -362,7 +384,7 @@ public struct TemporalDiagramSpec: Sendable {
 
     private static func content(_ value: JSONValue, profile: Profile) throws(TemporalSpecError) -> Content {
         let at = "/content"
-        let limit = profile == .dayFolio ? 3 : 2
+        let limit = switch profile { case .dayFolio: 3; case .sheetDay: 12; case .sheetWeek: 6; default: 2 }
         var result: [CivilDate: [String]] = [:]
         for (key, item) in try value.object(at: at).sorted(by: { $0.key < $1.key }) {
             let pointer = at + "/" + escape(key)

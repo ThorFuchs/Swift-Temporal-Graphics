@@ -38,11 +38,17 @@ public struct TemporalSheetOptions: Sendable {
     public let list: Bool
     /// Month: follow the fallback chain (generous → compact → list) instead of refusing.
     public let followsFallback: Bool
-    /// Month: flexible extents (§3.4) instead of the document size.
+    /// Month, day and week: flexible extents (§3.4) instead of the document size.
     public let extent: (width: SheetExtent, height: SheetExtent)?
+    /// Day and week sheets (TG11): `day-card` or `day-folio`, `week-grid` or `week-strip`,
+    /// with the arrangement, decoration and alignment of the document.
+    public let dayWeekPreset: DayWeekSheetPreset
+
+    /// Which sheet profile the options belong to.
+    enum Kind { case month, year, day, week }
 
     static let keys: Set<String> = ["preset", "medium", "fitting", "layout", "columns", "emphasizedWeekdays", "decoration",
-                                    "holidays", "holidayNames", "fallback", "verticalAlign", "extent"]
+                                    "holidays", "holidayNames", "fallback", "verticalAlign", "extent", "arrangement"]
     /// Holiday presets of the bundled Observance R2 edition.
     public static let holidayPresets = ["de-national", "de-by-statewide", "gb-england-wales", "gb-scotland", "gb-northern-ireland",
                                         "fr-national", "us-federal-regular", "at-national", "ch-federal-only", "ch-zh-cantonwide",
@@ -54,26 +60,43 @@ public struct TemporalSheetOptions: Sendable {
     /// The defaults: compact month or screen year, screen medium, standard compensation.
     static let standard = Self(monthPreset: .compact, yearPreset: .screen, medium: .screen, fitting: .standard, layout: .sheet,
                                emphasizedWeekdays: [.sunday], holidays: nil, holidayNames: true,
-                               list: false, followsFallback: false, extent: nil)
+                               list: false, followsFallback: false, extent: nil, dayWeekPreset: .dayCard)
+    static func standard(_ kind: Kind) -> Self {
+        let options = standard
+        guard kind == .day || kind == .week else { return options }
+        return Self(monthPreset: options.monthPreset, yearPreset: options.yearPreset, medium: .screen, fitting: .standard,
+                    layout: .sheet, emphasizedWeekdays: [.sunday], holidays: nil, holidayNames: true, list: false,
+                    followsFallback: false, extent: nil, dayWeekPreset: kind == .day ? .dayCard : .weekGrid)
+    }
 
     init(monthPreset: SheetPreset, yearPreset: YearSheetPreset, medium: SheetMedium, fitting: SheetFitting,
          layout: YearSheetMode, emphasizedWeekdays: Set<Weekday>, holidays: String?, holidayNames: Bool,
-         list: Bool, followsFallback: Bool, extent: (width: SheetExtent, height: SheetExtent)?) {
+         list: Bool, followsFallback: Bool, extent: (width: SheetExtent, height: SheetExtent)?,
+         dayWeekPreset: DayWeekSheetPreset) {
         self.monthPreset = monthPreset; self.yearPreset = yearPreset; self.medium = medium
         self.fitting = fitting; self.layout = layout; self.emphasizedWeekdays = emphasizedWeekdays
         self.holidays = holidays; self.holidayNames = holidayNames
         self.list = list; self.followsFallback = followsFallback; self.extent = extent
+        self.dayWeekPreset = dayWeekPreset
     }
 
-    init(_ value: JSONValue, year: Bool) throws(TemporalSpecError) {
+    init(_ value: JSONValue, kind: Kind) throws(TemporalSpecError) {
         let at = "/sheet"
+        let year = kind == .year, dayWeek = kind == .day || kind == .week
         let object = try value.object(at: at)
         try TemporalDiagramSpec.only(Self.keys, in: object, at: at)
         var month = SheetPreset.compact, yearPreset = YearSheetPreset.screen
+        var dayWeekPreset: DayWeekSheetPreset = kind == .week ? .weekGrid : .dayCard
         var printPreset = false, list = false
         if let value = object["preset"] {
             let name = try value.string(at: at + "/preset")
-            if year {
+            if dayWeek {
+                let admitted = kind == .day ? ["day-card", "day-folio"] : ["week-grid", "week-strip"]
+                guard admitted.contains(name), let preset = DayWeekSheetPreset.named(name) else {
+                    throw TemporalSpecError("unknown preset \(name); expected " + admitted.joined(separator: " or "), at: at + "/preset")
+                }
+                dayWeekPreset = preset
+            } else if year {
                 guard let preset = Self.yearPresets[name] else {
                     throw TemporalSpecError("unknown year preset \(name); expected year-screen or year-print", at: at + "/preset")
                 }
@@ -150,9 +173,32 @@ public struct TemporalSheetOptions: Sendable {
             }
         }
         if let value = object["decoration"] {
-            let decoration = try Self.decoration(value, at: at + "/decoration")
+            let decoration = try Self.decoration(value, at: at + "/decoration", dayWeek: dayWeek)
+            if dayWeek {
+                guard decoration.marker == nil, decoration.frame == nil else {
+                    throw TemporalSpecError("day and week sheets take a band or, on a day card, a side image", at: at + "/decoration")
+                }
+                guard decoration.side == nil || dayWeekPreset.view == .dayCard else {
+                    throw TemporalSpecError("only the day card takes a side image", at: at + "/decoration/side")
+                }
+            }
             month = month.decorated(decoration)
             yearPreset = yearPreset.decorated(decoration)
+            dayWeekPreset = dayWeekPreset.decorated(decoration)
+        }
+        if let value = object["arrangement"] {
+            let p = at + "/arrangement"
+            guard dayWeek else { throw TemporalSpecError("only day and week sheets have an arrangement", at: p) }
+            let admitted: [DayWeekArrangement] = switch dayWeekPreset.view {
+            case .dayCard: [.auto]
+            case .dayFolio: [.auto, .beside, .stacked]
+            case .weekStrip: [.auto, .horizontal, .vertical]
+            case .weekGrid: [.auto, .sevenColumns, .fourThree]
+            }
+            guard let arrangement = DayWeekArrangement(rawValue: try value.string(at: p)), admitted.contains(arrangement) else {
+                throw TemporalSpecError("arrangement of \(dayWeekPreset.id) must be " + admitted.map(\.rawValue).joined(separator: ", "), at: p)
+            }
+            dayWeekPreset.arrangement = arrangement
         }
         var holidays: String?
         if let value = object["holidays"] {
@@ -166,12 +212,12 @@ public struct TemporalSheetOptions: Sendable {
         var names = true
         if let value = object["holidayNames"] {
             guard case .bool(let flag) = value else { throw TemporalSpecError("expected true or false", at: at + "/holidayNames") }
-            guard !year else { throw TemporalSpecError("year views list no holiday names yet", at: at + "/holidayNames") }
+            guard !year, !dayWeek else { throw TemporalSpecError("only calendar.sheet-month lists holiday names", at: at + "/holidayNames") }
             names = flag
         }
         var follows = false
         if let value = object["fallback"] {
-            guard !year else { throw TemporalSpecError("only calendar.sheet-month has a fallback", at: at + "/fallback") }
+            guard !year, kind != .day else { throw TemporalSpecError("only calendar.sheet-month and calendar.sheet-week have a fallback", at: at + "/fallback") }
             switch try value.string(at: at + "/fallback") {
             case "none": follows = false
             case "chain": follows = true
@@ -179,16 +225,17 @@ public struct TemporalSheetOptions: Sendable {
             }
         }
         if let value = object["verticalAlign"] {
-            guard !year else { throw TemporalSpecError("only calendar.sheet-month has a vertical alignment", at: at + "/verticalAlign") }
+            guard !year else { throw TemporalSpecError("year views have no vertical alignment", at: at + "/verticalAlign") }
             guard let alignment = SheetVerticalAlignment(rawValue: try value.string(at: at + "/verticalAlign")) else {
                 throw TemporalSpecError("verticalAlign must be top, optical or center", at: at + "/verticalAlign")
             }
             month.verticalAlignment = alignment
+            dayWeekPreset.verticalAlignment = alignment
         }
         var extent: (width: SheetExtent, height: SheetExtent)?
         if let value = object["extent"] {
             let p = at + "/extent"
-            guard !year else { throw TemporalSpecError("only calendar.sheet-month has an extent", at: p) }
+            guard !year else { throw TemporalSpecError("year views take the document size", at: p) }
             guard !list else { throw TemporalSpecError("the month list takes the document size", at: p) }
             let axes = try value.object(at: p)
             try TemporalDiagramSpec.only(["width", "height"], in: axes, at: p)
@@ -201,7 +248,7 @@ public struct TemporalSheetOptions: Sendable {
         }
         self.init(monthPreset: month, yearPreset: yearPreset, medium: medium, fitting: fitting, layout: layout,
                   emphasizedWeekdays: emphasized, holidays: holidays, holidayNames: names,
-                  list: list, followsFallback: follows, extent: extent)
+                  list: list, followsFallback: follows, extent: extent, dayWeekPreset: dayWeekPreset)
     }
 
     /// An axis: a number (fixed), `[minimum, ideal, maximum]` or `"content"`; missing = content.
@@ -226,7 +273,7 @@ public struct TemporalSheetOptions: Sendable {
         return extent
     }
 
-    private static func decoration(_ value: JSONValue, at: String) throws(TemporalSpecError) -> SheetDecoration {
+    private static func decoration(_ value: JSONValue, at: String, dayWeek: Bool = false) throws(TemporalSpecError) -> SheetDecoration {
         let object = try value.object(at: at)
         try TemporalDiagramSpec.only(["band", "side", "marker", "frame"], in: object, at: at)
         var result = SheetDecoration()
@@ -235,7 +282,7 @@ public struct TemporalSheetOptions: Sendable {
             try TemporalDiagramSpec.only(["ratio", "anchor", "density"], in: band, at: p)
             var zone = SheetDecoration.Band()
             if let ratio = band["ratio"] {
-                zone.ratio = try Self.ratio(ratio, admitted: [3, 4, 5, 7], at: p + "/ratio")
+                zone.ratio = try Self.ratio(ratio, admitted: dayWeek ? [3, 4, 5, 6, 7] : [3, 4, 5, 7], at: p + "/ratio")
             }
             if let anchor = band["anchor"] {
                 guard let value = SheetDecoration.Band.Anchor(rawValue: try anchor.string(at: p + "/anchor")) else {
