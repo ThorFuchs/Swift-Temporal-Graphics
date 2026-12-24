@@ -22,7 +22,7 @@ Native Swift temporal visualization for documents, publications and presentation
 ## Gold Standard Design Atlas
 
 - [A0 visual reference gallery](Atlas/A0/README.md) — 40 original SVG specimens covering 31 profiles
-- [Design tokens](Design/Tokens/atlas-tokens.json) — five themes
+- [Design tokens](Design/Tokens/atlas-tokens.json) — five themes; `rounded` and `rounded-midnight` come from the diagram profile of Swift-Styles and need the product `FontPackSans` of Swift-Fonts in the app
 - [Element catalogue](Design/Elements/elements.yaml) — 31 reusable elements
 - [Design quality contract](Design/Atlas-Quality.md)
 

@@ -81,7 +81,7 @@ struct FiscalSpecimenMain {
                                  width:size.width,height:size.height))
         }
         for (name,period) in periods {
-            for theme in ThemeName.allCases {
+            for theme in ThemeName.atlas {
                 for mode in ["structure","highlight","annotation"] {
                     try emit("\(name)-\(mode)-\(theme.rawValue)",period:period,naming:.endYear,modeName:mode,theme:theme)
                 }

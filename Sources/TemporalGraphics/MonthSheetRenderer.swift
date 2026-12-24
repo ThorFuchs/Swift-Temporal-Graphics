@@ -26,7 +26,7 @@ public struct MonthSheetRenderer: Sendable {
                       artwork: [MonthSheetGeometry.ImageZone.Kind: SheetArtwork] = [:],
                       marks: SheetMarks = SheetMarks(),
                       entries: [CivilDate: [String]] = [:]) throws -> TemporalScene {
-        let theme = try tokens.theme(name), f = tokens.foundation
+        let theme = try tokens.theme(name), f = try tokens.foundation(for:name)
         let g = layout.geometry, month = layout.month, p = layout.preset, faces = g.faces
         let projection = month.projection
         let days = Set(projection.cells.compactMap { cell -> CivilDate? in
@@ -146,7 +146,7 @@ public struct MonthSheetRenderer: Sendable {
             guard w+2*g.padding <= box.width+1e-6 else { throw GraphicsError.textDoesNotFit }
             let x = p.numberPlacement == .center ? box.x+(box.width-w)/2 : box.x+g.padding
             let holiday = marks.holidays[date]
-            let color = holiday != nil || emphasizedWeekdays.contains(month.weekdays[index%7]) ? theme.warm : theme.ink
+            let color = holiday != nil || emphasizedWeekdays.contains(month.weekdays[index%7]) ? theme.warmInk : theme.ink
             elements.append(text(value,x:x,baseline:dayBaseline(box),size:g.dayFontSize,family:faces.day,
                                  color:color,role:.dayNumber,anchor:date,
                                  label:holiday.map { "\(number). \(month.monthName): " + $0.joined(separator:", ") }))

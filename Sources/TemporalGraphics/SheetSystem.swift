@@ -1,6 +1,7 @@
 import Foundation
 import TemporalFoundation
 import TemporalCore
+import TemporalDesign
 
 // TG10 — design system for month and year sheets (draft E1, 2026-12-18).
 //
@@ -35,6 +36,13 @@ public struct SheetTypefaces: Equatable, Sendable {
         return Self(day:screen ? "source-sans-3/medium" : "source-sans-3/regular",weekday:"source-sans-3/semibold",
                     weekdayWide:"source-sans-3/medium",weekNumber:"source-sans-3/regular",
                     weekHeading:"source-sans-3/semibold",title:"source-sans-3/semibold",titleYear:"source-sans-3/regular")
+    }
+    /// The faces of a theme: Inter in the rounded themes, else the standard faces.
+    public static func standard(for medium: SheetMedium,theme: ThemeName) -> Self {
+        guard theme.isRounded else { return standard(for:medium) }
+        let day = medium == .screen ? "inter/regular@500" : "inter/regular"
+        return Self(day:day,weekday:"inter/regular@600",weekdayWide:"inter/regular@500",weekNumber:"inter/regular",
+                    weekHeading:"inter/regular@600",title:"inter/regular@600",titleYear:"inter/regular")
     }
     public var all: Set<String> { [day,weekday,weekdayWide,weekNumber,weekHeading,title,titleYear] }
 }

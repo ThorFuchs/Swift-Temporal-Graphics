@@ -199,7 +199,7 @@ extension Canvas {
             // The first day of every month names it, as the numbers begin again.
             if day, range.first.granule != range.last.granule, case let .day(y, m, d) = unit.granule, d == 1 || i == 0, case let .day(_, last, _) = range.last.granule,
                case let .day(_, first, _) = range.first.granule, first != last, h >= name + 2 * below + 2 * radius + 4 * f.space.xs {
-                try text(try bridge.monthName(month(y, m), abbreviated: true), in: Rect(x: inner.x, y: inner.y + name + below, width: inner.width, height: below), role: .dateMonthLabel, anchor: unit, size: f.type.caption, color: theme.accent, align: .center)
+                try text(try bridge.monthName(month(y, m), abbreviated: true), in: Rect(x: inner.x, y: inner.y + name + below, width: inner.width, height: below), role: .dateMonthLabel, anchor: unit, size: f.type.caption, color: theme.accentInk, align: .center)
             }
             try marks(content.marks[unit] ?? [], at: Point(x: box.x + w / 2, y: box.y + h - f.space.sm - radius), room: w - 4, radius: radius, anchor: unit)
         }
@@ -238,7 +238,7 @@ extension Canvas {
             for line in content.lines[unit] ?? [] {
                 for part in try wrapped(line, width: inner.width, size: f.type.body) {
                     guard y + lineHeight(f.type.body) <= inner.y + inner.height + 1e-6 else { throw GraphicsError.textDoesNotFit }
-                    try text(part, in: Rect(x: inner.x, y: y, width: inner.width, height: lineHeight(f.type.body)), role: .contentBody, anchor: unit, size: f.type.body, color: theme.accent)
+                    try text(part, in: Rect(x: inner.x, y: y, width: inner.width, height: lineHeight(f.type.body)), role: .contentBody, anchor: unit, size: f.type.body, color: theme.accentInk)
                     y += lineHeight(f.type.body)
                 }
             }

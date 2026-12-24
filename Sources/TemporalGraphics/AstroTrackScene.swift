@@ -91,7 +91,7 @@ public struct AstroTrackRenderer: Sendable {
     public func annual(_ model: AstroVisualModel,bridge: CalendarBridge,theme name: ThemeName) throws -> TemporalScene {
         try validate(model)
         guard model.month == nil, model.tracks == AstroVisualTrack.allCases else { throw AstroVisualError.invalidModel }
-        let t=try tokens.theme(name),f=tokens.foundation,l=AstroVisualTokens(atlas:tokens)
+        let t=try tokens.theme(name),f=try tokens.foundation(for:name),l=AstroVisualTokens(atlas:tokens)
         let size=Size(width:l.annualWidth,height:l.annualHeight)
         var b=AstroSceneBuilder(theme:t,atlas:tokens,layout:l,measurer:measurer)
         b.rect(Rect(x:0,y:0,width:size.width,height:size.height),fill:t.paper)
@@ -150,7 +150,7 @@ public struct AstroTrackRenderer: Sendable {
     public func agenda(_ model: AstroVisualModel,bridge: CalendarBridge,theme name: ThemeName) throws -> TemporalScene {
         try validate(model)
         guard model.month != nil,!model.marks.isEmpty else { throw AstroVisualError.invalidModel }
-        let t=try tokens.theme(name),f=tokens.foundation,l=AstroVisualTokens(atlas:tokens)
+        let t=try tokens.theme(name),f=try tokens.foundation(for:name),l=AstroVisualTokens(atlas:tokens)
         let top=l.headerHeight, height=top+Double(model.marks.count)*l.agendaRowHeight+l.margin+f.space.lg
         let size=Size(width:l.agendaWidth,height:height)
         let margin=l.margin,width=size.width-2*margin

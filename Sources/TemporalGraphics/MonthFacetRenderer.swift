@@ -10,7 +10,7 @@ public struct MonthFacetRenderer: Sendable {
 
     public func scene(projection p: MonthFacetProjection,mode: MonthFacetMode,
                       theme name: ThemeName,size: Size) throws -> TemporalScene {
-        let f = tokens.foundation, theme = try tokens.theme(name)
+        let f = try tokens.foundation(for:name), theme = try tokens.theme(name)
         let layout = try MonthFacetLayout(size:size,count:p.months.count,tokens:f)
         let builder = MonthComponents(f:f,theme:theme,measurer:measurer)
         let allDays = Set(p.days)

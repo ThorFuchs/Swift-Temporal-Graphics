@@ -5,6 +5,21 @@ merged (see `.github/workflows/release.yml`).
 
 ## Unreleased
 
+- New themes `rounded` and `rounded-midnight`: the diagram profile
+  `diagram-rounded-v1` of Swift-Styles, so that calendars and clocks look like
+  the charts next to them. White or dark paper, Apple's blue, green and orange,
+  8 pt corners and Inter. Every profile and sheet has them; `editorial` and
+  `midnight` stay the defaults, and the five older themes draw as before. Fills
+  stay flat: a calendar scene has no gradients.
+- The rounded themes need `FontPackSans` of Swift-Fonts in the app (about
+  18 MB). Without it, drawing fails with a message that names the pack.
+- `Theme.accentInk`, `warmInk` and `secondaryInk`: the accents for words, with
+  at least 4.5 to 1 on the paper. In the older themes they are the accents.
+- `PinnedCoreTextFonts` admits variable faces of the catalogue, with a weight
+  after the face ID (`inter/regular@600`).
+- Code that switches over `ThemeName` or `FontQualificationError` has new cases.
+- New dependency: Swift-Styles from 0.2.1 (its tokens only).
+
 ## 0.3.1 — 2026-12-24
 
 - Solar catalogue `solar-2001-2050-r2`: the Fagan/Bradley and Lahiri series are

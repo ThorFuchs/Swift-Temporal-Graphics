@@ -26,14 +26,16 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.2.0"),
         // Standard sans (Source Sans 3) for TG10 sheets, from the shared font catalogue.
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.0"),
+        // The diagram profile behind the rounded themes. The same range as every other engine.
+        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", from: "0.2.1"),
     ],
     targets: [
         .target(name: "TemporalCore"),
         .target(name: "TemporalAstronomy", dependencies: ["TemporalCore"], resources: [.copy("Resources/CalendarCatalog"), .copy("Resources/SolarCatalog")]),
         .target(name: "TemporalCalendarPresets", dependencies: ["TemporalCore"], resources: [.copy("Resources")]),
         .target(name: "TemporalFoundation", dependencies: ["TemporalCore"]),
-        .target(name: "TemporalDesign", path: "Design/Tokens",
-                sources: ["TokenSystem.swift", "AstroVisualTokens.swift"], resources: [.copy("atlas-tokens.json")]),
+        .target(name: "TemporalDesign", dependencies: [.product(name: "DesignTokensCore", package: "Swift-Styles")], path: "Design/Tokens",
+                sources: ["TokenSystem.swift", "RoundedThemes.swift", "AstroVisualTokens.swift"], resources: [.copy("atlas-tokens.json")]),
         .target(name: "TemporalGraphics", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign",
                                                          .product(name: "DiagramKit", package: "Swift-DiagramKit")]),
         .target(name: "TemporalAstroGraphics", dependencies: ["TemporalCore", "TemporalAstronomy", "TemporalFoundation", "TemporalDesign", "TemporalGraphics"]),
@@ -52,7 +54,9 @@ let package = Package(
         .testTarget(name: "TemporalCoreTests", dependencies: ["TemporalCore"]),
         .testTarget(name: "TemporalCalendarPresetsTests", dependencies: ["TemporalCalendarPresets", "TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .testTarget(name: "TemporalFoundationTests", dependencies: ["TemporalFoundation", "TemporalCore"]),
-        .testTarget(name: "TemporalDiagramsTests", dependencies: ["TemporalDiagrams", "TemporalGraphics", "TemporalCore",
+        .testTarget(name: "TemporalDiagramsTests", dependencies: ["TemporalDiagrams", "TemporalGraphics", "TemporalCore", "TemporalDesign", "TemporalSVG",
+                                                                  // Inter, for the rounded themes.
+                                                                  .product(name: "FontPackSans", package: "Swift-Fonts"),
                                                                   .product(name: "DiagramKit", package: "Swift-DiagramKit")]),
         .testTarget(name: "TemporalGraphicsTests", dependencies: ["TemporalGraphics", "TemporalDesign", "TemporalSVG", "TemporalCore", "TemporalFoundation"])
     ]

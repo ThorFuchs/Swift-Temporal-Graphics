@@ -356,7 +356,7 @@ public struct MonthListRenderer: Sendable {
 
     public func scene(_ layout: MonthListLayout,theme name: ThemeName,emphasizedWeekdays: Set<Weekday> = [.sunday],
                       marks: SheetMarks = SheetMarks()) throws -> TemporalScene {
-        let theme = try tokens.theme(name), f = tokens.foundation
+        let theme = try tokens.theme(name), f = try tokens.foundation(for:name)
         let g = layout.geometry, month = layout.month, faces = g.faces
         let days = Set(g.entries.map(\.day))
         guard Set(marks.marks.keys).isSubset(of:days) else { throw GraphicsError.invalidAnchor }
@@ -395,12 +395,12 @@ public struct MonthListRenderer: Sendable {
             let value = String(entry.number)
             let w = try width(value,size:g.dayFontSize,family:faces.day)
             elements.append(text(value,x:x0+g.numberWidth-w,baseline:entry.baseline,size:g.dayFontSize,family:faces.day,
-                                 color:warm ? theme.warm : theme.ink,role:.dayNumber,anchor:entry.day,
+                                 color:warm ? theme.warmInk : theme.ink,role:.dayNumber,anchor:entry.day,
                                  label:"\(entry.number). \(month.monthName), \(month.weekdayNames[entry.weekday])"
                                      + (holiday.map { ": " + $0.joined(separator:", ") } ?? "")))
             let labelX = x0+g.numberWidth+g.labelGap
             elements.append(text(labels[entry.weekday],x:labelX,baseline:entry.baseline,size:g.weekdayFontSize,
-                                 family:faces.weekday,color:warm ? theme.warm : theme.muted,role:.weekdayLabel,
+                                 family:faces.weekday,color:warm ? theme.warmInk : theme.muted,role:.weekdayLabel,
                                  anchor:entry.day,label:month.weekdayNames[entry.weekday]))
             var x = labelX+g.weekdayWidth+0.3*g.u
             if let row = marks.marks[entry.day] {
