@@ -56,7 +56,7 @@ Every date must lie inside the drawn calendar.
 | `calendar.sheet-day` | `"2026-12-24"` |
 | `calendar.sheet-week` | ISO week `"2026-W51"`, or display week `{"weekContaining": "2026-12-16"}` |
 
-The twenty TG12 profiles, from `calendar.continuous-week-grid` to `clock.world`, have their own
+The twenty-three TG12 profiles, from `calendar.continuous-week-grid` to `astronomy.month-event-agenda`, have their own
 periods and keys, listed in [TG12](TG12-Civil-Figures.md#profiles).
 
 A fiscal period (TG08) is `{"startMonth": 4, "fiscalYear": 2027, "naming": "endYear"}`;
@@ -116,7 +116,7 @@ A size the layout cannot honour is a parse error ("the size is too small …"), 
   glyph outlines of the pinned Noto faces, `data-role`, `data-date` and `aria-label` kept.
 - PDF: `PinnedCoreTextFonts.renderPDF`, one page at the scene size, drawn from the same scene
   and the same glyph outlines. No installed fonts.
-- `engineVersion` `temporal-graphics-0.2.0`; it changes whenever artwork for an equal request
+- `engineVersion` `temporal-graphics-0.3.0`; it changes whenever artwork for an equal request
   can change.
 - Errors: every rejection that depends on the request alone is `DiagramError.parse` with the
   JSON pointer, and is cached. Missing fonts or tokens are `DiagramError.engine`.
@@ -129,5 +129,7 @@ A size the layout cannot honour is a parse error ("the size is too small …"), 
 - `DiagramRequest.style` (DiagramKit 0.3.1) is not applied yet: calendars keep the A0 theme
   tokens until the diagram roles of DesignTokens #5 exist. `idPrefix` is validated; the SVG has
   no IDs.
-- Astro tracks, observance presets and historical content stay outside the language for now.
-  They are separate workstreams with their own qualification.
+- The astronomical profiles draw supplied events. The event catalogues of `TemporalAstronomy`
+  stay outside the engine, so their resources never travel with it; the public redistribution
+  review of the solar catalogue ([Astro R1C](Astro-R1C-Solar-Ingress.md)) is still open.
+- Historical content stays outside the language for now.

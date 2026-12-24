@@ -42,7 +42,7 @@ extension DiagramLanguage {
 public final class TemporalDiagramEngine: DiagramEngine {
     /// The version of the engine's output. It changes whenever the artwork for an equal request
     /// can change, so it belongs in every persistent cache key.
-    public nonisolated static let engineVersion = "temporal-graphics-0.2.0"
+    public nonisolated static let engineVersion = "temporal-graphics-0.3.0"
     /// The package that provides the engine.
     public nonisolated static let packageName = "Swift-Temporal-Graphics"
     /// The longest source the engine accepts, in UTF-8 bytes.
@@ -437,7 +437,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
     /// The pinned TG05 faces, loaded and verified once.
     nonisolated static let fonts: Result<PinnedCoreTextFonts, DiagramError> = {
         let sheetFaces = SheetTypefaces.standard(for: .screen).all.union(SheetTypefaces.standard(for: .print(viewingDistance: 1)).all)
-        do { return .success(try PinnedCoreTextFonts.bundled(catalogFaces: sheetFaces)) } catch { return .failure(.engine("loading the pinned fonts: \(error)")) }
+        do { return .success(try PinnedCoreTextFonts.bundled(includeAstronomySymbols: true, catalogFaces: sheetFaces)) } catch { return .failure(.engine("loading the pinned fonts: \(error)")) }
     }()
     #else
     nonisolated static let fonts: Result<Void, DiagramError> = .failure(.engine("temporal calendars need CoreText to draw"))

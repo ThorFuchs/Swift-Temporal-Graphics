@@ -131,6 +131,12 @@ public enum CivilFigure: Sendable {
     case analogClock(CivilTime)
     case digitalClock(CivilTime)
     case worldClock([PlaceTime])
+    /// `calendar.month-list`: one row for each day of a month.
+    case monthList(CivilDate, PeriodContent)
+    /// `astronomy.annual-track-matrix`: supplied events, months as rows and up to six tracks as columns.
+    case trackMatrix(Int, EventTracks)
+    /// `astronomy.month-event-agenda`: the supplied events of a month in the order of their days.
+    case eventAgenda(CivilDate, EventTracks)
 }
 
 /// Draws a ``CivilFigure``. The geometry depends on the figure and the size, never on the theme.
@@ -174,6 +180,12 @@ public struct CivilFigureRenderer: Sendable {
         case .analogClock: return Size(width: 480, height: 520)
         case .digitalClock: return Size(width: 640, height: 320)
         case let .worldClock(places): return Size(width: 900, height: places.count > 4 ? 640 : 380)
+        case let .monthList(_, content):
+            // Rows for two lines where a day has two, or one that may wrap.
+            let tall = content.lines.values.contains { $0.count > 1 || $0.contains { $0.count > 32 } }
+            return Size(width: 800, height: 160 + 16 * (tall ? 40 : 26))
+        case let .trackMatrix(_, tracks): return Size(width: max(720, 160 + 200 * Double(tracks.names.count)), height: 800)
+        case let .eventAgenda(_, tracks): return Size(width: 720, height: 180 + 56 * Double(tracks.events.count))
         }
     }
 
@@ -204,6 +216,9 @@ public struct CivilFigureRenderer: Sendable {
         case let .analogClock(time): try canvas.analogClock(time)
         case let .digitalClock(time): try canvas.digitalClock(time)
         case let .worldClock(places): try canvas.worldClock(places)
+        case let .monthList(month, content): try canvas.monthList(month, content)
+        case let .trackMatrix(year, tracks): try canvas.trackMatrix(year, tracks)
+        case let .eventAgenda(month, tracks): try canvas.eventAgenda(month, tracks)
         }
         return TemporalScene(size: size, title: canvas.sceneTitle, elements: canvas.elements)
     }

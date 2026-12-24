@@ -10,7 +10,7 @@ import TemporalGraphics
 /// and content, ready to project and lay out.
 ///
 /// The document names one of the ten geometry profiles of TG04–TG08, one of the four TG10 and TG11
-/// sheet profiles or one of the twenty TG12 figures, and nothing else:
+/// sheet profiles or one of the twenty-three TG12 figures, and nothing else:
 ///
 /// ```json
 /// {
@@ -66,6 +66,9 @@ public struct TemporalDiagramSpec: Sendable {
         case analogClock = "clock.analog"
         case digitalClock = "clock.digital"
         case worldClock = "clock.world"
+        case monthList = "calendar.month-list"
+        case annualTrackMatrix = "astronomy.annual-track-matrix"
+        case monthEventAgenda = "astronomy.month-event-agenda"
 
         /// Whether the profile is a TG10/TG11 sheet with a `sheet` object.
         public var isSheet: Bool { [.sheetMonth, .sheetYear, .sheetDay, .sheetWeek].contains(self) }

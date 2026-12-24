@@ -209,7 +209,7 @@ final class TemporalDiagramEngineTests: XCTestCase {
             .deletingLastPathComponent().appendingPathComponent("Examples/Temporal")
         let names = try FileManager.default.contentsOfDirectory(atPath: directory.path)
             .filter { $0.hasSuffix(".temporal.json") }.sorted()
-        XCTAssertEqual(names.count, 30)
+        XCTAssertEqual(names.count, 33)
         for name in names {
             let source = try String(contentsOf: directory.appendingPathComponent(name), encoding: .utf8)
             let spec = try TemporalDiagramSpec(json: source)

@@ -1,7 +1,8 @@
-# TG12 — Long periods, hours, entries, wheels and clocks
+# TG12 — Long periods, hours, entries, wheels, clocks, month list and astronomy
 
-Status: implementation candidate. The twenty profiles below complete the native coverage of
-Catalogue R2, except for the profiles that TG04–TG08 draw already.
+Status: implementation candidate. The profiles below complete the native coverage of
+Catalogue R2, together with those of TG04–TG08, and add the two astronomical calendars of
+[Astro R2](Astro-R2-Visual-Specimens.md).
 
 `CivilFigure` names a figure with its period and content, `CivilFigureRenderer` lays it out as
 a `TemporalScene`. The `temporal` language reads all of them ([TG09](TG09-Diagram-Engine.md)).
@@ -31,6 +32,9 @@ the SVG and PDF exporters did not change.
 | `clock.day-cycle` | none | `spans` or `marks` |
 | `clock.analog`, `clock.digital` | none | `time` |
 | `clock.world` | none | `times` (1 to 12) |
+| `calendar.month-list` | `"2026-12"` | `highlight`, `annotations`, `content` (up to 2 lines), `mutedWeekdays` |
+| `astronomy.annual-track-matrix` | `"2026"` | `tracks` (1 to 6), `events`, `note` |
+| `astronomy.month-event-agenda` | `"2026-12"` | `tracks` (1 to 6), `events`, `note` |
 
 All of them take `locale`, `firstWeekday`, `theme`, `size` and `title`, which replaces the title
 that follows from the period. A key of another profile is an error.
@@ -50,6 +54,13 @@ that follows from the period. A key of another profile is an error.
   `{"time", "label", "tone"}`.
 - **Clock time:** `09`, `09:41`, `09:41:30` or with 3, 6 or 9 further digits.
   World clock places are `{"label", "time", "note"}`.
+- **Tracks and events:** a track is `{"id", "label"}`, an event
+  `{"day", "track", "label", "time", "sign"}`. `track` is the id of a track. `time` is text with its
+  scale as the source reports it, such as `"14:53 UT"`; only the agenda writes it, the matrix has it in
+  the accessible label. `note` is the line below the title: source, date policy, time scale.
+- **Sign:** `new-moon`, `first-quarter`, `full-moon`, `last-quarter`, or a zodiac sector from `aries`
+  to `pisces` (`scorpio`, `capricorn`). An IAU constellation has no sign; its label carries the
+  abbreviation, such as `Oph`.
 - `tone` is `accent` (default), `warm` or `secondary`.
 
 ## Rules
@@ -68,6 +79,14 @@ that follows from the period. A key of another profile is an error.
   with fewer than four days left there is no room to write it.
 - The four quarter colours are the season tokens in calendar order. They say nothing about the
   season of a hemisphere.
+- A month list has two columns from 632 points of inner width, otherwise one. A stronger line ends
+  the week.
+- An event is drawn on the supplied day. Nothing is computed, converted or checked against an
+  ephemeris, and events of one day keep the order of the tracks, because their time scales may differ.
+- A track with a sign on every event and more than two events in a month shows signs and day numbers;
+  a key below the figure then has the labels. All other tracks write every label.
+- The lit part of a moon is the lighter colour in every theme. The halves are those of the northern
+  hemisphere.
 - Marks differ in shape as well as colour. The geometry is the same in every theme.
 
 ## Evidence

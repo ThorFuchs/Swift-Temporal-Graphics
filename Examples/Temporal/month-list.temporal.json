@@ -1,0 +1,14 @@
+{
+  "profile": "calendar.month-list",
+  "period": "2026-12",
+  "content": {
+    "2026-12-02": ["Print deadline"],
+    "2026-12-07": ["Exhibition build-up begins"],
+    "2026-12-11": ["Press preview, 11:00"],
+    "2026-12-12": ["Opening"],
+    "2026-12-16": ["Curator's talk"],
+    "2026-12-24": ["Closed from 14:00"],
+    "2026-12-25": ["Closed"],
+    "2026-12-31": ["Last day of the exhibition"]
+  }
+}

@@ -8,7 +8,7 @@ import TemporalGraphics
 /// see `Design/TG12-Civil-Figures.md`.
 extension TemporalDiagramSpec {
     /// Keys that only TG12 profiles know.
-    static let newKeys: Set<String> = ["title", "entries", "hours", "weekdays", "time", "times", "spans", "marks", "angle"]
+    static let newKeys: Set<String> = ["title", "entries", "hours", "weekdays", "time", "times", "spans", "marks", "angle", "tracks", "events", "note"]
 
     /// The keys of a TG12 profile, or nil for the profiles before it.
     static func figureKeys(_ profile: Profile) -> Set<String>? {
@@ -26,6 +26,8 @@ extension TemporalDiagramSpec {
         case .dayCycle: own = ["spans", "marks"]
         case .analogClock, .digitalClock: own = ["time"]
         case .worldClock: own = ["times"]
+        case .monthList: own = ["period", "highlight", "annotations", "content", "mutedWeekdays"]
+        case .annualTrackMatrix, .monthEventAgenda: own = ["period", "tracks", "events", "note"]
         default: return nil
         }
         return own.union(["$schema", "description", "profile", "locale", "firstWeekday", "theme", "size", "title"])
@@ -121,6 +123,17 @@ extension TemporalDiagramSpec {
             }
             guard (1...12).contains(places.count) else { throw TemporalSpecError("a world clock shows 1 to 12 places", at: "/times") }
             return .worldClock(places)
+        case .monthList:
+            return .monthList(try month(object), try periodContent(object, profile, .day))
+        case .annualTrackMatrix:
+            let year = try year(object)
+            return .trackMatrix(year, try tracks(object, "\(year)") { if case .day(year, _, _) = $0.granule { true } else { false } })
+        case .monthEventAgenda:
+            let month = try month(object)
+            guard case let .month(y, m) = month.granule else { throw TemporalSpecError("expected a month such as 2026-12", at: "/period") }
+            let tracks = try tracks(object, "the month") { if case .day(y, m, _) = $0.granule { true } else { false } }
+            guard !tracks.events.isEmpty else { throw TemporalSpecError("an event agenda has at least one event", at: "/events") }
+            return .eventAgenda(month, tracks)
         default: throw TemporalSpecError("\(profile.rawValue) is not a TG12 profile", at: "/profile")
         }
     }
@@ -168,6 +181,10 @@ extension TemporalDiagramSpec {
             throw TemporalSpecError("expected a year such as 2026", at: "/period")
         }
         return year
+    }
+
+    private static func month(_ object: [String: JSONValue]) throws(TemporalSpecError) -> CivilDate {
+        try month(object.required("period", at: "").string(at: "/period"), at: "/period")
     }
 
     private static func dayOrNominal(_ object: [String: JSONValue]) throws(TemporalSpecError) -> CivilDate? {
@@ -220,7 +237,7 @@ extension TemporalDiagramSpec {
             }
         }
         if let value = object["annotations"] { out.marks = try marks(value, unit: "a " + name, key: date) }
-        if let value = object["content"] { out.lines = try lines(value, limit: 4, of: "a panel", key: date) }
+        if let value = object["content"] { out.lines = try lines(value, limit: profile == .monthList ? 2 : 4, of: profile == .monthList ? "a day" : "a panel", key: date) }
         return out
     }
 
@@ -312,6 +329,42 @@ extension TemporalDiagramSpec {
             throw TemporalSpecError("the entry lies outside hours", at: "/entries/\(index)")
         }
         return first..<last
+    }
+
+    // MARK: Tracks
+
+    /// `tracks` name the columns, `events` point at them. Days, times and signs are supplied, never computed.
+    private static func tracks(_ object: [String: JSONValue], _ period: String, contains: (CivilDate) -> Bool) throws(TemporalSpecError) -> EventTracks {
+        var ids: [String] = [], names: [String] = [], events: [TrackEvent] = []
+        for (index, item) in try object.required("tracks", at: "").array(at: "/tracks").enumerated() {
+            let at = "/tracks/\(index)", track = try item.object(at: at)
+            try only(["id", "label"], in: track, at: at)
+            let id = try line(track.required("id", at: at), at: at + "/id")
+            guard !ids.contains(id) else { throw TemporalSpecError("a track is listed twice", at: at + "/id") }
+            ids.append(id)
+            names.append(try line(track.required("label", at: at), at: at + "/label"))
+        }
+        guard (1...6).contains(ids.count) else { throw TemporalSpecError("the figure has 1 to 6 tracks", at: "/tracks") }
+        for (index, item) in try object.required("events", at: "").array(at: "/events").enumerated() {
+            let at = "/events/\(index)", event = try item.object(at: at)
+            try only(["day", "track", "label", "time", "sign"], in: event, at: at)
+            let day = try day(event.required("day", at: at).string(at: at + "/day"), at: at + "/day")
+            guard contains(day) else { throw TemporalSpecError("the day lies outside \(period)", at: at + "/day") }
+            guard let track = ids.firstIndex(of: try event.required("track", at: at).string(at: at + "/track")) else {
+                throw TemporalSpecError("tracks has no such id", at: at + "/track")
+            }
+            var sign: AstronomicalSign?
+            if let value = event["sign"] {
+                sign = AstronomicalSign(rawValue: try value.string(at: at + "/sign"))
+                guard sign != nil else {
+                    throw TemporalSpecError("unknown sign; expected one of " + AstronomicalSign.allCases.map(\.rawValue).joined(separator: ", "), at: at + "/sign")
+                }
+            }
+            let label = try line(event.required("label", at: at), at: at + "/label"), time = try optionalLine(event["time"], at: at + "/time")
+            events.append(try civil(at: at) { try TrackEvent(day: day, track: track, label: label, time: time, sign: sign) })
+        }
+        let note = try optionalLine(object["note"], at: "/note")
+        return try civil(at: "/tracks") { try EventTracks(names: names, events: events, note: note) }
     }
 
     // MARK: Times
