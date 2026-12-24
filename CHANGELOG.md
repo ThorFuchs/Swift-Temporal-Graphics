@@ -5,6 +5,8 @@ merged (see `.github/workflows/release.yml`).
 
 ## Unreleased
 
+## 0.3.1 — 2026-12-24
+
 - Solar catalogue `solar-2001-2050-r2`: the Fagan/Bradley and Lahiri series are
   now computed with Astropy and ERFA from published zero points instead of
   Swiss Ephemeris (AGPL or paid licence). 296 of their 1,204 rows move by one
