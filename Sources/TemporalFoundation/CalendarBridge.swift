@@ -209,6 +209,23 @@ extension CalendarBridge {
                               monthYear:format("MMMM yyyy"),fullDate:format("EEEE d MMMM yyyy"))
     }
 
+    /// Day and month without the year, such as `14 Dec`.
+    public func dayMonthLabel(_ day: CivilDate) throws -> String {
+        try formatted(day,skeleton:"dMMM")
+    }
+    /// The abbreviated name of a calendar quarter, such as `Q4` or `T4`.
+    public func quarterLabel(_ quarter: CivilDate) throws -> String {
+        guard case .quarter = quarter.granule else { throw CalendarBridgeError.unsupportedDate }
+        return try formatted(coverage(of:quarter).first,skeleton:"QQQ")
+    }
+    private func formatted(_ day: CivilDate,skeleton: String) throws -> String {
+        let c = structural
+        let f = DateFormatter()
+        f.locale = Locale(identifier:localeIdentifier); f.calendar = c; f.timeZone = c.timeZone
+        f.setLocalizedDateFormatFromTemplate(skeleton)
+        return f.string(from:try dayCarrier(day,in:c))
+    }
+
     /// The two inclusive civil days are formatted, not interpreted as an
     /// elapsed duration. DateIntervalFormatter supplies locale-specific grammar.
     public func dayRangeTitle(first: CivilDate,last: CivilDate) throws -> String {

@@ -1,0 +1,9 @@
+{
+  "profile": "calendar.period-grid",
+  "period": {"first": "2026-01", "last": "2026-12"},
+  "annotations": {
+    "2026-03": ["accent"],
+    "2026-06": ["warm", "secondary"],
+    "2026-11": ["accent", "warm", "secondary"]
+  }
+}

@@ -1,6 +1,6 @@
 # TG09 — Calendars as a Swift-DiagramKit engine
 
-Status: implementation candidate on TG04–TG08. No new geometry, tokens or profiles.
+Status: implementation candidate on TG04–TG08, TG10, TG11 and TG12.
 
 The target `TemporalDiagrams` makes the native calendar profiles available to
 Swift-DiagramKit, and through it to Swift-Diagram-Engine, under one diagram language:
@@ -26,7 +26,7 @@ rejected with their JSON pointer, so a typo never draws another calendar silentl
 
 | Key | Required | Value |
 |---|---|---|
-| `profile` | yes | one of the twelve profiles below |
+| `profile` | yes | one of the profiles below or of [TG12](TG12-Civil-Figures.md) |
 | `period` | yes | depends on the profile, see below |
 | `locale` | no | `en_US` (default), `en_GB`, `de_DE`, `fr_FR` (the TG07 locale candidates) |
 | `firstWeekday` | no | `monday` … `sunday`; default from the locale |
@@ -55,6 +55,9 @@ Every date must lie inside the drawn calendar.
 | `calendar.sheet-year` | `"2027"` |
 | `calendar.sheet-day` | `"2026-12-24"` |
 | `calendar.sheet-week` | ISO week `"2026-W51"`, or display week `{"weekContaining": "2026-12-16"}` |
+
+The twenty TG12 profiles, from `calendar.continuous-week-grid` to `clock.world`, have their own
+periods and keys, listed in [TG12](TG12-Civil-Figures.md#profiles).
 
 A fiscal period (TG08) is `{"startMonth": 4, "fiscalYear": 2027, "naming": "endYear"}`;
 `fiscalYear` is the label year under `naming` (`endYear` by default, or `startYear`).

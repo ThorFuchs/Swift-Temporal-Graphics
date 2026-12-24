@@ -1,0 +1,5 @@
+{
+  "profile": "calendar.day-hour-grid",
+  "period": "2026-12-16",
+  "highlight": {"hours": ["14"], "ranges": [["09", "11"]]}
+}

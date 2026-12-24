@@ -1,0 +1,10 @@
+{
+  "profile": "calendar.agenda-list",
+  "period": {"first": "2026-12-16", "last": "2026-12-18"},
+  "entries": [
+    {"day": "2026-12-16", "title": "Submission deadline"},
+    {"day": "2026-12-16", "start": "09:00", "end": "10:30", "title": "Editorial meeting", "note": "Room 2"},
+    {"day": "2026-12-16", "start": "13:00", "end": "15:00", "title": "Museum visit", "tone": "secondary"},
+    {"day": "2026-12-18", "start": "18:30", "end": "21:00", "title": "Opening of the exhibition", "tone": "warm"}
+  ]
+}

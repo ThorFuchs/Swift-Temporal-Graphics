@@ -1,0 +1,10 @@
+{
+  "profile": "calendar.period-panels",
+  "period": {"first": "2026-Q1", "last": "2026-Q4"},
+  "content": {
+    "2026-Q1": ["Collect the material", "Open the archive"],
+    "2026-Q2": ["Write the first draft"],
+    "2026-Q3": ["Review with the museum"],
+    "2026-Q4": ["Print and publish"]
+  }
+}

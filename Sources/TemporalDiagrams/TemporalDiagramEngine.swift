@@ -134,6 +134,8 @@ public final class TemporalDiagramEngine: DiagramEngine {
             if spec.sheet?.layout == .scroll { Size(width: 375, height: 0) }
             else if case .print = spec.sheet?.medium { Size(width: 841.89, height: 1190.55) }
             else { Size(width: 900, height: 1200) }
+        default:
+            if case let .figure(figure) = spec.period { CivilFigureRenderer.defaultSize(for: figure) } else { Size(width: 900, height: 600) }
         }
     }
 
@@ -181,6 +183,10 @@ public final class TemporalDiagramEngine: DiagramEngine {
                 return try sheetScene(spec, sheet, tokens: tokens, theme: theme, requested: requested, measurer: measurer)
             }
             switch spec.period {
+            case .figure(let figure):
+                return try CivilFigureRenderer(tokens: tokens, measurer: measurer).scene(
+                    figure, title: spec.title, presentation: spec.presentation, mutedWeekdays: spec.mutedWeekdays, theme: theme,
+                    size: requested)
             case .year:
                 throw TemporalSpecError("a year period belongs to calendar.sheet-year", at: "/period")
             case .month(let month):
@@ -407,7 +413,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
         case .invalidViewport: "the size is too small for this profile and content"
         case .unsupportedMode: "this profile does not admit this content or orientation"
         case .invalidAnchor: "a highlighted, annotated or content date lies outside the calendar"
-        case .annotationOverflow: "a day carries more marks than fit"
+        case .annotationOverflow: "a day, or days close to each other, carry more marks than fit"
         case .textDoesNotFit: "a label or line does not fit its cell"
         case .invalidText: "a line is empty, too long or has control characters"
         case .artworkDoesNotFit: "an image is not JPEG or PNG, or its zone would crop away too much of it"

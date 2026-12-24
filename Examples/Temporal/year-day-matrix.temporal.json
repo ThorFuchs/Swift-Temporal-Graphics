@@ -1,0 +1,6 @@
+{
+  "profile": "calendar.year-day-matrix",
+  "period": "2026",
+  "locale": "de_DE",
+  "highlight": {"days": ["2026-10-03"], "ranges": [["2026-07-30", "2026-08-14"]]}
+}

@@ -9,8 +9,8 @@ import TemporalGraphics
 /// A parsed `*.temporal.json` document: one native calendar profile with its period, presentation
 /// and content, ready to project and lay out.
 ///
-/// The document names one of the ten geometry profiles of TG04–TG08 or one of the two TG10
-/// sheet profiles, and nothing else:
+/// The document names one of the ten geometry profiles of TG04–TG08, one of the four TG10 and TG11
+/// sheet profiles or one of the twenty TG12 figures, and nothing else:
 ///
 /// ```json
 /// {
@@ -45,6 +45,27 @@ public struct TemporalDiagramSpec: Sendable {
         case sheetDay = "calendar.sheet-day"
         /// TG11 week sheet: week grid (7 × 1 or 4 + 3) or week strip.
         case sheetWeek = "calendar.sheet-week"
+        // TG12: long periods, hours, entries, wheels and clocks (``CivilFigure``).
+        case continuousWeekGrid = "calendar.continuous-week-grid"
+        case yearWeekGrid = "calendar.year-week-grid"
+        case multiYear = "calendar.multi-year"
+        case yearDayMatrix = "calendar.year-day-matrix"
+        case periodStrip = "calendar.period-strip"
+        case periodGrid = "calendar.period-grid"
+        case periodPanels = "calendar.period-panels"
+        case radialWeek = "calendar.radial-week"
+        case radialYear = "calendar.radial-year"
+        case layeredYearWheel = "calendar.layered-year-wheel"
+        case dayHourGrid = "calendar.day-hour-grid"
+        case weekHourMatrix = "calendar.week-hour-matrix"
+        case dayAgenda = "calendar.day-agenda"
+        case multiDayAgenda = "calendar.multi-day-agenda"
+        case weekTimetable = "calendar.week-timetable"
+        case agendaList = "calendar.agenda-list"
+        case dayCycle = "clock.day-cycle"
+        case analogClock = "clock.analog"
+        case digitalClock = "clock.digital"
+        case worldClock = "clock.world"
 
         /// Whether the profile is a TG10/TG11 sheet with a `sheet` object.
         public var isSheet: Bool { [.sheetMonth, .sheetYear, .sheetDay, .sheetWeek].contains(self) }
@@ -66,6 +87,8 @@ public struct TemporalDiagramSpec: Sendable {
         case dayWeek(DayWeekContext)
         /// A Gregorian year of twelve months (`calendar.sheet-year`).
         case year(Int)
+        /// A TG12 figure, which holds its period and its content. ``content`` is then `structure`.
+        case figure(CivilFigure)
     }
 
     /// What the cells carry. At most one mode per document.
@@ -94,6 +117,8 @@ public struct TemporalDiagramSpec: Sendable {
     public let size: Size?
     /// The TG10 sheet options of `calendar.sheet-month` and `calendar.sheet-year`, else nil.
     public let sheet: TemporalSheetOptions?
+    /// The title of a TG12 figure in place of the one that follows from its period.
+    public let title: String?
 
     /// The theme for `appearance` when the document sets none: editorial on light, midnight on dark.
     public func theme(for appearance: DiagramAppearance) -> ThemeName {
@@ -114,15 +139,18 @@ public struct TemporalDiagramSpec: Sendable {
             throw TemporalSpecError("the source is not valid JSON")
         }
         let object = try root.object(at: "")
-        for key in object.keys.sorted() where !Self.keys.contains(key) {
-            throw TemporalSpecError("unknown key", at: "/" + Self.escape(key))
-        }
         let profileName = try object.required("profile", at: "").string(at: "/profile")
         guard let profile = Profile(rawValue: profileName) else {
             throw TemporalSpecError("unknown profile \(profileName); expected one of "
                                     + Profile.allCases.map(\.rawValue).joined(separator: ", "), at: "/profile")
         }
         self.profile = profile
+        let keys = Self.figureKeys(profile) ?? Self.keys
+        for key in object.keys.sorted() where !keys.contains(key) {
+            // A key of another profile is named as such, so it does not look like a typo.
+            let known = Self.keys.contains(key) || Self.newKeys.contains(key)
+            throw TemporalSpecError(known ? "\(profileName) has no \(key)" : "unknown key", at: "/" + Self.escape(key))
+        }
 
         let localeName = try object["locale"]?.string(at: "/locale") ?? GregorianPresentationLocale.enUS.rawValue
         guard let locale = GregorianPresentationLocale(rawValue: localeName) else {
@@ -187,6 +215,14 @@ public struct TemporalDiagramSpec: Sendable {
             size = nil
         }
 
+        if Self.figureKeys(profile) != nil {
+            title = try object["title"].map { value throws(TemporalSpecError) in try Self.line(value, at: "/title") }
+            period = .figure(try Self.figure(profile, object, presentation: presentation))
+            sheet = nil
+            content = .structure
+            return
+        }
+        title = nil
         period = try Self.period(object.required("period", at: ""), profile: profile)
 
         if let value = object["sheet"] {
@@ -294,6 +330,8 @@ public struct TemporalDiagramSpec: Sendable {
                 throw TemporalSpecError("expected an ISO week such as 2026-W51, or {\"weekContaining\": \"2026-12-16\"}", at: at)
             }
             return .dayWeek(.isoWeek(try civil(at: at) { try CivilDate(calendarSystem: .gregorianISO, granule: .week(weekYear: year, week: week)) }))
+        default:
+            throw TemporalSpecError("\(profile.rawValue) reads its period elsewhere", at: at)
         }
     }
 
@@ -363,49 +401,62 @@ public struct TemporalDiagramSpec: Sendable {
     }
 
     private static func annotations(_ value: JSONValue) throws(TemporalSpecError) -> Content {
-        let at = "/annotations"
-        var result: [CivilDate: [AnnotationMark]] = [:]
-        for (key, item) in try value.object(at: at).sorted(by: { $0.key < $1.key }) {
-            let pointer = at + "/" + escape(key)
-            let date = try day(key, at: pointer)
-            var marks: [AnnotationMark] = []
-            for (index, mark) in try item.array(at: pointer).enumerated() {
-                let name = try mark.string(at: pointer + "/\(index)")
-                guard let value = AnnotationMark(rawValue: name) else {
-                    throw TemporalSpecError("a mark is accent, warm or secondary", at: pointer + "/\(index)")
-                }
-                marks.append(value)
-            }
-            guard (1...3).contains(marks.count) else { throw TemporalSpecError("a day carries 1 to 3 marks", at: pointer) }
-            result[date] = marks
-        }
-        return .annotation(result)
+        .annotation(try marks(value) { key, pointer throws(TemporalSpecError) in try day(key, at: pointer) })
     }
 
     private static func content(_ value: JSONValue, profile: Profile) throws(TemporalSpecError) -> Content {
-        let at = "/content"
         let limit = switch profile { case .dayFolio: 3; case .sheetDay: 12; case .sheetWeek: 6; default: 2 }
-        var result: [CivilDate: [String]] = [:]
+        return .content(try lines(value, limit: limit, of: "a day of \(profile.rawValue)") { key, pointer throws(TemporalSpecError) in try day(key, at: pointer) })
+    }
+
+    /// `annotations`: one to three marks for every key.
+    static func marks<Key: Hashable>(_ value: JSONValue, unit: String = "a day",
+                                     key parse: (String, String) throws(TemporalSpecError) -> Key) throws(TemporalSpecError) -> [Key: [AnnotationMark]] {
+        let at = "/annotations"
+        var result: [Key: [AnnotationMark]] = [:]
         for (key, item) in try value.object(at: at).sorted(by: { $0.key < $1.key }) {
-            let pointer = at + "/" + escape(key)
-            let date = try day(key, at: pointer)
-            var lines: [String] = []
-            for (index, line) in try item.array(at: pointer).enumerated() {
-                let text = try line.string(at: pointer + "/\(index)")
-                guard !text.isEmpty, !text.contains("\n"), !text.contains("\r") else {
-                    throw TemporalSpecError("a line is non-empty text without line breaks", at: pointer + "/\(index)")
-                }
-                lines.append(text)
-            }
-            guard (1...limit).contains(lines.count) else {
-                throw TemporalSpecError("a day of \(profile.rawValue) carries 1 to \(limit) lines", at: pointer)
-            }
-            result[date] = lines
+            let pointer = at + "/" + escape(key), place = try parse(key, pointer)
+            var marks: [AnnotationMark] = []
+            for (index, value) in try item.array(at: pointer).enumerated() { marks.append(try mark(value, at: pointer + "/\(index)")) }
+            guard (1...3).contains(marks.count) else { throw TemporalSpecError("\(unit) carries 1 to 3 marks", at: pointer) }
+            result[place] = marks
         }
-        return .content(result)
+        return result
+    }
+
+    /// `content`: one to `limit` lines for every key.
+    static func lines<Key: Hashable>(_ value: JSONValue, limit: Int, of unit: String,
+                                     key parse: (String, String) throws(TemporalSpecError) -> Key) throws(TemporalSpecError) -> [Key: [String]] {
+        let at = "/content"
+        var result: [Key: [String]] = [:]
+        for (key, item) in try value.object(at: at).sorted(by: { $0.key < $1.key }) {
+            let pointer = at + "/" + escape(key), place = try parse(key, pointer)
+            var lines: [String] = []
+            for (index, value) in try item.array(at: pointer).enumerated() { lines.append(try line(value, at: pointer + "/\(index)")) }
+            guard (1...limit).contains(lines.count) else {
+                throw TemporalSpecError("\(unit) carries \(limit == 1 ? "1 line" : "1 to \(limit) lines")", at: pointer)
+            }
+            result[place] = lines
+        }
+        return result
     }
 
     // MARK: Values
+
+    static func mark(_ value: JSONValue, at pointer: String) throws(TemporalSpecError) -> AnnotationMark {
+        guard let mark = AnnotationMark(rawValue: try value.string(at: pointer)) else {
+            throw TemporalSpecError("a mark is accent, warm or secondary", at: pointer)
+        }
+        return mark
+    }
+
+    static func line(_ value: JSONValue, at pointer: String) throws(TemporalSpecError) -> String {
+        let text = try value.string(at: pointer)
+        guard !text.isEmpty, !text.contains("\n"), !text.contains("\r") else {
+            throw TemporalSpecError("a line is non-empty text without line breaks", at: pointer)
+        }
+        return text
+    }
 
     static func weekday(_ value: JSONValue, at pointer: String) throws(TemporalSpecError) -> Weekday {
         let names: [String: Weekday] = ["sunday": .sunday, "monday": .monday, "tuesday": .tuesday, "wednesday": .wednesday,
@@ -435,13 +486,13 @@ public struct TemporalDiagramSpec: Sendable {
         return try civil(at: pointer) { try CivilDate(calendarSystem: .gregorianISO, granule: .month(year: year, month: month)) }
     }
 
-    private static func integer(_ text: Substring, digits: Int) -> Int? {
+    static func integer(_ text: Substring, digits: Int) -> Int? {
         guard text.utf8.count == digits, text.utf8.allSatisfy({ (UInt8(ascii: "0")...UInt8(ascii: "9")).contains($0) })
         else { return nil }
         return Int(text)
     }
 
-    private static func civil<T>(at pointer: String, _ body: () throws -> T) throws(TemporalSpecError) -> T {
+    static func civil<T>(at pointer: String, _ body: () throws -> T) throws(TemporalSpecError) -> T {
         do { return try body() } catch {
             throw TemporalSpecError("not a valid date in 1600 to 9999, or a reversed range", at: pointer)
         }

@@ -5,6 +5,13 @@ merged (see `.github/workflows/release.yml`).
 
 ## Unreleased
 
+- TG12 civil figures: `CivilFigure` and `CivilFigureRenderer` draw twenty more
+  profiles of Catalogue R2: continuous weeks, year and multi-year grids,
+  year-day matrix, period strip, grid and panels, week, year and layered year
+  wheels, hour grids, day, multi-day and list agendas, timetables, day dial,
+  analog, digital and world clocks. The `temporal` language reads all of them;
+  existing documents draw as before. `TemporalDiagramSpec.Profile`,
+  `TemporalDiagramSpec.Period` and `ComponentRole` have new cases.
 - TG10 marks and holidays: `SheetMarks` (holidays with names, 1–3 marks per
   day), `SheetPreset.reserving(marks:legend:)` with a mark row in the
   cells and holiday names below the grid, both inside the solver; year tiles
