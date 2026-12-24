@@ -66,6 +66,6 @@ candidate evidence on a visual-gate failure for investigation.
 ## Release boundary
 
 This decision covers the visual evidence only. PR #10 remains draft,
-stacked on PR #9. Public redistribution of R1C data is still on HOLD pending
-license/provenance review. No release, merge, or broader calendar admission
+stacked on PR #9. Public redistribution of R1C data was on hold at that time;
+the rights review in Astro-R1C-Solar-Ingress.md closed it on 2026-12-24. No release, merge, or broader calendar admission
 is authorized by the visual reference.

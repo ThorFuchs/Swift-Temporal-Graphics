@@ -1,8 +1,9 @@
 name: Astro Solar Catalog Generation (qualification only)
 on:
-  push:
-    branches: ["work/astro-r1c-solar-projections"]
+  workflow_dispatch:
+  pull_request:
     paths:
+      - "Sources/TemporalAstronomy/Resources/SolarCatalog/**"
       - "Qualification/AstroSolar/generate.py"
       - ".github/workflows/astro-solar-generation.yml"
 permissions:
@@ -19,7 +20,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: |
-          python -m pip install --only-binary=:all: astropy==7.2.0 pyerfa==2.0.1.5 numpy==2.2.6 pyswisseph==2.10.3.2 astropy-iers-data==0.2026.12.14.0.39.43
+          python -m pip install --only-binary=:all: astropy==7.2.0 pyerfa==2.0.1.5 numpy==2.2.6 astropy-iers-data==0.2026.12.14.0.39.43
       - run: python Qualification/AstroSolar/generate.py --out "$RUNNER_TEMP/solar" --emit
       - run: |
           if test -f Sources/TemporalAstronomy/Resources/SolarCatalog/solar.json; then
