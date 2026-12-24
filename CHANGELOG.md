@@ -5,6 +5,12 @@ merged (see `.github/workflows/release.yml`).
 
 ## Unreleased
 
+- Month list and astronomical calendars: `calendar.month-list` (one row for each
+  day, one or two columns), `astronomy.annual-track-matrix` (months by up to six
+  tracks) and `astronomy.month-event-agenda`. The document supplies every event;
+  nothing is computed and no event catalogue is linked. New: `EventTracks`,
+  `TrackEvent`, `AstronomicalSign`, and cases of `CivilFigure` and
+  `TemporalDiagramSpec.Profile`.
 - TG12 civil figures: `CivilFigure` and `CivilFigureRenderer` draw twenty more
   profiles of Catalogue R2: continuous weeks, year and multi-year grids,
   year-day matrix, period strip, grid and panels, week, year and layered year

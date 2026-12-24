@@ -12,7 +12,7 @@ private struct FixtureMetrics: TextMeasurer {
     }
 }
 
-/// The twenty TG12 profiles: what they draw, and what they refuse.
+/// The twenty-three TG12 profiles: what they draw, and what they refuse.
 final class TemporalFigureTests: XCTestCase {
     private func scene(_ source: String) throws -> TemporalScene {
         try TemporalDiagramEngine.scene(for: DiagramRequest(language: .temporal, source: source), measurer: FixtureMetrics())
@@ -165,6 +165,90 @@ final class TemporalFigureTests: XCTestCase {
         XCTAssertEqual(texts(scene, .weekdayLabel).count, 2)
     }
 
+    // MARK: Month list
+
+    func testMonthListHasOneRowForEachDay() throws {
+        let scene = try scene(#"{"profile": "calendar.month-list", "period": "2028-02", "highlight": {"days": ["2028-02-03"], "ranges": [["2028-02-15", "2028-02-18"]]}}"#)
+        XCTAssertEqual(texts(scene, .dayNumber), (1...29).map(String.init))
+        XCTAssertEqual(texts(scene, .weekdayLabel).first, "Tue")
+        // The range runs from the foot of the first column into the second.
+        let bands = scene.elements.filter { $0.role == .highlightRange }.compactMap(box)
+        XCTAssertEqual(bands.count, 2)
+        XCTAssertEqual(Set(bands.map(\.x)).count, 2)
+        XCTAssertEqual(count(scene, .highlightSingle), 1)
+        // A narrow list has one column.
+        let narrow = try self.scene(#"{"profile": "calendar.month-list", "period": "2028-02", "size": {"width": 420, "height": 960}, "highlight": {"ranges": [["2028-02-15", "2028-02-18"]]}}"#)
+        XCTAssertEqual(count(narrow, .highlightRange), 1)
+    }
+    func testMonthListKeepsAllLinesOrRefuses() throws {
+        func list(_ lines: String) -> String { #"{"profile": "calendar.month-list", "period": "2026-12", "content": {"2026-12-24": [\#(lines)]}}"# }
+        XCTAssertEqual(texts(try scene(list(#""One", "Two""#)), .contentBody), ["One", "Two"])
+        XCTAssertTrue(message(list(#""One", "Two", "Three""#)).contains("a day carries 1 to 2 lines at /content/2026-12-24"))
+        XCTAssertTrue(message(list("\"" + String(repeating: "many words ", count: 20) + "\"")).contains("does not fit"))
+        XCTAssertTrue(message(#"{"profile": "calendar.month-list", "period": "2026-12", "annotations": {"2027-01-01": ["warm"]}}"#).contains("outside the calendar"))
+        XCTAssertTrue(message(#"{"profile": "calendar.month-list", "period": "2026"}"#).contains("/period"))
+    }
+
+    // MARK: Astronomy
+
+    private func astronomy(_ profile: String, _ period: String, _ events: [String], tracks: Int = 2) -> String {
+        let names = (0..<tracks).map { #"{"id": "t\#($0)", "label": "Track \#($0)"}"# }.joined(separator: ",")
+        return #"{"profile": "astronomy.\#(profile)", "period": "\#(period)", "tracks": [\#(names)], "events": [\#(events.joined(separator: ","))]}"#
+    }
+    private func event(_ day: String, _ track: Int, _ label: String, sign: String? = nil) -> String {
+        #"{"day": "\#(day)", "track": "t\#(track)", "label": "\#(label)""# + (sign.map { #", "sign": "\#($0)""# } ?? "") + "}"
+    }
+    func testTrackMatrixKeepsEveryEvent() throws {
+        let phases = [("01", "full-moon", "Full moon"), ("09", "last-quarter", "Last quarter"), ("16", "new-moon", "New moon"), ("23", "first-quarter", "First quarter"), ("31", "full-moon", "Full moon")]
+        let moons = phases.map { event("2026-05-\($0.0)", 0, $0.2, sign: $0.1) }
+        let scene = try scene(astronomy("annual-track-matrix", "2026", moons + [event("2026-06-21", 1, "Solstice")]))
+        XCTAssertEqual(texts(scene, .astroMonthLabel).count, 12)
+        XCTAssertEqual(texts(scene, .astroEventDate), ["1", "9", "16", "23", "31", "21"])
+        XCTAssertEqual(texts(scene, .astroEventLabel), ["Solstice"])
+        // Five moons in one month leave no room for labels, so the key has each of them once.
+        XCTAssertEqual(texts(scene, .astroLegend), ["New moon", "First quarter", "Full moon", "Last quarter"])
+        XCTAssertEqual(scene.elements.filter { $0.role == .astroEventGlyph && $0.accessibilityLabel == "Track 0, Full moon" }.count, 2)
+        // Two signs in a month stand with their labels.
+        let few = try self.scene(astronomy("annual-track-matrix", "2026", Array(moons.prefix(2))))
+        XCTAssertEqual(texts(few, .astroEventLabel), ["Full moon", "Last quarter"])
+        XCTAssertEqual(count(few, .astroLegend), 0)
+        // Labels without signs cannot be shortened.
+        XCTAssertTrue(message(astronomy("annual-track-matrix", "2026", (10...13).map { event("2026-05-\($0)", 0, "Shower") })).contains("does not fit"))
+    }
+    func testLitHalfIsTheLighterColourInEveryTheme() throws {
+        for (theme, new, full) in [("editorial", "#2D302D", "#F7F2E8"), ("midnight", "#222D36", "#F0F2EF")] {
+            for (sign, left, right) in [("new-moon", new, new), ("first-quarter", new, full), ("full-moon", full, full), ("last-quarter", full, new)] {
+                let source = astronomy("month-event-agenda", "2026-12", [event("2026-12-24", 0, "Moon", sign: sign)]).dropLast() + #", "theme": "\#(theme)"}"#
+                let fills = try scene(String(source)).elements.filter { $0.role == .astroEventGlyph }.map { element -> String in
+                    switch element.primitive { case let .circle(_, _, _, fill), let .polygon(_, fill): fill; default: "" }
+                }
+                XCTAssertEqual(Array(fills.dropFirst()), [left, right], "\(theme) \(sign)")
+            }
+        }
+    }
+    func testZodiacSignsUseThePinnedFace() throws {
+        let signs = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"]
+        let scene = try scene(astronomy("month-event-agenda", "2026-12", signs.map { event("2026-12-10", 0, $0, sign: $0) }))
+        XCTAssertEqual(texts(scene, .astroEventGlyph).flatMap(\.unicodeScalars).map(\.value), Array(0x2648...0x2653))
+    }
+    func testEventAgendaFollowsTheDays() throws {
+        let events = [event("2026-06-21", 1, "Later track"), event("2026-06-08", 0, "First"), event("2026-06-21", 0, "Earlier track")]
+        let scene = try scene(astronomy("month-event-agenda", "2026-06", events))
+        XCTAssertEqual(texts(scene, .astroEventLabel), ["First", "Earlier track", "Later track"])
+        // The date stands once for the two events of the 21st.
+        XCTAssertEqual(texts(scene, .astroEventDate), ["8", "Mon", "21", "Sun"])
+    }
+    func testAstronomyIsRefusedWithItsPlace() {
+        func agenda(_ event: String) -> String { message(astronomy("month-event-agenda", "2026-06", [event])) }
+        XCTAssertTrue(agenda(event("2026-07-01", 0, "X")).contains("outside the month at /events/0/day"))
+        XCTAssertTrue(agenda(event("2026-06-01", 7, "X")).contains("/events/0/track"))
+        XCTAssertTrue(agenda(event("2026-06-01", 0, "X", sign: "ophiuchus")).contains("/events/0/sign"))
+        XCTAssertTrue(message(astronomy("month-event-agenda", "2026-06", [])).contains("/events"))
+        XCTAssertTrue(message(astronomy("annual-track-matrix", "2026", [event("2027-01-01", 0, "X")])).contains("outside 2026"))
+        XCTAssertTrue(message(astronomy("annual-track-matrix", "2026", [], tracks: 7)).contains("1 to 6 tracks"))
+        XCTAssertNoThrow(try scene(astronomy("annual-track-matrix", "2026", [])))
+    }
+
     // MARK: Clocks
 
     func testClocksKeepTheSuppliedPrecision() throws {
@@ -204,7 +288,8 @@ final class TemporalFigureTests: XCTestCase {
                 }
             }
         }
-        for document in [#""profile": "calendar.layered-year-wheel", "period": "2026""#, #""profile": "calendar.radial-week", "period": "2026-W51""#, #""profile": "clock.analog", "time": "10:09""#] {
+        for document in [#""profile": "calendar.layered-year-wheel", "period": "2026""#, #""profile": "calendar.radial-week", "period": "2026-W51""#, #""profile": "clock.analog", "time": "10:09""#,
+                         #""profile": "astronomy.month-event-agenda", "period": "2026-12", "tracks": [{"id": "a", "label": "A"}], "events": [{"day": "2026-12-24", "track": "a", "label": "Full moon", "sign": "full-moon"}]"#] {
             let all = try ["editorial", "modernist", "botanical", "midnight", "monochrome"].map { try shape(scene("{\(document), \"theme\": \"\($0)\"}")) }
             XCTAssertEqual(Set(all).count, 1)
         }

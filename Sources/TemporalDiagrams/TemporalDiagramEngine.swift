@@ -437,7 +437,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
     /// The pinned TG05 faces, loaded and verified once.
     nonisolated static let fonts: Result<PinnedCoreTextFonts, DiagramError> = {
         let sheetFaces = SheetTypefaces.standard(for: .screen).all.union(SheetTypefaces.standard(for: .print(viewingDistance: 1)).all)
-        do { return .success(try PinnedCoreTextFonts.bundled(catalogFaces: sheetFaces)) } catch { return .failure(.engine("loading the pinned fonts: \(error)")) }
+        do { return .success(try PinnedCoreTextFonts.bundled(includeAstronomySymbols: true, catalogFaces: sheetFaces)) } catch { return .failure(.engine("loading the pinned fonts: \(error)")) }
     }()
     #else
     nonisolated static let fonts: Result<Void, DiagramError> = .failure(.engine("temporal calendars need CoreText to draw"))
