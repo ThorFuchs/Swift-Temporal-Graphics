@@ -14,7 +14,7 @@ public struct DayWeekSheetRenderer: Sendable {
     }
 
     public func scene(_ layout: DayWeekSheetLayout,theme name: ThemeName,artwork: SheetArtwork? = nil) throws -> TemporalScene {
-        let theme = try tokens.theme(name), f = tokens.foundation
+        let theme = try tokens.theme(name), f = try tokens.foundation(for:name)
         let g = layout.geometry, sheet = layout.sheet
         var elements = [SceneElement(role:.surface,primitive:.rect(Rect(x:0,y:0,width:g.size.width,height:g.size.height),
                                                                     fill:theme.paper,stroke:nil,strokeWidth:0,radius:0))]
@@ -51,7 +51,7 @@ public struct DayWeekSheetRenderer: Sendable {
             }
         }
         for t in g.texts {
-            let color = switch t.tone { case .ink: theme.ink; case .muted: theme.muted; case .warm: theme.warm }
+            let color = switch t.tone { case .ink: theme.ink; case .muted: theme.muted; case .warm: theme.warmInk }
             elements.append(SceneElement(role:t.role,anchor:t.anchor,primitive:.text(t.value,x:t.x,baseline:t.baseline,
                                          style:TextStyle(fontFamily:t.face,size:t.fontSize,color:color)),accessibilityLabel:t.label))
         }

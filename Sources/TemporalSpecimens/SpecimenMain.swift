@@ -69,7 +69,7 @@ struct SpecimenMain {
                                  days:projection.cells.filter{ if case .day = $0 { return true };return false }.count,
                                  width:size.width,height:size.height))
         }
-        for theme in ThemeName.allCases {
+        for theme in ThemeName.atlas {
             for profile in [MonthProfile.grid,.folio] {
                 let profileName = profile == .grid ? "grid" : "folio"
                 let size = Size(width:800,height:profile == .grid ? 480 : 590)

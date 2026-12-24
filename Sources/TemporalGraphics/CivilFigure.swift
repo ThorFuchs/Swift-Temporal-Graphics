@@ -194,7 +194,7 @@ public struct CivilFigureRenderer: Sendable {
                       mutedWeekdays: Set<Weekday> = [], theme name: ThemeName, size: Size? = nil) throws -> TemporalScene {
         let size = size ?? Self.defaultSize(for: figure)
         guard [size.width, size.height].allSatisfy({ $0.isFinite && $0 > 0 && $0 <= 100_000 }) else { throw GraphicsError.invalidViewport }
-        var canvas = Canvas(f: tokens.foundation, theme: try tokens.theme(name), measurer: measurer, size: size,
+        var canvas = Canvas(f: try tokens.foundation(for:name), theme: try tokens.theme(name), measurer: measurer, size: size,
                             bridge: presentation.bridge, muted: mutedWeekdays, title: title)
         switch figure {
         case let .continuousWeeks(range, content): try canvas.continuousWeeks(range, content)
@@ -335,6 +335,10 @@ struct Canvas {
     }
     func color(_ tone: AnnotationMark) -> String {
         switch tone { case .accent: theme.accent; case .warm: theme.warm; case .secondary: theme.secondary }
+    }
+    /// The colour of words in a tone.
+    func inkColor(_ tone: AnnotationMark) -> String {
+        switch tone { case .accent: theme.accentInk; case .warm: theme.warmInk; case .secondary: theme.secondaryInk }
     }
     func soft(_ tone: AnnotationMark) -> String {
         switch tone { case .accent: theme.accentSoft; case .warm: theme.warmSoft; case .secondary: theme.secondarySoft }

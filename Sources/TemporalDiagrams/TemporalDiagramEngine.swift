@@ -28,6 +28,7 @@ extension DiagramLanguage {
 /// - The size comes from the document's `size`, else from `DiagramRequest/chartSize`, else from
 ///   the profile's reviewed specimen size (``defaultSize(for:)``).
 /// - Without a `theme`, light requests draw `editorial` and dark requests `midnight`.
+/// - The themes `rounded` and `rounded-midnight` draw with Inter. The app links `FontPackSans` of Swift-Fonts for them.
 /// - TG10 sheets (`calendar.sheet-month`, `calendar.sheet-year`) draw with Source Sans 3 from the
 ///   Swift-Fonts catalogue and need a measurer with cap heights (`SheetTextMeasurer`).
 /// - Everything is drawn natively, off the main actor, with the pinned Noto faces of the TG05 font
@@ -257,6 +258,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
         }
         let bridge = spec.presentation.bridge
         var size = requested ?? defaultSize(for: spec)
+        let faces = SheetTypefaces.standard(for: sheet.medium, theme: theme)
         let language = String(bridge.localeIdentifier.prefix(2))
         var marks = SheetMarks()
         if case let .annotation(values) = spec.content { marks.marks = values }
@@ -286,21 +288,21 @@ public final class TemporalDiagramEngine: DiagramEngine {
             }
             if sheet.list {
                 return try list(MonthListLayout(month: sheetMonth, preset: listPreset, medium: sheet.medium, size: size,
-                                                fitting: sheet.fitting, measurer: measurer))
+                                                fitting: sheet.fitting, faces: faces, measurer: measurer))
             }
             let layout: MonthSheetLayout
             if let extent = sheet.extent {
                 layout = try MonthSheetLayout(month: sheetMonth, preset: preset, medium: sheet.medium, width: extent.width,
-                                              height: extent.height, fitting: sheet.fitting, measurer: measurer)
+                                              height: extent.height, fitting: sheet.fitting, faces: faces, measurer: measurer)
             } else if sheet.followsFallback {
                 switch try MonthSheetLayout.resolve(month: sheetMonth, preset: preset, medium: sheet.medium, size: size,
-                                                    fitting: sheet.fitting, list: listPreset, measurer: measurer) {
+                                                    fitting: sheet.fitting, faces: faces, list: listPreset, measurer: measurer) {
                 case .sheet(let solved): layout = solved
                 case .list(let solved, _): return try list(solved)
                 }
             } else {
                 layout = try renderer.layout(month: sheetMonth, preset: preset, medium: sheet.medium, size: size,
-                                             fitting: sheet.fitting)
+                                             fitting: sheet.fitting, faces: faces)
             }
             let mode: MonthContentMode
             if case let .highlight(days, ranges) = spec.content { mode = .highlight(days: days, ranges: ranges) } else { mode = .structure }
@@ -315,7 +317,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
             let renderer = YearSheetRenderer(tokens: tokens, measurer: measurer)
             let layout = try renderer.layout(months: try YearSheetRenderer.months(year: year, bridge: bridge),
                                              preset: sheet.yearPreset, medium: sheet.medium, size: size,
-                                             mode: sheet.layout, fitting: sheet.fitting)
+                                             mode: sheet.layout, fitting: sheet.fitting, faces: faces)
             return try renderer.scene(layout, theme: theme, emphasizedWeekdays: sheet.emphasizedWeekdays, marks: marks)
         case .dayWeek(let context):
             let days: SheetDayWeek = switch context {
@@ -343,13 +345,13 @@ public final class TemporalDiagramEngine: DiagramEngine {
             let layout: DayWeekSheetLayout
             if let extent = sheet.extent {
                 layout = try DayWeekSheetLayout(sheet: days, preset: preset, medium: sheet.medium, width: extent.width,
-                                                height: extent.height, content: content, fitting: sheet.fitting, measurer: measurer)
+                                                height: extent.height, content: content, fitting: sheet.fitting, faces: faces, measurer: measurer)
             } else if sheet.followsFallback {
                 layout = try DayWeekSheetLayout.resolve(sheet: days, preset: preset, medium: sheet.medium, size: size,
-                                                        content: content, fitting: sheet.fitting, measurer: measurer).layout
+                                                        content: content, fitting: sheet.fitting, faces: faces, measurer: measurer).layout
             } else {
                 layout = try DayWeekSheetLayout(sheet: days, preset: preset, medium: sheet.medium, size: size, content: content,
-                                                fitting: sheet.fitting, measurer: measurer)
+                                                fitting: sheet.fitting, faces: faces, measurer: measurer)
             }
             return try DayWeekSheetRenderer(tokens: tokens, measurer: measurer).scene(layout, theme: theme)
         default:
@@ -436,9 +438,21 @@ public final class TemporalDiagramEngine: DiagramEngine {
     #if canImport(CoreText) && canImport(CryptoKit)
     /// The pinned TG05 faces, loaded and verified once.
     nonisolated static let fonts: Result<PinnedCoreTextFonts, DiagramError> = {
-        let sheetFaces = SheetTypefaces.standard(for: .screen).all.union(SheetTypefaces.standard(for: .print(viewingDistance: 1)).all)
-        do { return .success(try PinnedCoreTextFonts.bundled(includeAstronomySymbols: true, catalogFaces: sheetFaces)) } catch { return .failure(.engine("loading the pinned fonts: \(error)")) }
+        do { return .success(try PinnedCoreTextFonts.bundled(includeAstronomySymbols: true, catalogFaces: sheetFaces(.editorial))) } catch { return .failure(.engine("loading the pinned fonts: \(error)")) }
     }()
+    /// The faces of the rounded themes, loaded with the first calendar that needs them.
+    nonisolated static let roundedFonts: Result<PinnedCoreTextFonts, DiagramError> = {
+        do {
+            return .success(try PinnedCoreTextFonts.bundled(includeAstronomySymbols: true, catalogFaces: sheetFaces(.rounded)))
+        } catch FontQualificationError.packNotLinked(let pack) {
+            return .failure(.engine("the rounded themes draw with Inter; link the \(pack) pack of Swift-Fonts (FontPackSans)"))
+        } catch {
+            return .failure(.engine("loading the fonts of the rounded themes: \(error)"))
+        }
+    }()
+    private nonisolated static func sheetFaces(_ theme: ThemeName) -> Set<String> {
+        SheetTypefaces.standard(for: .screen, theme: theme).all.union(SheetTypefaces.standard(for: .print(viewingDistance: 1), theme: theme).all)
+    }
     #else
     nonisolated static let fonts: Result<Void, DiagramError> = .failure(.engine("temporal calendars need CoreText to draw"))
     #endif
@@ -448,7 +462,9 @@ public final class TemporalDiagramEngine: DiagramEngine {
     public nonisolated static func artwork(for request: DiagramRequest) -> Result<DiagramArtwork, DiagramError> {
         do throws(DiagramError) {
             #if canImport(CoreText) && canImport(CryptoKit)
-            let fonts = try fonts.get()
+            // A document that does not parse fails below, with its own message.
+            let rounded = (try? TemporalDiagramSpec(json: request.source))?.theme?.isRounded ?? false
+            let fonts = try (rounded ? roundedFonts : fonts).get()
             let scene = try scene(for: request, measurer: fonts)
             let svg: String, pdf: Data
             do {

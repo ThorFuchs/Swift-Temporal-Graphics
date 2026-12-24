@@ -6,6 +6,14 @@ public enum DesignTokenError: Error, Equatable, Sendable {
 
 public enum ThemeName: String, CaseIterable, Sendable {
     case editorial, modernist, botanical, midnight, monochrome
+    /// The rounded look of the diagram profile `diagram-rounded-v1` in Swift-Styles, light and dark.
+    /// They draw with Inter, from the pack `FontPackSans` of Swift-Fonts.
+    case rounded, roundedMidnight = "rounded-midnight"
+
+    /// The themes of the A0 design artifact.
+    package static let atlas: [Self] = [.editorial, .modernist, .botanical, .midnight, .monochrome]
+    /// Whether the theme comes from the rounded profile.
+    public var isRounded: Bool { self == .rounded || self == .roundedMidnight }
 }
 public struct DesignTokens: Sendable {
     public struct FoundationTokens: Sendable, Decodable {
@@ -17,6 +25,8 @@ public struct DesignTokens: Sendable {
         }
         public struct Radius: Sendable, Decodable {
             public let none, small, medium: Double
+            /// The same scale with another small radius.
+            func with(small value: Double) -> Self { Self(none: none, small: value, medium: max(medium, value)) }
         }
         public struct TypeScale: Sendable, Decodable {
             public let hero, title, subtitle, period, day, smallDay, weekday, body, caption, minimum: Double
@@ -31,11 +41,25 @@ public struct DesignTokens: Sendable {
         public let radius: Radius
         public let type: TypeScale
         public let layout: Layout
+
+        func with(cornerRadius: Double) -> Self {
+            Self(space: space, stroke: stroke, radius: radius.with(small: cornerRadius), type: type, layout: layout)
+        }
     }
     public struct Theme: Sendable, Decodable {
         public let paper, ink, muted, rule, accent, accentSoft, warm, warmSoft, secondary, secondarySoft, missing: String
         public let fontDisplay, fontText: String
         public let season: [String]
+        /// The accents for words, where the theme needs others than for marks.
+        let accentText, warmText, secondaryText: String?
+        /// The corner radius of cells and highlights, where the theme has its own.
+        let cornerRadius: Double?
+        /// The colour of words in the accent.
+        public var accentInk: String { accentText ?? accent }
+        /// The colour of words in the warm accent, such as the number of a holiday.
+        public var warmInk: String { warmText ?? warm }
+        /// The colour of words in the second accent.
+        public var secondaryInk: String { secondaryText ?? secondary }
     }
     // The root is constructed only from the validated bundled artifact;
     // a caller cannot bypass validation through public Decodable conformance.
@@ -55,13 +79,21 @@ public struct DesignTokens: Sendable {
         guard let url = Bundle.module.url(forResource:"atlas-tokens",withExtension:"json")
         else { throw DesignTokenError.invalidToken }
         let source = try JSONDecoder().decode(Resource.self,from:Data(contentsOf:url))
-        let result = Self(schemaVersion:source.schemaVersion,revision:source.revision,foundation:source.foundation,themes:source.themes)
+        guard Set(source.themes.keys) == Set(ThemeName.atlas.map(\.rawValue)) else { throw DesignTokenError.invalidToken }
+        let rounded = try [ThemeName.rounded.rawValue: Theme.rounded(context:"editorial"),
+                           ThemeName.roundedMidnight.rawValue: Theme.rounded(context:"midnight")]
+        let result = Self(schemaVersion:source.schemaVersion,revision:source.revision,foundation:source.foundation,
+                          themes:source.themes.merging(rounded) { a0,_ in a0 })
         try result.validate()
         return result
     }
     public func theme(_ name: ThemeName) throws -> Theme {
         guard let result = themes[name.rawValue] else { throw DesignTokenError.missingTheme }
         return result
+    }
+    /// The scale, spacing and strokes for a theme: those of A0, with the corner radius of the theme.
+    public func foundation(for name: ThemeName) throws -> FoundationTokens {
+        try theme(name).cornerRadius.map(foundation.with(cornerRadius:)) ?? foundation
     }
     private func validate() throws {
         guard schemaVersion == 1, revision == "A0" else { throw DesignTokenError.unsupportedSchema }

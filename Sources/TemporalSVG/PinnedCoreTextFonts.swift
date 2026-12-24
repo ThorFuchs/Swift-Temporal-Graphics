@@ -10,6 +10,8 @@ import TemporalGraphics
 public enum FontQualificationError: Error, Equatable, Sendable {
     case missingResource, invalidLock, hashMismatch, unsupportedStack, invalidFont
     case unadmittedGlyphRun, missingOutline, invalidMetrics
+    /// The files of a catalogue face are in a pack that the app does not link.
+    case packNotLinked(String)
 }
 
 /// F0 exact bundled fonts. No process-global font registration, installed-font
@@ -45,8 +47,10 @@ public struct PinnedCoreTextFonts: TextMeasurer {
     }
     private let sans,serif: Face
     private let astronomy: Face?
-    /// Static faces from the shared Swift-Fonts catalogue, keyed by face ID
+    /// Faces from the shared Swift-Fonts catalogue, keyed by face ID
     /// (`source-sans-3/semibold`). Byte-verified against the catalogue on load.
+    /// `@600` after the ID of a variable face is a weight on its `wght` axis
+    /// (`inter/regular@600`); its other axes stay at their default.
     private var catalog: [String: Face] = [:]
     private struct AstroLock: Decodable {
         let schemaVersion,bytes: Int
@@ -54,7 +58,7 @@ public struct PinnedCoreTextFonts: TextMeasurer {
         let scalars: [String]
     }
 
-    /// `catalogFaces`: face IDs of static runtime faces in the Swift-Fonts
+    /// `catalogFaces`: face IDs of runtime faces in the Swift-Fonts
     /// catalogue to admit next to the pinned Noto faces (TG10 sheets).
     public static func bundled(includeAstronomySymbols: Bool = false,catalogFaces: Set<String> = []) throws -> Self {
         guard let directory = Bundle.module.url(forResource:"Fonts",withExtension:nil)
@@ -90,15 +94,38 @@ public struct PinnedCoreTextFonts: TextMeasurer {
         if !catalogFaces.isEmpty {
             let fonts = try FontCatalog.bundled()
             for id in catalogFaces.sorted() {
-                guard let family = id.split(separator:"/").first,
-                      case let .runtime(runtime,_) = fonts.lookup(.familyID(FontFamilyID(String(family)))),
-                      let face = runtime.face(FontFaceID(id)),face.faceIndex == 0,face.variationAxes.isEmpty
+                let parts = id.split(separator:"@",omittingEmptySubsequences:false)
+                guard let family = id.split(separator:"/").first, parts.count <= 2
                 else { throw FontQualificationError.unsupportedStack }
+                let found = fonts.lookup(.familyID(FontFamilyID(String(family))))
+                if case let .packNotLinked(missing,_) = found { throw FontQualificationError.packNotLinked(missing.pack ?? String(family)) }
+                guard case let .runtime(runtime,_) = found,
+                      let face = runtime.face(FontFaceID(String(parts[0]))),face.faceIndex == 0
+                else { throw FontQualificationError.unsupportedStack }
+                var weight: Double?
+                if parts.count == 2 {
+                    guard let value = Double(parts[1]),let axis = face.variationAxes.first(where:{ $0.tag == "wght" }),
+                          (axis.minimum...axis.maximum).contains(value) else { throw FontQualificationError.unsupportedStack }
+                    weight = value
+                }
                 let data = try fonts.verify(face)
-                guard let source = CGDataProvider(data:data as CFData),let font = CGFont(source),
+                guard let source = CGDataProvider(data:data as CFData),var font = CGFont(source),
                       let name = font.postScriptName,name as String == face.postScriptName
                 else { throw FontQualificationError.invalidFont }
-                result.catalog[id] = Face(name:face.postScriptName,data:data,hash:face.sha256,graphics:GraphicsFont(font))
+                if let weight {
+                    // The names of the axes are those of the file, so the weight is found by its range.
+                    let wanted = face.variationAxes.first { $0.tag == "wght" }!
+                    guard let axis = (font.variationAxes as? [[String:Any]])?.first(where:{
+                              ($0[kCGFontVariationAxisMinValue as String] as? NSNumber)?.doubleValue == wanted.minimum
+                                  && ($0[kCGFontVariationAxisMaxValue as String] as? NSNumber)?.doubleValue == wanted.maximum }),
+                          let key = axis[kCGFontVariationAxisName as String] as? String,
+                          let varied = font.copy(withVariations:[key:weight] as CFDictionary)
+                    else { throw FontQualificationError.invalidFont }
+                    font = varied
+                }
+                // An instance has its own name; every run has to keep it.
+                let instance = CTFontCopyPostScriptName(CTFontCreateWithGraphicsFont(font,16,nil,nil)) as String
+                result.catalog[id] = Face(name:instance,data:data,hash:face.sha256,graphics:GraphicsFont(font))
             }
         }
         return result

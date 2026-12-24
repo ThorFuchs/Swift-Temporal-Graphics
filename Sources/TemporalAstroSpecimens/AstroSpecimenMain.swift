@@ -63,7 +63,7 @@ struct AstroSpecimenMain {
                                  policy:policyName,year:year,month:month ?? 0,events:model.marks.count,
                                  glyphs:model.marks.filter{$0.symbol != nil}.count,width:scene.size.width,height:scene.size.height))
         }
-        for theme in ThemeName.allCases {
+        for theme in ThemeName.atlas {
             try emit("annual-"+theme.rawValue,year:2026,month:nil,theme:theme,locale:.enGB,policy:.sourceReported,policyName:"source")
             try emit("agenda-iau-"+theme.rawValue,year:2026,month:11,theme:theme,locale:.enGB,
                      policy:.sourceReported,policyName:"source")

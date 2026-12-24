@@ -102,7 +102,7 @@ extension Canvas {
                 guard Double(lines.count) * line <= h + 1e-6 else { throw GraphicsError.textDoesNotFit }
                 for (k, value) in lines.enumerated() {
                     let y = box.y + h / 2 + (Double(k) - Double(lines.count) / 2) * line
-                    try text(value, in: Rect(x: left, y: y, width: room, height: line), role: .contentBody, anchor: day, size: size, color: theme.accent)
+                    try text(value, in: Rect(x: left, y: y, width: room, height: line), role: .contentBody, anchor: day, size: size, color: theme.accentInk)
                 }
             }
             // The week ends where the locale ends it.

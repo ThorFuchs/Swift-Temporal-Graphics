@@ -9,7 +9,7 @@ public struct DayWeekRenderer: Sendable {
     }
     public func scene(projection p: DayWeekProjection,profile: DayWeekProfile,mode: DayWeekMode,
                       theme name: ThemeName,size: Size,orientation: WeekStripOrientation = .horizontal) throws -> TemporalScene {
-        let f=tokens.foundation, theme=try tokens.theme(name)
+        let f=try tokens.foundation(for:name), theme=try tokens.theme(name)
         let isDay=profile == .dayCard || profile == .dayFolio
         guard p.days.count == (isDay ? 1 : 7) else { throw GraphicsError.invalidAnchor }
         let layout=try DayWeekLayout(profile:profile,orientation:orientation,size:size,tokens:f,

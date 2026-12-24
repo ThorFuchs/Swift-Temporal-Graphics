@@ -11,7 +11,7 @@ public struct MonthRenderer: Sendable {
     public func scene(projection: MonthProjection,profile: MonthProfile,mode: MonthContentMode,
                       theme name: ThemeName,size: Size) throws -> TemporalScene {
         let theme = try tokens.theme(name)
-        let f = tokens.foundation
+        let f = try tokens.foundation(for:name)
         let grid = try PeriodGrid(size:size,rows:projection.rows,tokens:f,profile:profile)
         let builder = MonthComponents(f:f,theme:theme,measurer:measurer)
         let days = Set(projection.cells.compactMap { cell -> CivilDate? in
@@ -105,7 +105,7 @@ public struct MonthRenderer: Sendable {
                 else { throw GraphicsError.invalidViewport }
                 for (lineIndex,line) in lines.enumerated() {
                     let bodyBox = Rect(x:box.x+inset,y:top+Double(lineIndex)*lineHeight,width:box.width-2*inset,height:lineHeight)
-                    elements.append(try builder.label(String(line),in:bodyBox,role:.contentBody,anchor:date,size:f.type.caption,color:theme.accent))
+                    elements.append(try builder.label(String(line),in:bodyBox,role:.contentBody,anchor:date,size:f.type.caption,color:theme.accentInk))
                 }
             }
         }

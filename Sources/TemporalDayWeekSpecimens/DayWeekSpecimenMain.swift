@@ -87,7 +87,7 @@ struct DayWeekSpecimenMain {
                                  orientation:orientation.rawValue,dates:try days.map(key),isoWeek:p.isoWeekLabel,
                                  firstWeekday:p.firstWeekday.rawValue,width:size.width,height:size.height))
         }
-        for theme in ThemeName.allCases {
+        for theme in ThemeName.atlas {
             for profile in DayWeekProfile.allCases {
                 let name=String(profile.rawValue.dropFirst("calendar.".count))
                 let context=profile == .dayCard || profile == .dayFolio ? baseDay : baseWeek

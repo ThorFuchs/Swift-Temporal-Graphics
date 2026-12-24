@@ -25,7 +25,7 @@ extension Canvas {
             for (i, value) in (content.lines[slot] ?? []).enumerated() {
                 let y = inner.y + label + Double(i) * line
                 guard y + line <= inner.y + inner.height + 1e-6 else { throw GraphicsError.textDoesNotFit }
-                try text(value, in: Rect(x: inner.x, y: y, width: inner.width, height: line), role: .contentBody, anchor: day, size: f.type.caption, color: theme.accent, spoken: time + " " + value)
+                try text(value, in: Rect(x: inner.x, y: y, width: inner.width, height: line), role: .contentBody, anchor: day, size: f.type.caption, color: theme.accentInk, spoken: time + " " + value)
             }
         }
     }
@@ -220,7 +220,7 @@ extension Canvas {
                 guard y + height <= area.y + area.height + 1e-6 else { throw GraphicsError.invalidViewport }
                 var top = y + f.space.sm
                 if let minutes = entry.minutes {
-                    try text(Self.clock(minutes.lowerBound) + "–" + Self.clock(minutes.upperBound), in: Rect(x: area.x, y: top, width: time - f.space.sm, height: lineHeight(f.type.body)), role: .hourLabel, anchor: day, size: f.type.body, color: color(entry.tone), display: true)
+                    try text(Self.clock(minutes.lowerBound) + "–" + Self.clock(minutes.upperBound), in: Rect(x: area.x, y: top, width: time - f.space.sm, height: lineHeight(f.type.body)), role: .hourLabel, anchor: day, size: f.type.body, color: inkColor(entry.tone), display: true)
                 }
                 for (lines, size, tint) in [(titles, f.type.body, theme.ink), (notes, f.type.weekday, theme.muted)] {
                     for line in lines {

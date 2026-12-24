@@ -74,7 +74,7 @@ struct FacetSpecimenMain {
                                  width:size.width,height:size.height))
         }
         for (name,period,y,m,count) in periods {
-            for theme in ThemeName.allCases {
+            for theme in ThemeName.atlas {
                 for mode in ["structure","highlight","annotation"] {
                     try emit("\(name)-\(mode)-\(theme.rawValue)",period:period,startYear:y,startMonth:m,count:count,modeName:mode,theme:theme)
                 }
