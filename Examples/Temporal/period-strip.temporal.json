@@ -1,0 +1,5 @@
+{
+  "profile": "calendar.period-strip",
+  "period": {"first": "2026-12-14", "last": "2026-12-27"},
+  "highlight": {"days": ["2026-12-16"], "ranges": [["2026-12-21", "2026-12-23"]]}
+}

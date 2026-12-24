@@ -1,0 +1,5 @@
+{
+  "profile": "calendar.multi-year",
+  "period": {"first": "2025", "last": "2027"},
+  "annotations": {"2025-04-10": ["accent"], "2026-06-18": ["warm"], "2027-09-23": ["secondary"]}
+}

@@ -1,0 +1,10 @@
+{
+  "profile": "calendar.multi-day-agenda",
+  "period": {"first": "2026-12-16", "last": "2026-12-18"},
+  "entries": [
+    {"day": "2026-12-16", "start": "09:00", "end": "11:00", "title": "Workshop"},
+    {"day": "2026-12-17", "start": "10:30", "end": "12:30", "title": "Photo session", "tone": "warm"},
+    {"day": "2026-12-17", "start": "14:00", "end": "16:00", "title": "Selection"},
+    {"day": "2026-12-18", "start": "09:30", "end": "13:00", "title": "Layout day", "note": "With the archive", "tone": "secondary"}
+  ]
+}

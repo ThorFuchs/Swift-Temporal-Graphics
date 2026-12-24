@@ -1,0 +1,18 @@
+{
+  "profile": "calendar.week-timetable",
+  "period": "nominal",
+  "locale": "de_DE",
+  "title": "Stundenplan",
+  "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+  "hours": ["08:00", "16:00"],
+  "entries": [
+    {"day": "monday", "start": "08:00", "end": "09:30", "title": "Mathematik", "note": "Raum 12"},
+    {"day": "monday", "start": "10:00", "end": "11:30", "title": "Geschichte", "tone": "warm"},
+    {"day": "tuesday", "start": "09:00", "end": "10:30", "title": "Biologie", "tone": "secondary"},
+    {"day": "wednesday", "start": "08:00", "end": "09:30", "title": "Mathematik", "note": "Raum 12"},
+    {"day": "wednesday", "start": "13:00", "end": "15:00", "title": "Kunst", "tone": "warm"},
+    {"day": "thursday", "start": "10:00", "end": "11:30", "title": "Physik", "tone": "secondary"},
+    {"day": "friday", "start": "08:00", "end": "09:30", "title": "Deutsch"},
+    {"day": "friday", "start": "10:00", "end": "12:00", "title": "Sport", "note": "Halle", "tone": "warm"}
+  ]
+}

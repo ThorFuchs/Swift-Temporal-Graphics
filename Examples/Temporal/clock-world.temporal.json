@@ -1,0 +1,10 @@
+{
+  "profile": "clock.world",
+  "title": "One moment, four places",
+  "times": [
+    {"label": "New York", "time": "04:41"},
+    {"label": "Berlin", "time": "10:41"},
+    {"label": "Tokyo", "time": "18:41"},
+    {"label": "Auckland", "time": "22:41", "note": "Summer time"}
+  ]
+}

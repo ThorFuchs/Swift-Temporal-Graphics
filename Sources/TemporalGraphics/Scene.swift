@@ -46,6 +46,9 @@ public enum ComponentRole: String, Sendable {
     case astroEventDate = "astro-event-date", astroSourceTime = "astro-source-time"
     case astroLegend = "astro-legend", astroTrackRule = "astro-track-rule"
     case imageZone = "image-zone", imagePlaceholder = "image-placeholder", markerStrip = "marker-strip"
+    case periodLabel = "period-label", periodSector = "period-sector", monthContour = "month-contour"
+    case hourLabel = "hour-label", timeRule = "time-rule", timedEntry = "timed-entry", timedEntryText = "timed-entry-text"
+    case clockFace = "clock-face", clockTick = "clock-tick", clockHand = "clock-hand", clockReading = "clock-reading"
     case sheetFrame = "sheet-frame", cornerOrnament = "corner-ornament"
 }
 /// Raster artwork embedded in a scene (JPEG or PNG, size read from the header).

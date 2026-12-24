@@ -13,16 +13,21 @@ struct MonthComponents {
         SceneElement(role:role,anchor:anchor,primitive:.rect(box,fill:fill,stroke:stroke,
                      strokeWidth:stroke == nil ? 0 : f.stroke.hairline,radius:radius))
     }
-    func label(_ value: String,in box: Rect,role: ComponentRole,anchor: CivilDate? = nil,
-               size: Double,color: String,display: Bool = false,centered: Bool = false) throws -> SceneElement {
+    /// The style and the checked metrics of one line of text.
+    func measured(_ value: String,size: Double,color: String,display: Bool) throws -> (style: TextStyle,metrics: TextMetrics) {
         guard !value.isEmpty, value.utf8.count <= 4096,
               !value.unicodeScalars.contains(where: { $0.value < 32 || (0x7f...0x9f).contains($0.value) || $0.value == 0xfffe || $0.value == 0xffff })
         else { throw GraphicsError.invalidText }
         let style = TextStyle(fontFamily:display ? theme.fontDisplay : theme.fontText,size:size,color:color)
         let metrics = try measurer.measure(value,style:style)
         guard [metrics.width,metrics.ascent,metrics.descent,metrics.leadingOverhang].allSatisfy({$0.isFinite && $0 >= 0}),
-              metrics.leadingOverhang <= metrics.width, metrics.width <= box.width, metrics.ascent + metrics.descent <= box.height,
-              size >= f.type.minimum else { throw GraphicsError.textDoesNotFit }
+              metrics.leadingOverhang <= metrics.width, size >= f.type.minimum else { throw GraphicsError.textDoesNotFit }
+        return (style,metrics)
+    }
+    func label(_ value: String,in box: Rect,role: ComponentRole,anchor: CivilDate? = nil,
+               size: Double,color: String,display: Bool = false,centered: Bool = false) throws -> SceneElement {
+        let (style,metrics) = try measured(value,size:size,color:color,display:display)
+        guard metrics.width <= box.width, metrics.ascent + metrics.descent <= box.height else { throw GraphicsError.textDoesNotFit }
         let x = box.x + metrics.leadingOverhang + (centered ? (box.width-metrics.width)/2 : 0)
         return SceneElement(role:role,anchor:anchor,primitive:.text(value,x:x,baseline:box.y+metrics.ascent,style:style))
     }

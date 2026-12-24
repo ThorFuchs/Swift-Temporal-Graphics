@@ -209,11 +209,11 @@ final class TemporalDiagramEngineTests: XCTestCase {
             .deletingLastPathComponent().appendingPathComponent("Examples/Temporal")
         let names = try FileManager.default.contentsOfDirectory(atPath: directory.path)
             .filter { $0.hasSuffix(".temporal.json") }.sorted()
-        XCTAssertEqual(names.count, 10)
+        XCTAssertEqual(names.count, 30)
         for name in names {
             let source = try String(contentsOf: directory.appendingPathComponent(name), encoding: .utf8)
             let spec = try TemporalDiagramSpec(json: source)
-            XCTAssertTrue(spec.profile.rawValue.hasSuffix(name.replacingOccurrences(of: ".temporal.json", with: ""))
+            XCTAssertTrue(spec.profile.rawValue.replacingOccurrences(of: ".", with: "-").hasSuffix(name.replacingOccurrences(of: ".temporal.json", with: ""))
                           || name.hasPrefix("fiscal"), name)
             XCTAssertNoThrow(try scene(source), name)
             #if canImport(CoreText) && canImport(CryptoKit)

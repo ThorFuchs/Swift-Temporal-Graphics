@@ -54,6 +54,7 @@ Native Swift temporal visualization for documents, publications and presentation
 ## Calendars in Swift-DiagramKit (TG09)
 
 - [TG09 diagram engine contract](Design/TG09-Diagram-Engine.md). Product `TemporalDiagrams`: language `temporal`, fence `temporal`, files `*.temporal.json`, ten profiles of TG04–TG08 including fiscal periods, plus the TG10 sheets `calendar.sheet-month` and `calendar.sheet-year`.
+- [TG12 civil figures](Design/TG12-Civil-Figures.md). Twenty profiles for long periods, hours, entries, wheels and clocks: `CivilFigure` in `TemporalGraphics`, and in the `temporal` language.
 - `try DiagramRegistry(TemporalDiagramEngine.registrations)`; examples in [Examples/Temporal](Examples/Temporal). Outlined SVG and PDF with the pinned fonts on Apple platforms.
 
 ## Releases

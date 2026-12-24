@@ -1,0 +1,10 @@
+{
+  "profile": "clock.day-cycle",
+  "title": "A day in winter",
+  "spans": [
+    {"start": "22:30", "end": "06:30", "label": "Sleep", "tone": "secondary"},
+    {"start": "09:00", "end": "12:30", "label": "Work"},
+    {"start": "13:30", "end": "17:00", "label": "Work"},
+    {"start": "18:00", "end": "19:30", "label": "Dinner", "tone": "warm"}
+  ]
+}

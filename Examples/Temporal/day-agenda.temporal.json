@@ -1,0 +1,10 @@
+{
+  "profile": "calendar.day-agenda",
+  "period": "2026-12-16",
+  "hours": ["08:00", "18:00"],
+  "entries": [
+    {"start": "09:00", "end": "10:30", "title": "Editorial meeting", "note": "Room 2"},
+    {"start": "10:00", "end": "11:30", "title": "Call with the printer", "tone": "warm"},
+    {"start": "13:00", "end": "15:00", "title": "Museum visit", "note": "Entrance on the north side", "tone": "secondary"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "profile": "calendar.week-hour-matrix",
+  "period": "nominal",
+  "highlight": {
+    "hours": ["saturday 10"],
+    "ranges": [["monday 09", "monday 12"], ["wednesday 13", "wednesday 17"]]
+  }
+}
