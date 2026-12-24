@@ -39,6 +39,14 @@ public struct PinnedCoreTextFonts: TextMeasurer {
         let data: Data
         let hash: String
         let graphics: GraphicsFont
+        var isVariable = false
+        /// A variable face keeps its optical size at every size of the text. Core Text would otherwise
+        /// move it along with the size, and the run would no longer be the instance that was loaded.
+        func font(size: Double) -> CTFont {
+            let fixed = isVariable
+                ? CTFontDescriptorCreateWithAttributes([kCTFontOpticalSizeAttribute:"none"] as CFDictionary) : nil
+            return CTFontCreateWithGraphicsFont(graphics.font,CGFloat(size),nil,fixed)
+        }
     }
     private struct Shape {
         let metrics: TextMetrics
@@ -124,8 +132,10 @@ public struct PinnedCoreTextFonts: TextMeasurer {
                     font = varied
                 }
                 // An instance has its own name; every run has to keep it.
-                let instance = CTFontCopyPostScriptName(CTFontCreateWithGraphicsFont(font,16,nil,nil)) as String
-                result.catalog[id] = Face(name:instance,data:data,hash:face.sha256,graphics:GraphicsFont(font))
+                let graphics = GraphicsFont(font),isVariable = !face.variationAxes.isEmpty
+                let loaded = Face(name:"",data:data,hash:face.sha256,graphics:graphics,isVariable:isVariable)
+                result.catalog[id] = Face(name:CTFontCopyPostScriptName(loaded.font(size:16)) as String,
+                                          data:data,hash:face.sha256,graphics:graphics,isVariable:isVariable)
             }
         }
         return result
@@ -147,7 +157,7 @@ public struct PinnedCoreTextFonts: TextMeasurer {
               !text.isEmpty,text.utf8.count <= 4_096,
               !text.unicodeScalars.contains(where:{$0.value < 32 || (0x7f...0x9f).contains($0.value)})
         else { throw FontQualificationError.invalidMetrics }
-        let font = CTFontCreateWithGraphicsFont(face.graphics.font,CGFloat(style.size),nil,nil)
+        let font = face.font(size:style.size)
         let string = NSAttributedString(string:text,attributes:[NSAttributedString.Key(kCTFontAttributeName as String):font])
         let line = CTLineCreateWithAttributedString(string as CFAttributedString)
         let path = CGMutablePath()
@@ -352,7 +362,7 @@ extension PinnedCoreTextFonts: CapHeightMeasuring {
             guard let admitted = catalog[fontFamily] else { throw FontQualificationError.unsupportedStack }
             face = admitted
         }
-        let font = CTFontCreateWithGraphicsFont(face.graphics.font,1000,nil,nil)
+        let font = face.font(size:1000)
         let value = Double(CTFontGetCapHeight(font))/1000
         guard value.isFinite, value > 0 else { throw FontQualificationError.invalidMetrics }
         return value

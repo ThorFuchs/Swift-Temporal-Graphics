@@ -17,6 +17,8 @@ merged (see `.github/workflows/release.yml`).
   at least 4.5 to 1 on the paper. In the older themes they are the accents.
 - `PinnedCoreTextFonts` admits variable faces of the catalogue, with a weight
   after the face ID (`inter/regular@600`).
+- Building needs Swift 6.2 or later (Xcode 26), because Swift-Styles brings
+  swift-crypto 5.2. With Swift 6.1 the packages do not resolve.
 - Code that switches over `ThemeName` or `FontQualificationError` has new cases.
 - New dependency: Swift-Styles from 0.2.1 (its tokens only).
 
