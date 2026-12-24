@@ -5,6 +5,8 @@ merged (see `.github/workflows/release.yml`).
 
 ## Unreleased
 
+## 0.3.0 — 2026-12-24
+
 - Month list and astronomical calendars: `calendar.month-list` (one row for each
   day, one or two columns), `astronomy.annual-track-matrix` (months by up to six
   tracks) and `astronomy.month-event-agenda`. The document supplies every event;

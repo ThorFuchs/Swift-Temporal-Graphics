@@ -116,7 +116,7 @@ A size the layout cannot honour is a parse error ("the size is too small …"), 
   glyph outlines of the pinned Noto faces, `data-role`, `data-date` and `aria-label` kept.
 - PDF: `PinnedCoreTextFonts.renderPDF`, one page at the scene size, drawn from the same scene
   and the same glyph outlines. No installed fonts.
-- `engineVersion` `temporal-graphics-0.2.0`; it changes whenever artwork for an equal request
+- `engineVersion` `temporal-graphics-0.3.0`; it changes whenever artwork for an equal request
   can change.
 - Errors: every rejection that depends on the request alone is `DiagramError.parse` with the
   JSON pointer, and is cached. Missing fonts or tokens are `DiagramError.engine`.
