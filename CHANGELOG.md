@@ -3,7 +3,7 @@
 Releases are tagged from `VERSION` when a pull request that changes it is
 merged (see `.github/workflows/release.yml`).
 
-## Unreleased
+## 0.4.0 — 2026-12-25
 
 - New themes `rounded` and `rounded-midnight`: the diagram profile
   `diagram-rounded-v1` of Swift-Styles, so that calendars and clocks look like
