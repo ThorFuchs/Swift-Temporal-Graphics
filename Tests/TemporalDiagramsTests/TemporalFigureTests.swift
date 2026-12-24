@@ -228,8 +228,12 @@ final class TemporalFigureTests: XCTestCase {
     }
     func testZodiacSignsUseThePinnedFace() throws {
         let signs = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"]
-        let scene = try scene(astronomy("month-event-agenda", "2026-12", signs.map { event("2026-12-10", 0, $0, sign: $0) }))
-        XCTAssertEqual(texts(scene, .astroEventGlyph).flatMap(\.unicodeScalars).map(\.value), Array(0x2648...0x2653))
+        let source = astronomy("month-event-agenda", "2026-12", signs.map { event("2026-12-10", 0, $0, sign: $0) })
+        XCTAssertEqual(texts(try scene(source), .astroEventGlyph).flatMap(\.unicodeScalars).map(\.value), Array(0x2648...0x2653))
+        #if canImport(CoreText) && canImport(CryptoKit)
+        let svg = try TemporalDiagramEngine.artwork(for: DiagramRequest(language: .temporal, source: source)).get().svg ?? ""
+        XCTAssertEqual(svg.components(separatedBy: "data-font=\"TemporalAstroSymbols-Regular\"").count - 1, 12)
+        #endif
     }
     func testEventAgendaFollowsTheDays() throws {
         let events = [event("2026-06-21", 1, "Later track"), event("2026-06-08", 0, "First"), event("2026-06-21", 0, "Earlier track")]
