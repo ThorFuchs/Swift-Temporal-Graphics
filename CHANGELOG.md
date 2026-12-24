@@ -5,6 +5,13 @@ merged (see `.github/workflows/release.yml`).
 
 ## Unreleased
 
+- Solar catalogue `solar-2001-2050-r2`: the Fagan/Bradley and Lahiri series are
+  now computed with Astropy and ERFA from published zero points instead of
+  Swiss Ephemeris (AGPL or paid licence). 296 of their 1,204 rows move by one
+  minute; two Lahiri entries change their UTC date (14 May 2022, 16 August
+  2049). IAU and tropical rows are unchanged, and so is the API.
+- `THIRD_PARTY_NOTICES.md` credits the sources of the astronomical data.
+
 ## 0.3.0 — 2026-12-24
 
 - Month list and astronomical calendars: `calendar.month-list` (one row for each

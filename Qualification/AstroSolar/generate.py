@@ -8,8 +8,7 @@ from astropy.coordinates import get_sun, GeocentricTrueEcliptic, PrecessedGeocen
 from astropy.time import Time
 from astropy.utils import iers
 from astropy.utils.data import get_pkg_data_contents
-from erfa import ErfaWarning
-import swisseph as swe
+from erfa import ErfaWarning, nut06a, p06e
 
 iers.conf.auto_download = False
 warnings.filterwarnings("ignore", category=ErfaWarning) # future nominal UTC freezes known leap seconds
@@ -44,19 +43,31 @@ def constellation(s):
         raise ValueError(f"Unexpected solar path: {set(result.tolist())-set(IAU)}")
     return np.array([IAU.index(x) for x in result],dtype=int)
 
-def swiss(s, mode=None):
-    if mode is not None:
-        swe.set_sid_mode(mode)
-    flags = swe.FLG_MOSEPH | (swe.FLG_SIDEREAL if mode is not None else 0)
-    # calc() consumes TT/ET; nominal UTC input comes from the same frozen leap table as Astropy.
-    out=[]
-    for jd in times(s).tt.jd:
-        xx, returned = swe.calc(float(jd),swe.SUN,flags)
-        assert returned & swe.FLG_MOSEPH
-        if mode is not None:
-            assert returned & swe.FLG_SIDEREAL
-        out.append(int(xx[0]%360//30))
-    return np.array(out)
+# Published zero points: (reference epoch as TT Julian date, ayanamsha there in
+# degrees, whether that value includes nutation). See Design/Astro-R1C-Solar-Ingress.md.
+SIDEREAL = {
+    # Fagan/Allen: mean longitude of the vernal point 335d57m28.64s at B1950.0.
+    "sidereal-fagan-bradley": (2433282.42345905, 24+2/60+31.36/3600, False),
+    # Indian Calendar Reform Committee, 1955: true longitude 23d15m00s of the
+    # initial point on 21 March 1956, 0h.
+    "sidereal-lahiri": (2435553.5, 23.25, True),
+}
+
+def precession(jd):
+    # IAU 2006 general precession in longitude since J2000.0, in degrees.
+    return np.degrees(p06e(jd,0.0)[12])
+
+def nutation(jd):
+    return np.degrees(nut06a(jd,0.0)[0])
+
+def sidereal(s, name):
+    epoch, value, includes_nutation = SIDEREAL[name]
+    mean = value-(nutation(epoch) if includes_nutation else 0)
+    t = times(s)
+    jd = t.tt.jd
+    lon = get_sun(t).transform_to(GeocentricTrueEcliptic(equinox=t,obstime=t)).lon.degree
+    ayanamsha = mean+precession(jd)-precession(epoch)+nutation(jd)
+    return ((np.asarray(lon)-ayanamsha)%360//30).astype(int)
 
 def crossings(classifier, n, grid):
     vals=classifier(grid)
@@ -97,10 +108,8 @@ def main():
     grid=np.arange(START.timestamp(),END.timestamp()+1,86400.0)
     grid2=np.arange(START.timestamp()+43200,END.timestamp(),86400.0)
     classifiers=[("iau",constellation,13),("tropical",tropical,12),
-                 ("sidereal-fagan-bradley",lambda s:swiss(s,0),12),
-                 ("sidereal-lahiri",lambda s:swiss(s,1),12)]
-    assert swe.get_ayanamsa_name(0).lower().startswith("fagan")
-    assert swe.get_ayanamsa_name(1).lower().startswith("lahiri")
+                 ("sidereal-fagan-bradley",lambda s:sidereal(s,"sidereal-fagan-bradley"),12),
+                 ("sidereal-lahiri",lambda s:sidereal(s,"sidereal-lahiri"),12)]
     series={}
     evidence={}
     for name, f, n in classifiers:
@@ -113,23 +122,13 @@ def main():
         evidence[name]={"rows":len(a),"maximumBracketSeconds":max(h-l for _,l,h in a),
                         "dualScanAgreement":True}
         print("SERIES",name,evidence[name],flush=True)
-    # Separate provider (Swiss Moshier) comparison for all 600 tropical entries.
-    other=crossings(swiss,12,grid)
-    def stamp(row):
-        return datetime(*row[:5],tzinfo=timezone.utc).timestamp()
-    deltas=[]
-    for a,b in zip(series["tropical"],[x[0] for x in other]):
-        assert a[-1]==b[-1]
-        deltas.append(abs(stamp(a)-stamp(b))/60)
-    assert max(deltas)<=3, max(deltas)
-    evidence["tropicalSwissComparison"]={"count":len(deltas)-2,"maxMinutesIncludingEdges":max(deltas)}
-    out={"schemaVersion":1,"version":"solar-2001-2050-r1","timeLabel":"modelledUTCMinute",
+    out={"schemaVersion":1,"version":"solar-2001-2050-r2","timeLabel":"modelledUTCMinute",
          "firstYear":2001,"lastYear":2050,"iauOrder":IAU,"series":series}
     raw=(json.dumps(out,sort_keys=True,separators=(",",":"))+"\n").encode()
     file=args.out/"solar.json"
     file.write_bytes(raw)
-    report={"versions":{m:md.version(m) for m in ["astropy","pyerfa","numpy","pyswisseph","astropy-iers-data"]},
-            "swisseph":swe.version,"sha256":hashlib.sha256(raw).hexdigest(),
+    report={"versions":{m:md.version(m) for m in ["astropy","pyerfa","numpy","astropy-iers-data"]},
+            "sha256":hashlib.sha256(raw).hexdigest(),
             "bytes":len(raw),"evidence":evidence}
     report_raw=(json.dumps(report,sort_keys=True,indent=2)+"\n").encode()
     (args.out/"generation-report.json").write_bytes(report_raw)

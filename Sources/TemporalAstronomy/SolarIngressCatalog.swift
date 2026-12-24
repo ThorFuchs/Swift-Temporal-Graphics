@@ -32,8 +32,8 @@ public struct SolarCatalogProvenance: Hashable, Sendable {
 
 public struct SolarIngressCatalog: Sendable {
     public static let supportedYears = 2001...2050
-    public static let version = "solar-2001-2050-r1"
-    public static let sha256 = "9264af6d594a31ad7da2333031aaf997369ac97ed1c118770bcfc83705f157ca"
+    public static let version = "solar-2001-2050-r2"
+    public static let sha256 = "26ae4b9ab7a4df79671ada9df4fdf123f9d277b4bd11490deb752e780275fab1"
     public static let availableProjections: [CelestialProjection] = [
         .iauConstellations,.zodiac(.tropicalEclipticOfDate),
         .zodiac(.sidereal(.faganBradley,method:.providerDefined)),
@@ -121,9 +121,13 @@ public struct SolarIngressCatalog: Sendable {
                          method:"True ecliptic and equinox of date",clockModel:Self.clock,
                          providerDocumentation:"https://docs.astropy.org/en/stable/api/astropy.coordinates.get_sun.html")
         case let .zodiac(.sidereal(convention,method:_)):
-            return .init(generator:"Swiss Ephemeris 2.10.03 (qualification-only)",model:"Moshier; geocentric apparent Sun",
-                         method:convention.providerSymbol+"; provider-defined",clockModel:Self.clock,
-                         providerDocumentation:"https://www.astro.com/swisseph/doc/pyswisseph3.htm")
+            let zeroPoint = convention == .lahiri
+                ? "true ayanamsha 23°15′00″ on 21 March 1956, 0h (Calendar Reform Committee)"
+                : "mean ayanamsha 24°02′31.36″ at B1950.0 (Fagan/Allen)"
+            return .init(generator:"Astropy 7.2.0 / ERFA",model:"Geocentric apparent Sun",
+                         method:"True ecliptic of date minus "+zeroPoint+"; IAU 2006 precession, IAU 2000A nutation",
+                         clockModel:Self.clock,
+                         providerDocumentation:"https://docs.astropy.org/en/stable/api/astropy.coordinates.get_sun.html")
         }
     }
 

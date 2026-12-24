@@ -10,7 +10,7 @@
     "rows": [[1,20,2,16,24,45,10],[2,16,12,52,22,44,11],[3,12,14,26,57,78,12],[4,19,2,26,36,57,0],[5,14,13,54,15,36,1],[6,21,21,16,31,52,2],[7,21,2,1,59,80,3],[8,11,1,7,8,30,4],[9,17,2,13,14,35,5],[10,31,14,37,8,30,6],[11,23,17,37,8,30,7],[11,30,5,36,26,47,8],[12,18,13,3,16,37,9]]
   },
   "siderealProviderDayWindows": {
-    "label": "Daily 00:00 UT solar positions, same provider family, not independent",
+    "label": "Daily 00:00 UT solar positions, Astrodienst tables, independent of the catalog generator since r2",
     "lahiri": {"url":"https://www.astro.com/swisseph/slae50/slae__50_2000.pdf", "month":1,"beforeDay":14,"afterDay":15,"target":9},
     "faganBradley": {"url":"https://www.astro.com/swisseph/sfbe/2000/sfbe_2026d.pdf", "month":1,"beforeDay":15,"afterDay":16,"target":9}
   }

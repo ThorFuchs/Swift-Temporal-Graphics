@@ -15,10 +15,10 @@ def main():
     args=parser.parse_args()
     raw=(ROOT/"Sources/TemporalAstronomy/Resources/SolarCatalog/solar.json").read_bytes()
     report=json.loads((P/"generation-report.json").read_bytes())
-    assert len(raw)==report["bytes"]==49123
-    assert hashlib.sha256(raw).hexdigest()==report["sha256"]=="9264af6d594a31ad7da2333031aaf997369ac97ed1c118770bcfc83705f157ca"
+    assert len(raw)==report["bytes"]==49125
+    assert hashlib.sha256(raw).hexdigest()==report["sha256"]=="26ae4b9ab7a4df79671ada9df4fdf123f9d277b4bd11490deb752e780275fab1"
     obj=json.loads(raw)
-    assert obj["schemaVersion"]==1 and obj["version"]=="solar-2001-2050-r1"
+    assert obj["schemaVersion"]==1 and obj["version"]=="solar-2001-2050-r2"
     assert obj["timeLabel"]=="modelledUTCMinute" and [obj["firstYear"],obj["lastYear"]]==[2001,2050]
     assert obj["iauOrder"]==["Ari","Tau","Gem","Cnc","Leo","Vir","Lib","Sco","Oph","Sgr","Cap","Aqr","Psc"]
     data=obj["series"]
@@ -36,7 +36,6 @@ def main():
         assert counts=={2000:1,2051:1,**{y:n for y in range(2001,2051)}}
         e=report["evidence"][k]
         assert e["rows"]==len(rows) and e["dualScanAgreement"] and e["maximumBracketSeconds"]<0.25
-    assert report["evidence"]["tropicalSwissComparison"]=={"count":600,"maxMinutesIncludingEdges":1.0}
     witness=json.loads((P/"reference-2026.json").read_bytes())
     by=lambda k:{r[-1]:r for r in data[k] if r[0]==2026}
     tro=by("tropical"); iau=by("iau")
