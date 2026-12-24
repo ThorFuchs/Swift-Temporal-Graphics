@@ -108,6 +108,17 @@ final class RoundedThemeTests: XCTestCase {
         XCTAssertThrowsError(try PinnedCoreTextFonts.bundled(catalogFaces: ["source-sans-3/semibold@600"]))
     }
 
+    /// The optical size stays fixed, so a text grows in proportion to its size.
+    func testInterKeepsItsShapeAtEverySize() throws {
+        let fonts = try TemporalDiagramEngine.roundedFonts.get()
+        for face in ["inter/regular", "inter/regular@600"] {
+            func width(_ size: Double) throws -> Double {
+                try fonts.measure("December 2026", style: TextStyle(fontFamily: face, size: size, color: "#000000")).width / size
+            }
+            XCTAssertEqual(try width(10), try width(40), accuracy: 0.001, face)
+        }
+    }
+
     func testEveryExampleRendersWithInter() throws {
         for url in try examples() {
             for name in Self.rounded {
