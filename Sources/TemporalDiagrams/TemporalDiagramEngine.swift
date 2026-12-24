@@ -43,7 +43,7 @@ extension DiagramLanguage {
 public final class TemporalDiagramEngine: DiagramEngine {
     /// The version of the engine's output. It changes whenever the artwork for an equal request
     /// can change, so it belongs in every persistent cache key.
-    public nonisolated static let engineVersion = "temporal-graphics-0.3.1"
+    public nonisolated static let engineVersion = "temporal-graphics-0.4.0"
     /// The package that provides the engine.
     public nonisolated static let packageName = "Swift-Temporal-Graphics"
     /// The longest source the engine accepts, in UTF-8 bytes.
