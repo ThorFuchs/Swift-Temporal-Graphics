@@ -144,26 +144,36 @@ public struct CivilFigureRenderer: Sendable {
 
     /// The size a figure draws at when none is asked for.
     public static func defaultSize(for figure: CivilFigure) -> Size {
+        // Swift 6.1 needs the sums in small steps.
+        func rows(_ range: CivilDateRange, columns: Int) -> Double {
+            let count = (try? units(range).count) ?? 1
+            return (Double(count) / Double(columns)).rounded(.up)
+        }
         switch figure {
-        case let .continuousWeeks(range, _): Size(width: 900, height: 200 + Double(max(4, (try? weekRows(range)) ?? 4)) * 72)
-        case let .yearWeeks(years, _): Size(width: 960, height: 120 + Double(years.count) * 200)
-        case .yearDays: Size(width: 960, height: 560)
+        case let .continuousWeeks(range, _):
+            let weeks: Int = (try? weekRows(range)) ?? 4
+            return Size(width: 900, height: 200 + Double(max(4, weeks)) * 72)
+        case let .yearWeeks(years, _): return Size(width: 960, height: 120 + Double(years.count) * 200)
+        case .yearDays: return Size(width: 960, height: 560)
         case let .periodStrip(range, _):
-            Size(width: 1000, height: 150 + 124 * (Double((try? units(range).count) ?? 1) / Double(stripColumns(range.first))).rounded(.up))
+            return Size(width: 1000, height: 150 + 124 * rows(range, columns: stripColumns(range.first)))
         case let .periodGrid(range, _):
-            Size(width: 900, height: max(540, 150 + 84 * (Double((try? units(range).count) ?? 1) / Double(gridColumns(range.first))).rounded(.up)))
-        case .periodPanels: Size(width: 900, height: 620)
-        case .weekWheel, .yearWheel, .dayCycle: Size(width: 900, height: 600)
-        case .layeredYear: Size(width: 900, height: 760)
-        case .dayHours: Size(width: 900, height: 520)
-        case .weekHours: Size(width: 1080, height: 520)
-        case .dayAgenda, .multiDayAgenda, .weekTimetable: Size(width: 960, height: 680)
+            let height: Double = 150 + 84 * rows(range, columns: gridColumns(range.first))
+            return Size(width: 900, height: max(540, height))
+        case .periodPanels: return Size(width: 900, height: 620)
+        case .weekWheel, .yearWheel, .dayCycle: return Size(width: 900, height: 600)
+        case .layeredYear: return Size(width: 900, height: 760)
+        case .dayHours: return Size(width: 900, height: 520)
+        case .weekHours: return Size(width: 1080, height: 520)
+        case .dayAgenda, .multiDayAgenda, .weekTimetable: return Size(width: 960, height: 680)
         case let .agendaList(range, entries):
-            Size(width: 760, height: 170 + Double(entries.count) * 40 + Double(entries.count { $0.note != nil }) * 18
-                 + (range.first == range.last ? 0 : Double(Set(entries.map(\.column)).count) * 60))
-        case .analogClock: Size(width: 480, height: 520)
-        case .digitalClock: Size(width: 640, height: 320)
-        case let .worldClock(places): Size(width: 900, height: places.count > 4 ? 640 : 380)
+            let notes = entries.count { $0.note != nil }
+            let headings = range.first == range.last ? 0 : Set(entries.map(\.column)).count
+            let lines: Double = Double(entries.count) * 40 + Double(notes) * 18
+            return Size(width: 760, height: 170 + lines + Double(headings) * 60)
+        case .analogClock: return Size(width: 480, height: 520)
+        case .digitalClock: return Size(width: 640, height: 320)
+        case let .worldClock(places): return Size(width: 900, height: places.count > 4 ? 640 : 380)
         }
     }
 

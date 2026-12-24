@@ -204,9 +204,10 @@ extension Canvas {
         var y = area.y
         for (i, day) in days.enumerated() {
             // Whole days first, then by time.
-            let mine = entries.filter { $0.column == i }.sorted {
-                ($0.minutes?.lowerBound ?? -1, $0.minutes?.upperBound ?? -1, $0.title, $0.note ?? "") < ($1.minutes?.lowerBound ?? -1, $1.minutes?.upperBound ?? -1, $1.title, $1.note ?? "")
+            func order(_ entry: TimedEntry) -> (Int, Int, String, String) {
+                (entry.minutes?.lowerBound ?? -1, entry.minutes?.upperBound ?? -1, entry.title, entry.note ?? "")
             }
+            let mine = entries.filter { $0.column == i }.sorted { order($0) < order($1) }
             guard !mine.isEmpty else { continue }
             if !one {
                 try text(try bridge.dayLabels(day).fullDate, in: Rect(x: area.x, y: y + f.space.xs, width: area.width, height: head), role: .weekdayLabel, anchor: day, size: f.type.day, color: theme.ink, display: true)
