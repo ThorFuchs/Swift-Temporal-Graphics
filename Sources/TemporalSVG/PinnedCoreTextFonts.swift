@@ -124,9 +124,9 @@ public struct PinnedCoreTextFonts: TextMeasurer {
                     // The names of the axes are those of the file, so the weight is found by its range.
                     let wanted = face.variationAxes.first { $0.tag == "wght" }!
                     guard let axis = (font.variationAxes as? [[String:Any]])?.first(where:{
-                              ($0[kCGFontVariationAxisMinValue as String] as? NSNumber)?.doubleValue == wanted.minimum
-                                  && ($0[kCGFontVariationAxisMaxValue as String] as? NSNumber)?.doubleValue == wanted.maximum }),
-                          let key = axis[kCGFontVariationAxisName as String] as? String,
+                              ($0[CGFont.variationAxisMinValue as String] as? NSNumber)?.doubleValue == wanted.minimum
+                                  && ($0[CGFont.variationAxisMaxValue as String] as? NSNumber)?.doubleValue == wanted.maximum }),
+                          let key = axis[CGFont.variationAxisName as String] as? String,
                           let varied = font.copy(withVariations:[key:weight] as CFDictionary)
                     else { throw FontQualificationError.invalidFont }
                     font = varied
