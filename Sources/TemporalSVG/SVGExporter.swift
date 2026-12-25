@@ -19,12 +19,39 @@ public enum SVGExporter {
         }
         return result
     }
-    public static func render(_ scene: TemporalScene) -> String {
-        serialize(scene) { value,x,baseline,style,tag in
+    /// `idPrefix` starts the ids of gradients and patterns, so that several calendars can share one HTML page.
+    public static func render(_ scene: TemporalScene,idPrefix: String = "") -> String {
+        serialize(scene,idPrefix:idPrefix) { value,x,baseline,style,tag in
             "<text \(tag) x=\"\(x)\" y=\"\(baseline)\" font-family=\"\(escape(style.fontFamily))\" font-size=\"\(style.size)\" fill=\"\(escape(style.color))\">\(escape(value))</text>"
         }
     }
-    static func serialize(_ scene: TemporalScene,
+    /// A gradient or pattern as a definition with `id`.
+    static func definition(_ fill: SceneFill,box: Rect,id: String) -> String {
+        func n(_ value: Double) -> String {
+            let rounded = (value*10_000).rounded()/10_000
+            return rounded == rounded.rounded() ? String(Int(rounded)) : String(rounded)
+        }
+        switch fill {
+        case let .gradient(angle,stops):
+            let (a,b) = SceneFill.ends(angle:angle,in:box)
+            return "<linearGradient id=\"\(escape(id))\" gradientUnits=\"userSpaceOnUse\" x1=\"\(n(a.x))\" y1=\"\(n(a.y))\" x2=\"\(n(b.x))\" y2=\"\(n(b.y))\">" +
+                stops.map { "<stop offset=\"\(n($0.offset))\" stop-color=\"\(escape($0.color))\"/>" }.joined() + "</linearGradient>"
+        case let .tile(tile):
+            let size = "width=\"\(n(tile.width))\" height=\"\(n(tile.height))\""
+            let shapes = tile.shapes.map { shape in
+                let fill = "fill=\"\(escape(shape.color))\""
+                switch shape.outline {
+                case let .rectangle(x,y,width,height): return "<rect x=\"\(n(x))\" y=\"\(n(y))\" width=\"\(n(width))\" height=\"\(n(height))\" \(fill)/>"
+                case let .ellipse(x,y,rx,ry): return "<ellipse cx=\"\(n(x))\" cy=\"\(n(y))\" rx=\"\(n(rx))\" ry=\"\(n(ry))\" \(fill)/>"
+                case let .polygon(v):
+                    let points = stride(from:0,to:v.count-1,by:2).map { "\(n(v[$0])),\(n(v[$0+1]))" }.joined(separator:" ")
+                    return "<polygon points=\"\(points)\" fill-rule=\"evenodd\" \(fill)/>"
+                }
+            }
+            return "<pattern id=\"\(escape(id))\" patternUnits=\"userSpaceOnUse\" \(size)><rect \(size) fill=\"\(escape(tile.background))\"/>\(shapes.joined())</pattern>"
+        }
+    }
+    static func serialize(_ scene: TemporalScene,idPrefix: String = "",
                           text: (String,Double,Double,TextStyle,String) throws -> String) rethrows -> String {
         let w = scene.size.width, h = scene.size.height
         var fiscalAttributes = ""
@@ -40,7 +67,17 @@ public enum SVGExporter {
         }
         var lines = ["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\(w)\" height=\"\(h)\" viewBox=\"0 0 \(w) \(h)\" role=\"img\"\(fiscalAttributes)>",
                      "<title>\(escape(scene.title))</title>"]
+        var ids: [String: String] = [:]
         for element in scene.elements {
+            var reference: String?
+            if let fill = element.fill, let box = element.fillBox {
+                let key = definition(fill,box:box,id:"")
+                if let known = ids[key] { reference = known } else {
+                    let id = "\(idPrefix)fill\(ids.count+1)"
+                    lines.append(definition(fill,box:box,id:id))
+                    reference = "url(#\(id))"; ids[key] = reference
+                }
+            }
             let role = element.role.rawValue
             var tag = "data-role=\"\(role)\""
             if let date = element.anchor, case let .day(y,m,d) = date.granule {
@@ -60,14 +97,14 @@ public enum SVGExporter {
             switch element.primitive {
             case let .rect(r,fill,stroke,width,radius):
                 if fill == nil && stroke == nil { continue }
-                lines.append("<rect \(tag) x=\"\(r.x)\" y=\"\(r.y)\" width=\"\(r.width)\" height=\"\(r.height)\" rx=\"\(radius)\" fill=\"\(escape(fill ?? "none"))\" stroke=\"\(escape(stroke ?? "none"))\" stroke-width=\"\(width)\"/>")
+                lines.append("<rect \(tag) x=\"\(r.x)\" y=\"\(r.y)\" width=\"\(r.width)\" height=\"\(r.height)\" rx=\"\(radius)\" fill=\"\(escape(reference ?? fill ?? "none"))\" stroke=\"\(escape(stroke ?? "none"))\" stroke-width=\"\(width)\"/>")
             case let .text(value,x,baseline,style):
                 lines.append(try text(value,x,baseline,style,tag))
             case let .circle(x,y,radius,fill):
-                lines.append("<circle \(tag) cx=\"\(x)\" cy=\"\(y)\" r=\"\(radius)\" fill=\"\(escape(fill))\"/>")
+                lines.append("<circle \(tag) cx=\"\(x)\" cy=\"\(y)\" r=\"\(radius)\" fill=\"\(escape(reference ?? fill))\"/>")
             case let .polygon(points,fill):
                 let coordinates = points.map { "\($0.x),\($0.y)" }.joined(separator:" ")
-                lines.append("<polygon \(tag) points=\"\(coordinates)\" fill=\"\(escape(fill))\"/>")
+                lines.append("<polygon \(tag) points=\"\(coordinates)\" fill=\"\(escape(reference ?? fill))\"/>")
             case let .image(r,image):
                 // Nested viewport: the crop fills the rectangle. The bytes are embedded, never linked.
                 let c = image.crop

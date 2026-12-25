@@ -41,7 +41,7 @@ extension DiagramLanguage {
 ///   colour, accent and the first three palette colours. The other fills are mixed from them. Its font
 ///   applies when Swift-Fonts has the family and the app links its pack; otherwise the calendar keeps
 ///   the faces of its theme. The text size stays with the calendar, whose cells are laid out for it.
-/// - The request's `idPrefix` is validated; the SVG has no IDs to prefix.
+/// - The request's `idPrefix` is validated; the SVG has no IDs to prefix, because no fill of a style is read yet.
 /// - Drawing needs CoreText (Apple platforms). Elsewhere ``render(_:)`` reports
 ///   `DiagramError/engine(_:)`, while ``scene(for:measurer:)`` still lays calendars out with any
 ///   ``TextMeasurer``.

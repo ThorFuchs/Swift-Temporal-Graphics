@@ -22,6 +22,10 @@ merged (see `.github/workflows/release.yml`).
   before.
 - New: `DesignTokens.styled(_:with:)`, `ThemeStyle`, `ThemeFonts` and
   `SheetTypefaces.standard(for:fonts:)`.
+- `TemporalScene.filled(_:theme:)` gives entries, chips and ranges of a tone a
+  gradient or a pattern (`SceneFill`, `SceneTile`), as vectors in SVG and PDF. A
+  tone keeps its colour where a word on the fill would be harder to read.
+  `DiagramRequest/style` does not set fills yet.
 
 ## 0.4.0 — 2026-12-25
 

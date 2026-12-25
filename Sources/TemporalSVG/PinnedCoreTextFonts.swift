@@ -282,6 +282,47 @@ public struct PinnedCoreTextFonts: TextMeasurer {
             return CGColor(srgbRed:CGFloat((rgb >> 16) & 0xff)/255,green:CGFloat((rgb >> 8) & 0xff)/255,
                            blue:CGFloat(rgb & 0xff)/255,alpha:1)
         }
+        /// Fills the current path of `element` with its gradient or pattern, else with `color`.
+        func paint(_ element: SceneElement,_ plain: String) throws {
+            guard let fill = element.fill, let area = element.fillBox else {
+                context.setFillColor(try color(plain)); context.fillPath(); return
+            }
+            context.saveGState()
+            context.clip()
+            switch fill {
+            case let .gradient(angle,stops):
+                guard let space = CGColorSpace(name:CGColorSpace.sRGB),
+                      let gradient = CGGradient(colorsSpace:space,colors:try stops.map { try color($0.color) } as CFArray,locations:stops.map { CGFloat($0.offset) })
+                else { throw FontQualificationError.invalidMetrics }
+                let (a,b) = SceneFill.ends(angle:angle,in:area)
+                context.drawLinearGradient(gradient,start:CGPoint(x:a.x,y:a.y),end:CGPoint(x:b.x,y:b.y),
+                                           options:[.drawsBeforeStartLocation,.drawsAfterEndLocation])
+            case let .tile(tile):
+                context.setFillColor(try color(tile.background))
+                context.fill(CGRect(x:area.x-1,y:area.y-1,width:area.width+2,height:area.height+2))
+                let columns = Int((area.x/tile.width).rounded(.down))...Int(((area.x+area.width)/tile.width).rounded(.down))
+                let rows = Int((area.y/tile.height).rounded(.down))...Int(((area.y+area.height)/tile.height).rounded(.down))
+                // One path for all copies of a shape, so that neighbours meet without a seam.
+                for shape in tile.shapes {
+                    context.beginPath()
+                    for row in rows {
+                        for column in columns {
+                            let dx = Double(column)*tile.width, dy = Double(row)*tile.height
+                            switch shape.outline {
+                            case let .rectangle(x,y,width,height): context.addRect(CGRect(x:x+dx,y:y+dy,width:width,height:height))
+                            case let .ellipse(x,y,rx,ry): context.addEllipse(in:CGRect(x:x+dx-rx,y:y+dy-ry,width:2*rx,height:2*ry))
+                            case let .polygon(v):
+                                context.addLines(between:stride(from:0,to:v.count-1,by:2).map { CGPoint(x:v[$0]+dx,y:v[$0+1]+dy) })
+                                context.closePath()
+                            }
+                        }
+                    }
+                    context.setFillColor(try color(shape.color))
+                    context.fillPath(using:.evenOdd)
+                }
+            }
+            context.restoreGState()
+        }
         for element in scene.elements {
             switch element.primitive {
             case let .rect(r,fill,stroke,lineWidth,radius):
@@ -290,7 +331,7 @@ public struct PinnedCoreTextFonts: TextMeasurer {
                 let path = corner > 0 ? CGPath(roundedRect:rect,cornerWidth:corner,cornerHeight:corner,transform:nil)
                                       : CGPath(rect:rect,transform:nil)
                 if let fill {
-                    context.addPath(path); context.setFillColor(try color(fill)); context.fillPath()
+                    context.addPath(path); try paint(element,fill)
                 }
                 if let stroke {
                     context.addPath(path); context.setStrokeColor(try color(stroke))
@@ -303,13 +344,13 @@ public struct PinnedCoreTextFonts: TextMeasurer {
                 context.addPath(path); context.setFillColor(try color(style.color)); context.fillPath()
             case let .circle(x,y,radius,fill):
                 context.addEllipse(in:CGRect(x:x-radius,y:y-radius,width:2*radius,height:2*radius))
-                context.setFillColor(try color(fill)); context.fillPath()
+                try paint(element,fill)
             case let .polygon(points,fill):
                 guard let first = points.first else { continue }
                 context.move(to:CGPoint(x:first.x,y:first.y))
                 for point in points.dropFirst() { context.addLine(to:CGPoint(x:point.x,y:point.y)) }
                 context.closePath()
-                context.setFillColor(try color(fill)); context.fillPath()
+                try paint(element,fill)
             case let .image(r,image):
                 let c = image.crop
                 guard let source = CGImageSourceCreateWithData(image.data as CFData,nil),
@@ -334,8 +375,9 @@ public struct PinnedCoreTextFonts: TextMeasurer {
     /// Font-independent static SVG. A label remains semantically available as
     /// an aria-label and data-date; the visible marks are actual glyph outlines.
     /// No font installation or external resource is needed to show the paths.
-    public func renderOutlined(_ scene: TemporalScene) throws -> String {
-        try SVGExporter.serialize(scene) { value,x,baseline,style,tag in
+    /// `idPrefix` starts the ids of gradients and patterns.
+    public func renderOutlined(_ scene: TemporalScene,idPrefix: String = "") throws -> String {
+        try SVGExporter.serialize(scene,idPrefix:idPrefix) { value,x,baseline,style,tag in
             let shaped = try shape(value,style:style), b = shaped.path.boundingBoxOfPath
             let ink = [x+Double(b.minX),baseline-Double(b.maxY),Double(b.width),Double(b.height)]
             guard ink.allSatisfy({$0.isFinite}), ink[0] >= -1e-8,ink[1] >= -1e-8,
