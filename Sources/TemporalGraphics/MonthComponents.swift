@@ -57,4 +57,32 @@ struct MonthComponents {
         }
         return SceneElement(role:role,anchor:anchor,primitive:primitive,accessibilityLabel:mark.rawValue)
     }
+    /// Supplied lines broken at spaces, words that are wider than a line with a hyphen, and at most `most` lines.
+    /// `cut` says that an ellipsis stands for the rest.
+    func broken(_ body: String,width: Double,size: Double,display: Bool = false,most: Int = .max) throws -> (lines: [String],cut: Bool) {
+        func fits(_ text: String) throws -> Bool { try measured(text,size:size,color:theme.ink,display:display).metrics.width <= width }
+        var lines: [String] = []
+        for supplied in body.split(separator:"\n",omittingEmptySubsequences:false) {
+            guard !supplied.isEmpty else { throw GraphicsError.invalidText }
+            var current = ""
+            for word in supplied.split(separator:" ").map(String.init) {
+                if try fits(current.isEmpty ? word : current+" "+word) { current += (current.isEmpty ? "" : " ")+word; continue }
+                if !current.isEmpty { lines.append(current) }
+                current = word
+                while try current.count > 4 && !fits(current) {
+                    var head = current.count-2
+                    while head > 2, try !fits(current.prefix(head)+"-") { head -= 1 }
+                    head = Hyphenation.place(in:current,upTo:head) ?? head
+                    lines.append(current.prefix(head)+"-")
+                    current = String(current.dropFirst(head))
+                }
+            }
+            if !current.isEmpty { lines.append(current) }
+        }
+        guard lines.count > most, most > 0 else { return (lines,false) }
+        lines = Array(lines.prefix(most))
+        while lines[most-1].count > 1, try !fits(lines[most-1]+"…") { lines[most-1].removeLast() }
+        lines[most-1] += "…"
+        return (lines,true)
+    }
 }

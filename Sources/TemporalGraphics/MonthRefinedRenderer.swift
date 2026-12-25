@@ -1,20 +1,11 @@
 import TemporalCore
 import TemporalDesign
 
-/// How far a month goes beyond the plain grid.
-public enum MonthFinish: String, Sendable, CaseIterable {
-    /// Every day in its own frame, one supplied line per line, ranges as filled cells.
-    case plain
-    /// Weeks between hairlines, entries on soft chips that break and end with an ellipsis, ranges as bars in their
-    /// own colours, single days as a filled disc. The cells stay where the plain month has them.
-    case refined
-}
-
 extension MonthRenderer {
     /// A month sheet in one of the finishes. The refined one reports entries that it had to shorten in the
     /// accessibility label of the shortened text, which always holds the whole entry.
     public func scene(projection: MonthProjection,profile: MonthProfile,mode: MonthContentMode,
-                      theme name: ThemeName,size: Size,finish: MonthFinish) throws -> TemporalScene {
+                      theme name: ThemeName,size: Size,finish: CalendarFinish) throws -> TemporalScene {
         guard finish == .refined, profile == .folio else {
             return try scene(projection:projection,profile:profile,mode:mode,theme:name,size:size)
         }
@@ -88,30 +79,7 @@ extension MonthRenderer {
         let size = f.type.caption, line = size*1.3, pad = f.space.xs
         let width = room.width-2*pad, most = Int((room.height-pad)/line)
         guard most >= 1 else { throw GraphicsError.invalidViewport }
-        func fits(_ text: String) throws -> Bool { try builder.measured(text,size:size,color:theme.accentInk,display:false).metrics.width <= width }
-        var lines: [String] = [], cut = false
-        for supplied in body.split(separator:"\n",omittingEmptySubsequences:false) {
-            guard !supplied.isEmpty else { throw GraphicsError.invalidText }
-            var current = ""
-            for word in supplied.split(separator:" ").map(String.init) {
-                if try fits(current.isEmpty ? word : current+" "+word) { current += (current.isEmpty ? "" : " ")+word; continue }
-                if !current.isEmpty { lines.append(current) }
-                current = word
-                while try current.count > 4 && !fits(current) {
-                    var head = current.count-2
-                    while head > 2, try !fits(current.prefix(head)+"-") { head -= 1 }
-                    lines.append(current.prefix(head)+"-")
-                    current = String(current.dropFirst(head))
-                }
-            }
-            if !current.isEmpty { lines.append(current) }
-        }
-        if lines.count > most {
-            cut = true
-            lines = Array(lines.prefix(most))
-            while lines[most-1].count > 1, try !fits(lines[most-1]+"…") { lines[most-1].removeLast() }
-            lines[most-1] += "…"
-        }
+        let (lines,cut) = try builder.broken(body,width:width,size:size,most:most)
         let box = Rect(x:room.x,y:room.y,width:room.width,height:Double(lines.count)*line+pad)
         var out = [builder.surface(box,role:.cellSurface,anchor:date,fill:theme.accentSoft,radius:min(f.radius.small,line/3))]
         for (i,text) in lines.enumerated() {

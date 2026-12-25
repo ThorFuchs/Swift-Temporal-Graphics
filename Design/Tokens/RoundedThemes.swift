@@ -57,6 +57,19 @@ extension DesignTokens.Theme {
     }
 }
 
+extension DesignTokens.Theme {
+    /// A colour of the theme on its paper, with `amount` between 0 (paper) and 1 (the colour itself).
+    public func tint(_ colour: String, _ amount: Double) -> String {
+        guard let paper = Mix(hex: paper), let mark = Mix(hex: colour) else { return colour }
+        return paper.mixed(with: mark, amount).hex
+    }
+    /// Whether the ink is lighter than the paper.
+    public var isDark: Bool {
+        guard let paper = Mix(hex: paper), let ink = Mix(hex: ink) else { return false }
+        return Mix(0, 0, 0).contrast(ink) > Mix(0, 0, 0).contrast(paper)
+    }
+}
+
 /// An sRGB colour between two others.
 struct Mix {
     let red, green, blue: Double

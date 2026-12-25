@@ -11,7 +11,7 @@ private struct Metrics: TextMeasurer {
 }
 
 final class MonthFinishTests: XCTestCase {
-    private func scene(_ rest: String, _ finish: MonthFinish) throws -> TemporalScene {
+    private func scene(_ rest: String, _ finish: CalendarFinish) throws -> TemporalScene {
         let source = #"{"profile": "calendar.month-folio", "theme": "rounded", "period": "2026-10", \#(rest)}"#
         return try TemporalDiagramEngine.scene(for: DiagramRequest(language: .temporal, source: source), measurer: Metrics(), finish: finish)
     }

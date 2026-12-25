@@ -162,8 +162,9 @@ public final class TemporalDiagramEngine: DiagramEngine {
     }
 
     /// Parses, projects and lays out a request with `measurer`, synchronously on the calling
-    /// thread. Available on every platform. `finish` applies to `calendar.month-folio`.
-    public nonisolated static func scene(for request: DiagramRequest, measurer: any TextMeasurer, finish: MonthFinish = .plain)
+    /// thread. Available on every platform. `finish` applies to every profile except the
+    /// `calendar.sheet-*` ones. In the refined finish a calendar without a requested size is as high as its content.
+    public nonisolated static func scene(for request: DiagramRequest, measurer: any TextMeasurer, finish: CalendarFinish = .plain)
         throws(DiagramError) -> TemporalScene {
         guard request.language == .temporal else { throw .unsupportedLanguage(request.language) }
         if let prefix = request.idPrefix, !isValidIDPrefix(prefix) {
@@ -189,7 +190,11 @@ public final class TemporalDiagramEngine: DiagramEngine {
             if let sheet = spec.sheet {
                 return try sheetScene(spec, sheet, tokens: tokens, theme: theme, requested: requested, measurer: measurer)
             }
+            let refined = RefinedCalendarRenderer(tokens: tokens, measurer: measurer)
             switch spec.period {
+            case .figure(let figure) where finish == .refined:
+                return try refined.figure(figure, title: spec.title, presentation: spec.presentation, mutedWeekdays: spec.mutedWeekdays,
+                                          theme: theme, size: requested)
             case .figure(let figure):
                 return try CivilFigureRenderer(tokens: tokens, measurer: measurer).scene(
                     figure, title: spec.title, presentation: spec.presentation, mutedWeekdays: spec.mutedWeekdays, theme: theme,
@@ -204,6 +209,9 @@ public final class TemporalDiagramEngine: DiagramEngine {
                 case let .highlight(days, ranges): .highlight(days: days, ranges: ranges)
                 case let .annotation(marks): .annotation(marks)
                 case let .content(lines): .content(lines.mapValues { $0.joined(separator: "\n") })
+                }
+                if finish == .refined, spec.profile != .monthFolio {
+                    return try refined.month(projection, mode: mode, theme: theme, size: requested)
                 }
                 return try MonthRenderer(tokens: tokens, measurer: measurer).scene(
                     projection: projection, profile: spec.profile == .monthFolio ? .folio : .grid, mode: mode, theme: theme,
@@ -222,6 +230,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
                 case let .annotation(marks): mode = .annotation(marks)
                 case .content: throw TemporalSpecError("facet profiles carry no content", at: "/content")
                 }
+                if finish == .refined { return try refined.facets(projection, mode: mode, theme: theme, size: requested) }
                 let count = projection.months.count, rows = (count + min(3, count) - 1) / min(3, count)
                 return try MonthFacetRenderer(tokens: tokens, measurer: measurer).scene(
                     projection: projection, mode: mode, theme: theme, size: requested ?? defaultSize(for: spec, rows: rows))
@@ -236,6 +245,10 @@ public final class TemporalDiagramEngine: DiagramEngine {
                 }
                 guard let profile = DayWeekProfile(rawValue: spec.profile.rawValue) else {
                     throw TemporalSpecError("the period does not fit \(spec.profile.rawValue)", at: "/period")
+                }
+                if finish == .refined {
+                    return try refined.days(projection, profile: profile, mode: mode, presentation: spec.presentation, theme: theme, size: requested,
+                                            orientation: spec.orientation)
                 }
                 return try DayWeekRenderer(tokens: tokens, measurer: measurer).scene(
                     projection: projection, profile: profile, mode: mode, theme: theme,

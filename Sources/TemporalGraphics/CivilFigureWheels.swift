@@ -4,7 +4,7 @@ import TemporalFoundation
 
 /// Calendar wheels and clocks. Everything turns clockwise from the top.
 extension Canvas {
-    private var hairGap: Double { f.stroke.strong }
+    var hairGap: Double { f.stroke.strong }
 
     private func wheel(_ area: Rect, labels: Double) throws -> (center: Point, radius: Double) {
         let radius = min(area.width / 2 - labels * 1.4, area.height / 2 - labels)
@@ -18,7 +18,7 @@ extension Canvas {
         try text(value, at: Self.around(p, reach, degrees), role: role, anchor: anchor, size: size, color: color)
     }
     /// A sector with a thin gap to its neighbours that has the same width at every radius.
-    private mutating func piece(_ p: Point, _ inner: Double, _ outer: Double, _ from: Double, _ to: Double, fill: String, anchor: CivilDate? = nil, spoken: String? = nil, role: ComponentRole = .periodSector) {
+    mutating func piece(_ p: Point, _ inner: Double, _ outer: Double, _ from: Double, _ to: Double, fill: String, anchor: CivilDate? = nil, spoken: String? = nil, role: ComponentRole = .periodSector) {
         let trim = min((to - from) / 4, hairGap / 2 / ((inner + outer) / 2) * 180 / .pi)
         sector(p, inner: inner, outer: outer, from: from + trim, to: to - trim, fill: fill, role: role, anchor: anchor, spoken: spoken)
     }
@@ -47,7 +47,7 @@ extension Canvas {
     // MARK: Year
 
     /// First and last day index of every month, the index counts from zero.
-    private func months(_ year: Int) throws -> [(month: CivilDate, first: Int, count: Int)] {
+    func months(_ year: Int) throws -> [(month: CivilDate, first: Int, count: Int)] {
         var first = 0
         return try (1...12).map { m in
             let month = try CivilDate(calendarSystem: .gregorianISO, granule: .month(year: year, month: m)), count = try bridge.days(in: month).count
