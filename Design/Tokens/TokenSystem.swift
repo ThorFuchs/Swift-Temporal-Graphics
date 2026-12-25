@@ -54,6 +54,8 @@ public struct DesignTokens: Sendable {
         let accentText, warmText, secondaryText: String?
         /// The corner radius of cells and highlights, where the theme has its own.
         let cornerRadius: Double?
+        /// The faces of the Swift-Fonts catalogue that the theme draws with; nil in the A0 themes.
+        public let fonts: ThemeFonts?
         /// The colour of words in the accent.
         public var accentInk: String { accentText ?? accent }
         /// The colour of words in the warm accent, such as the number of a holiday.
@@ -72,7 +74,7 @@ public struct DesignTokens: Sendable {
     public let schemaVersion: Int
     public let revision: String
     public let foundation: FoundationTokens
-    public let themes: [String: Theme]
+    public internal(set) var themes: [String: Theme]
 
     /// The original A0 design artifact is the sole token resource.
     public static func atlas() throws -> Self {
@@ -95,7 +97,7 @@ public struct DesignTokens: Sendable {
     public func foundation(for name: ThemeName) throws -> FoundationTokens {
         try theme(name).cornerRadius.map(foundation.with(cornerRadius:)) ?? foundation
     }
-    private func validate() throws {
+    func validate() throws {
         guard schemaVersion == 1, revision == "A0" else { throw DesignTokenError.unsupportedSchema }
         let f = foundation
         let positive = [f.space.xs,f.space.sm,f.space.md,f.space.lg,f.space.xl,f.space.xxl,

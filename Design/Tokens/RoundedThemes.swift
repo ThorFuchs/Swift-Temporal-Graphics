@@ -19,23 +19,32 @@ extension DesignTokens.Theme {
         let palette = bindings.categoricalPalette(in: theme).map { Mix($0.red, $0.green, $0.blue) }
         let shape = try bindings.shape(in: theme)
         guard palette.count >= 3, let fill = shape.node?.fill else { throw DesignTokenError.invalidToken }
-        let blue = palette[0], green = palette[1], orange = palette[2]
+        return mixed(paper: paper, ink: ink, rule: rule, accents: Array(palette.prefix(3)),
+                     accentSoft: Mix(fill.red, fill.green, fill.blue), fonts: .inter, cornerRadius: shape.markRadius)
+    }
+
+    /// A theme from few colours. The quiet text, the soft fills and the seasons are mixed from them, and words in an
+    /// accent go towards the ink until they can be read. `accents` are the accent, the second and the warm one.
+    static func mixed(paper: Mix, ink: Mix, rule: Mix, accents: [Mix], accentSoft: Mix, fonts: ThemeFonts, cornerRadius: Double?) -> Self {
+        let blue = accents[0], green = accents[1], orange = accents[2]
         let cell = paper.mixed(with: ink, 0.06)
         // Text needs 4.5 to 1. The accents have less on white, so words in an accent go towards the ink.
         func readable(_ colour: Mix) -> Mix {
             stride(from: 0.0, through: 1, by: 0.05).lazy.map { colour.mixed(with: ink, $0) }.first { min($0.contrast(paper), $0.contrast(cell)) >= 4.5 } ?? ink
         }
-        return Self(paper: paper.hex, ink: ink.hex, muted: ink.mixed(with: paper, 0.38).hex, rule: rule.hex,
-                    accent: blue.hex, accentSoft: Mix(fill.red, fill.green, fill.blue).hex,
+        // As quiet as it can be read.
+        let muted = stride(from: 0.38, through: 0, by: -0.02).lazy.map { ink.mixed(with: paper, $0) }.first { $0.contrast(paper) >= 4.49 } ?? ink
+        return Self(paper: paper.hex, ink: ink.hex, muted: muted.hex, rule: rule.hex,
+                    accent: blue.hex, accentSoft: accentSoft.hex,
                     warm: orange.hex, warmSoft: paper.mixed(with: orange, 0.2).hex,
                     secondary: green.hex, secondarySoft: paper.mixed(with: green, 0.2).hex,
                     missing: cell.hex,
-                    fontDisplay: "inter/regular@600", fontText: "inter/regular",
+                    fontDisplay: fonts.display, fontText: fonts.text,
                     // Winter, spring, summer, autumn: light enough for text in the ink.
                     season: [paper.mixed(with: blue, 0.35), paper.mixed(with: green, 0.35), paper.mixed(with: orange, 0.2),
                              paper.mixed(with: orange, 0.45)].map(\.hex),
                     accentText: readable(blue).hex, warmText: readable(orange).hex, secondaryText: readable(green).hex,
-                    cornerRadius: shape.markRadius)
+                    cornerRadius: cornerRadius, fonts: fonts)
     }
 }
 
@@ -52,10 +61,6 @@ extension DesignTokens.Theme {
 struct Mix {
     let red, green, blue: Double
     init(_ red: Double, _ green: Double, _ blue: Double) { self.red = red; self.green = green; self.blue = blue }
-    init?(hex: String) {
-        guard hex.count == 7, hex.first == "#", let value = Int(hex.dropFirst(), radix: 16) else { return nil }
-        self.init(Double(value >> 16) / 255, Double(value >> 8 & 255) / 255, Double(value & 255) / 255)
-    }
 
     func mixed(with other: Mix, _ amount: Double) -> Mix {
         Mix(red + (other.red - red) * amount, green + (other.green - green) * amount, blue + (other.blue - blue) * amount)
