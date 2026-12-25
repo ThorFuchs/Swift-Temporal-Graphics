@@ -5,6 +5,10 @@ merged (see `.github/workflows/release.yml`).
 
 ## Unreleased
 
+- `MonthFinish.refined` draws the month folio with fine lines between the weeks,
+  entries on tinted fields that wrap, and spans in colours of their own. It
+  accepts long entries and full months that the plain folio refuses. `.plain`
+  stays the default and draws as before.
 - `DiagramRequest/style` reaches calendars. A document without a `theme` draws
   in the background, ink, line colour, accent and first three palette colours
   of the request, and in its font when Swift-Fonts has the family and the app

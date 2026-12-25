@@ -48,6 +48,15 @@ extension DesignTokens.Theme {
     }
 }
 
+extension DesignTokens.Theme {
+    /// Text on a mark in the accent: white from a contrast of 3 on, as Apple does on its blue, else the stronger of paper and ink.
+    public var onAccent: String {
+        guard let under = Mix(hex: accent) else { return paper }
+        if Mix(1, 1, 1).contrast(under) >= 3 { return "#FFFFFF" }
+        return [paper, ink].max { (Mix(hex: $0)?.contrast(under) ?? 0) < (Mix(hex: $1)?.contrast(under) ?? 0) } ?? paper
+    }
+}
+
 /// An sRGB colour between two others.
 struct Mix {
     let red, green, blue: Double
