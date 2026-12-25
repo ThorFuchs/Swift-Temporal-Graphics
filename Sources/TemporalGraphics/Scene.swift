@@ -77,9 +77,14 @@ public struct SceneElement: Sendable {
     public let anchor: CivilDate?
     public let primitive: Primitive
     public let accessibilityLabel: String?
+    /// What the shape is filled with in place of its colour, and the box that a gradient spans. See ``TemporalScene/filled(_:theme:)``.
+    public let fill: SceneFill?
+    public let fillBox: Rect?
     // Scene commands are emitted by admitted component builders.
-    init(role: ComponentRole,anchor: CivilDate? = nil,primitive: Primitive,accessibilityLabel: String? = nil) {
+    init(role: ComponentRole,anchor: CivilDate? = nil,primitive: Primitive,accessibilityLabel: String? = nil,
+         fill: SceneFill? = nil,fillBox: Rect? = nil) {
         self.role = role; self.anchor = anchor; self.primitive = primitive; self.accessibilityLabel = accessibilityLabel
+        self.fill = fill; self.fillBox = fillBox
     }
 }
 /// Typed metadata; canonical fiscal identity is distinct from its displayed year.
