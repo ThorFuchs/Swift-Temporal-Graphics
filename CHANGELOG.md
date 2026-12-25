@@ -26,6 +26,8 @@ merged (see `.github/workflows/release.yml`).
   gradient or a pattern (`SceneFill`, `SceneTile`), as vectors in SVG and PDF. A
   tone keeps its colour where a word on the fill would be harder to read.
   `DiagramRequest/style` does not set fills yet.
+- Swift-Styles is accepted up to 2.0.0, so an app can move to Swift-Styles 1.0
+  with this package.
 
 ## 0.4.0 — 2026-12-25
 
