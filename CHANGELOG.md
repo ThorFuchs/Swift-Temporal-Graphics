@@ -25,7 +25,9 @@ merged (see `.github/workflows/release.yml`).
 - `TemporalScene.filled(_:theme:)` gives entries, chips and ranges of a tone a
   gradient or a pattern (`SceneFill`, `SceneTile`), as vectors in SVG and PDF. A
   tone keeps its colour where a word on the fill would be harder to read.
-  `DiagramRequest/style` does not set fills yet.
+- `DiagramRequest/style` sets these fills: a tone takes the gradient or pattern of
+  its palette colour, in soft shades. `idPrefix` starts the ids of the
+  definitions.
 
 ## 0.4.0 — 2026-12-25
 

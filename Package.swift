@@ -23,7 +23,9 @@ let package = Package(
         .executable(name: "temporal-sheet-specimens", targets: ["TemporalSheetSpecimens"])
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.2.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.5"),
+        // The tile patterns of document styles.
+        .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.1"),
         // Standard sans (Source Sans 3) for TG10 sheets, from the shared font catalogue.
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.0"),
         // The diagram profile behind the rounded themes. The same range as every other engine.
@@ -42,6 +44,7 @@ let package = Package(
         .target(name: "TemporalSVG", dependencies: ["TemporalGraphics", "TemporalCore", .product(name: "Fonts", package: "Swift-Fonts")], resources: [.copy("Fonts")]),
         .target(name: "TemporalDiagrams", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG",
                                                          "TemporalCalendarPresets", .product(name: "Fonts", package: "Swift-Fonts"),
+                                                         .product(name: "ColorKit", package: "Swift-Color"), .product(name: "Paint", package: "Swift-Color"),
                                                          .product(name: "DiagramKit", package: "Swift-DiagramKit")]),
         .executableTarget(name: "TemporalSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
         .executableTarget(name: "TemporalFacetSpecimens", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign", "TemporalGraphics", "TemporalSVG"]),
