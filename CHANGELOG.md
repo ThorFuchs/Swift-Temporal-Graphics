@@ -3,6 +3,13 @@
 Releases are tagged from `VERSION` when a pull request that changes it is
 merged (see `.github/workflows/release.yml`).
 
+## Unreleased
+
+- `MonthFinish.refined` draws the month folio with fine lines between the weeks,
+  entries on tinted fields that wrap, and spans in colours of their own. It
+  accepts long entries and full months that the plain folio refuses. `.plain`
+  stays the default and draws as before.
+
 ## 0.4.0 — 2026-12-25
 
 - New themes `rounded` and `rounded-midnight`: the diagram profile
