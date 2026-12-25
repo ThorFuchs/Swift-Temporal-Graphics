@@ -85,7 +85,7 @@ final class SceneFillTests: XCTestCase {
             return SceneElement(role: .timedEntry, primitive: .rect(box, fill: "#FFFFFF", stroke: nil, strokeWidth: 0, radius: 0), fill: fill, fillBox: box)
         }
         let scene = TemporalScene(size: Size(width: 80, height: 48), title: "Fills", elements: [area(0, dots("#00FF00", "#FF0000")), area(40, fade("#FFFFFF", "#0000FF"))])
-        let data = try PinnedCoreTextFonts().renderPDF(scene)
+        let data = try PinnedCoreTextFonts.bundled().renderPDF(scene)
         let page = try XCTUnwrap(CGDataProvider(data: data as CFData).flatMap { CGPDFDocument($0)?.page(at: 1) })
         let context = try XCTUnwrap(CGContext(data: nil, width: 80, height: 48, bitsPerComponent: 8, bytesPerRow: 320, space: XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB)),
                                               bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
