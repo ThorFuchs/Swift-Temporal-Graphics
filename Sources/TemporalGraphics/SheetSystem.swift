@@ -39,10 +39,13 @@ public struct SheetTypefaces: Equatable, Sendable {
     }
     /// The faces of a theme: Inter in the rounded themes, else the standard faces.
     public static func standard(for medium: SheetMedium,theme: ThemeName) -> Self {
-        guard theme.isRounded else { return standard(for:medium) }
-        let day = medium == .screen ? "inter/regular@500" : "inter/regular"
-        return Self(day:day,weekday:"inter/regular@600",weekdayWide:"inter/regular@500",weekNumber:"inter/regular",
-                    weekHeading:"inter/regular@600",title:"inter/regular@600",titleYear:"inter/regular")
+        standard(for:medium,fonts:theme.isRounded ? ThemeFonts(text:"inter/regular",medium:"inter/regular@500",display:"inter/regular@600") : nil)
+    }
+    /// The faces of `fonts`, or the standard faces without any.
+    public static func standard(for medium: SheetMedium,fonts: ThemeFonts?) -> Self {
+        guard let fonts else { return standard(for:medium) }
+        return Self(day:medium == .screen ? fonts.medium : fonts.text,weekday:fonts.display,weekdayWide:fonts.medium,weekNumber:fonts.text,
+                    weekHeading:fonts.display,title:fonts.display,titleYear:fonts.text)
     }
     public var all: Set<String> { [day,weekday,weekdayWide,weekNumber,weekHeading,title,titleYear] }
 }

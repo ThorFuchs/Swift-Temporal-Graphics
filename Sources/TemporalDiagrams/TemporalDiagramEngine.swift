@@ -7,6 +7,9 @@ import TemporalDesign
 import TemporalFoundation
 import TemporalGraphics
 import TemporalSVG
+#if canImport(CoreText) && canImport(CryptoKit)
+import Synchronization
+#endif
 
 extension DiagramLanguage {
     /// Native calendars of Swift-Temporal-Graphics: one `*.temporal.json` document per calendar.
@@ -34,8 +37,11 @@ extension DiagramLanguage {
 /// - Everything is drawn natively, off the main actor, with the pinned Noto faces of the TG05 font
 ///   lock: no WebKit, JavaScript, network or installed fonts. Text becomes glyph outlines in both
 ///   the SVG and the PDF, so the artwork looks the same everywhere.
-/// - `DiagramRequest/style` is not applied yet: calendars draw with the A0 theme tokens. The
-///   request's `idPrefix` is validated; the SVG has no IDs to prefix.
+/// - `DiagramRequest/style` applies where the document sets no `theme`: its background, ink, line
+///   colour, accent and the first three palette colours. The other fills are mixed from them. Its font
+///   applies when Swift-Fonts has the family and the app links its pack; otherwise the calendar keeps
+///   the faces of its theme. The text size stays with the calendar, whose cells are laid out for it.
+/// - The request's `idPrefix` is validated; the SVG has no IDs to prefix.
 /// - Drawing needs CoreText (Apple platforms). Elsewhere ``render(_:)`` reports
 ///   `DiagramError/engine(_:)`, while ``scene(for:measurer:)`` still lays calendars out with any
 ///   ``TextMeasurer``.
@@ -43,7 +49,7 @@ extension DiagramLanguage {
 public final class TemporalDiagramEngine: DiagramEngine {
     /// The version of the engine's output. It changes whenever the artwork for an equal request
     /// can change, so it belongs in every persistent cache key.
-    public nonisolated static let engineVersion = "temporal-graphics-0.4.0"
+    public nonisolated static let engineVersion = "temporal-graphics-0.5.0"
     /// The package that provides the engine.
     public nonisolated static let packageName = "Swift-Temporal-Graphics"
     /// The longest source the engine accepts, in UTF-8 bytes.
@@ -176,8 +182,8 @@ public final class TemporalDiagramEngine: DiagramEngine {
         } catch {
             throw .parse(DiagramDiagnostic(message: error.description))
         }
-        let tokens = try tokens.get()
         let theme = spec.theme(for: request.appearance)
+        let tokens = try styledTokens(for: request, spec: spec)
         let requested = spec.size ?? request.chartSize.map { Size(width: $0.width, height: $0.height) }
         do {
             if let sheet = spec.sheet {
@@ -258,7 +264,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
         }
         let bridge = spec.presentation.bridge
         var size = requested ?? defaultSize(for: spec)
-        let faces = SheetTypefaces.standard(for: sheet.medium, theme: theme)
+        let faces = try SheetTypefaces.standard(for: sheet.medium, fonts: tokens.theme(theme).fonts)
         let language = String(bridge.localeIdentifier.prefix(2))
         var marks = SheetMarks()
         if case let .annotation(values) = spec.content { marks.marks = values }
@@ -450,6 +456,22 @@ public final class TemporalDiagramEngine: DiagramEngine {
             return .failure(.engine("loading the fonts of the rounded themes: \(error)"))
         }
     }()
+    /// The faces of document styles, by family. A document uses one or two, so the few stay loaded.
+    private nonisolated static let styled = Mutex<[ThemeFonts: Result<PinnedCoreTextFonts, DiagramError>]>([:])
+    nonisolated static func styledFonts(_ faces: ThemeFonts) -> Result<PinnedCoreTextFonts, DiagramError> {
+        if let known = styled.withLock({ $0[faces] }) { return known }
+        let loaded: Result<PinnedCoreTextFonts, DiagramError>
+        do {
+            loaded = .success(try PinnedCoreTextFonts.bundled(includeAstronomySymbols: true, catalogFaces: [faces.text, faces.medium, faces.display]))
+        } catch {
+            loaded = .failure(.engine("loading the font of the document style: \(error)"))
+        }
+        styled.withLock { fonts in
+            if fonts.count >= 8 { fonts.removeAll() }
+            fonts[faces] = loaded
+        }
+        return loaded
+    }
     private nonisolated static func sheetFaces(_ theme: ThemeName) -> Set<String> {
         SheetTypefaces.standard(for: .screen, theme: theme).all.union(SheetTypefaces.standard(for: .print(viewingDistance: 1), theme: theme).all)
     }
@@ -463,8 +485,15 @@ public final class TemporalDiagramEngine: DiagramEngine {
         do throws(DiagramError) {
             #if canImport(CoreText) && canImport(CryptoKit)
             // A document that does not parse fails below, with its own message.
-            let rounded = (try? TemporalDiagramSpec(json: request.source))?.theme?.isRounded ?? false
-            let fonts = try (rounded ? roundedFonts : fonts).get()
+            let spec = try? TemporalDiagramSpec(json: request.source)
+            let fonts: PinnedCoreTextFonts
+            if spec?.theme?.isRounded == true {
+                fonts = try roundedFonts.get()
+            } else if spec?.theme == nil, let faces = styleFonts(for: request.style) {
+                fonts = try styledFonts(faces).get()
+            } else {
+                fonts = try Self.fonts.get()
+            }
             let scene = try scene(for: request, measurer: fonts)
             let svg: String, pdf: Data
             do {
