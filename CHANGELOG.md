@@ -3,6 +3,18 @@
 Releases are tagged from `VERSION` when a pull request that changes it is
 merged (see `.github/workflows/release.yml`).
 
+## Unreleased
+
+- `DiagramRequest/style` reaches calendars. A document without a `theme` draws
+  in the background, ink, line colour, accent and first three palette colours
+  of the request, and in its font when Swift-Fonts has the family and the app
+  links its pack. Quiet text, soft fills and seasons are mixed from these
+  colours. The text size stays with the calendar.
+- A `theme` in the document still wins, and requests without a style draw as
+  before.
+- New: `DesignTokens.styled(_:with:)`, `ThemeStyle`, `ThemeFonts` and
+  `SheetTypefaces.standard(for:fonts:)`.
+
 ## 0.4.0 — 2026-12-25
 
 - New themes `rounded` and `rounded-midnight`: the diagram profile
