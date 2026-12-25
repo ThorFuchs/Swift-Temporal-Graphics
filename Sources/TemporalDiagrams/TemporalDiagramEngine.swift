@@ -156,8 +156,8 @@ public final class TemporalDiagramEngine: DiagramEngine {
     }
 
     /// Parses, projects and lays out a request with `measurer`, synchronously on the calling
-    /// thread. Available on every platform.
-    public nonisolated static func scene(for request: DiagramRequest, measurer: any TextMeasurer)
+    /// thread. Available on every platform. `finish` applies to `calendar.month-folio`.
+    public nonisolated static func scene(for request: DiagramRequest, measurer: any TextMeasurer, finish: MonthFinish = .plain)
         throws(DiagramError) -> TemporalScene {
         guard request.language == .temporal else { throw .unsupportedLanguage(request.language) }
         if let prefix = request.idPrefix, !isValidIDPrefix(prefix) {
@@ -201,7 +201,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
                 }
                 return try MonthRenderer(tokens: tokens, measurer: measurer).scene(
                     projection: projection, profile: spec.profile == .monthFolio ? .folio : .grid, mode: mode, theme: theme,
-                    size: requested ?? defaultSize(for: spec, rows: projection.rows))
+                    size: requested ?? defaultSize(for: spec, rows: projection.rows), finish: finish)
             case .facet(let period):
                 let projection = try MonthFacetProjection(period: period, bridge: spec.presentation.bridge,
                                                           mutedWeekdays: spec.mutedWeekdays)
