@@ -266,6 +266,8 @@ struct Canvas {
     let title: String?
     var sceneTitle = ""
     var elements: [SceneElement]
+    /// Whether the figure draws in the refined finish, on a page that ends below its content, and where that is.
+    var refined = false, isOpen = false, bottom = 0.0
 
     init(f: DesignTokens.FoundationTokens, theme: DesignTokens.Theme, measurer: any TextMeasurer, size: Size, bridge: CalendarBridge,
          muted: Set<Weekday>, title: String?) {

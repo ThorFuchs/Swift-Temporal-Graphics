@@ -30,7 +30,7 @@ extension Canvas {
         }
     }
 
-    private func check(_ content: HourContent, _ slots: [HourSlot]) throws {
+    func check(_ content: HourContent, _ slots: [HourSlot]) throws {
         let shown = Set(slots)
         guard content.singles.isSubset(of: shown), content.ranged.isSubset(of: shown), shown.isSuperset(of: content.marks.keys), shown.isSuperset(of: content.lines.keys)
         else { throw GraphicsError.invalidAnchor }

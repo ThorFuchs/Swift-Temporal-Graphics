@@ -146,7 +146,7 @@ extension Canvas {
             guard case let .day(y, m, _) = event.day.granule, y == year else { throw GraphicsError.invalidAnchor }
             months[m - 1][event.track].append(event)
         }
-        var area = try heading("\(year)", subtitle: tracks.note)
+        var area = refined ? try refinedHeading("\(year)", right: tracks.note) : try heading("\(year)", subtitle: tracks.note)
         let head = lineHeight(f.type.weekday) + f.space.sm, label = 5 * f.type.weekday, gap = f.space.md, r = 9.0
         let size = f.type.weekday, line = max(2 * r, size * 1.4) + 2, slot = 2 * r + f.space.sm
         func number(_ event: TrackEvent) -> String { if case let .day(_, _, d) = event.day.granule { "\(d)" } else { "" } }
@@ -189,7 +189,7 @@ extension Canvas {
             }
             widths.append(need + gap)
         }
-        let free = area.width - label - widths.reduce(0, +), h = min((area.height - head) / 12, 64)
+        let free = area.width - label - widths.reduce(0, +), h = isOpen ? 44 : min((area.height - head) / 12, 64)
         guard free >= -1e-6 else { throw GraphicsError.textDoesNotFit }
         widths = widths.map { $0 + max(0, free) / Double(widths.count) }
         guard h >= line else { throw GraphicsError.invalidViewport }
@@ -199,10 +199,10 @@ extension Canvas {
         for (t, name) in tracks.names.enumerated() {
             try text(name, in: Rect(x: left[t], y: area.y, width: widths[t] - gap + 1e-6, height: lineHeight(size)), role: .astroTrackHeading, size: size, color: theme.muted)
         }
-        rule(area.x, area.y + head - f.stroke.normal, area.width, f.stroke.normal, role: .astroTrackRule, color: theme.muted)
+        rule(area.x, area.y + head - f.stroke.normal, area.width, refined ? f.stroke.hairline : f.stroke.normal, role: .astroTrackRule, color: refined ? nil : theme.muted)
         for m in 0..<12 {
             let y = area.y + head + Double(m) * h, month = try CivilDate(calendarSystem: .gregorianISO, granule: .month(year: year, month: m + 1))
-            try text(try bridge.monthName(month, abbreviated: true), in: Rect(x: area.x, y: y, width: label - f.space.xs, height: h), role: .astroMonthLabel, anchor: month, size: f.type.body, color: theme.ink)
+            try text(try bridge.monthName(month, abbreviated: true), in: Rect(x: area.x, y: y, width: label - f.space.xs, height: h), role: .astroMonthLabel, anchor: month, size: f.type.body, color: theme.ink, display: refined)
             for t in tracks.names.indices {
                 let events = months[m][t]
                 func spoken(_ event: TrackEvent) -> String { ([tracks.names[t], event.label, event.time].compactMap { $0 }).joined(separator: ", ") }
@@ -228,8 +228,9 @@ extension Canvas {
                     }
                 }
             }
-            rule(area.x, y + h - f.stroke.hairline, area.width, f.stroke.hairline, role: .astroTrackRule)
+            if !refined || m < 11 { rule(area.x, y + h - f.stroke.hairline, area.width, f.stroke.hairline, role: .astroTrackRule) }
         }
+        ends(at: area.y + head + 12 * h + foot)
         let top = area.y + head + 12 * h + f.space.md
         for (row, items) in keyRows.enumerated() {
             for item in items {
@@ -248,15 +249,15 @@ extension Canvas {
             if case let .day(year, number, _) = $0.day.granule { year == y && number == m } else { false }
         }) else { throw GraphicsError.invalidAnchor }
         let events = tracks.ordered
-        let area = try heading(bridge.monthTitle(month), subtitle: tracks.note)
-        let h = min(area.height / Double(events.count), 64), r = 12.0, date = 4 * f.type.period, gap = f.space.md
+        let area = refined ? try refinedHeading(bridge.monthTitle(month), right: tracks.note) : try heading(bridge.monthTitle(month), subtitle: tracks.note)
+        let h = isOpen ? 52 : min(area.height / Double(events.count), 64), r = 12.0, date = 4 * f.type.period, gap = f.space.md
         let signs = events.contains { $0.sign != nil } ? 2 * r + gap : 0
         let title = lineHeight(f.type.body), below = lineHeight(f.type.caption)
         var times = 0.0
         for event in events { if let time = event.time { times = max(times, try c.measured(time, size: f.type.weekday, color: theme.muted, display: false).metrics.width) } }
         let left = area.x + date + signs, right = area.x + area.width - (times > 0 ? times + gap : 0)
         guard h >= title + below + f.space.xs, right - left >= 8 * f.type.body else { throw GraphicsError.invalidViewport }
-        rule(area.x, area.y - f.stroke.normal / 2, area.width, f.stroke.normal, role: .astroTrackRule, color: theme.muted)
+        if !refined { rule(area.x, area.y - f.stroke.normal / 2, area.width, f.stroke.normal, role: .astroTrackRule, color: theme.muted) }
         for (i, event) in events.enumerated() {
             let y = area.y + Double(i) * h, labels = try bridge.dayLabels(event.day), track = tracks.names[event.track]
             let starts = i == 0 || events[i - 1].day != event.day, ends = i == events.count - 1 || events[i + 1].day != event.day
@@ -274,8 +275,9 @@ extension Canvas {
             }
             // Events of one day belong together, so only a new day draws the full line.
             let start = ends ? area.x : left
-            rule(start, y + h - f.stroke.hairline, area.x + area.width - start, f.stroke.hairline, role: .astroTrackRule)
+            if !refined || i < events.count - 1 { rule(start, y + h - f.stroke.hairline, area.x + area.width - start, f.stroke.hairline, role: .astroTrackRule) }
         }
+        self.ends(at: area.y + Double(events.count) * h)
     }
 }
 

@@ -95,3 +95,19 @@ that follows from the period. A key of another profile is an error.
 precision, refusals and equal geometry across themes. `testExamples` lays out one document for
 each profile in [`Examples/Temporal`](../Examples/Temporal), on Apple platforms also as outlined SVG and PDF.
 The human design review of Catalogue R2 is open for these profiles as well.
+
+## Refined finish
+
+`CalendarFinish.refined` is a second look for the figures here and for TG04–TG08, chosen by the
+app and not by the document. `RefinedCalendarRenderer` lays it out; roles, anchors and spoken
+labels are those of the plain look.
+
+- One scale of text sizes for all figures (`Scale` in `RefinedCalendar.swift`).
+- Without a requested size the page is as high as its content. With one, rows grow by half at most.
+- Rules only between things. A field has a colour or no colour, never a frame.
+- A chosen unit is accent with white text, a range a soft band; ranges that touch have different colours.
+- Entries have lanes when they overlap. The title comes first, then the time, then the note, as far
+  as there is room; the spoken label always has all.
+- A word that is wider than its line is divided at the joint of a compound or at a syllable
+  (`Hyphenation`), the same on every platform.
+- Month and year sheets (TG10, TG11) keep their own design.
