@@ -59,4 +59,4 @@ Native Swift temporal visualization for documents, publications and presentation
 
 ## Releases
 
-The version is in [VERSION](VERSION). Merging a pull request that changes it lets the Release workflow create the tag and the GitHub release. Depend on the package with `from: "0.4.0"`. Release history: [CHANGELOG.md](CHANGELOG.md).
+The version is in [VERSION](VERSION). Merging a pull request that changes it lets the Release workflow create the tag and the GitHub release. Depend on the package with `from: "0.5.0"`. Release history: [CHANGELOG.md](CHANGELOG.md).
