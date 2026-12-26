@@ -28,6 +28,8 @@ merged (see `.github/workflows/release.yml`).
 - `DiagramRequest/style` sets these fills: a tone takes the gradient or pattern of
   its palette colour, in soft shades. `idPrefix` starts the ids of the
   definitions.
+- Swift-Styles is accepted up to 2.0.0, so an app can move to Swift-Styles 1.0
+  with this package.
 
 ## 0.4.0 — 2026-12-25
 
