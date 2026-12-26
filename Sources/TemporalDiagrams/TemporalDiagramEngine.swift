@@ -38,10 +38,11 @@ extension DiagramLanguage {
 ///   lock: no WebKit, JavaScript, network or installed fonts. Text becomes glyph outlines in both
 ///   the SVG and the PDF, so the artwork looks the same everywhere.
 /// - `DiagramRequest/style` applies where the document sets no `theme`: its background, ink, line
-///   colour, accent and the first three palette colours. The other fills are mixed from them. Its font
+///   colour, accent and the first three palette colours. The other fills are mixed from them. Entries, chips and
+///   ranges take the gradient or pattern of their palette colour, in soft shades because words stand on them. Its font
 ///   applies when Swift-Fonts has the family and the app links its pack; otherwise the calendar keeps
 ///   the faces of its theme. The text size stays with the calendar, whose cells are laid out for it.
-/// - The request's `idPrefix` is validated; the SVG has no IDs to prefix, because no fill of a style is read yet.
+/// - The request's `idPrefix` starts the IDs of gradients and patterns. The SVG has no others.
 /// - Drawing needs CoreText (Apple platforms). Elsewhere ``render(_:)`` reports
 ///   `DiagramError/engine(_:)`, while ``scene(for:measurer:)`` still lays calendars out with any
 ///   ``TextMeasurer``.
@@ -186,6 +187,13 @@ public final class TemporalDiagramEngine: DiagramEngine {
         let theme = spec.theme(for: request.appearance)
         let tokens = try styledTokens(for: request, spec: spec)
         let requested = spec.size ?? request.chartSize.map { Size(width: $0.width, height: $0.height) }
+        let scene = try scene(spec, tokens: tokens, theme: theme, requested: requested, measurer: measurer, finish: finish)
+        guard spec.theme == nil, let style = request.style, let colors = try? tokens.theme(theme) else { return scene }
+        return scene.filled(fills(of: style, theme: colors), theme: colors)
+    }
+
+    private nonisolated static func scene(_ spec: TemporalDiagramSpec, tokens: DesignTokens, theme: ThemeName, requested: Size?,
+                                          measurer: any TextMeasurer, finish: CalendarFinish) throws(DiagramError) -> TemporalScene {
         do {
             if let sheet = spec.sheet {
                 return try sheetScene(spec, sheet, tokens: tokens, theme: theme, requested: requested, measurer: measurer)
@@ -510,7 +518,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
             let scene = try scene(for: request, measurer: fonts)
             let svg: String, pdf: Data
             do {
-                svg = try fonts.renderOutlined(scene)
+                svg = try fonts.renderOutlined(scene, idPrefix: request.idPrefix.map { $0 + "-" } ?? "")
             } catch let error as FontQualificationError where [.unadmittedGlyphRun, .missingOutline, .invalidMetrics, .unsupportedStack].contains(error) {
                 throw DiagramError.parse(DiagramDiagnostic(message: "a label cannot be drawn with the pinned fonts (\(error))"))
             } catch {

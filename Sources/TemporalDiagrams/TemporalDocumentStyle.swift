@@ -30,11 +30,15 @@ extension TemporalDiagramEngine {
 
 extension ThemeStyle {
     init(_ style: DiagramStyle, fonts: ThemeFonts?) {
-        // The accent of a document style is the first series; the palette then goes on with others.
+        self.init(paper: style.background?.opaqueHex, ink: style.ink?.opaqueHex, rule: style.lineColor?.opaqueHex,
+                  accents: Self.accents(of: style).map(\.opaqueHex), fonts: fonts)
+    }
+
+    /// Up to three tones. The accent of a document style is the first series; the palette then goes on with others.
+    static func accents(of style: DiagramStyle) -> [DiagramColor] {
         var accents = [style.accent].compactMap { $0 }
         accents += style.palette.filter { !accents.contains($0) }
-        self.init(paper: style.background?.opaqueHex, ink: style.ink?.opaqueHex, rule: style.lineColor?.opaqueHex,
-                  accents: accents.prefix(3).map(\.opaqueHex), fonts: fonts)
+        return Array(accents.prefix(3))
     }
 }
 

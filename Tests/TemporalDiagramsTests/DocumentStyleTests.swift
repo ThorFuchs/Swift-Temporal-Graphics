@@ -2,7 +2,7 @@ import DiagramKit
 import Foundation
 import TemporalCore
 import TemporalDesign
-import TemporalGraphics
+@testable import TemporalGraphics
 import TemporalSVG
 import XCTest
 @testable import TemporalDiagrams
@@ -62,6 +62,36 @@ final class DocumentStyleTests: XCTestCase {
             let source = #"{"profile": "calendar.month-grid", "period": "2026-12", "theme": "\#(theme.rawValue)"}"#
             XCTAssertEqual(try svg(source, style), try svg(source, nil), theme.rawValue)
         }
+    }
+
+    /// A tone takes the fill at the place of its palette colour. Its strongest shade is the soft colour, so words stay readable.
+    func testFillsReachTheTonesOfTheirColours() throws {
+        let source = try XCTUnwrap(examples().first { $0.name == "week-timetable.temporal.json" }).source
+        func request(_ fills: [DiagramFill], _ source: String) -> DiagramRequest {
+            var request = DiagramRequest(language: .temporal, source: source)
+            request.style = style
+            request.style?.fills = fills
+            return request
+        }
+        func scene(_ fills: [DiagramFill], _ source: String) throws -> TemporalScene {
+            try TemporalDiagramEngine.scene(for: request(fills, source), measurer: FixtureMetrics(), finish: .refined)
+        }
+        let colors = try DesignTokens.atlas().styled(.editorial, with: ThemeStyle(style, fonts: nil)).theme(.editorial)
+        let fills: [DiagramFill] = [.pattern(DiagramPattern("stripes.diagonal")), .plain, .gradient(DiagramGradient(angle: 0, colors: [style.palette[2], style.palette[1]]))]
+        let filled = try scene(fills, source).elements.filter { $0.fill != nil }
+        XCTAssertFalse(filled.isEmpty)
+        for element in filled {
+            switch element.fill {
+            case .tile: XCTAssertEqual(element.primitive.fill, colors.accentSoft)
+            case .gradient: XCTAssertEqual(element.primitive.fill, colors.warmSoft)
+            case nil: XCTFail()
+            }
+        }
+        XCTAssertEqual(Set(filled.compactMap { $0.primitive.fill }), [colors.accentSoft, colors.warmSoft])
+        XCTAssertEqual(SVGExporter.render(try scene([.plain, .pattern(DiagramPattern("no.such"))], source)), SVGExporter.render(try scene([], source)))
+        // A theme in the document wins over the fills too.
+        let themed = source.replacing("{", with: #"{"theme": "editorial", "#, maxReplacements: 1)
+        XCTAssertTrue(try scene(fills, themed).elements.allSatisfy { $0.fill == nil })
     }
 
     /// Words can be read in styles that name only some of the colours.
