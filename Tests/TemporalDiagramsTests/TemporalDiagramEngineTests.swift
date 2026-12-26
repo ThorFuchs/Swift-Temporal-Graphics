@@ -61,7 +61,7 @@ final class TemporalDiagramEngineTests: XCTestCase {
     // MARK: The finish
 
     func testTheRefinedFinishIsTheDefault() throws {
-        let request = request(#"{"profile": "calendar.month-grid", "period": {"month": "2026-12"}, "locale": "en_GB"}"#)
+        let request = request(#"{"profile": "calendar.month-grid", "period": "2026-12", "locale": "en_GB"}"#)
         let refined = try TemporalDiagramEngine.scene(for: request, measurer: FixtureMetrics(), finish: .refined)
         let plain = try TemporalDiagramEngine.scene(for: request, measurer: FixtureMetrics(), finish: .plain)
         let standard = SVGExporter.render(try TemporalDiagramEngine.scene(for: request, measurer: FixtureMetrics()))
