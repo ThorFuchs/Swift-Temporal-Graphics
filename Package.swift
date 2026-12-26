@@ -27,7 +27,8 @@ let package = Package(
         // Standard sans (Source Sans 3) for TG10 sheets, from the shared font catalogue.
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.0"),
         // The diagram profile behind the rounded themes. The same range as every other engine.
-        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", from: "0.2.1"),
+        // It includes Swift-Styles 1, so that its first stable release fits this package.
+        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", "0.2.1"..<"2.0.0"),
     ],
     targets: [
         .target(name: "TemporalCore"),
