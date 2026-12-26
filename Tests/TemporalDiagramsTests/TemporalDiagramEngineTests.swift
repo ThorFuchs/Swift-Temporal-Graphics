@@ -14,6 +14,14 @@ private struct FixtureMetrics: TextMeasurer, CapHeightMeasuring {
     func capHeightPerEm(fontFamily: String) -> Double { 0.728 }
 }
 
+/// The line of Source Sans 3, the face of the default themes: 1.424 times the size, with air above and below the letters.
+private struct TallMetrics: TextMeasurer, CapHeightMeasuring {
+    func measure(_ text: String, style: TextStyle) -> TextMetrics {
+        TextMetrics(width: Double(text.count) * style.size * 0.5, ascent: style.size * 1.024, descent: style.size * 0.4)
+    }
+    func capHeightPerEm(fontFamily: String) -> Double { 0.66 }
+}
+
 final class TemporalDiagramEngineTests: XCTestCase {
     private func request(_ source: String, appearance: DiagramAppearance = .light, chartSize: DiagramSize? = nil,
                          idPrefix: String? = nil) -> DiagramRequest {
@@ -228,6 +236,7 @@ final class TemporalDiagramEngineTests: XCTestCase {
             XCTAssertTrue(spec.profile.rawValue.replacingOccurrences(of: ".", with: "-").hasSuffix(name.replacingOccurrences(of: ".temporal.json", with: ""))
                           || name.hasPrefix("fiscal"), name)
             XCTAssertNoThrow(try scene(source), name)
+            XCTAssertNoThrow(try TemporalDiagramEngine.scene(for: request(source), measurer: TallMetrics()), name)
             #if canImport(CoreText) && canImport(CryptoKit)
             // With the pinned faces: the outlined SVG and the PDF page.
             switch TemporalDiagramEngine.artwork(for: request(source)) {
