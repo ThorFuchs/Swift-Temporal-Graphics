@@ -3,7 +3,7 @@
 Releases are tagged from `VERSION` when a pull request that changes it is
 merged (see `.github/workflows/release.yml`).
 
-## Unreleased
+## 0.6.0 — 2026-12-26
 
 - **Changed look:** `TemporalDiagramEngine` draws calendars, wheels and clocks in
   the refined finish. `scene(for:measurer:finish:)` and `artwork(for:finish:)`
