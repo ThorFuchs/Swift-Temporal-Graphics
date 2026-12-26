@@ -3,6 +3,7 @@ import DiagramKit
 import XCTest
 import TemporalCore
 import TemporalGraphics
+import TemporalSVG
 @testable import TemporalDiagrams
 
 /// Deterministic metrics fixture only, as in TemporalGraphicsTests. Not a real font.
@@ -22,13 +23,13 @@ final class TemporalDiagramEngineTests: XCTestCase {
     private func scene(_ source: String, appearance: DiagramAppearance = .light,
                        chartSize: DiagramSize? = nil) throws -> TemporalScene {
         try TemporalDiagramEngine.scene(for: request(source, appearance: appearance, chartSize: chartSize),
-                                        measurer: FixtureMetrics())
+                                        measurer: FixtureMetrics(), finish: .plain)
     }
 
     private func diagnostic(_ source: String, chartSize: DiagramSize? = nil, idPrefix: String? = nil) -> DiagramError? {
         do {
             _ = try TemporalDiagramEngine.scene(for: request(source, chartSize: chartSize, idPrefix: idPrefix),
-                                                measurer: FixtureMetrics())
+                                                measurer: FixtureMetrics(), finish: .plain)
             return nil
         } catch {
             return error
@@ -55,6 +56,17 @@ final class TemporalDiagramEngineTests: XCTestCase {
         XCTAssertEqual(registry.language(forFileName: "december.temporal.json"), .temporal)
         XCTAssertEqual(registry.language(forFileName: "DECEMBER.TEMPORAL.JSON"), .temporal)
         XCTAssertNil(registry.language(forFileName: "december.json"))
+    }
+
+    // MARK: The finish
+
+    func testTheRefinedFinishIsTheDefault() throws {
+        let request = request(#"{"profile": "calendar.month-grid", "period": {"month": "2026-12"}, "locale": "en_GB"}"#)
+        let refined = try TemporalDiagramEngine.scene(for: request, measurer: FixtureMetrics(), finish: .refined)
+        let plain = try TemporalDiagramEngine.scene(for: request, measurer: FixtureMetrics(), finish: .plain)
+        let standard = SVGExporter.render(try TemporalDiagramEngine.scene(for: request, measurer: FixtureMetrics()))
+        XCTAssertEqual(standard, SVGExporter.render(refined))
+        XCTAssertNotEqual(standard, SVGExporter.render(plain))
     }
 
     // MARK: Every profile
@@ -196,7 +208,7 @@ final class TemporalDiagramEngineTests: XCTestCase {
         let long = #"{"profile": "calendar.month-grid", "period": "2026-12", "description": ""# + String(repeating: "x", count: 70_000) + #""}"#
         XCTAssertEqual(diagnostic(long), .tooLong(limit: TemporalDiagramEngine.maximumSourceLength))
         do {
-            _ = try TemporalDiagramEngine.scene(for: DiagramRequest(language: .mermaid, source: source), measurer: FixtureMetrics())
+            _ = try TemporalDiagramEngine.scene(for: DiagramRequest(language: .mermaid, source: source), measurer: FixtureMetrics(), finish: .plain)
             XCTFail("expected unsupportedLanguage")
         } catch {
             XCTAssertEqual(error, .unsupportedLanguage(.mermaid))

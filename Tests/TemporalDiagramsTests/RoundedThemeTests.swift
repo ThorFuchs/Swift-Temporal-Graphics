@@ -85,11 +85,12 @@ final class RoundedThemeTests: XCTestCase {
         for url in try examples() {
             for name in Self.rounded {
                 let scene = try TemporalDiagramEngine.scene(for: request(url, theme: name), measurer: FixtureMetrics())
-                let paper = try tokens.theme(name).paper
+                let paper = try tokens.theme(name).paper, ink = try tokens.theme(name).ink
                 for element in scene.elements {
                     guard case let .text(text, _, _, style) = element.primitive, style.fontFamily != "Temporal Astro Symbols" else { continue }
                     XCTAssertTrue(style.fontFamily.hasPrefix("inter/"), "\(url.lastPathComponent): \(text) in \(style.fontFamily)")
-                    XCTAssertGreaterThanOrEqual(try contrast(style.color, paper), 4.49, "\(url.lastPathComponent): \(text)")
+                    // A clock at night has numbers in the colour of the paper on a dial in the colour of the ink.
+                    XCTAssertGreaterThanOrEqual(try contrast(style.color, style.color == paper ? ink : paper), 4.49, "\(url.lastPathComponent): \(text)")
                 }
             }
         }

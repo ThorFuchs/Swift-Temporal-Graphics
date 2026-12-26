@@ -3,6 +3,14 @@
 Releases are tagged from `VERSION` when a pull request that changes it is
 merged (see `.github/workflows/release.yml`).
 
+## Unreleased
+
+- **Changed look:** `TemporalDiagramEngine` draws calendars, wheels and clocks in
+  the refined finish. `scene(for:measurer:finish:)` and `artwork(for:finish:)`
+  take `.plain` for the look of 0.5. The `calendar.sheet-*` profiles and the
+  themes stay as they are. A document without a `size` is as high as its
+  content, and long entries are shortened instead of refused.
+
 ## 0.5.0 — 2026-12-26
 
 - `CalendarFinish.refined` draws every calendar, wheel and clock except the

@@ -50,7 +50,7 @@ extension DiagramLanguage {
 public final class TemporalDiagramEngine: DiagramEngine {
     /// The version of the engine's output. It changes whenever the artwork for an equal request
     /// can change, so it belongs in every persistent cache key.
-    public nonisolated static let engineVersion = "temporal-graphics-0.5.0"
+    public nonisolated static let engineVersion = "temporal-graphics-0.6.0"
     /// The package that provides the engine.
     public nonisolated static let packageName = "Swift-Temporal-Graphics"
     /// The longest source the engine accepts, in UTF-8 bytes.
@@ -164,8 +164,8 @@ public final class TemporalDiagramEngine: DiagramEngine {
 
     /// Parses, projects and lays out a request with `measurer`, synchronously on the calling
     /// thread. Available on every platform. `finish` applies to every profile except the
-    /// `calendar.sheet-*` ones. In the refined finish a calendar without a requested size is as high as its content.
-    public nonisolated static func scene(for request: DiagramRequest, measurer: any TextMeasurer, finish: CalendarFinish = .plain)
+    /// `calendar.sheet-*` ones. In the refined finish, the default, a calendar without a requested size is as high as its content.
+    public nonisolated static func scene(for request: DiagramRequest, measurer: any TextMeasurer, finish: CalendarFinish = .refined)
         throws(DiagramError) -> TemporalScene {
         guard request.language == .temporal else { throw .unsupportedLanguage(request.language) }
         if let prefix = request.idPrefix, !isValidIDPrefix(prefix) {
@@ -502,7 +502,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
 
     /// Draws a request synchronously on the calling thread: outlined SVG and one PDF page. Without
     /// CoreText the result is `DiagramError/engine(_:)`.
-    public nonisolated static func artwork(for request: DiagramRequest) -> Result<DiagramArtwork, DiagramError> {
+    public nonisolated static func artwork(for request: DiagramRequest, finish: CalendarFinish = .refined) -> Result<DiagramArtwork, DiagramError> {
         do throws(DiagramError) {
             #if canImport(CoreText) && canImport(CryptoKit)
             // A document that does not parse fails below, with its own message.
@@ -515,7 +515,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
             } else {
                 fonts = try Self.fonts.get()
             }
-            let scene = try scene(for: request, measurer: fonts)
+            let scene = try scene(for: request, measurer: fonts, finish: finish)
             let svg: String, pdf: Data
             do {
                 svg = try fonts.renderOutlined(scene, idPrefix: request.idPrefix.map { $0 + "-" } ?? "")
@@ -532,7 +532,7 @@ public final class TemporalDiagramEngine: DiagramEngine {
             return .success(DiagramArtwork(language: .temporal, pdf: pdf, svg: svg, width: scene.size.width,
                                            height: scene.size.height, engineVersion: engineVersion))
             #else
-            _ = request
+            _ = (request, finish)
             try fonts.get()
             throw DiagramError.engine("temporal calendars need CoreText to draw")
             #endif

@@ -15,7 +15,7 @@ private struct FixtureMetrics: TextMeasurer {
 /// The twenty-three TG12 profiles: what they draw, and what they refuse.
 final class TemporalFigureTests: XCTestCase {
     private func scene(_ source: String) throws -> TemporalScene {
-        try TemporalDiagramEngine.scene(for: DiagramRequest(language: .temporal, source: source), measurer: FixtureMetrics())
+        try TemporalDiagramEngine.scene(for: DiagramRequest(language: .temporal, source: source), measurer: FixtureMetrics(), finish: .plain)
     }
     private func message(_ source: String) -> String {
         do { _ = try scene(source); return "accepted" } catch { return "\(error)" }
