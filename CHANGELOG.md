@@ -3,7 +3,7 @@
 Releases are tagged from `VERSION` when a pull request that changes it is
 merged (see `.github/workflows/release.yml`).
 
-## Unreleased
+## 0.5.0 — 2026-12-26
 
 - `CalendarFinish.refined` draws every calendar, wheel and clock except the
   `calendar.sheet-*` profiles in one quieter look: fine lines and soft fields
