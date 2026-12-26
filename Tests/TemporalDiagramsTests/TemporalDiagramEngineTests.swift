@@ -421,8 +421,9 @@ final class TemporalDiagramEngineTests: XCTestCase {
         #if canImport(CoreText) && canImport(CryptoKit)
         let artwork = try await registry.render(request)
         XCTAssertEqual(artwork.language, .temporal)
-        XCTAssertEqual(artwork.width, 800)
-        XCTAssertEqual(artwork.height, 480)
+        // Without a size the page is 640 points wide and ends below the last week.
+        XCTAssertEqual(artwork.width, 640)
+        XCTAssertEqual(artwork.height, 392)
         XCTAssertEqual(artwork.engineVersion, TemporalDiagramEngine.engineVersion)
         XCTAssertTrue(artwork.pdf.starts(with: Data("%PDF".utf8)))
         let svg = try XCTUnwrap(artwork.svg)
