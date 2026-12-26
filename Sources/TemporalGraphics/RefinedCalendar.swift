@@ -154,19 +154,25 @@ extension Canvas {
     }
     var margin: Double { refined ? min(f.layout.margin, max(20, size.width * 0.045)) : f.layout.margin }
 
-    /// The title, with an addition at the right edge, and the area below them.
+    /// The title, with an addition at the right edge, and the area below them. A long addition that would
+    /// squeeze the title stands below it instead, on as many lines as it needs.
     mutating func refinedHeading(_ own: String, right: String? = nil) throws -> Rect {
         let width = size.width - 2 * margin, height = Scale.title * 1.3
         sceneTitle = title ?? own
         // The derived title says which period is shown, so a supplied one does not push it out.
         let below = title == nil || own.isEmpty || sceneTitle.contains(own) ? nil : own
-        var room = width
+        var room = width, lines = try c.broken(sceneTitle, width: width, size: Scale.title, display: true).lines, under: [String] = []
         if let right {
             let need = try c.measured(right, size: Scale.body, color: theme.muted, display: false).metrics.width
-            try text(right, in: Rect(x: margin, y: margin + 3, width: width, height: height), role: .weekIdentity, size: Scale.body, color: theme.muted, align: .trailing)
-            room -= need + f.space.md
+            let left = width - need - f.space.md
+            let beside = left > 0 ? try c.broken(sceneTitle, width: left, size: Scale.title, display: true).lines : []
+            if !beside.isEmpty, need <= width / 3 || beside.count == lines.count {
+                try text(right, in: Rect(x: margin, y: margin + 3, width: width, height: height), role: .weekIdentity, size: Scale.body, color: theme.muted, align: .trailing)
+                (room, lines) = (left, beside)
+            } else {
+                under = try c.broken(right, width: width, size: Scale.body).lines
+            }
         }
-        let lines = try c.broken(sceneTitle, width: room, size: Scale.title, display: true).lines
         var y = margin
         for line in lines {
             try text(line, in: Rect(x: margin, y: y, width: room, height: height), role: .periodTitle, size: Scale.title, color: theme.ink, display: true)
@@ -174,6 +180,10 @@ extension Canvas {
         }
         if let below {
             try text(below, in: Rect(x: margin, y: y, width: width, height: Scale.body * 1.5), role: .periodTitle, size: Scale.body, color: theme.muted)
+            y += Scale.body * 1.5
+        }
+        for line in under {
+            try text(line, in: Rect(x: margin, y: y, width: width, height: Scale.body * 1.5), role: .weekIdentity, size: Scale.body, color: theme.muted)
             y += Scale.body * 1.5
         }
         return try rest(from: y + f.space.md)
