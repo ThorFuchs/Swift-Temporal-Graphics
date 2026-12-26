@@ -62,6 +62,33 @@ final class RefinedCalendarTests: XCTestCase {
         }
     }
 
+    /// A long source note stands below the title and wraps; a short one stays beside it.
+    func testALongNoteLeavesTheTitleItsRoom() throws {
+        let long = "Moon phases and seasons courtesy of Fred Espenak, www.Astropixels.com"
+        for (profile, period, title) in [("astronomy.month-event-agenda", #""2026-12""#, "December 2026"),
+                                         ("astronomy.annual-track-matrix", #""2026""#, "2026")] {
+            for theme in ["", #""theme": "rounded","#] {
+                func page(_ note: String, width: Int) throws -> [(text: String, box: Rect)] {
+                    try texts(scene("""
+                    {"profile": "\(profile)", "period": \(period), "locale": "en_US", \(theme) "size": {"width": \(width), "height": 900}, "tracks": [{"id": "moon", "label": "Moon"}, {"id": "seasons", "label": "Seasons"}], "note": "\(note)",
+                     "events": [{"day": "2026-12-21", "track": "seasons", "label": "Winter solstice", "time": "20:50 UTC"}]}
+                    """))
+                }
+                func box(_ text: String, in words: [(text: String, box: Rect)]) throws -> Rect { try XCTUnwrap(words.first { $0.text == text }?.box, text) }
+                let short = try page("UTC", width: 640)
+                XCTAssertEqual(try box("UTC", in: short).y, try box(title, in: short).y, accuracy: 12)
+                let narrow = try page(long, width: 480), heading = try box(title, in: narrow)
+                let lines = narrow.filter { long.contains($0.text) && $0.text.count > 6 }
+                XCTAssertEqual(lines.map(\.text).joined(separator: " "), long)
+                XCTAssertGreaterThan(lines.count, 1)
+                for line in lines {
+                    XCTAssertGreaterThan(line.box.y, heading.y + heading.height)
+                    XCTAssertLessThanOrEqual(line.box.x + line.box.width, 480)
+                }
+            }
+        }
+    }
+
     func testLongWordsAreDividedAtTheirJoints() throws {
         let source = #"{"profile": "calendar.week-grid", "period": {"weekContaining": "2026-12-16"}, "content": {"2026-12-17": ["Ausstellungseröffnung"], "2026-12-15": ["Redaktionsschluss"]}}"#
         let words = Set(try texts(scene(source)).map(\.text))
