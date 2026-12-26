@@ -303,7 +303,10 @@ struct Canvas {
     mutating func text(_ value: String, in box: Rect, role: ComponentRole, anchor: CivilDate? = nil, size: Double, color: String,
                        display: Bool = false, align: Alignment = .leading, spoken: String? = nil) throws {
         let (style, m) = try c.measured(value, size: size, color: color, display: display)
-        guard m.width <= box.width + 1e-6, m.ascent + m.descent <= box.height + 1e-6 else { throw GraphicsError.textDoesNotFit }
+        // Some faces ask for much air: Source Sans 3 has a line of 1.42 times its size. Letters need 1.2 times, and
+        // the refined finish sets its lines as close as that.
+        let line = refined ? min(m.ascent + m.descent, size * 1.2) : m.ascent + m.descent
+        guard m.width <= box.width + 1e-6, line <= box.height + 1e-6 else { throw GraphicsError.textDoesNotFit }
         let free = box.width - m.width
         let x = box.x + m.leadingOverhang + (align == .leading ? 0 : align == .center ? free / 2 : free)
         elements.append(SceneElement(role: role, anchor: anchor, primitive: .text(value, x: x, baseline: box.y + (box.height + m.ascent - m.descent) / 2, style: style),

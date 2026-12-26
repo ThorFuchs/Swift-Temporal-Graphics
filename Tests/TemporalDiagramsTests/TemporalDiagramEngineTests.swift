@@ -3,6 +3,7 @@ import DiagramKit
 import XCTest
 import TemporalCore
 import TemporalGraphics
+import TemporalSVG
 @testable import TemporalDiagrams
 
 /// Deterministic metrics fixture only, as in TemporalGraphicsTests. Not a real font.
@@ -11,6 +12,14 @@ private struct FixtureMetrics: TextMeasurer, CapHeightMeasuring {
         TextMetrics(width: Double(text.count) * style.size * 0.52, ascent: style.size * 0.78, descent: style.size * 0.22)
     }
     func capHeightPerEm(fontFamily: String) -> Double { 0.728 }
+}
+
+/// The line of Source Sans 3, the face of the default themes: 1.424 times the size, with air above and below the letters.
+private struct TallMetrics: TextMeasurer, CapHeightMeasuring {
+    func measure(_ text: String, style: TextStyle) -> TextMetrics {
+        TextMetrics(width: Double(text.count) * style.size * 0.5, ascent: style.size * 1.024, descent: style.size * 0.4)
+    }
+    func capHeightPerEm(fontFamily: String) -> Double { 0.66 }
 }
 
 final class TemporalDiagramEngineTests: XCTestCase {
@@ -22,13 +31,13 @@ final class TemporalDiagramEngineTests: XCTestCase {
     private func scene(_ source: String, appearance: DiagramAppearance = .light,
                        chartSize: DiagramSize? = nil) throws -> TemporalScene {
         try TemporalDiagramEngine.scene(for: request(source, appearance: appearance, chartSize: chartSize),
-                                        measurer: FixtureMetrics())
+                                        measurer: FixtureMetrics(), finish: .plain)
     }
 
     private func diagnostic(_ source: String, chartSize: DiagramSize? = nil, idPrefix: String? = nil) -> DiagramError? {
         do {
             _ = try TemporalDiagramEngine.scene(for: request(source, chartSize: chartSize, idPrefix: idPrefix),
-                                                measurer: FixtureMetrics())
+                                                measurer: FixtureMetrics(), finish: .plain)
             return nil
         } catch {
             return error
@@ -55,6 +64,17 @@ final class TemporalDiagramEngineTests: XCTestCase {
         XCTAssertEqual(registry.language(forFileName: "december.temporal.json"), .temporal)
         XCTAssertEqual(registry.language(forFileName: "DECEMBER.TEMPORAL.JSON"), .temporal)
         XCTAssertNil(registry.language(forFileName: "december.json"))
+    }
+
+    // MARK: The finish
+
+    func testTheRefinedFinishIsTheDefault() throws {
+        let request = request(#"{"profile": "calendar.month-grid", "period": "2026-12", "locale": "en_GB"}"#)
+        let refined = try TemporalDiagramEngine.scene(for: request, measurer: FixtureMetrics(), finish: .refined)
+        let plain = try TemporalDiagramEngine.scene(for: request, measurer: FixtureMetrics(), finish: .plain)
+        let standard = SVGExporter.render(try TemporalDiagramEngine.scene(for: request, measurer: FixtureMetrics()))
+        XCTAssertEqual(standard, SVGExporter.render(refined))
+        XCTAssertNotEqual(standard, SVGExporter.render(plain))
     }
 
     // MARK: Every profile
@@ -196,7 +216,7 @@ final class TemporalDiagramEngineTests: XCTestCase {
         let long = #"{"profile": "calendar.month-grid", "period": "2026-12", "description": ""# + String(repeating: "x", count: 70_000) + #""}"#
         XCTAssertEqual(diagnostic(long), .tooLong(limit: TemporalDiagramEngine.maximumSourceLength))
         do {
-            _ = try TemporalDiagramEngine.scene(for: DiagramRequest(language: .mermaid, source: source), measurer: FixtureMetrics())
+            _ = try TemporalDiagramEngine.scene(for: DiagramRequest(language: .mermaid, source: source), measurer: FixtureMetrics(), finish: .plain)
             XCTFail("expected unsupportedLanguage")
         } catch {
             XCTAssertEqual(error, .unsupportedLanguage(.mermaid))
@@ -216,6 +236,7 @@ final class TemporalDiagramEngineTests: XCTestCase {
             XCTAssertTrue(spec.profile.rawValue.replacingOccurrences(of: ".", with: "-").hasSuffix(name.replacingOccurrences(of: ".temporal.json", with: ""))
                           || name.hasPrefix("fiscal"), name)
             XCTAssertNoThrow(try scene(source), name)
+            XCTAssertNoThrow(try TemporalDiagramEngine.scene(for: request(source), measurer: TallMetrics()), name)
             #if canImport(CoreText) && canImport(CryptoKit)
             // With the pinned faces: the outlined SVG and the PDF page.
             switch TemporalDiagramEngine.artwork(for: request(source)) {
@@ -400,8 +421,9 @@ final class TemporalDiagramEngineTests: XCTestCase {
         #if canImport(CoreText) && canImport(CryptoKit)
         let artwork = try await registry.render(request)
         XCTAssertEqual(artwork.language, .temporal)
-        XCTAssertEqual(artwork.width, 800)
-        XCTAssertEqual(artwork.height, 480)
+        // Without a size the page is 640 points wide and ends below the last week.
+        XCTAssertEqual(artwork.width, 640)
+        XCTAssertEqual(artwork.height, 392)
         XCTAssertEqual(artwork.engineVersion, TemporalDiagramEngine.engineVersion)
         XCTAssertTrue(artwork.pdf.starts(with: Data("%PDF".utf8)))
         let svg = try XCTUnwrap(artwork.svg)

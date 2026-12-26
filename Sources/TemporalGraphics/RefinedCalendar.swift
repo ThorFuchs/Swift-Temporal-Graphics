@@ -9,6 +9,7 @@ public enum CalendarFinish: String, Sendable, CaseIterable {
     case plain
     /// Weeks between hairlines, single days as a filled disc, ranges as soft bands, entries on soft chips that break
     /// and end with an ellipsis. Without a requested size a figure is as high as its content.
+    /// The `temporal` language draws it unless told otherwise.
     case refined
 }
 

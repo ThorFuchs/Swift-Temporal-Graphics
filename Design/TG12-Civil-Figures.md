@@ -98,8 +98,8 @@ The human design review of Catalogue R2 is open for these profiles as well.
 
 ## Refined finish
 
-`CalendarFinish.refined` is a second look for the figures here and for TG04–TG08, chosen by the
-app and not by the document. `RefinedCalendarRenderer` lays it out; roles, anchors and spoken
+`CalendarFinish.refined` is the look of the `temporal` language for the figures here and for TG04–TG08,
+unless the app chooses `.plain`. A document cannot choose. `RefinedCalendarRenderer` lays it out; roles, anchors and spoken
 labels are those of the plain look.
 
 - One scale of text sizes for all figures (`Scale` in `RefinedCalendar.swift`).
