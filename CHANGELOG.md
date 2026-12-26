@@ -3,7 +3,7 @@
 Releases are tagged from `VERSION` when a pull request that changes it is
 merged (see `.github/workflows/release.yml`).
 
-## Unreleased
+## 0.6.1 — 2026-12-26
 
 - `astronomy.month-event-agenda` and `astronomy.annual-track-matrix` draw again
   with a long `note`. It stands below the title and wraps when it would leave
