@@ -3,6 +3,13 @@
 Releases are tagged from `VERSION` when a pull request that changes it is
 merged (see `.github/workflows/release.yml`).
 
+## 0.6.2 — 2026-12-28
+
+- The package takes the diagram profile from Swift-Style-Engine 2.0, the new
+  name of Swift-Styles. Drawings and the API stay the same. If another package
+  still asks for Swift-Styles, that one has to be 1.3.0 or newer. Xcode needs
+  to be 27 or newer while both names are in one project.
+
 ## 0.6.1 — 2026-12-26
 
 - `astronomy.month-event-agenda` and `astronomy.annual-track-matrix` draw again

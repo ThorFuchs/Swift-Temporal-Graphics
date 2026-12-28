@@ -28,16 +28,15 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.1"),
         // Standard sans (Source Sans 3) for TG10 sheets, from the shared font catalogue.
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.0"),
-        // The diagram profile behind the rounded themes. The same range as every other engine.
-        // It includes Swift-Styles 1, so that its first stable release fits this package.
-        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", "0.2.1"..<"2.0.0"),
+        // The diagram profile behind the rounded themes. Called Swift-Styles before 2.0.
+        .package(url: "https://github.com/ThorFuchs/Swift-Style-Engine.git", from: "2.0.0"),
     ],
     targets: [
         .target(name: "TemporalCore"),
         .target(name: "TemporalAstronomy", dependencies: ["TemporalCore"], resources: [.copy("Resources/CalendarCatalog"), .copy("Resources/SolarCatalog")]),
         .target(name: "TemporalCalendarPresets", dependencies: ["TemporalCore"], resources: [.copy("Resources")]),
         .target(name: "TemporalFoundation", dependencies: ["TemporalCore"]),
-        .target(name: "TemporalDesign", dependencies: [.product(name: "DesignTokensCore", package: "Swift-Styles")], path: "Design/Tokens",
+        .target(name: "TemporalDesign", dependencies: [.product(name: "DesignTokensCore", package: "Swift-Style-Engine")], path: "Design/Tokens",
                 sources: ["TokenSystem.swift", "RoundedThemes.swift", "StyledThemes.swift", "AstroVisualTokens.swift"], resources: [.copy("atlas-tokens.json")]),
         .target(name: "TemporalGraphics", dependencies: ["TemporalCore", "TemporalFoundation", "TemporalDesign",
                                                          .product(name: "DiagramKit", package: "Swift-DiagramKit")]),

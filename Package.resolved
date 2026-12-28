@@ -1,5 +1,5 @@
 {
-  "originHash" : "23feb2330010b82f353f81942c2be31c208aac7705999af1ee1699aa501ab5ed",
+  "originHash" : "400035b0748661435d5d2baed2d5d93cc0210e5ad37046bf400863d40d34c8f8",
   "pins" : [
     {
       "identity" : "swift-color",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-DiagramKit.git",
       "state" : {
-        "revision" : "13fdb312d451bb8e9ddfc68ff1c030932e95291b",
-        "version" : "0.3.5"
+        "revision" : "236d735af09c04f6c3f3dda4c89818d6792c7698",
+        "version" : "0.3.6"
       }
     },
     {
@@ -24,17 +24,26 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-Fonts.git",
       "state" : {
-        "revision" : "19dc14b93419043665e6b292ee67cfdf7ccf128b",
-        "version" : "0.3.2"
+        "revision" : "f6c49b36df0766a7ce422ee5f53457a2b93e7f0c",
+        "version" : "0.4.0"
       }
     },
     {
-      "identity" : "swift-styles",
+      "identity" : "swift-style-engine",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/ThorFuchs/Swift-Styles.git",
+      "location" : "https://github.com/ThorFuchs/Swift-Style-Engine.git",
       "state" : {
-        "revision" : "cf230378e89e486e3e0b1babb2deb968e0a62933",
-        "version" : "0.6.1"
+        "revision" : "49967e698cadbf3d1be296498ec7e251eeb5e4ae",
+        "version" : "2.0.0"
+      }
+    },
+    {
+      "identity" : "swift-zip",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-ZIP.git",
+      "state" : {
+        "revision" : "e0f94f5815800fbe7d2c08f11c396833b0218117",
+        "version" : "0.1.0"
       }
     }
   ],
