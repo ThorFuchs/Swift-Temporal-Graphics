@@ -2,7 +2,7 @@ import DesignTokensCore
 import Foundation
 
 /// The themes `rounded` and `rounded-midnight`: the diagram profile `diagram-rounded-v1` of
-/// Swift-Styles as calendar tokens, so that calendars stand next to charts in the same look.
+/// Swift-Style-Engine as calendar tokens, so that calendars stand next to charts in the same look.
 ///
 /// Paper, ink, lines, the accents, the soft fill and the corner radius are values of the profile.
 /// The profile has no quiet text, soft second and third fills or seasons; they are mixed here

@@ -6,7 +6,7 @@ public enum DesignTokenError: Error, Equatable, Sendable {
 
 public enum ThemeName: String, CaseIterable, Sendable {
     case editorial, modernist, botanical, midnight, monochrome
-    /// The rounded look of the diagram profile `diagram-rounded-v1` in Swift-Styles, light and dark.
+    /// The rounded look of the diagram profile `diagram-rounded-v1` in Swift-Style-Engine, light and dark.
     /// They draw with Inter, from the pack `FontPackSans` of Swift-Fonts.
     case rounded, roundedMidnight = "rounded-midnight"
 
