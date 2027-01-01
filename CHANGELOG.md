@@ -3,6 +3,11 @@
 Releases are tagged from `VERSION` when a pull request that changes it is
 merged (see `.github/workflows/release.yml`).
 
+## 0.6.3 — 2027-01-01
+
+- The package builds with Swift-DiagramKit 0.4, which has a `SceneTile` of its
+  own. Drawings and the API stay the same.
+
 ## 0.6.2 — 2026-12-28
 
 - The package takes the diagram profile from Swift-Style-Engine 2.0, the new

@@ -4,6 +4,7 @@ import DiagramKit
 import Paint
 import TemporalDesign
 import TemporalGraphics
+import struct TemporalGraphics.SceneTile // DiagramKit 0.4 has one too.
 
 extension TemporalDiagramEngine {
     /// The gradients and patterns of a document style for the three tones of a calendar, at the place of their
